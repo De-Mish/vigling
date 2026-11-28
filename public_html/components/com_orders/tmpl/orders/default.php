@@ -78,7 +78,10 @@ $repeatAction = Route::_('index.php?option=com_orders&task=orders.repeat');
 	</style>
 	<h1 class="page-title">Мои записи к мастерам</h1>
 	<?php if (empty($items)) : ?>
-		<p class="alert alert-info">У вас пока нет записей к мастерам. <a href="<?php echo Route::_('index.php?option=com_users&view=profile'); ?>">Перейти в профиль</a></p>
+		<?php
+		$vgEmpty = ['title' => 'У вас пока нет записей', 'text' => 'Найдите мастера и запишитесь на удобное время.', 'cta_label' => 'Найти специалиста', 'cta_url' => rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/poisk-spetsialistov'];
+		include JPATH_ROOT . '/templates/ryba/html/empty-state.php';
+		?>
 	<?php else : ?>
 		<table class="table table-striped orders-table">
 			<thead>

@@ -290,3 +290,307 @@ joomla-alert {
     font-size: var(--vg-text-body);
   }
 }
+
+/* Touch targets: at least 44x44px. Inline links grow their hit area without moving the layout. */
+.pathway,
+.rd-mhead__name,
+.category_cinfo-name {
+  position: relative;
+}
+
+.pathway::after,
+.rd-mhead__name::after,
+.category_cinfo-name::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  left: -4px;
+  right: -4px;
+}
+
+html body .header-mobile__toggle,
+html body .header-mobile__close,
+html body .home-hero__go,
+html body button.btn_add-master.plus,
+html body a.close {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+html body .header-mobile__logo,
+html body .rd-chip,
+html body .home-feed__city-select,
+html body .login-links__item,
+html body .input-password-toggle,
+html body a.btn__time-zapis,
+html body .btn__time-zapis,
+html body #jsn-form .z-tabs-nav > li.z-tab > a.z-link,
+html body .calendar-view-switch a,
+html body .view-switch a,
+html body .appointments-views a {
+  min-height: 44px !important;
+  box-sizing: border-box;
+}
+
+html body .login-links__item,
+html body .input-password-toggle,
+html body #jsn-form .z-tabs-nav > li.z-tab > a.z-link,
+html body .calendar-view-switch a,
+html body .view-switch a,
+html body .appointments-views a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+html body a.btn__time-zapis,
+html body .btn__time-zapis {
+  line-height: 44px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.header-mobile__menu a,
+.header-mobile__nav a,
+.mobile-menu a {
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--vg-space-2);
+  min-height: 44px;
+}
+
+.form-check .form-check-label,
+.form-check label {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* Form labels stay permanent; optional fields are marked instead of required ones. */
+.control-group > .control-label > label .star,
+.control-group > .control-label > label .form-control-feedback {
+  display: none;
+}
+
+.control-group:not(:has(.star)):not(:has([required])):not(:has([aria-required="true"])):not(:has(input[type="checkbox"])):not(:has(input[type="radio"])) > .control-label > label::after {
+  content: " (необязательно)";
+  color: var(--vg-text-secondary);
+  font-weight: 400;
+  font-size: var(--vg-text-small);
+}
+
+.control-label label {
+  display: inline-block;
+  margin-bottom: var(--vg-space-1);
+}
+
+.form-text,
+.field-helper,
+.control-group .hasPopover + small,
+.controls > small {
+  display: block;
+  margin-top: var(--vg-space-1);
+  color: var(--vg-text-secondary);
+  font-size: var(--vg-text-micro);
+  line-height: var(--vg-line-micro);
+}
+
+/* Empty states: illustration, title, supporting text and one action. */
+.vg-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vg-space-2);
+  padding: var(--vg-space-7) var(--vg-space-4);
+  text-align: center;
+  border: 1px solid var(--vg-border-subtle);
+  border-radius: var(--vg-radius-card);
+  background: #ffffff;
+}
+
+.vg-empty__icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--vg-space-2);
+  border-radius: var(--vg-radius-pill);
+  background: #fdf3cf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / 32px 32px no-repeat;
+}
+
+.vg-empty__title {
+  margin: 0;
+  color: var(--vg-ink);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.vg-empty__text {
+  max-width: 440px;
+  margin: 0;
+  color: var(--vg-text-secondary);
+  font-size: var(--vg-text-body);
+  line-height: var(--vg-line-body);
+}
+
+.vg-empty__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: var(--vg-space-4);
+  padding: 0 var(--vg-space-5);
+  border-radius: var(--vg-radius-pill);
+  background-color: var(--vg-gold);
+  color: var(--vg-ink);
+  font-size: var(--vg-text-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vg-empty__cta:hover {
+  background-color: var(--vg-gold-hover);
+  color: var(--vg-ink);
+}
+
+.vg-empty__cta:active {
+  background-color: var(--vg-gold-pressed);
+}
+
+.vg-empty__cta:focus-visible {
+  outline: none !important;
+  box-shadow: var(--vg-focus-ring);
+}
+
+/* Loading skeletons: shimmering shapes that mimic the final layout. */
+.vg-skeleton {
+  display: block;
+  min-height: 16px;
+  border-radius: var(--vg-radius-control);
+  background: linear-gradient(90deg, #eeeeee 25%, #f7f7f7 50%, #eeeeee 75%);
+  background-size: 200% 100%;
+  animation: vg-shimmer 1.4s ease-in-out infinite;
+}
+
+.vg-skeleton--line {
+  height: 16px;
+  margin-bottom: var(--vg-space-2);
+}
+
+.vg-skeleton--line:last-child {
+  width: 60%;
+  margin-bottom: 0;
+}
+
+.vg-skeleton--card {
+  height: 96px;
+  margin-bottom: var(--vg-space-4);
+  border-radius: var(--vg-radius-card);
+}
+
+.vg-loading {
+  display: flex;
+  flex-direction: column;
+  padding: var(--vg-space-4);
+}
+
+.vg-loading__label {
+  margin-bottom: var(--vg-space-3);
+  color: var(--vg-text-secondary);
+  font-size: var(--vg-text-small);
+  line-height: var(--vg-line-small);
+}
+
+@keyframes vg-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-skeleton {
+    animation: none;
+  }
+}
+
+/* Remaining small controls reach 44px; the whole checkbox row stays clickable. */
+html body .appointments-modes a,
+html body a.master__about-call-link,
+html body select.home-feed__city-select.home-feed__city-select {
+  min-height: 44px !important;
+  box-sizing: border-box;
+}
+
+html body .appointments-modes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-rec-toggle {
+  position: relative;
+}
+
+.service-rec-toggle::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: -6px;
+  right: -6px;
+}
+
+.control-group:has(> .controls > input[type="checkbox"]#remember) {
+  display: flex;
+  align-items: center;
+  gap: var(--vg-space-2);
+  min-height: 44px;
+}
+
+.control-group:has(> .controls > input[type="checkbox"]#remember) > .control-label label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+
+#remember {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+/* Specificity bumps for controls whose older rules fix their height. */
+html body #jsn-form .z-tabs-nav > li.z-tab > a.z-link.z-link.z-link {
+  min-height: 44px !important;
+}
+
+html body button.btn.input-password-toggle.input-password-toggle,
+html body select.home-feed__city-select.home-feed__city-select.home-feed__city-select {
+  min-height: 44px !important;
+  height: auto !important;
+}
+
+a[href*="polzovatelskoe-soglashenie"],
+a[href*="privacy-policy"] {
+  position: relative;
+}
+
+a[href*="polzovatelskoe-soglashenie"]::after,
+a[href*="privacy-policy"]::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: 0;
+  right: 0;
+}

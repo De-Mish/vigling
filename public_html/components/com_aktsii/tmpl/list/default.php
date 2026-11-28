@@ -126,7 +126,10 @@ $doc->addStyleSheet(\Joomla\CMS\Uri\Uri::root(true) . '/templates/ryba/css/chose
 		<div class="clearFloat">&nbsp;</div>
 		<div class="category__masters">
 			<?php if (empty($items)) : ?>
-				<div class="alert alert-warning">Акции не найдены.</div>
+				<?php
+				$vgEmpty = ['title' => 'Акции не найдены', 'text' => 'Сейчас нет акций по выбранным условиям. Попробуйте изменить фильтры.', 'cta_label' => 'Сбросить фильтры', 'cta_url' => \Joomla\CMS\Uri\Uri::current()];
+				include JPATH_ROOT . '/templates/ryba/html/empty-state.php';
+				?>
 			<?php else : ?>
 				<?php foreach ($items as $item) :
 					$fields = $fieldsByUser[$item->id] ?? [];

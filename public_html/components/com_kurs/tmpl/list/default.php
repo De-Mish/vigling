@@ -336,7 +336,10 @@ $doc->addStyleDeclaration('
 				<div class="alert alert-danger"><?php echo htmlspecialchars($modelError, ENT_QUOTES, 'UTF-8'); ?></div>
 			<?php endif; ?>
 			<?php if (empty($items)) : ?>
-				<div class="alert alert-warning">Курсы не найдены.</div>
+				<?php
+				$vgEmpty = ['title' => 'Курсы не найдены', 'text' => 'Попробуйте изменить фильтры или загляните позже: мастера добавляют новые курсы.', 'cta_label' => 'Сбросить фильтры', 'cta_url' => \Joomla\CMS\Uri\Uri::current()];
+				include JPATH_ROOT . '/templates/ryba/html/empty-state.php';
+				?>
 			<?php else : ?>
 				<?php foreach ($items as $item) :
 					include __DIR__ . '/default_item.php';
