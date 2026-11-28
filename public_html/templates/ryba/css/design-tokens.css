@@ -7,6 +7,37 @@
   --vg-radius-control: 8px;
   --vg-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
   --vg-gutter: 16px;
+
+  --vg-space-1: 4px;
+  --vg-space-2: 8px;
+  --vg-space-3: 12px;
+  --vg-space-4: 16px;
+  --vg-space-5: 24px;
+  --vg-space-6: 32px;
+  --vg-space-7: 48px;
+  --vg-space-8: 64px;
+
+  --vg-text-body: 16px;
+  --vg-line-body: 24px;
+  --vg-text-small: 14px;
+  --vg-line-small: 20px;
+  --vg-text-micro: 12px;
+  --vg-line-micro: 16px;
+
+  --vg-text-secondary: #595959;
+  --vg-border-subtle: rgba(17, 17, 17, 0.12);
+  --vg-gold-pressed: #e8b92f;
+
+  --vg-info: #1d4ed8;
+  --vg-info-bg: #eff4ff;
+  --vg-success: #15803d;
+  --vg-success-bg: #effaf3;
+  --vg-warning: #a16207;
+  --vg-warning-bg: #fff8e6;
+  --vg-error: #b91c1c;
+  --vg-error-bg: #fef2f2;
+
+  --vg-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--vg-ink);
 }
 
 /* Primary pill buttons: one gold, one fully-round radius. */
@@ -121,4 +152,445 @@ textarea.form-control,
     padding-right: var(--vg-gutter);
     box-sizing: border-box;
   }
+}
+
+/* Interactive states for primary gold buttons: pressed, focus ring, disabled. */
+.btn__time-zapis:active,
+.calc__btn .btn-next:active,
+.del__btn .btn-del:active,
+.btn-fin:active,
+#prof:active,
+.quick-auth-form .btn__time-zapis:active,
+.pwa-install-actions .btn:active,
+.reg-type-page #member-registration .btn.validate:active {
+  background-color: var(--vg-gold-pressed);
+  border-color: var(--vg-gold-pressed);
+  box-shadow: none;
+}
+
+.btn__time-zapis:focus-visible,
+.calc__btn .btn-next:focus-visible,
+.del__btn .btn-del:focus-visible,
+.btn-fin:focus-visible,
+#prof:focus-visible,
+.quick-auth-form .btn__time-zapis:focus-visible,
+.pwa-install-actions .btn:focus-visible,
+.reg-type-page #member-registration .btn.validate:focus-visible {
+  outline: none !important;
+  box-shadow: var(--vg-focus-ring);
+}
+
+.btn__time-zapis:disabled,
+.btn__time-zapis[aria-disabled="true"],
+.calc__btn .btn-next:disabled,
+.btn-fin:disabled,
+#prof:disabled,
+.quick-auth-form .btn__time-zapis:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Keyboard focus on slot chips follows the checked input. */
+.calendar__master-item input:focus-visible + label.btn-select,
+.calendar__stock-item input:focus-visible + label.btnstk-select,
+.days__btns input:focus-visible + label,
+.days__stks input:focus-visible + label {
+  outline: none !important;
+  box-shadow: var(--vg-focus-ring);
+}
+
+/* Form errors: red border plus the message text, never colour alone. */
+input.invalid,
+select.invalid,
+textarea.invalid,
+.form-control.invalid,
+.form-control.is-invalid,
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--vg-error) !important;
+  box-shadow: 0 0 0 1px var(--vg-error);
+}
+
+label.invalid,
+.invalid-feedback,
+.form-control-feedback.invalid {
+  color: var(--vg-error);
+  font-size: var(--vg-text-small);
+  line-height: var(--vg-line-small);
+}
+
+/* Disabled controls look muted and block the cursor. */
+.form-control:disabled,
+select:disabled,
+textarea:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* Placeholders show format examples only, with readable contrast. */
+::placeholder {
+  color: #6b6b6b;
+  opacity: 1;
+}
+
+/* System messages: semantic colour, border and left accent, readable text. */
+.alert,
+joomla-alert {
+  border-radius: var(--vg-radius-control);
+  font-size: var(--vg-text-small);
+  line-height: var(--vg-line-small);
+}
+
+.alert-info,
+.alert.alert-info {
+  background-color: var(--vg-info-bg);
+  border-color: var(--vg-info);
+  color: #1e3a8a;
+}
+
+.alert-success,
+.alert.alert-success,
+.alert-message {
+  background-color: var(--vg-success-bg);
+  border-color: var(--vg-success);
+  color: #14532d;
+}
+
+.alert-warning,
+.alert.alert-warning,
+.alert-notice {
+  background-color: var(--vg-warning-bg);
+  border-color: var(--vg-warning);
+  color: #713f12;
+}
+
+.alert-danger,
+.alert-error,
+.alert.alert-danger {
+  background-color: var(--vg-error-bg);
+  border-color: var(--vg-error);
+  color: #7f1d1d;
+}
+
+/* Secondary text keeps 4.5:1 contrast on white. */
+.course-meta,
+.order-comment,
+.course-media-current {
+  color: var(--vg-text-secondary);
+}
+
+/* Mobile: 16px inputs avoid iOS zoom and keep body text at the readable minimum. */
+@media (max-width: 1020px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: var(--vg-text-body);
+  }
+}
+
+/* Touch targets: at least 44x44px. Inline links grow their hit area without moving the layout. */
+.pathway,
+.rd-mhead__name,
+.category_cinfo-name {
+  position: relative;
+}
+
+.pathway::after,
+.rd-mhead__name::after,
+.category_cinfo-name::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  left: -4px;
+  right: -4px;
+}
+
+html body .header-mobile__toggle,
+html body .header-mobile__close,
+html body .home-hero__go,
+html body button.btn_add-master.plus,
+html body a.close {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+html body .header-mobile__logo,
+html body .rd-chip,
+html body .home-feed__city-select,
+html body .login-links__item,
+html body .input-password-toggle,
+html body a.btn__time-zapis,
+html body .btn__time-zapis,
+html body #jsn-form .z-tabs-nav > li.z-tab > a.z-link,
+html body .calendar-view-switch a,
+html body .view-switch a,
+html body .appointments-views a {
+  min-height: 44px !important;
+  box-sizing: border-box;
+}
+
+html body .login-links__item,
+html body .input-password-toggle,
+html body #jsn-form .z-tabs-nav > li.z-tab > a.z-link,
+html body .calendar-view-switch a,
+html body .view-switch a,
+html body .appointments-views a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+html body a.btn__time-zapis,
+html body .btn__time-zapis {
+  line-height: 44px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.header-mobile__menu a,
+.header-mobile__nav a,
+.mobile-menu a {
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--vg-space-2);
+  min-height: 44px;
+}
+
+.form-check .form-check-label,
+.form-check label {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* Form labels stay permanent; optional fields are marked instead of required ones. */
+.control-group > .control-label > label .star,
+.control-group > .control-label > label .form-control-feedback {
+  display: none;
+}
+
+.control-group:not(:has(.star)):not(:has([required])):not(:has([aria-required="true"])):not(:has(input[type="checkbox"])):not(:has(input[type="radio"])) > .control-label > label::after {
+  content: " (необязательно)";
+  color: var(--vg-text-secondary);
+  font-weight: 400;
+  font-size: var(--vg-text-small);
+}
+
+.control-label label {
+  display: inline-block;
+  margin-bottom: var(--vg-space-1);
+}
+
+.form-text,
+.field-helper,
+.control-group .hasPopover + small,
+.controls > small {
+  display: block;
+  margin-top: var(--vg-space-1);
+  color: var(--vg-text-secondary);
+  font-size: var(--vg-text-micro);
+  line-height: var(--vg-line-micro);
+}
+
+/* Empty states: illustration, title, supporting text and one action. */
+.vg-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vg-space-2);
+  padding: var(--vg-space-7) var(--vg-space-4);
+  text-align: center;
+  border: 1px solid var(--vg-border-subtle);
+  border-radius: var(--vg-radius-card);
+  background: #ffffff;
+}
+
+.vg-empty__icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--vg-space-2);
+  border-radius: var(--vg-radius-pill);
+  background: #fdf3cf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / 32px 32px no-repeat;
+}
+
+.vg-empty__title {
+  margin: 0;
+  color: var(--vg-ink);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.vg-empty__text {
+  max-width: 440px;
+  margin: 0;
+  color: var(--vg-text-secondary);
+  font-size: var(--vg-text-body);
+  line-height: var(--vg-line-body);
+}
+
+.vg-empty__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: var(--vg-space-4);
+  padding: 0 var(--vg-space-5);
+  border-radius: var(--vg-radius-pill);
+  background-color: var(--vg-gold);
+  color: var(--vg-ink);
+  font-size: var(--vg-text-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vg-empty__cta:hover {
+  background-color: var(--vg-gold-hover);
+  color: var(--vg-ink);
+}
+
+.vg-empty__cta:active {
+  background-color: var(--vg-gold-pressed);
+}
+
+.vg-empty__cta:focus-visible {
+  outline: none !important;
+  box-shadow: var(--vg-focus-ring);
+}
+
+/* Loading skeletons: shimmering shapes that mimic the final layout. */
+.vg-skeleton {
+  display: block;
+  min-height: 16px;
+  border-radius: var(--vg-radius-control);
+  background: linear-gradient(90deg, #eeeeee 25%, #f7f7f7 50%, #eeeeee 75%);
+  background-size: 200% 100%;
+  animation: vg-shimmer 1.4s ease-in-out infinite;
+}
+
+.vg-skeleton--line {
+  height: 16px;
+  margin-bottom: var(--vg-space-2);
+}
+
+.vg-skeleton--line:last-child {
+  width: 60%;
+  margin-bottom: 0;
+}
+
+.vg-skeleton--card {
+  height: 96px;
+  margin-bottom: var(--vg-space-4);
+  border-radius: var(--vg-radius-card);
+}
+
+.vg-loading {
+  display: flex;
+  flex-direction: column;
+  padding: var(--vg-space-4);
+}
+
+.vg-loading__label {
+  margin-bottom: var(--vg-space-3);
+  color: var(--vg-text-secondary);
+  font-size: var(--vg-text-small);
+  line-height: var(--vg-line-small);
+}
+
+@keyframes vg-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-skeleton {
+    animation: none;
+  }
+}
+
+/* Remaining small controls reach 44px; the whole checkbox row stays clickable. */
+html body .appointments-modes a,
+html body a.master__about-call-link,
+html body select.home-feed__city-select.home-feed__city-select {
+  min-height: 44px !important;
+  box-sizing: border-box;
+}
+
+html body .appointments-modes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-rec-toggle {
+  position: relative;
+}
+
+.service-rec-toggle::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: -6px;
+  right: -6px;
+}
+
+.control-group:has(> .controls > input[type="checkbox"]#remember) {
+  display: flex;
+  align-items: center;
+  gap: var(--vg-space-2);
+  min-height: 44px;
+}
+
+.control-group:has(> .controls > input[type="checkbox"]#remember) > .control-label label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+
+#remember {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+/* Specificity bumps for controls whose older rules fix their height. */
+html body #jsn-form .z-tabs-nav > li.z-tab > a.z-link.z-link.z-link {
+  min-height: 44px !important;
+}
+
+html body button.btn.input-password-toggle.input-password-toggle,
+html body select.home-feed__city-select.home-feed__city-select.home-feed__city-select {
+  min-height: 44px !important;
+  height: auto !important;
+}
+
+a[href*="polzovatelskoe-soglashenie"],
+a[href*="privacy-policy"] {
+  position: relative;
+}
+
+a[href*="polzovatelskoe-soglashenie"]::after,
+a[href*="privacy-policy"]::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: 0;
+  right: 0;
 }

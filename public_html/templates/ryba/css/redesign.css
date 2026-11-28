@@ -4521,3 +4521,20 @@ html body .appointments-cards .appointments-card--course,
 html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--course { --blk: #17803F; --blk-soft: #E1F3E8; }
 html body .appointments-cards .appointments-card--search,
 html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--search { --blk: #5B45C9; --blk-soft: #E9E6FA; }
+
+/* Touch devices: the card booking button and the area below it reach 44px. */
+@media (max-width: 1020px) {
+  html body .category .category__item.category__item.category__item {
+    padding-bottom: 64px !important;
+  }
+  html body .category .category__item a.btn__time-zapis.btn__time-zapis.btn__time-zapis.btn__time-zapis.btn__time-zapis.btn__time-zapis.btn__time-zapis.btn__time-zapis {
+    height: 44px !important;
+    min-height: 44px !important;
+    line-height: 44px !important;
+    border-radius: 22px !important;
+    width: auto !important;
+    min-width: 104px !important;
+    max-width: none !important;
+    padding: 0 16px !important;
+  }
+}

@@ -653,7 +653,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 							</div>
 							<div class="lk-notify-list" id="lk-notify-list"></div>
 							<div class="lk-notify-empty" id="lk-notify-empty" style="display:none; padding:16px; color:#888;">Нет уведомлений</div>
-							<div class="lk-notify-loading" id="lk-notify-loading" style="display:none; padding:16px; text-align:center;">Загрузка…</div>
+							<div class="lk-notify-loading vg-loading" id="lk-notify-loading" role="status" aria-live="polite" style="display:none;"><span class="vg-loading__label">Загружаем уведомления…</span><span class="vg-skeleton vg-skeleton--line"></span><span class="vg-skeleton vg-skeleton--line"></span><span class="vg-skeleton vg-skeleton--line"></span></div>
 						</div>
 					</div>
 					<a class="btn btn-xs btn-default" href="<?php echo Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (int) $this->data->id); ?>">

@@ -106,7 +106,10 @@ $defaultImg = '/templates/ryba/images/master.png';
 			<div class="category jsn_list lk-favorites-list">
 				<div class="category__masters">
 					<?php if ($favorites === []) : ?>
-						<div class="lk-favorites-empty">Список пуст</div>
+						<?php
+						$vgEmpty = ['title' => 'В избранном пока пусто', 'text' => 'Добавляйте мастеров в избранное, чтобы быстро вернуться к ним.', 'cta_label' => 'Найти специалиста', 'cta_url' => rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/poisk-spetsialistov'];
+						include JPATH_ROOT . '/templates/ryba/html/empty-state.php';
+						?>
 					<?php else : ?>
 						<?php foreach ($favorites as $fav) :
 							$itemId = (int) ($fav['id'] ?? 0);
