@@ -7,6 +7,37 @@
   --vg-radius-control: 8px;
   --vg-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
   --vg-gutter: 16px;
+
+  --vg-space-1: 4px;
+  --vg-space-2: 8px;
+  --vg-space-3: 12px;
+  --vg-space-4: 16px;
+  --vg-space-5: 24px;
+  --vg-space-6: 32px;
+  --vg-space-7: 48px;
+  --vg-space-8: 64px;
+
+  --vg-text-body: 16px;
+  --vg-line-body: 24px;
+  --vg-text-small: 14px;
+  --vg-line-small: 20px;
+  --vg-text-micro: 12px;
+  --vg-line-micro: 16px;
+
+  --vg-text-secondary: #595959;
+  --vg-border-subtle: rgba(17, 17, 17, 0.12);
+  --vg-gold-pressed: #e8b92f;
+
+  --vg-info: #1d4ed8;
+  --vg-info-bg: #eff4ff;
+  --vg-success: #15803d;
+  --vg-success-bg: #effaf3;
+  --vg-warning: #a16207;
+  --vg-warning-bg: #fff8e6;
+  --vg-error: #b91c1c;
+  --vg-error-bg: #fef2f2;
+
+  --vg-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--vg-ink);
 }
 
 /* Primary pill buttons: one gold, one fully-round radius. */
@@ -120,5 +151,142 @@ textarea.form-control,
     padding-left: var(--vg-gutter);
     padding-right: var(--vg-gutter);
     box-sizing: border-box;
+  }
+}
+
+/* Interactive states for primary gold buttons: pressed, focus ring, disabled. */
+.btn__time-zapis:active,
+.calc__btn .btn-next:active,
+.del__btn .btn-del:active,
+.btn-fin:active,
+#prof:active,
+.quick-auth-form .btn__time-zapis:active,
+.pwa-install-actions .btn:active,
+.reg-type-page #member-registration .btn.validate:active {
+  background-color: var(--vg-gold-pressed);
+  border-color: var(--vg-gold-pressed);
+  box-shadow: none;
+}
+
+.btn__time-zapis:focus-visible,
+.calc__btn .btn-next:focus-visible,
+.del__btn .btn-del:focus-visible,
+.btn-fin:focus-visible,
+#prof:focus-visible,
+.quick-auth-form .btn__time-zapis:focus-visible,
+.pwa-install-actions .btn:focus-visible,
+.reg-type-page #member-registration .btn.validate:focus-visible {
+  outline: none !important;
+  box-shadow: var(--vg-focus-ring);
+}
+
+.btn__time-zapis:disabled,
+.btn__time-zapis[aria-disabled="true"],
+.calc__btn .btn-next:disabled,
+.btn-fin:disabled,
+#prof:disabled,
+.quick-auth-form .btn__time-zapis:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Keyboard focus on slot chips follows the checked input. */
+.calendar__master-item input:focus-visible + label.btn-select,
+.calendar__stock-item input:focus-visible + label.btnstk-select,
+.days__btns input:focus-visible + label,
+.days__stks input:focus-visible + label {
+  outline: none !important;
+  box-shadow: var(--vg-focus-ring);
+}
+
+/* Form errors: red border plus the message text, never colour alone. */
+input.invalid,
+select.invalid,
+textarea.invalid,
+.form-control.invalid,
+.form-control.is-invalid,
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--vg-error) !important;
+  box-shadow: 0 0 0 1px var(--vg-error);
+}
+
+label.invalid,
+.invalid-feedback,
+.form-control-feedback.invalid {
+  color: var(--vg-error);
+  font-size: var(--vg-text-small);
+  line-height: var(--vg-line-small);
+}
+
+/* Disabled controls look muted and block the cursor. */
+.form-control:disabled,
+select:disabled,
+textarea:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* Placeholders show format examples only, with readable contrast. */
+::placeholder {
+  color: #6b6b6b;
+  opacity: 1;
+}
+
+/* System messages: semantic colour, border and left accent, readable text. */
+.alert,
+joomla-alert {
+  border-radius: var(--vg-radius-control);
+  font-size: var(--vg-text-small);
+  line-height: var(--vg-line-small);
+}
+
+.alert-info,
+.alert.alert-info {
+  background-color: var(--vg-info-bg);
+  border-color: var(--vg-info);
+  color: #1e3a8a;
+}
+
+.alert-success,
+.alert.alert-success,
+.alert-message {
+  background-color: var(--vg-success-bg);
+  border-color: var(--vg-success);
+  color: #14532d;
+}
+
+.alert-warning,
+.alert.alert-warning,
+.alert-notice {
+  background-color: var(--vg-warning-bg);
+  border-color: var(--vg-warning);
+  color: #713f12;
+}
+
+.alert-danger,
+.alert-error,
+.alert.alert-danger {
+  background-color: var(--vg-error-bg);
+  border-color: var(--vg-error);
+  color: #7f1d1d;
+}
+
+/* Secondary text keeps 4.5:1 contrast on white. */
+.course-meta,
+.order-comment,
+.course-media-current {
+  color: var(--vg-text-secondary);
+}
+
+/* Mobile: 16px inputs avoid iOS zoom and keep body text at the readable minimum. */
+@media (max-width: 1020px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: var(--vg-text-body);
   }
 }
