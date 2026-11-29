@@ -429,17 +429,13 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 								<meta itemprop="position" content="1">
 							</li>
 							<?php if ($profileBreadExtra) : ?>
-							<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-								<a itemprop="item" href="<?php echo htmlspecialchars($profileUrl); ?>" class="pathway"><span itemprop="name"><?php echo $profileBreadName; ?></span></a>
-								<meta itemprop="position" content="2">
-							</li>
 							<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="active">
-								<span itemprop="name"><?php echo htmlspecialchars($profileBreadExtra); ?></span>
-								<meta itemprop="position" content="3">
+								<a itemprop="item" href="<?php echo htmlspecialchars($profileUrl . ($profileUserId > 0 ? '&user_id=' . $profileUserId : '')); ?>" class="pathway"><span itemprop="name"><?php echo htmlspecialchars($profileBreadExtra); ?></span></a>
+								<meta itemprop="position" content="2">
 							</li>
 							<?php else : ?>
 							<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="active">
-								<span itemprop="name"><?php echo $profileBreadName; ?></span>
+								<span itemprop="name" class="vg-breadcrumb-hide-profile"><?php echo $profileBreadName; ?></span>
 								<meta itemprop="position" content="2">
 							</li>
 							<?php endif; ?>

@@ -389,6 +389,11 @@ html body .btn__time-zapis {
   font-size: var(--vg-text-small);
 }
 
+#vg-external-reviews .control-group > .control-label > label::after,
+#vg-catalog-request .control-group > .control-label > label::after {
+  content: none !important;
+}
+
 .control-label label {
   display: inline-block;
   margin-bottom: var(--vg-space-1);

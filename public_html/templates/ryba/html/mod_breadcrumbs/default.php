@@ -41,10 +41,14 @@ defined('_JEXEC') or die;
 			if ($key !== $last_item_key) :
 				// Render all but last item - along with separator ?>
 				<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+					<?php
+					$breadcrumbHideProfile = trim((string) $item->name) === 'Профиль';
+					$breadcrumbNameClass = $breadcrumbHideProfile ? ' vg-breadcrumb-hide-profile' : '';
+					?>
 					<?php if (!empty($item->link)) : ?>
-						<a itemprop="item" href="<?php echo $item->link; ?>" class="pathway"><span itemprop="name"><?php echo $item->name; ?></span></a>
+						<a itemprop="item" href="<?php echo $item->link; ?>" class="pathway"><span itemprop="name" class="<?php echo trim($breadcrumbNameClass); ?>"><?php echo $item->name; ?></span></a>
 					<?php else : ?>
-						<span itemprop="name">
+						<span itemprop="name" class="<?php echo trim($breadcrumbNameClass); ?>">
 							<?php echo $item->name; ?>
 						</span>
 					<?php endif; ?>
@@ -59,7 +63,7 @@ defined('_JEXEC') or die;
 			<?php elseif ($show_last) :
 				// Render last item if reqd. ?>
 				<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="active">
-					<span itemprop="name">
+					<span itemprop="name" class="<?php echo trim((string) $item->name) === 'Профиль' ? 'vg-breadcrumb-hide-profile' : ''; ?>">
 						<?php echo $item->name; ?>
 					</span>
 					<meta itemprop="position" content="<?php echo $key + 1; ?>">

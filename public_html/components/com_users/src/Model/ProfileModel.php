@@ -13,6 +13,7 @@ namespace Joomla\Component\Users\Site\Model;
 use Joomla\CMS\Access\Access;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Language\Multilanguage;
@@ -230,6 +231,16 @@ class ProfileModel extends FormModel
                 $stateProfileId = $app->getUserState('com_users.edit.profile.id');
                 if (!empty($stateProfileId)) {
                     $publicId = (int) $stateProfileId;
+                }
+            }
+            if ($publicId <= 0) {
+                $path = trim((string) parse_url(Uri::getInstance()->toString(), PHP_URL_PATH), '/');
+                if ($path !== '') {
+                    $segments = explode('/', str_replace('\\', '/', $path));
+                    $last = (string) end($segments);
+                    if (preg_match('/^[1-9][0-9]*$/', $last)) {
+                        $publicId = (int) $last;
+                    }
                 }
             }
             if ($publicId > 0) {

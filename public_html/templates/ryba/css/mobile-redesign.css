@@ -107,7 +107,7 @@
   html body .dale,html body button.dale,html body .btn-next,html body .btn-del,html body .btn-fin,html body #prof,html body .calc__btn .btn-next,html body .del__btn .btn-del{
     display:inline-flex !important;align-items:center;justify-content:center;min-height:var(--vm-bh) !important;height:auto !important;padding:0 28px !important;font-weight:var(--vm-bw) !important;font-size:15px !important;border-radius:var(--vm-br) !important;border:var(--vm-bb) !important;background:var(--vm-bg1) !important;color:var(--vm-fg1) !important;box-shadow:var(--vm-bs) !important;text-transform:none !important}
   html body #zapis .screen1 > p,html body #zapis h3,html body #zapis .modal-title,html body #zapis .title{font-weight:700 !important;font-size:18px !important;letter-spacing:0 !important;text-transform:none !important;text-wrap:balance}
-  html body #zapis .cancel,html body #zapis a.cancel,html body #zapis .btn-cancel{font-weight:600 !important;color:#111 !important;text-decoration:underline !important;text-underline-offset:4px}
+  html body #zapis .cancel,html body #zapis a.cancel,html body #zapis .btn-cancel{font-weight:600 !important;color:#9e9e9e !important;text-decoration:underline !important;text-underline-offset:4px}
 
   html body form[action*="user.login"] button.dale,html body .quick-auth-form button[type=submit]{width:100% !important}
   html body .input-password-toggle{min-width:0 !important;padding:0 14px !important;white-space:nowrap}

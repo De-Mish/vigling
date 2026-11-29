@@ -1658,11 +1658,13 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 }
 
 .filter .chosen-container-multi .chosen-choices li.search-choice {
-  display: flex;
+  display: inline-flex;
   flex-direction: row-reverse;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px 4px 5px;
+  gap: 4px;
+  padding: 5px 8px 5px 6px;
+  min-height: 28px;
+  box-sizing: border-box;
   border-color: #ccc;
   background: none;
   background-color: #fcfcfc
