@@ -211,7 +211,7 @@
 				e.preventDefault();
 				panel.hidden = false;
 				if (selectedBox) {
-					selectedBox.innerHTML = '<strong>Выберите слоты</strong><span>Выделите время, которое нужно заблокировать.</span>';
+					selectedBox.innerHTML = '<span>Выделите время, которое нужно заблокировать.</span>';
 				}
 				panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 				return;

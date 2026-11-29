@@ -226,6 +226,12 @@ class ProfileModel extends FormModel
 
         if ($this->getCurrentUser()->guest && $input->getCmd('layout', '') !== 'edit') {
             $publicId = (int) $input->getInt('user_id', 0);
+            if ($publicId <= 0) {
+                $stateProfileId = $app->getUserState('com_users.edit.profile.id');
+                if (!empty($stateProfileId)) {
+                    $publicId = (int) $stateProfileId;
+                }
+            }
             if ($publicId > 0) {
                 $userId = $publicId;
             }

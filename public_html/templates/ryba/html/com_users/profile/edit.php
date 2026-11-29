@@ -1636,13 +1636,11 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 									<div id="vg-external-reviews" class="vg-admin-request" data-endpoint="<?php echo $this->escape($vgReviewsEndpoint); ?>" data-token="<?php echo $this->escape($vgReviewsToken); ?>">
 										<p class="vg-admin-request__lead">Пришлите ссылки на отзывы с других площадок. Администратор получит заявку в сообщениях Joomla.</p>
 										<div class="control-group">
-											<div class="control-label"><label>Источники</label></div>
 											<div class="controls">
 												<div class="vg-source-list" id="vg-review-sources">
 													<?php for ($vgSourceIndex = 1; $vgSourceIndex <= 3; $vgSourceIndex++) : ?>
 													<div class="vg-source">
-														<label for="vg-review-source-<?php echo $vgSourceIndex; ?>">Источник <?php echo $vgSourceIndex; ?></label>
-														<input type="url" class="vg-source-link" id="vg-review-source-<?php echo $vgSourceIndex; ?>" maxlength="500" placeholder="Вставьте ссылку" autocomplete="off">
+														<input type="url" class="vg-source-link" id="vg-review-source-<?php echo $vgSourceIndex; ?>" maxlength="500" placeholder="Вставьте ссылку" autocomplete="off" aria-label="Ссылка на отзыв <?php echo $vgSourceIndex; ?>">
 													</div>
 													<?php endfor; ?>
 												</div>
@@ -1681,9 +1679,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 											var index = count + 1;
 											var row = document.createElement('div');
 											row.className = 'vg-source';
-											var label = document.createElement('label');
-											label.setAttribute('for', 'vg-review-source-' + index);
-											label.textContent = 'Источник ' + index;
 											var input = document.createElement('input');
 											input.type = 'url';
 											input.className = 'vg-source-link';
@@ -1691,7 +1686,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 											input.maxLength = 500;
 											input.placeholder = 'Вставьте ссылку';
 											input.autocomplete = 'off';
-											row.appendChild(label);
+											input.setAttribute('aria-label', 'Ссылка на отзыв ' + index);
 											row.appendChild(input);
 											list.appendChild(row);
 										}
@@ -1994,18 +1989,36 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	display: none !important;
 }
 .profile-edit .vg-admin-request .dale {
-	margin-left: 0;
+	margin-left: 0 !important;
+}
+.profile-edit #vg-external-reviews #vg-review-send.dale {
+	display: block;
+	width: 100%;
+	max-width: 480px;
+	box-sizing: border-box;
+	margin: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 44px;
+	line-height: 44px;
+	padding: 0 18px;
+	font-size: 14px;
+	letter-spacing: 0;
+	text-align: center;
+	box-shadow: none;
 }
 @media (max-width: 520px) {
 	.profile-edit #vg-external-reviews #vg-review-send.dale {
-		display: block;
-		width: 100%;
 		max-width: 100%;
-		box-sizing: border-box;
-		white-space: nowrap;
-		padding-left: 16px;
-		padding-right: 16px;
-		text-align: center;
+		padding: 0 12px;
+		font-size: 13px;
+	}
+}
+@media (max-width: 360px) {
+	.profile-edit #vg-external-reviews #vg-review-send.dale {
+		padding: 0 10px;
+		font-size: 12px;
 	}
 }
 .profile-edit .vg-request-status {
@@ -2024,6 +2037,9 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit .vg-request-status.is-error {
 	background: #fff;
 	border: 1px solid #111;
+}
+.profile-edit #vg-external-reviews .control-group > .control-label > label::after {
+	content: none !important;
 }
 .profile-edit .vg-source-list {
 	display: flex;
