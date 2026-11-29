@@ -50,7 +50,7 @@ class JsndecodeField extends NoteField
     private const PROFILE_MAIN_NAMES = ['firstname', 'lastname', 'telefon', 'sity', 'area', 'street', 'house_number', 'doorway', 'floor', 'apartment', 'home', 'payment_method', 'suitable_for_children', 'link', 'o_sebe', 'about'];
 
     private const HOME_LABELS = [
-        '1' => 'Салон',
+        '1' => 'В салоне',
         '2' => 'Вызов на дом',
         '3' => 'Мастер на дому',
     ];

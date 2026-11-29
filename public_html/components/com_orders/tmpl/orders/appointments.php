@@ -625,6 +625,13 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		</nav>
 	</div>
 
+	<?php if ($canBookTime) :
+		$addAction = Route::_('index.php?option=com_orders&task=orders.journalAdd');
+		$payload = viglingOrdersBuildRescheduleSlots($db, $viewerId, 15, 0, 0, 45);
+		$days = $payload['days'] ?? [];
+		include __DIR__ . '/_journal_book.php';
+	endif; ?>
+
 	<?php if ($mode === 'week') : ?>
 		<?php include __DIR__ . '/journal.php'; ?>
 	<?php elseif ($mode === 'month') : ?>
@@ -726,12 +733,6 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		<?php
 		$rescheduleAction = $rescheduleMasterAction;
 		include __DIR__ . '/_appointments_modal.php';
-		if ($canBookTime) :
-			$addAction = Route::_('index.php?option=com_orders&task=orders.journalAdd');
-			$payload = viglingOrdersBuildRescheduleSlots($db, $viewerId, 15, 0, 0, 45);
-			$days = $payload['days'] ?? [];
-			include __DIR__ . '/_journal_book.php';
-		endif;
 		?>
 		<script>
 		(function(){

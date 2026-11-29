@@ -284,7 +284,7 @@ if ($homeText === '' && $homeRaw !== '') {
 $homeParts = [];
 if ($homeText !== '') {
 	$decoded = json_decode($homeText, true);
-	$labels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+	$labels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 	if (is_array($decoded)) {
 		foreach ($decoded as $h) {
 			$h = (int) $h;
@@ -2328,7 +2328,7 @@ if ($bookingPaused) : ?>
 								<label class="zapis__remind" for="zapis__remind">
 									<span class="zapis__remind-label">Напомнить</span>
 									<select name="remind_minutes" id="zapis__remind" class="zapis__remind-select">
-										<option value="">По настройкам профиля</option>
+										<option value="">Задаётся в профиле</option>
 										<?php foreach ($bookingReminderChoices as $remindMinutes => $remindLabel) : ?>
 										<option value="<?php echo (int) $remindMinutes; ?>">За <?php echo $this->escape($remindLabel); ?></option>
 										<?php endforeach; ?>

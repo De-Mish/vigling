@@ -155,7 +155,7 @@ $mysqli->close();
 $pagesTotal = $limit > 0 ? (int) ceil($total / $limit) : 0;
 $currentPage = $limit > 0 ? (int) floor($offset / $limit) + 1 : 1;
 
-$homeLabels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+$homeLabels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 
 header('Content-Type: text/html; charset=utf-8');
 ?>

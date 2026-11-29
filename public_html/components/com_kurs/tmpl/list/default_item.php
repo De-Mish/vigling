@@ -17,7 +17,7 @@ $about = trim((string) ($masterFields['about'] ?? ''));
 $avatar = trim((string) ($masterFields['avatar'] ?? ''));
 $portfolioRaw = trim((string) ($masterFields['portfolio_field'] ?? ''));
 $homeVal = $masterFields['home'] ?? '';
-$homeLabels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+$homeLabels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 $homeParts = [];
 if ($homeVal !== '' && $homeVal !== '[]') {
 	$decoded = json_decode((string) $homeVal, true);
@@ -152,13 +152,6 @@ if ($slotStartUtc !== '') {
 				<?php if ($addr !== '') : ?>
 					<span class="category_cinfo-address"><i class="fa fa-map-marker" aria-hidden="true"></i> <?php echo htmlspecialchars($addr, ENT_QUOTES, 'UTF-8'); ?></span>
 				<?php endif; ?>
-				<?php if ($homeParts !== []) : ?>
-					<span class="attr_left3 vg-meta"><i class="vg-i vg-i--home" aria-hidden="true"></i><span><?php echo htmlspecialchars(implode(', ', $homeParts), ENT_QUOTES, 'UTF-8'); ?></span></span>
-				<?php endif; ?>
-				<?php
-				$listExtraFields = $masterFields;
-				include JPATH_ROOT . '/templates/ryba/html/list-item-extra-attrs.php';
-				?>
 			</div>
 		</div>
 		<div class="category__item-content-right">

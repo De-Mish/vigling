@@ -1304,7 +1304,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 			<div class="masters__attr-left">
 				<span class="attr_left1"></span>
 				<span class="attr_left2"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
-				<span class="attr_left3">Форма работы: <b>Салон</b></span>
+				<span class="attr_left3">Форма работы: <b>В салоне</b></span>
 			</div>
 			<div class="masters__attr-right">
 				<span class="attr-rating">4.5</span>

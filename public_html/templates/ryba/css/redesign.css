@@ -178,8 +178,9 @@ html body .header--desktop .header__logo-img {
 /* ---------- header: mobile / PWA ---------- */
 @media only screen and (max-width: 1020px) {
   html body .header--mobile,
-  html body .header--mobile.scrolled {
-    background: rgba(247, 245, 239, .96);
+  html body .header--mobile.scrolled,
+  html body .header--mobile.menu-open {
+    background: #fff;
     box-shadow: none;
     border: 0;
   }
@@ -220,12 +221,14 @@ html body .header--desktop .header__logo-img {
     background: var(--rd-ink);
   }
 
-  html body .header-mobile__panel {
-    background: var(--rd-bg);
+  html body .header-mobile__panel,
+  html body .header-mobile__panel-body,
+  html body .header-mobile__nav {
+    background: #fff;
   }
 
   html body .header-mobile__panel-head {
-    background: var(--rd-bg);
+    background: #fff;
   }
 
   html body #header-mobile-panel .header-mobile__nav li.current > a,
@@ -801,7 +804,7 @@ html body#home .home-tile {
   padding: 14px;
   background: var(--rd-card);
   border-radius: var(--rd-r-card);
-  box-shadow: var(--rd-sh);
+  box-shadow: none;
   color: var(--rd-ink);
   text-decoration: none;
 }

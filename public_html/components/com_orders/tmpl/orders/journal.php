@@ -888,7 +888,7 @@ if ($journalRangeChunk) {
 		</div>
 	</div>
 
-	<?php if ($canBookTime) : ?>
+	<?php if ($canBookTime && !$appointmentsEmbed) : ?>
 		<?php include __DIR__ . '/_journal_book.php'; ?>
 	<?php endif; ?>
 

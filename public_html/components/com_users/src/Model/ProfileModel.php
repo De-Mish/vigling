@@ -224,6 +224,13 @@ class ProfileModel extends FormModel
         $userId = $app->getUserState('com_users.edit.profile.id');
         $userId = !empty($userId) ? $userId : (int) $this->getCurrentUser()->id;
 
+        if ($this->getCurrentUser()->guest && $input->getCmd('layout', '') !== 'edit') {
+            $publicId = (int) $input->getInt('user_id', 0);
+            if ($publicId > 0) {
+                $userId = $publicId;
+            }
+        }
+
         // The session id is set by public profile pages. The edit form and every save
         // request must only ever work with the logged-in user's own record.
         if (

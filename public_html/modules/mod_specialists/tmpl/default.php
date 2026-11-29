@@ -13,7 +13,7 @@ $categories = $categories ?? [];
 $showCategories = $showCategories ?? true;
 $showHomeFilter = $showHomeFilter ?? true;
 
-$homeLabels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+$homeLabels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 ?>
 <div class="mod-specialists mod-specialists-search<?php echo $module->class_sfx ? ' ' . htmlspecialchars($module->class_sfx) : ''; ?>">
 	<div class="category__masters-sidebar">

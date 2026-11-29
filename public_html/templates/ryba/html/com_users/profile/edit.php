@@ -1636,10 +1636,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 									<div id="vg-external-reviews" class="vg-admin-request" data-endpoint="<?php echo $this->escape($vgReviewsEndpoint); ?>" data-token="<?php echo $this->escape($vgReviewsToken); ?>">
 										<p class="vg-admin-request__lead">Пришлите ссылки на отзывы с других площадок. Администратор получит заявку в сообщениях Joomla.</p>
 										<div class="control-group">
-											<div class="control-label"><label>Тема</label></div>
-											<div class="controls"><p class="vg-admin-request__subject">Запрос отзывов из других источников</p></div>
-										</div>
-										<div class="control-group">
 											<div class="control-label"><label>Источники</label></div>
 											<div class="controls">
 												<div class="vg-source-list" id="vg-review-sources">
@@ -1999,6 +1995,18 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 }
 .profile-edit .vg-admin-request .dale {
 	margin-left: 0;
+}
+@media (max-width: 520px) {
+	.profile-edit #vg-external-reviews #vg-review-send.dale {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+		white-space: nowrap;
+		padding-left: 16px;
+		padding-right: 16px;
+		text-align: center;
+	}
 }
 .profile-edit .vg-request-status {
 	display: inline-block;
@@ -4678,11 +4686,11 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		'<span class="course_media"><label>Изображение:</label><span class="course-media-field"><input type="hidden" class="course-media-input" value="" /><input type="file" name="jform[upload_course_media][]" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif" class="course-media-file-input" data-vigling-manual="1" /><span class="media-preview-thumb" hidden><img alt=""><button type="button" class="lk-portfolio-remove media-preview-remove" title="Удалить">×</button></span><span class="course-media-current">Файл не выбран</span></span></span>' +
 		'<span class="course_price"><label>Стоимость:</label><input type="number" min="0" step="1" class="course-price-input" value="" /></span>' +
 		'<span class="course_mode"><label>Режим записи:</label><select class="course-mode-select"><option value="free">Любое время</option><option value="fixed">Фиксированная дата</option></select></span>' +
+		'<span class="course_concurrent"><label>Одновременно участников:</label><input type="number" min="1" step="1" class="course-concurrent-input" value="1" /></span>' +
 		'<label class="course_online-toggle-wrap"><input type="checkbox" class="course-online-toggle"> <span>Онлайн</span></label>' +
 		'<span class="course_online-url"><label>Ссылка на онлайн-курс:</label><input type="url" maxlength="2048" class="course-online-url-input" placeholder="Вставьте ссылку на место проведения курса" /></span>' +
 		'<span class="course_lessons"><label>Количество занятий:</label><select class="course-lessons-select">' + courseLessonsOptionsHtml() + '</select></span>' +
 		'<span class="course_parts">' + coursePartHtml(1) + '</span>' +
-		'<span class="course_concurrent"><label>Одновременно участников:</label><input type="number" min="1" step="1" class="course-concurrent-input" value="1" /></span>' +
 		'<button type="button" class="btn-remove-service">Удалить</button>';
 	serviceList.appendChild(row);
 	var lessonsSelect = row.querySelector('.course-lessons-select');
