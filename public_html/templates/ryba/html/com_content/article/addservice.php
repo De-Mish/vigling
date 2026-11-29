@@ -288,7 +288,7 @@ jQuery(document).ready(function() {
                             <select class="form-control spec_4 chosen-select" name="type" data-placeholder="Выбрать..."
                                     required>
                                 <option value="0">Выберите тип...</option>
-                                <option value="Салон" <?php echo (isset($editData['field_57']) && $editData['field_57'] === 'Салон') ? 'selected' : ''; ?>>Салон</option>
+                                <option value="Салон" <?php echo (isset($editData['field_57']) && $editData['field_57'] === 'Салон') ? 'selected' : ''; ?>>В салоне</option>
                                 <option value="Вызов на дом" <?php echo (isset($editData['field_57']) && $editData['field_57'] === 'Вызов на дом') ? 'selected' : ''; ?>>Вызов на дом</option>
                                 <option value="Мастер на дому" <?php echo (isset($editData['field_57']) && $editData['field_57'] === 'Мастер на дому') ? 'selected' : ''; ?>>Мастер на дому</option>
                             </select>

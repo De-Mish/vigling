@@ -33,7 +33,7 @@ $about = trim($fields['about'] ?? '');
 $avatar = trim($fields['avatar'] ?? '');
 $portfolioRaw = trim((string) ($fields['portfolio_field'] ?? ''));
 $homeVal = $fields['home'] ?? '';
-$homeLabels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+$homeLabels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 $homeParts = [];
 if ($homeVal !== '' && $homeVal !== '[]') {
 	$decoded = json_decode($homeVal, true);
@@ -150,13 +150,6 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
 				<?php if ($addr !== '') : ?>
 					<span class="category_cinfo-address"><i class="fa fa-map-marker" aria-hidden="true"></i> <?php echo htmlspecialchars($addr); ?></span>
 				<?php endif; ?>
-				<?php if ($homeParts !== []) : ?>
-					<span class="attr_left3 vg-meta"><i class="vg-i vg-i--home" aria-hidden="true"></i><span><?php echo htmlspecialchars(implode(', ', $homeParts)); ?></span></span>
-				<?php endif; ?>
-				<?php
-				$listExtraFields = $fields;
-				include JPATH_ROOT . '/templates/ryba/html/list-item-extra-attrs.php';
-				?>
 			</div>
 			
 			<?php if (!empty($stocks)) : ?>
@@ -185,12 +178,12 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
 						<div class="stock-offer__note"><?php echo htmlspecialchars($stock['comment']); ?></div>
 						<?php endif; ?>
 						<?php include JPATH_ROOT . '/templates/ryba/html/service-recommendation.php'; ?>
+						<a class="btn__time-zapis stock-offer__book" href="<?php echo $profileUrl; ?>">Записаться</a>
 					</li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
 			<?php endif; ?>
-			<a class="btn__time-zapis" href="<?php echo $profileUrl; ?>">Записаться</a>
 		</div>
 		<div class="category__item-content-right"></div>
 	</div>
@@ -243,13 +236,17 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
     margin-top: 0 !important;
     padding-top: 0 !important;
 }
-.category.jsn_stockList .category__item .btn__time-zapis {
+.category.jsn_stockList .category__item .btn__time-zapis,
+.category.jsn_stockList .category__item .stock-offer__book {
     display: inline-block !important;
     align-self: flex-start;
     float: none !important;
-    margin-left: 0 !important;
+    margin: 10px 0 0;
     text-align: center;
     font-size: 13px !important;
+}
+.category.jsn_stockList .stock-offer__book {
+    width: auto;
 }
 @media (max-width: 768px) {
     .category.jsn_stockList .category__item {

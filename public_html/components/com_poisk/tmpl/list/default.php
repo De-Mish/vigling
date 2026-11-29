@@ -27,7 +27,7 @@ $baseUrl = trim((string) Uri::getInstance()->toString(['path']));
 if ($baseUrl === '' || $baseUrl === '/') {
 	$baseUrl = '/';
 }
-$homeLabels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+$homeLabels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 $app = Factory::getApplication();
 $input = $app->getInput();
 $currentCatId = (int) $input->get('cat_id', 0);
@@ -209,7 +209,7 @@ $doc->addStyleSheet(\Joomla\CMS\Uri\Uri::root(true) . '/templates/ryba/css/chose
 					</span>
 					<span class="clearable">
 						<select id="home" name="home[]" data-placeholder="Вид услуги" multiple="multiple" class="filed__master">
-							<option value="1"<?php echo in_array(1, $currentHome, true) ? ' selected' : ''; ?>>Салон</option>
+							<option value="1"<?php echo in_array(1, $currentHome, true) ? ' selected' : ''; ?>>В салоне</option>
 							<option value="2"<?php echo in_array(2, $currentHome, true) ? ' selected' : ''; ?>>Вызов на дом</option>
 							<option value="3"<?php echo in_array(3, $currentHome, true) ? ' selected' : ''; ?>>Мастер на дому</option>
 						</select>

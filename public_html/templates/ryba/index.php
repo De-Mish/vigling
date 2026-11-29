@@ -555,11 +555,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 		?>
 		<section class="search__specialists search__section home-hero">
 			<div class="container">
-				<form class="home-hero__search" action="<?php echo htmlspecialchars($homeSearchLinks[0]['href']); ?>" method="get" role="search">
-					<svg class="home-hero__search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-					<input class="home-hero__input" type="text" name="master_name" placeholder="Имя мастера" aria-label="Поиск мастера по имени" autocomplete="off">
-					<button class="home-hero__go" type="submit" aria-label="Найти"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-				</form>
 				<ul class="home-tiles">
 					<?php foreach ($homeTiles as $homeTile) : ?>
 					<li>

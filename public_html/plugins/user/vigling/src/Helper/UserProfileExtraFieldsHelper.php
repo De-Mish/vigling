@@ -10,7 +10,7 @@ use Joomla\Database\DatabaseInterface;
 final class UserProfileExtraFieldsHelper
 {
 	public const HOME_LABELS = [
-		1 => 'Салон',
+		1 => 'В салоне',
 		2 => 'Вызов на дом',
 		3 => 'Мастер на дому',
 	];

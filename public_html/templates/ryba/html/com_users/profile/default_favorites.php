@@ -96,7 +96,7 @@ $extractFirstPortfolioImage = static function (string $rawValue, callable $resol
 	return '';
 };
 
-$homeLabels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+$homeLabels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 $defaultImg = '/templates/ryba/images/master.png';
 ?>
 <div class="z-content" data-index="10" data-name="profile-tab10" style="display: none;">

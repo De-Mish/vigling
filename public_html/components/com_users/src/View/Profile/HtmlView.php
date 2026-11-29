@@ -96,6 +96,10 @@ class HtmlView extends BaseHtmlView
         }
 
         if ($user->guest && $viewingUserId == 0) {
+            $viewingUserId = (int) $app->getInput()->getInt('user_id', 0);
+        }
+
+        if ($user->guest && $viewingUserId == 0) {
             $app->enqueueMessage(Text::_('JGLOBAL_YOU_MUST_LOGIN_FIRST'), 'warning');
             $app->redirect(Route::_('index.php?option=com_users&view=login', false));
             return false;

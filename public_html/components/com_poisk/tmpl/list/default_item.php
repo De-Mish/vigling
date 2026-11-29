@@ -36,7 +36,7 @@ $about = trim($fields['about'] ?? '');
 $avatar = trim($fields['avatar'] ?? '');
 $portfolioRaw = trim((string) ($fields['portfolio_field'] ?? ''));
 $homeVal = $fields['home'] ?? '';
-$homeLabels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+$homeLabels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 $homeParts = [];
 if ($homeVal !== '' && $homeVal !== '[]') {
 	$decoded = json_decode($homeVal, true);
@@ -158,13 +158,6 @@ $servicePriceLabel = $servicePrice > 0 ? number_format($servicePrice, 0, '.', ' 
 				<?php if ($addr !== '') : ?>
 					<span class="category_cinfo-address"><i class="fa fa-map-marker" aria-hidden="true"></i> <?php echo htmlspecialchars($addr); ?></span>
 				<?php endif; ?>
-				<?php if ($homeParts !== []) : ?>
-					<span class="attr_left3 vg-meta"><i class="vg-i vg-i--home" aria-hidden="true"></i><span><?php echo htmlspecialchars(implode(', ', $homeParts)); ?></span></span>
-				<?php endif; ?>
-				<?php
-				$listExtraFields = $fields;
-				include JPATH_ROOT . '/templates/ryba/html/list-item-extra-attrs.php';
-				?>
 				<?php if ($servicePriceLabel !== '') : ?>
 					<span class="card-price"><?php echo htmlspecialchars($servicePriceLabel, ENT_QUOTES, 'UTF-8'); ?></span>
 				<?php endif; ?>

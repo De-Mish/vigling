@@ -178,7 +178,7 @@ class ModeliHelper
 			return [];
 		}
 
-		$labels = [1 => 'Салон', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
+		$labels = [1 => 'В салоне', 2 => 'Вызов на дом', 3 => 'Мастер на дому'];
 		$available = [];
 
 		foreach ((array) $rows as $row) {
