@@ -22,7 +22,9 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	{
 		return [
 			'onAfterInitialise' => ['onAfterInitialise', 100],
-			'onAfterRoute' => 'onAfterRoute',
+			// Run after other routers/plugins so guest public profiles keep Itemid cleared
+			// before SiteApplication::authorise() runs at the end of route().
+			'onAfterRoute' => ['onAfterRoute', -500],
 		];
 	}
 
@@ -232,6 +234,10 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 			// SiteApplication::authorise() and sends them to login before the profile view runs.
 			if ((int) $app->getIdentity()->id === 0) {
 				$input->set('Itemid', 0);
+				$menu = $app->getMenu();
+				if (is_object($menu) && method_exists($menu, 'setActive')) {
+					$menu->setActive(0);
+				}
 			}
 		} else {
 			$app->setUserState('com_users.edit.profile.id', null);
