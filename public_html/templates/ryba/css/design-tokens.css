@@ -54,7 +54,7 @@
   border-color: var(--vg-gold);
   color: var(--vg-ink);
   border-radius: var(--vg-radius-pill) !important;
-  box-shadow: var(--vg-shadow);
+  box-shadow: none;
 }
 
 .btn__time-zapis:hover,

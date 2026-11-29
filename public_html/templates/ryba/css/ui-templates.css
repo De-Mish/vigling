@@ -46,7 +46,7 @@
     border-radius: 15px !important;
     background-color: #f9ce54 !important;
     background-image: linear-gradient(#ffdb6e, #f2b72a) !important;
-    box-shadow: 0 8px 14px -6px rgba(0, 0, 0, 0.35) !important;
+    box-shadow: none !important;
   }
 }
 
@@ -87,7 +87,7 @@
     border-radius: calc((13px * 1.4 + 12px) * 1.215 / 2) !important;
     background-color: #f7cc53 !important;
     background-image: none !important;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: none !important;
   }
 }
 

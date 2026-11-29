@@ -2328,7 +2328,7 @@ if ($bookingPaused) : ?>
 								<label class="zapis__remind" for="zapis__remind">
 									<span class="zapis__remind-label">Напомнить</span>
 									<select name="remind_minutes" id="zapis__remind" class="zapis__remind-select">
-										<option value="">Задаётся в профиле</option>
+										<option value="">Установленное в профиле</option>
 										<?php foreach ($bookingReminderChoices as $remindMinutes => $remindLabel) : ?>
 										<option value="<?php echo (int) $remindMinutes; ?>">За <?php echo $this->escape($remindLabel); ?></option>
 										<?php endforeach; ?>

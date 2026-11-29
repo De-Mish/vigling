@@ -110,7 +110,12 @@ html body .reg-type-page #member-registration .com-users-registration__submit .c
   border: 0;
   color: var(--rd-ink);
   border-radius: var(--rd-r-pill) !important;
-  box-shadow: var(--rd-sh-btn);
+  box-shadow: none;
+}
+
+html body a.btn__time-zapis,
+html body .btn__time-zapis {
+  box-shadow: none !important;
 }
 
 html body .btn__time-zapis:hover,
