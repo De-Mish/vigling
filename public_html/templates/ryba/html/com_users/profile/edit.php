@@ -2038,8 +2038,40 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	background: #fff;
 	border: 1px solid #111;
 }
-.profile-edit #vg-external-reviews .control-group > .control-label > label::after {
+.profile-edit #vg-external-reviews .control-group > .control-label > label::after,
+.profile-edit #vg-external-reviews .control-label > label::after,
+.profile-edit #vg-catalog-request .control-group > .control-label > label::after {
 	content: none !important;
+}
+.profile-edit #vg-catalog-request #vg-catalog-request-send.dale {
+	display: block;
+	width: 100%;
+	max-width: 480px;
+	box-sizing: border-box;
+	margin: 0 !important;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 44px;
+	line-height: 44px;
+	padding: 0 18px;
+	font-size: 14px;
+	letter-spacing: 0;
+	text-align: center;
+	box-shadow: none;
+}
+@media (max-width: 520px) {
+	.profile-edit #vg-catalog-request #vg-catalog-request-send.dale {
+		max-width: 100%;
+		padding: 0 12px;
+		font-size: 13px;
+	}
+}
+@media (max-width: 360px) {
+	.profile-edit #vg-catalog-request #vg-catalog-request-send.dale {
+		padding: 0 10px;
+		font-size: 12px;
+	}
 }
 .profile-edit .vg-source-list {
 	display: flex;

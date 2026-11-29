@@ -459,9 +459,26 @@ html body .category__item .stock-offer__name {
 html body .category__item .stock-offer__price {
   display: flex !important;
   align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px 12px;
+  margin-top: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+html body .category__item .stock-offer__price-main {
+  display: inline-flex;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 4px 10px;
-  margin-top: 6px;
+  min-width: 0;
+}
+html body .category__item .stock-offer__duration {
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.2;
 }
 html body .category__item .stock-offer__price .card-price {
   display: inline-block;

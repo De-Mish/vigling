@@ -167,11 +167,15 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
 					?>
 					<li class="stock-offer" style="padding-left: 0; margin-left: 0;">
 						<span class="stock-offer__name"><?php echo htmlspecialchars($serviceName); ?></span>
-						<span class="stock-offer__price"><span class="card-price"><?php echo number_format($stockPrice, 0, '.', ' '); ?> ₽</span><?php if ($stockDiscount > 0) : ?><s class="card-price-old"><?php echo number_format($stockOld, 0, '.', ' '); ?> ₽</s><span class="card-disc">−<?php echo $stockDiscount; ?>%</span><?php endif; ?></span>
-						<?php if ($stockDuration > 0 || $stock['stock_count'] > 0) : ?>
+						<span class="stock-offer__price">
+							<span class="stock-offer__price-main">
+								<span class="card-price"><?php echo number_format($stockPrice, 0, '.', ' '); ?> ₽</span><?php if ($stockDiscount > 0) : ?><s class="card-price-old"><?php echo number_format($stockOld, 0, '.', ' '); ?> ₽</s><span class="card-disc">−<?php echo $stockDiscount; ?>%</span><?php endif; ?>
+							</span>
+							<?php if ($stockDuration > 0) : ?><span class="stock-offer__duration vg-meta"><i class="vg-i vg-i--clock" aria-hidden="true"></i><span><?php echo $stockDuration; ?> мин</span></span><?php endif; ?>
+						</span>
+						<?php if ($stock['stock_count'] > 0) : ?>
 						<span class="card-facts">
-							<?php if ($stockDuration > 0) : ?><span class="vg-meta"><i class="vg-i vg-i--clock" aria-hidden="true"></i><span><?php echo $stockDuration; ?> мин</span></span><?php endif; ?>
-							<?php if ($stock['stock_count'] > 0) : ?><span class="vg-meta vg-meta--warn"><span>осталось предложений: <?php echo (int) $stock['stock_count']; ?></span></span><?php endif; ?>
+							<span class="vg-meta vg-meta--warn"><span>осталось предложений: <?php echo (int) $stock['stock_count']; ?></span></span>
 						</span>
 						<?php endif; ?>
 						<?php if (!empty($stock['comment'])) : ?>
