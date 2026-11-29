@@ -151,7 +151,6 @@ if ($slotStartUtc !== '') {
 					<span class="vg-meta"><i class="vg-i vg-i--seat" aria-hidden="true"></i><span><?php echo $capacity > 0 ? (int) $capacity : 1; ?> мест</span></span>
 					<span class="vg-meta"><i class="vg-i vg-i--cal" aria-hidden="true"></i><span><?php if ($slotLabel !== '') : ?><span class="kurs-time-utc" data-time-utc="<?php echo htmlspecialchars($slotStartUtc, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($slotLabel, ENT_QUOTES, 'UTF-8'); ?></span><?php else : ?><?php echo $bookingMode === 'fixed' ? 'Фиксированная дата' : 'Любое время'; ?><?php endif; ?></span></span>
 				</span>
-				<span class="attr_left3 vg-meta rd-mchip"><i class="vg-i vg-i--user" aria-hidden="true"></i><span>Мастер: <?php echo htmlspecialchars((string) ($item->master_name ?? ''), ENT_QUOTES, 'UTF-8'); ?></span></span>
 			</div>
 		</div>
 		<div class="category__item-content-right">

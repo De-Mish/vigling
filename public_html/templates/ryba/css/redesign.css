@@ -125,11 +125,17 @@ html body #zapis a.cancel,
 html body #zapis .btn-cancel,
 html body button.dale[value="profile.cancel"],
 html body .cancel_button,
-html body .close__btn.cancel {
+html body .close__btn.cancel,
+html body .btn.cancel,
+html body a.cancel,
+html body button.cancel,
+html body .controls .cancel,
+html body .form-horizontal .cancel {
   color: #9e9e9e !important;
 }
 
-.breadcrumb span[itemprop="name"].vg-breadcrumb-hide-profile {
+.breadcrumb span[itemprop="name"].vg-breadcrumb-hide-profile,
+.breadcrumb span[itemprop="name"].vg-breadcrumb-hide-label {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
@@ -139,6 +145,11 @@ html body .close__btn.cancel {
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+.breadcrumb li:has(> a.pathway span.vg-breadcrumb-hide-label:only-child),
+.breadcrumb li:has(> a.pathway .vg-breadcrumb-hide-label) {
+  display: none !important;
 }
 
 html body .btn__time-zapis:hover,
@@ -890,42 +901,17 @@ html body#home .home-tile--lead .home-tile__meta {
   }
 
   html body#home .home-hero .container {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "title tiles" "lead tiles" "search tiles";
-    column-gap: 48px;
-    align-content: center;
-  }
-
-  html body#home .home-hero__title {
-    grid-area: title;
-    align-self: end;
-    font-size: 52px;
-  }
-
-  html body#home .home-hero__lead {
-    grid-area: lead;
-    font-size: 18px;
-  }
-
-  html body#home .home-hero__search {
-    grid-area: search;
-    align-self: start;
-    height: 64px;
-    margin-top: 28px;
-    padding-left: 22px;
-    font-size: 16px;
-  }
-
-  html body#home .home-hero__go {
-    width: 48px;
-    height: 48px;
+    display: block;
+    width: 100%;
+    max-width: 100%;
   }
 
   html body#home .home-tiles {
-    grid-area: tiles;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin: 0;
+    width: 100%;
   }
 
   html body#home .home-tile {

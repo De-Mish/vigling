@@ -197,6 +197,13 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 			return;
 		}
 		$userId = (int) $input->get('user_id', 0);
+		if ($userId <= 0) {
+			$path = $this->currentSitePath();
+			if (preg_match('/^[1-9][0-9]*$/', $path)) {
+				$userId = (int) $path;
+				$input->set('user_id', $userId);
+			}
+		}
 		// Joomla associates public numeric profile routes with the private profile menu
 		// item. Use the requested path so only /lk itself requires authentication.
 		$isLkContext = $this->isLkPath($this->currentSitePath());
@@ -220,6 +227,12 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		if ($userId > 0) {
 		    $this->maybeRedirectToShortProfileUrl($app, $userId);
 			$app->setUserState('com_users.edit.profile.id', $userId);
+
+			// Guests must not inherit the /lk menu Itemid (Registered-only); that triggers
+			// SiteApplication::authorise() and sends them to login before the profile view runs.
+			if ((int) $app->getIdentity()->id === 0) {
+				$input->set('Itemid', 0);
+			}
 		} else {
 			$app->setUserState('com_users.edit.profile.id', null);
 		}

@@ -38,12 +38,19 @@ defined('_JEXEC') or die;
 
 		// Generate the trail
 		foreach ($list as $key => $item) :
+			$nameTrim = trim((string) $item->name);
+			if (in_array($nameTrim, ['Главная страница', 'Home page', 'Home'], true)) {
+				continue;
+			}
 			if ($key !== $last_item_key) :
 				// Render all but last item - along with separator ?>
 				<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 					<?php
-					$breadcrumbHideProfile = trim((string) $item->name) === 'Профиль';
-					$breadcrumbNameClass = $breadcrumbHideProfile ? ' vg-breadcrumb-hide-profile' : '';
+					$breadcrumbHideProfile = $nameTrim === 'Профиль';
+					$breadcrumbNameClass = '';
+					if ($breadcrumbHideProfile) {
+						$breadcrumbNameClass .= ' vg-breadcrumb-hide-profile';
+					}
 					?>
 					<?php if (!empty($item->link)) : ?>
 						<a itemprop="item" href="<?php echo $item->link; ?>" class="pathway"><span itemprop="name" class="<?php echo trim($breadcrumbNameClass); ?>"><?php echo $item->name; ?></span></a>
