@@ -111,16 +111,13 @@ final class SiteApplication extends CMSApplication
         $menus = $this->getMenu();
         $user  = Factory::getUser();
 
-        // Public numeric profile URLs may inherit the Registered-only /lk menu
-        // item during routing. Authorise the profile itself; booking still
-        // performs its own authentication when a service is selected.
-        if ($user->id == 0 && $this->input->getCmd('option') === 'com_users'
-            && $this->input->getCmd('view') === 'profile'
-            && $this->input->getCmd('layout', '') !== 'edit') {
-            $profileId = $this->input->getInt('user_id', 0);
+        // Public numeric profile URLs are expected to be visible to guests.
+        // During routing they may temporarily inherit Registered-only /lk menu
+        // Itemid, which triggers an early redirect to login before the profile
+        // view logic runs. Make authorisation unconditional for numeric paths.
+        if ($user->id == 0) {
             $path = trim((string) Uri::getInstance()->getPath(), '/');
-
-            if ($profileId > 0 || preg_match('/^[1-9][0-9]*$/', $path)) {
+            if ($path !== '' && preg_match('/^[1-9][0-9]*$/', $path)) {
                 return;
             }
         }

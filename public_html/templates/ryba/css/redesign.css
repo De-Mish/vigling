@@ -3727,6 +3727,25 @@ html body#home .home-feed .home-feed__city-select:focus {
    (specialists, promotions, courses, model search and the home feed)
    ========================================================================== */
 
+/* Minimal course cards: white + graphite border, no heavy shadow */
+html body .course-catalog .category__item {
+  background: var(--rd-card) !important;
+  border: 1px solid var(--rd-line) !important;
+  box-shadow: none !important;
+}
+
+html body .course-catalog .category__item .category__item-img,
+html body .course-catalog .category__item .category__content-info,
+html body .course-catalog .category__item .category__content-info .card-head {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body .course-catalog .category__item .btn__time-zapis,
+html body .course-catalog .category__item a.btn__time-zapis {
+  box-shadow: none !important;
+}
+
 /* details block: smaller gaps and capsules */
 html body :is(#content, #home-feed) .category .category__item .category__content-info {
   gap: 4px 6px;
@@ -3970,6 +3989,14 @@ html body .pagination li a.active::before {
   margin: -1em 0 0 -1em;
   border-radius: 50%;
   background: #000;
+}
+
+/* Minimal user page frame: white container + thin graphite border */
+html body.view_profile #content > .container,
+html body.view-profile #content > .container {
+  background: var(--rd-card) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-radius: var(--vg-radius-card, var(--rd-r-card)) !important;
 }
 
 @media only screen and (max-width: 767px) {
