@@ -107,6 +107,15 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
 
 $courseTitle = trim((string) ($item->title ?? $item->description ?? ''));
 $courseDescription = trim((string) ($item->description ?? ''));
+
+// Some datasets store placeholder form labels instead of real values.
+// Hide those so cards stay minimal.
+if (preg_match('/^Название\s+курса\s*:?\s*$/u', $courseTitle)) {
+	$courseTitle = '';
+}
+if (preg_match('/^Описание\s*:?\s*$/u', $courseDescription)) {
+	$courseDescription = '';
+}
 $categoryTitle = trim((string) ($item->category_title ?? ''));
 $price = (int) ($item->price ?? 0);
 $durationMin = (int) ($item->duration_min ?? 0);
