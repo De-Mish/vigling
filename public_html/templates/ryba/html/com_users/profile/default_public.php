@@ -2565,6 +2565,24 @@ if ($bookingPaused) : ?>
 	</div>
 </section>
 
+<?php if ((int) $currentUser->id === 0) : ?>
+<script>
+(function () {
+	var selector = '.btn_add-master, [data-booking-toggle], [data-target="#zapis"]';
+	window.addEventListener('click', function (event) {
+		var target = event.target && event.target.closest ? event.target.closest(selector) : null;
+		if (!target) {
+			return;
+		}
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		if (window.QuickAuth && typeof window.QuickAuth.show === 'function') {
+			window.QuickAuth.show('', { title: 'Авторизуйтесь, чтобы записаться' });
+		}
+	}, true);
+})();
+</script>
+<?php endif; ?>
 <script>
 (function () {
 	var bookmarkEl = document.getElementById('bookmarkme');
