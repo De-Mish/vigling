@@ -8,6 +8,14 @@
  */
 
 defined('_JEXEC') or die;
+
+$breadcrumbLinkIsClosed = static function ($link): bool {
+	if (empty($link) || !is_string($link)) {
+		return false;
+	}
+
+	return (bool) preg_match('/(?:\?|&|;)user_id=\d+/i', $link);
+};
 ?>
 <div aria-label="<?php echo $module->name; ?>" role="navigation">
 	<ul itemscope itemtype="https://schema.org/BreadcrumbList" class="breadcrumb<?php echo $moduleclass_sfx; ?>">
@@ -52,7 +60,7 @@ defined('_JEXEC') or die;
 						$breadcrumbNameClass .= ' vg-breadcrumb-hide-profile';
 					}
 					?>
-					<?php if (!empty($item->link)) : ?>
+					<?php if (!empty($item->link) && !$breadcrumbLinkIsClosed($item->link)) : ?>
 						<a itemprop="item" href="<?php echo $item->link; ?>" class="pathway"><span itemprop="name" class="<?php echo trim($breadcrumbNameClass); ?>"><?php echo $item->name; ?></span></a>
 					<?php else : ?>
 						<span itemprop="name" class="<?php echo trim($breadcrumbNameClass); ?>">

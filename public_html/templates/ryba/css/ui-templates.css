@@ -164,7 +164,7 @@ html body .btn.btn.btn-xs.btn-danger,
 html body .btn.btn.btn-xs.btn-danger:hover,
 html body .btn.btn.btn-xs.btn-danger:focus,
 html body .btn.btn.btn-xs.btn-danger:active {
-  background-color: #ff0036 !important;
+  background-color: #e3e1db !important;
   background-image: none !important;
 }
 @media (max-width: 768px) {
