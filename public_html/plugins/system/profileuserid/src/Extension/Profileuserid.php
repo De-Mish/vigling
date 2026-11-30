@@ -273,7 +273,8 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 
 	private function currentSitePath(): string
 	{
-		$path = trim((string) Uri::getInstance()->getPath(), '/');
+		$requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+		$path = trim($requestPath !== '' ? rawurldecode($requestPath) : (string) Uri::getInstance()->getPath(), '/');
 		$base = trim((string) Uri::root(true), '/');
 		if ($base !== '') {
 			if ($path === $base) {
