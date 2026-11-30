@@ -4596,3 +4596,51 @@ html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appoi
     padding: 0 16px !important;
   }
 }
+
+/* Minimal redesign: white surfaces, graphite borders, yellow actions, black accents (/kurs + public profile). */
+html body .course-catalog__item,
+html body .course-catalog .category__item {
+  background: #fff !important;
+  border: 1px solid #dfe3e8 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+html body .course-catalog__item .card-price,
+html body .course-catalog__item .category_cinfo-name {
+  color: #17150f !important;
+}
+html body .course-catalog__item .category_cinfo-chip,
+html body .course-catalog__item .vg-meta {
+  background: #fff !important;
+  border: 1px solid #dfe3e8 !important;
+  box-shadow: none !important;
+}
+html body .course-catalog__item .btn__time-zapis {
+  background: #f9ce54 !important;
+  color: #17150f !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #easyprofile.view_profile-public,
+html body #easyprofile.view_profile-public .masters__big-info,
+html body #easyprofile.view_profile-public .master__services,
+html body #easyprofile.view_profile-public .master__about,
+html body #easyprofile.view_profile-public .review__master {
+  background: #fff !important;
+  box-shadow: none !important;
+}
+html body #easyprofile.view_profile-public .masters__big-info,
+html body #easyprofile.view_profile-public .courseList__item,
+html body #easyprofile.view_profile-public .review__master {
+  border: 1px solid #dfe3e8 !important;
+  border-radius: 12px !important;
+}
+html body #easyprofile.view_profile-public .masters__big-info-head {
+  background: #fff !important;
+  color: #17150f !important;
+  border-bottom: 1px solid #dfe3e8 !important;
+}
+html body #easyprofile.view_profile-public button:not(.cancel):not(.close__btn),
+html body #easyprofile.view_profile-public .dale {
+  box-shadow: none !important;
+}
