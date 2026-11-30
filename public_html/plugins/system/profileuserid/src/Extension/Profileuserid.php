@@ -206,42 +206,37 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 				$input->set('user_id', $userId);
 			}
 		}
-		// Joomla associates public numeric profile routes with the private profile menu
-		// item. Use the requested path so only /lk itself requires authentication.
-		$isLkContext = $this->isLkPath($this->currentSitePath());
+		$currentUserId = (int) $app->getIdentity()->id;
+		$isLkCabinet = $this->isLkPath($this->currentSitePath()) && $userId <= 0;
 
-		// Hard guard: /lk is private. Do not allow opening foreign profiles through user_id.
-		if ($isLkContext) {
-			$currentUserId = (int) $app->getIdentity()->id;
-			if ($currentUserId <= 0) {
-				$app->setUserState('com_users.edit.profile.id', null);
-				$app->redirect(Route::_('index.php?option=com_users&view=login', false));
-				return;
-			}
-			if ($userId > 0 && $userId !== $currentUserId) {
-				$app->redirect(Route::_('index.php?option=com_users&view=profile', false));
-				return;
-			}
-			$app->setUserState('com_users.edit.profile.id', $currentUserId);
-			return;
-		}
-
-		if ($userId > 0) {
-		    $this->maybeRedirectToShortProfileUrl($app, $userId);
+		// A resolved user_id means a public profile URL (/<id> or ?user_id=<id>).
+		// Public profiles are visible to everyone, guests included, so these must never
+		// be treated as the private /lk cabinet regardless of how routing labelled them.
+		if ($userId > 0 && !$isLkCabinet) {
+			$this->maybeRedirectToShortProfileUrl($app, $userId);
 			$app->setUserState('com_users.edit.profile.id', $userId);
 
-			// Guests must not inherit the /lk menu Itemid (Registered-only); that triggers
-			// SiteApplication::authorise() and sends them to login before the profile view runs.
-			if ((int) $app->getIdentity()->id === 0) {
+			// Guests inherit the Registered-only /lk menu Itemid during routing, which makes
+			// SiteApplication::authorise() redirect them to login before the view runs.
+			// Clearing it here (onAfterRoute fires before authorise) lets guests view profiles.
+			if ($currentUserId === 0) {
 				$input->set('Itemid', 0);
 				$menu = $app->getMenu();
 				if (is_object($menu) && method_exists($menu, 'setActive')) {
 					$menu->setActive(0);
 				}
 			}
-		} else {
-			$app->setUserState('com_users.edit.profile.id', null);
+			return;
 		}
+
+		// No target user_id: this is the private /lk cabinet. Guests must authenticate.
+		if ($currentUserId <= 0) {
+			$app->setUserState('com_users.edit.profile.id', null);
+			$app->redirect(Route::_('index.php?option=com_users&view=login', false));
+			return;
+		}
+
+		$app->setUserState('com_users.edit.profile.id', $currentUserId);
 	}
 
 	private function maybeRedirectToShortProfileUrl($app, int $userId): void
