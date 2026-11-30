@@ -2106,7 +2106,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	height: 36px;
 	border: 1px solid #111;
 	border-radius: 50%;
-	background: #f7cc53;
+	background: #fff;
 	color: #111;
 	font-size: 24px;
 	line-height: 1;

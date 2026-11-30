@@ -419,14 +419,12 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 							$profileBreadExtra = $profileUser->name;
 						}
 					}
-					$rootUrl = rtrim(Uri::root(), '/') . '/';
-					$profileUrl = Route::_('index.php?option=com_users&view=profile');
 					?>
 					<div aria-label="breadcrumbs" role="navigation">
 						<ul itemscope itemtype="https://schema.org/BreadcrumbList" class="breadcrumb breadcrumbs">
 							<?php if ($profileBreadExtra) : ?>
 							<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="active">
-								<a itemprop="item" href="<?php echo htmlspecialchars($profileUrl . ($profileUserId > 0 ? '&user_id=' . $profileUserId : '')); ?>" class="pathway"><span itemprop="name"><?php echo htmlspecialchars($profileBreadExtra); ?></span></a>
+								<span itemprop="name"><?php echo htmlspecialchars($profileBreadExtra); ?></span>
 								<meta itemprop="position" content="1">
 							</li>
 							<?php else : ?>
