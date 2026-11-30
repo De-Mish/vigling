@@ -109,11 +109,29 @@ $courseTitle = trim((string) ($item->title ?? $item->description ?? ''));
 $courseDescription = trim((string) ($item->description ?? ''));
 
 // Some datasets store placeholder form labels instead of real values.
-// Hide those so cards stay minimal.
-if (preg_match('/^Название\s+курса\s*:?\s*$/u', $courseTitle)) {
+// Hide those so cards stay minimal (normalize NBSP/extra whitespace/HTML wrapping).
+$normalizePlaceholder = static function (string $v): string {
+	$v = trim($v);
+	if ($v === '') {
+		return '';
+	}
+	// Convert NBSP (&nbsp; => U+00A0) to normal space.
+	$v = str_replace("\xc2\xa0", ' ', $v);
+	// If it's coming encoded/wrapped, normalize it.
+	$v = html_entity_decode($v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+	$v = strip_tags($v);
+	// Collapse whitespace runs.
+	$v = preg_replace('/\s+/u', ' ', $v);
+	return trim($v);
+};
+
+$courseTitleNorm = $normalizePlaceholder($courseTitle);
+$courseDescNorm  = $normalizePlaceholder($courseDescription);
+
+if (preg_match('/^Название\s+курса\s*:?\s*$/u', $courseTitleNorm)) {
 	$courseTitle = '';
 }
-if (preg_match('/^Описание\s*:?\s*$/u', $courseDescription)) {
+if (preg_match('/^Описание\s*:?\s*$/u', $courseDescNorm)) {
 	$courseDescription = '';
 }
 $categoryTitle = trim((string) ($item->category_title ?? ''));
