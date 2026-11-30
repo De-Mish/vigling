@@ -125,6 +125,7 @@ html body #zapis a.cancel,
 html body #zapis .btn-cancel,
 html body button.dale[value="profile.cancel"],
 html body .cancel_button,
+html body .close__btn,
 html body .close__btn.cancel,
 html body .btn.cancel,
 html body a.cancel,
@@ -3744,6 +3745,19 @@ html body .course-catalog .category__item .category__content-info .card-head {
 html body .course-catalog .category__item .btn__time-zapis,
 html body .course-catalog .category__item a.btn__time-zapis {
   box-shadow: none !important;
+}
+
+/* Keep the absolute “Записаться” button from overlapping the bottom facts/chips */
+html body .course-catalog .category__item .category__content-info,
+html body .course-catalog .category__item-content-left {
+  padding-bottom: 44px !important;
+}
+
+@media (max-width: 768px) {
+  html body .course-catalog .category__item .category__content-info,
+  html body .course-catalog .category__item-content-left {
+    padding-bottom: 56px !important;
+  }
 }
 
 /* details block: smaller gaps and capsules */
