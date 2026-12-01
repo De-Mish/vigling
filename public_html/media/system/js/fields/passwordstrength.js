@@ -90,6 +90,11 @@ class PasswordStrength {
     const score = strength.getScore(element.value);
     const i = meter.getAttribute('id').replace(/^\D+/g, '');
     const label = element.parentNode.parentNode.querySelector(`#password-${i}`);
+    if (element.value !== element.value.trim()) {
+      label.innerText = Joomla.Text._('JFIELD_PASSWORD_SPACES_IN_PASSWORD');
+      meter.value = 0;
+      return;
+    }
     if (label) {
       if (score === 100) {
         label.innerText = Joomla.Text._('JFIELD_PASSWORD_INDICATE_COMPLETE');
@@ -122,10 +127,9 @@ class PasswordStrength {
       meter.setAttribute('high', 99);
       meter.setAttribute('optimum', 100);
       meter.value = initialVal;
-      const label = document.createElement('div');
-      label.setAttribute('class', 'text-center');
+      const label = document.createElement('output');
       label.setAttribute('id', `password-${index}`);
-      label.setAttribute('aria-live', 'polite');
+      label.setAttribute('for', field.id);
       field.parentNode.insertAdjacentElement('afterEnd', label);
       field.parentNode.insertAdjacentElement('afterEnd', meter);
 
@@ -143,6 +147,9 @@ class PasswordStrength {
     // Set a handler for the validation script
     if (fields[0]) {
       document.formvalidator.setHandler('password-strength', value => {
+        if (value !== value.trim()) {
+          return false;
+        }
         const strengthElements = document.querySelectorAll('.js-password-strength');
         const minLength = strengthElements[0].getAttribute('data-min-length');
         const minIntegers = strengthElements[0].getAttribute('data-min-integers');
@@ -156,11 +163,7 @@ class PasswordStrength {
           special: minSymbols || 0,
           length: minLength || 12
         });
-        const score = strength.getScore(value);
-        if (score === 100) {
-          return true;
-        }
-        return false;
+        return strength.getScore(value) === 100;
       });
     }
   });

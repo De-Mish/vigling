@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitf577684c10af21b55e694ebddac803ca
+class ComposerStaticInita6b35f787925a089f2646438929954ce
 {
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -23,6 +23,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         '667aeda72477189d0494fecd327c3641' => __DIR__ . '/..' . '/symfony/var-dumper/Resources/functions/dump.php',
         '3109cb1a231dcd04bee1f9f620d46975' => __DIR__ . '/..' . '/paragonie/sodium_compat/autoload.php',
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
+        '606a39d89246991a373564698c2d8383' => __DIR__ . '/..' . '/symfony/polyfill-php85/bootstrap.php',
         '09f6b20656683369174dd6fa83b7e5fb' => __DIR__ . '/..' . '/symfony/polyfill-uuid/bootstrap.php',
         'b45b351e6b6f7487d819961fef2fda77' => __DIR__ . '/..' . '/jakeasmith/http_build_url/src/http_build_url.php',
         'decc78cc4436b1292c6c0d151b19445c' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/bootstrap.php',
@@ -44,7 +45,6 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         ),
         'W' => 
         array (
-            'Webmozart\\Assert\\' => 17,
             'Webauthn\\MetadataService\\' => 25,
             'Webauthn\\' => 9,
             'Wamania\\Snowball\\' => 17,
@@ -57,6 +57,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'S' => 
         array (
             'Symfony\\Polyfill\\Uuid\\' => 22,
+            'Symfony\\Polyfill\\Php85\\' => 23,
             'Symfony\\Polyfill\\Mbstring\\' => 26,
             'Symfony\\Polyfill\\Intl\\Normalizer\\' => 33,
             'Symfony\\Polyfill\\Intl\\Grapheme\\' => 31,
@@ -161,6 +162,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         ),
         'A' => 
         array (
+            'AltchaOrg\\Altcha\\' => 17,
             'Algo26\\IdnaConvert\\' => 19,
         ),
     );
@@ -177,10 +179,6 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'bcmath_compat\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpseclib/bcmath_compat/src',
-        ),
-        'Webmozart\\Assert\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/webmozart/assert/src',
         ),
         'Webauthn\\MetadataService\\' => 
         array (
@@ -205,6 +203,10 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Polyfill\\Uuid\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-uuid',
+        ),
+        'Symfony\\Polyfill\\Php85\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-php85',
         ),
         'Symfony\\Polyfill\\Mbstring\\' => 
         array (
@@ -493,6 +495,10 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         array (
             0 => __DIR__ . '/..' . '/brick/math/src',
         ),
+        'AltchaOrg\\Altcha\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/altcha-org/altcha/src',
+        ),
         'Algo26\\IdnaConvert\\' => 
         array (
             0 => __DIR__ . '/..' . '/algo26-matthias/idna-convert/src',
@@ -526,6 +532,20 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Algo26\\IdnaConvert\\TranscodeUnicode\\ByteLengthTrait' => __DIR__ . '/..' . '/algo26-matthias/idna-convert/src/TranscodeUnicode/ByteLengthTrait.php',
         'Algo26\\IdnaConvert\\TranscodeUnicode\\TranscodeUnicode' => __DIR__ . '/..' . '/algo26-matthias/idna-convert/src/TranscodeUnicode/TranscodeUnicode.php',
         'Algo26\\IdnaConvert\\TranscodeUnicode\\TranscodeUnicodeInterface' => __DIR__ . '/..' . '/algo26-matthias/idna-convert/src/TranscodeUnicode/TranscodeUnicodeInterface.php',
+        'AltchaOrg\\Altcha\\Altcha' => __DIR__ . '/..' . '/altcha-org/altcha/src/Altcha.php',
+        'AltchaOrg\\Altcha\\BaseChallengeOptions' => __DIR__ . '/..' . '/altcha-org/altcha/src/BaseChallengeOptions.php',
+        'AltchaOrg\\Altcha\\Challenge' => __DIR__ . '/..' . '/altcha-org/altcha/src/Challenge.php',
+        'AltchaOrg\\Altcha\\ChallengeOptions' => __DIR__ . '/..' . '/altcha-org/altcha/src/ChallengeOptions.php',
+        'AltchaOrg\\Altcha\\CheckChallengeOptions' => __DIR__ . '/..' . '/altcha-org/altcha/src/CheckChallengeOptions.php',
+        'AltchaOrg\\Altcha\\Hasher\\Algorithm' => __DIR__ . '/..' . '/altcha-org/altcha/src/Hasher/Algorithm.php',
+        'AltchaOrg\\Altcha\\Hasher\\Hasher' => __DIR__ . '/..' . '/altcha-org/altcha/src/Hasher/Hasher.php',
+        'AltchaOrg\\Altcha\\Hasher\\HasherInterface' => __DIR__ . '/..' . '/altcha-org/altcha/src/Hasher/HasherInterface.php',
+        'AltchaOrg\\Altcha\\Obfuscator' => __DIR__ . '/..' . '/altcha-org/altcha/src/Obfuscator.php',
+        'AltchaOrg\\Altcha\\Payload' => __DIR__ . '/..' . '/altcha-org/altcha/src/Payload.php',
+        'AltchaOrg\\Altcha\\ServerSignaturePayload' => __DIR__ . '/..' . '/altcha-org/altcha/src/ServerSignaturePayload.php',
+        'AltchaOrg\\Altcha\\ServerSignatureVerification' => __DIR__ . '/..' . '/altcha-org/altcha/src/ServerSignatureVerification.php',
+        'AltchaOrg\\Altcha\\ServerSignatureVerificationData' => __DIR__ . '/..' . '/altcha-org/altcha/src/ServerSignatureVerificationData.php',
+        'AltchaOrg\\Altcha\\Solution' => __DIR__ . '/..' . '/altcha-org/altcha/src/Solution.php',
         'Brick\\Math\\BigDecimal' => __DIR__ . '/..' . '/brick/math/src/BigDecimal.php',
         'Brick\\Math\\BigInteger' => __DIR__ . '/..' . '/brick/math/src/BigInteger.php',
         'Brick\\Math\\BigNumber' => __DIR__ . '/..' . '/brick/math/src/BigNumber.php',
@@ -546,6 +566,8 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'CBOR\\CBORObject' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/CBORObject.php',
         'CBOR\\Decoder' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/Decoder.php',
         'CBOR\\DecoderInterface' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/DecoderInterface.php',
+        'CBOR\\Encoder' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/Encoder.php',
+        'CBOR\\EncoderInterface' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/EncoderInterface.php',
         'CBOR\\IndefiniteLengthByteStringObject' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/IndefiniteLengthByteStringObject.php',
         'CBOR\\IndefiniteLengthListObject' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/IndefiniteLengthListObject.php',
         'CBOR\\IndefiniteLengthMapObject' => __DIR__ . '/..' . '/spomky-labs/cbor-php/src/IndefiniteLengthMapObject.php',
@@ -628,12 +650,19 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Cose\\Algorithm\\Signature\\Signature' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Algorithm/Signature/Signature.php',
         'Cose\\Algorithms' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Algorithms.php',
         'Cose\\BigInteger' => __DIR__ . '/..' . '/web-auth/cose-lib/src/BigInteger.php',
+        'Cose\\Encryption\\CoseEncrypt0Tag' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Encryption/CoseEncrypt0Tag.php',
+        'Cose\\Encryption\\CoseEncryptTag' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Encryption/CoseEncryptTag.php',
         'Cose\\Hash' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Hash.php',
         'Cose\\Key\\Ec2Key' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Key/Ec2Key.php',
         'Cose\\Key\\Key' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Key/Key.php',
         'Cose\\Key\\OkpKey' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Key/OkpKey.php',
         'Cose\\Key\\RsaKey' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Key/RsaKey.php',
         'Cose\\Key\\SymmetricKey' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Key/SymmetricKey.php',
+        'Cose\\Mac\\CoseMac0Tag' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Mac/CoseMac0Tag.php',
+        'Cose\\Mac\\CoseMacTag' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Mac/CoseMacTag.php',
+        'Cose\\Signature\\CoseSign1Tag' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Signature/CoseSign1Tag.php',
+        'Cose\\Signature\\CoseSignTag' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Signature/CoseSignTag.php',
+        'Cose\\Signature\\Signature1' => __DIR__ . '/..' . '/web-auth/cose-lib/src/Signature/Signature1.php',
         'Cron\\AbstractField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/AbstractField.php',
         'Cron\\CronExpression' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/CronExpression.php',
         'Cron\\DayOfMonthField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/DayOfMonthField.php',
@@ -717,6 +746,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Defuse\\Crypto\\KeyOrPassword' => __DIR__ . '/..' . '/defuse/php-encryption/src/KeyOrPassword.php',
         'Defuse\\Crypto\\KeyProtectedByPassword' => __DIR__ . '/..' . '/defuse/php-encryption/src/KeyProtectedByPassword.php',
         'Defuse\\Crypto\\RuntimeTests' => __DIR__ . '/..' . '/defuse/php-encryption/src/RuntimeTests.php',
+        'DelayedTargetValidation' => __DIR__ . '/..' . '/symfony/polyfill-php85/Resources/stubs/DelayedTargetValidation.php',
         'Doctrine\\Inflector\\CachedWordInflector' => __DIR__ . '/..' . '/doctrine/inflector/src/CachedWordInflector.php',
         'Doctrine\\Inflector\\GenericLanguageInflectorFactory' => __DIR__ . '/..' . '/doctrine/inflector/src/GenericLanguageInflectorFactory.php',
         'Doctrine\\Inflector\\Inflector' => __DIR__ . '/..' . '/doctrine/inflector/src/Inflector.php',
@@ -774,6 +804,8 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Fig\\Link\\LinkTrait' => __DIR__ . '/..' . '/fig/link-util/src/LinkTrait.php',
         'Fig\\Link\\Relations' => __DIR__ . '/..' . '/fig/link-util/src/Relations.php',
         'Fig\\Link\\TemplatedHrefTrait' => __DIR__ . '/..' . '/fig/link-util/src/TemplatedHrefTrait.php',
+        'Filter\\FilterException' => __DIR__ . '/..' . '/symfony/polyfill-php85/Resources/stubs/Filter/FilterException.php',
+        'Filter\\FilterFailedException' => __DIR__ . '/..' . '/symfony/polyfill-php85/Resources/stubs/Filter/FilterFailedException.php',
         'GuzzleHttp\\Promise\\AggregateException' => __DIR__ . '/..' . '/guzzlehttp/promises/src/AggregateException.php',
         'GuzzleHttp\\Promise\\CancellationException' => __DIR__ . '/..' . '/guzzlehttp/promises/src/CancellationException.php',
         'GuzzleHttp\\Promise\\Coroutine' => __DIR__ . '/..' . '/guzzlehttp/promises/src/Coroutine.php',
@@ -810,6 +842,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'GuzzleHttp\\Psr7\\Query' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Query.php',
         'GuzzleHttp\\Psr7\\Request' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Request.php',
         'GuzzleHttp\\Psr7\\Response' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Response.php',
+        'GuzzleHttp\\Psr7\\Rfc3986' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Rfc3986.php',
         'GuzzleHttp\\Psr7\\Rfc7230' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Rfc7230.php',
         'GuzzleHttp\\Psr7\\ServerRequest' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/ServerRequest.php',
         'GuzzleHttp\\Psr7\\Stream' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Stream.php',
@@ -922,6 +955,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Joomla\\CMS\\Authentication\\Password\\MD5Handler' => __DIR__ . '/../../..' . '/libraries/src/Authentication/Password/MD5Handler.php',
         'Joomla\\CMS\\Authentication\\Password\\PHPassHandler' => __DIR__ . '/../../..' . '/libraries/src/Authentication/Password/PHPassHandler.php',
         'Joomla\\CMS\\Authentication\\ProviderAwareAuthenticationPluginInterface' => __DIR__ . '/../../..' . '/libraries/src/Authentication/ProviderAwareAuthenticationPluginInterface.php',
+        'Joomla\\CMS\\Authentication\\RememberMe' => __DIR__ . '/../../..' . '/libraries/src/Authentication/RememberMe.php',
         'Joomla\\CMS\\Autoload\\ClassLoader' => __DIR__ . '/../../..' . '/libraries/src/Autoload/ClassLoader.php',
         'Joomla\\CMS\\Button\\ActionButton' => __DIR__ . '/../../..' . '/libraries/src/Button/ActionButton.php',
         'Joomla\\CMS\\Button\\FeaturedButton' => __DIR__ . '/../../..' . '/libraries/src/Button/FeaturedButton.php',
@@ -989,9 +1023,11 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Joomla\\CMS\\Console\\CleanCacheCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/CleanCacheCommand.php',
         'Joomla\\CMS\\Console\\CoreUpdateChannelCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/CoreUpdateChannelCommand.php',
         'Joomla\\CMS\\Console\\DeleteUserCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/DeleteUserCommand.php',
+        'Joomla\\CMS\\Console\\ExtensionDisableCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionDisableCommand.php',
         'Joomla\\CMS\\Console\\ExtensionDiscoverCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionDiscoverCommand.php',
         'Joomla\\CMS\\Console\\ExtensionDiscoverInstallCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionDiscoverInstallCommand.php',
         'Joomla\\CMS\\Console\\ExtensionDiscoverListCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionDiscoverListCommand.php',
+        'Joomla\\CMS\\Console\\ExtensionEnableCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionEnableCommand.php',
         'Joomla\\CMS\\Console\\ExtensionInstallCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionInstallCommand.php',
         'Joomla\\CMS\\Console\\ExtensionRemoveCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionRemoveCommand.php',
         'Joomla\\CMS\\Console\\ExtensionsListCommand' => __DIR__ . '/../../..' . '/libraries/src/Console/ExtensionsListCommand.php',
@@ -1374,6 +1410,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Joomla\\CMS\\Form\\Field\\DatetimeField' => __DIR__ . '/../../..' . '/libraries/src/Form/Field/DatetimeField.php',
         'Joomla\\CMS\\Form\\Field\\EditorField' => __DIR__ . '/../../..' . '/libraries/src/Form/Field/EditorField.php',
         'Joomla\\CMS\\Form\\Field\\EmailField' => __DIR__ . '/../../..' . '/libraries/src/Form/Field/EmailField.php',
+        'Joomla\\CMS\\Form\\Field\\EnumField' => __DIR__ . '/../../..' . '/libraries/src/Form/Field/EnumField.php',
         'Joomla\\CMS\\Form\\Field\\FileField' => __DIR__ . '/../../..' . '/libraries/src/Form/Field/FileField.php',
         'Joomla\\CMS\\Form\\Field\\FilelistField' => __DIR__ . '/../../..' . '/libraries/src/Form/Field/FilelistField.php',
         'Joomla\\CMS\\Form\\Field\\FolderlistField' => __DIR__ . '/../../..' . '/libraries/src/Form/Field/FolderlistField.php',
@@ -1568,6 +1605,8 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Joomla\\CMS\\Language\\LanguageAwareInterface' => __DIR__ . '/../../..' . '/libraries/src/Language/LanguageAwareInterface.php',
         'Joomla\\CMS\\Language\\LanguageAwareTrait' => __DIR__ . '/../../..' . '/libraries/src/Language/LanguageAwareTrait.php',
         'Joomla\\CMS\\Language\\LanguageFactory' => __DIR__ . '/../../..' . '/libraries/src/Language/LanguageFactory.php',
+        'Joomla\\CMS\\Language\\LanguageFactoryAwareInterface' => __DIR__ . '/../../..' . '/libraries/src/Language/LanguageFactoryAwareInterface.php',
+        'Joomla\\CMS\\Language\\LanguageFactoryAwareTrait' => __DIR__ . '/../../..' . '/libraries/src/Language/LanguageFactoryAwareTrait.php',
         'Joomla\\CMS\\Language\\LanguageFactoryInterface' => __DIR__ . '/../../..' . '/libraries/src/Language/LanguageFactoryInterface.php',
         'Joomla\\CMS\\Language\\LanguageHelper' => __DIR__ . '/../../..' . '/libraries/src/Language/LanguageHelper.php',
         'Joomla\\CMS\\Language\\Multilanguage' => __DIR__ . '/../../..' . '/libraries/src/Language/Multilanguage.php',
@@ -1639,14 +1678,17 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Joomla\\CMS\\MVC\\View\\ListView' => __DIR__ . '/../../..' . '/libraries/src/MVC/View/ListView.php',
         'Joomla\\CMS\\MVC\\View\\ViewInterface' => __DIR__ . '/../../..' . '/libraries/src/MVC/View/ViewInterface.php',
         'Joomla\\CMS\\Mail\\Exception\\MailDisabledException' => __DIR__ . '/../../..' . '/libraries/src/Mail/Exception/MailDisabledException.php',
+        'Joomla\\CMS\\Mail\\FormatConfigurableMailerInterface' => __DIR__ . '/../../..' . '/libraries/src/Mail/FormatConfigurableMailerInterface.php',
         'Joomla\\CMS\\Mail\\Mail' => __DIR__ . '/../../..' . '/libraries/src/Mail/Mail.php',
         'Joomla\\CMS\\Mail\\MailHelper' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailHelper.php',
+        'Joomla\\CMS\\Mail\\MailOAuth2TokenProvider' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailOAuth2TokenProvider.php',
         'Joomla\\CMS\\Mail\\MailTemplate' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailTemplate.php',
         'Joomla\\CMS\\Mail\\MailerFactory' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailerFactory.php',
         'Joomla\\CMS\\Mail\\MailerFactoryAwareInterface' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailerFactoryAwareInterface.php',
         'Joomla\\CMS\\Mail\\MailerFactoryAwareTrait' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailerFactoryAwareTrait.php',
         'Joomla\\CMS\\Mail\\MailerFactoryInterface' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailerFactoryInterface.php',
         'Joomla\\CMS\\Mail\\MailerInterface' => __DIR__ . '/../../..' . '/libraries/src/Mail/MailerInterface.php',
+        'Joomla\\CMS\\Mail\\TransportConfigurableMailerInterface' => __DIR__ . '/../../..' . '/libraries/src/Mail/TransportConfigurableMailerInterface.php',
         'Joomla\\CMS\\Menu\\AbstractMenu' => __DIR__ . '/../../..' . '/libraries/src/Menu/AbstractMenu.php',
         'Joomla\\CMS\\Menu\\AdministratorMenu' => __DIR__ . '/../../..' . '/libraries/src/Menu/AdministratorMenu.php',
         'Joomla\\CMS\\Menu\\AdministratorMenuItem' => __DIR__ . '/../../..' . '/libraries/src/Menu/AdministratorMenuItem.php',
@@ -1662,6 +1704,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Joomla\\CMS\\Pagination\\PaginationObject' => __DIR__ . '/../../..' . '/libraries/src/Pagination/PaginationObject.php',
         'Joomla\\CMS\\Pathway\\Pathway' => __DIR__ . '/../../..' . '/libraries/src/Pathway/Pathway.php',
         'Joomla\\CMS\\Pathway\\SitePathway' => __DIR__ . '/../../..' . '/libraries/src/Pathway/SitePathway.php',
+        'Joomla\\CMS\\Plugin\\Attribute\\AllowUnauthorizedAdministratorAccess' => __DIR__ . '/../../..' . '/libraries/src/Plugin/Attribute/AllowUnauthorizedAdministratorAccess.php',
         'Joomla\\CMS\\Plugin\\CMSPlugin' => __DIR__ . '/../../..' . '/libraries/src/Plugin/CMSPlugin.php',
         'Joomla\\CMS\\Plugin\\PluginHelper' => __DIR__ . '/../../..' . '/libraries/src/Plugin/PluginHelper.php',
         'Joomla\\CMS\\Profiler\\Profiler' => __DIR__ . '/../../..' . '/libraries/src/Profiler/Profiler.php',
@@ -2390,6 +2433,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Negotiation\\Exception\\InvalidMediaType' => __DIR__ . '/..' . '/willdurand/negotiation/src/Negotiation/Exception/InvalidMediaType.php',
         'Negotiation\\LanguageNegotiator' => __DIR__ . '/..' . '/willdurand/negotiation/src/Negotiation/LanguageNegotiator.php',
         'Negotiation\\Negotiator' => __DIR__ . '/..' . '/willdurand/negotiation/src/Negotiation/Negotiator.php',
+        'NoDiscard' => __DIR__ . '/..' . '/symfony/polyfill-php85/Resources/stubs/NoDiscard.php',
         'Normalizer' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/Resources/stubs/Normalizer.php',
         'PHPMailer\\PHPMailer\\DSNConfigurator' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/DSNConfigurator.php',
         'PHPMailer\\PHPMailer\\Exception' => __DIR__ . '/..' . '/phpmailer/phpmailer/src/Exception.php',
@@ -2751,7 +2795,12 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\Console\\Application' => __DIR__ . '/..' . '/symfony/console/Application.php',
         'Symfony\\Component\\Console\\Attribute\\Argument' => __DIR__ . '/..' . '/symfony/console/Attribute/Argument.php',
         'Symfony\\Component\\Console\\Attribute\\AsCommand' => __DIR__ . '/..' . '/symfony/console/Attribute/AsCommand.php',
+        'Symfony\\Component\\Console\\Attribute\\Ask' => __DIR__ . '/..' . '/symfony/console/Attribute/Ask.php',
+        'Symfony\\Component\\Console\\Attribute\\Interact' => __DIR__ . '/..' . '/symfony/console/Attribute/Interact.php',
+        'Symfony\\Component\\Console\\Attribute\\InteractiveAttributeInterface' => __DIR__ . '/..' . '/symfony/console/Attribute/InteractiveAttributeInterface.php',
+        'Symfony\\Component\\Console\\Attribute\\MapInput' => __DIR__ . '/..' . '/symfony/console/Attribute/MapInput.php',
         'Symfony\\Component\\Console\\Attribute\\Option' => __DIR__ . '/..' . '/symfony/console/Attribute/Option.php',
+        'Symfony\\Component\\Console\\Attribute\\Reflection\\ReflectionMember' => __DIR__ . '/..' . '/symfony/console/Attribute/Reflection/ReflectionMember.php',
         'Symfony\\Component\\Console\\CI\\GithubActionReporter' => __DIR__ . '/..' . '/symfony/console/CI/GithubActionReporter.php',
         'Symfony\\Component\\Console\\Color' => __DIR__ . '/..' . '/symfony/console/Color.php',
         'Symfony\\Component\\Console\\CommandLoader\\CommandLoaderInterface' => __DIR__ . '/..' . '/symfony/console/CommandLoader/CommandLoaderInterface.php',
@@ -2831,6 +2880,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\Console\\Helper\\TableRows' => __DIR__ . '/..' . '/symfony/console/Helper/TableRows.php',
         'Symfony\\Component\\Console\\Helper\\TableSeparator' => __DIR__ . '/..' . '/symfony/console/Helper/TableSeparator.php',
         'Symfony\\Component\\Console\\Helper\\TableStyle' => __DIR__ . '/..' . '/symfony/console/Helper/TableStyle.php',
+        'Symfony\\Component\\Console\\Helper\\TerminalInputHelper' => __DIR__ . '/..' . '/symfony/console/Helper/TerminalInputHelper.php',
         'Symfony\\Component\\Console\\Helper\\TreeHelper' => __DIR__ . '/..' . '/symfony/console/Helper/TreeHelper.php',
         'Symfony\\Component\\Console\\Helper\\TreeNode' => __DIR__ . '/..' . '/symfony/console/Helper/TreeNode.php',
         'Symfony\\Component\\Console\\Helper\\TreeStyle' => __DIR__ . '/..' . '/symfony/console/Helper/TreeStyle.php',
@@ -2844,6 +2894,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\Console\\Input\\InputOption' => __DIR__ . '/..' . '/symfony/console/Input/InputOption.php',
         'Symfony\\Component\\Console\\Input\\StreamableInputInterface' => __DIR__ . '/..' . '/symfony/console/Input/StreamableInputInterface.php',
         'Symfony\\Component\\Console\\Input\\StringInput' => __DIR__ . '/..' . '/symfony/console/Input/StringInput.php',
+        'Symfony\\Component\\Console\\Interaction\\Interaction' => __DIR__ . '/..' . '/symfony/console/Interaction/Interaction.php',
         'Symfony\\Component\\Console\\Logger\\ConsoleLogger' => __DIR__ . '/..' . '/symfony/console/Logger/ConsoleLogger.php',
         'Symfony\\Component\\Console\\Messenger\\RunCommandContext' => __DIR__ . '/..' . '/symfony/console/Messenger/RunCommandContext.php',
         'Symfony\\Component\\Console\\Messenger\\RunCommandMessage' => __DIR__ . '/..' . '/symfony/console/Messenger/RunCommandMessage.php',
@@ -2899,6 +2950,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\HttpClient\\AmpHttpClient' => __DIR__ . '/..' . '/symfony/http-client/AmpHttpClient.php',
         'Symfony\\Component\\HttpClient\\AsyncDecoratorTrait' => __DIR__ . '/..' . '/symfony/http-client/AsyncDecoratorTrait.php',
         'Symfony\\Component\\HttpClient\\CachingHttpClient' => __DIR__ . '/..' . '/symfony/http-client/CachingHttpClient.php',
+        'Symfony\\Component\\HttpClient\\Caching\\Freshness' => __DIR__ . '/..' . '/symfony/http-client/Caching/Freshness.php',
         'Symfony\\Component\\HttpClient\\Chunk\\DataChunk' => __DIR__ . '/..' . '/symfony/http-client/Chunk/DataChunk.php',
         'Symfony\\Component\\HttpClient\\Chunk\\ErrorChunk' => __DIR__ . '/..' . '/symfony/http-client/Chunk/ErrorChunk.php',
         'Symfony\\Component\\HttpClient\\Chunk\\FirstChunk' => __DIR__ . '/..' . '/symfony/http-client/Chunk/FirstChunk.php',
@@ -2910,6 +2962,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\HttpClient\\DecoratorTrait' => __DIR__ . '/..' . '/symfony/http-client/DecoratorTrait.php',
         'Symfony\\Component\\HttpClient\\DependencyInjection\\HttpClientPass' => __DIR__ . '/..' . '/symfony/http-client/DependencyInjection/HttpClientPass.php',
         'Symfony\\Component\\HttpClient\\EventSourceHttpClient' => __DIR__ . '/..' . '/symfony/http-client/EventSourceHttpClient.php',
+        'Symfony\\Component\\HttpClient\\Exception\\ChunkCacheItemNotFoundException' => __DIR__ . '/..' . '/symfony/http-client/Exception/ChunkCacheItemNotFoundException.php',
         'Symfony\\Component\\HttpClient\\Exception\\ClientException' => __DIR__ . '/..' . '/symfony/http-client/Exception/ClientException.php',
         'Symfony\\Component\\HttpClient\\Exception\\EventSourceException' => __DIR__ . '/..' . '/symfony/http-client/Exception/EventSourceException.php',
         'Symfony\\Component\\HttpClient\\Exception\\HttpExceptionTrait' => __DIR__ . '/..' . '/symfony/http-client/Exception/HttpExceptionTrait.php',
@@ -2963,7 +3016,6 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\HttpClient\\Retry\\RetryStrategyInterface' => __DIR__ . '/..' . '/symfony/http-client/Retry/RetryStrategyInterface.php',
         'Symfony\\Component\\HttpClient\\RetryableHttpClient' => __DIR__ . '/..' . '/symfony/http-client/RetryableHttpClient.php',
         'Symfony\\Component\\HttpClient\\ScopingHttpClient' => __DIR__ . '/..' . '/symfony/http-client/ScopingHttpClient.php',
-        'Symfony\\Component\\HttpClient\\Test\\HarFileResponseFactory' => __DIR__ . '/..' . '/symfony/http-client/Test/HarFileResponseFactory.php',
         'Symfony\\Component\\HttpClient\\ThrottlingHttpClient' => __DIR__ . '/..' . '/symfony/http-client/ThrottlingHttpClient.php',
         'Symfony\\Component\\HttpClient\\TraceableHttpClient' => __DIR__ . '/..' . '/symfony/http-client/TraceableHttpClient.php',
         'Symfony\\Component\\HttpClient\\UriTemplateHttpClient' => __DIR__ . '/..' . '/symfony/http-client/UriTemplateHttpClient.php',
@@ -3266,7 +3318,6 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\Validator\\Mapping\\PropertyMetadataInterface' => __DIR__ . '/..' . '/symfony/validator/Mapping/PropertyMetadataInterface.php',
         'Symfony\\Component\\Validator\\Mapping\\TraversalStrategy' => __DIR__ . '/..' . '/symfony/validator/Mapping/TraversalStrategy.php',
         'Symfony\\Component\\Validator\\ObjectInitializerInterface' => __DIR__ . '/..' . '/symfony/validator/ObjectInitializerInterface.php',
-        'Symfony\\Component\\Validator\\Test\\ConstraintValidatorTestCase' => __DIR__ . '/..' . '/symfony/validator/Test/ConstraintValidatorTestCase.php',
         'Symfony\\Component\\Validator\\Util\\PropertyPath' => __DIR__ . '/..' . '/symfony/validator/Util/PropertyPath.php',
         'Symfony\\Component\\Validator\\Validation' => __DIR__ . '/..' . '/symfony/validator/Validation.php',
         'Symfony\\Component\\Validator\\ValidatorBuilder' => __DIR__ . '/..' . '/symfony/validator/ValidatorBuilder.php',
@@ -3330,7 +3381,6 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\VarDumper\\Cloner\\Cursor' => __DIR__ . '/..' . '/symfony/var-dumper/Cloner/Cursor.php',
         'Symfony\\Component\\VarDumper\\Cloner\\Data' => __DIR__ . '/..' . '/symfony/var-dumper/Cloner/Data.php',
         'Symfony\\Component\\VarDumper\\Cloner\\DumperInterface' => __DIR__ . '/..' . '/symfony/var-dumper/Cloner/DumperInterface.php',
-        'Symfony\\Component\\VarDumper\\Cloner\\Internal\\NoDefault' => __DIR__ . '/..' . '/symfony/var-dumper/Cloner/Internal/NoDefault.php',
         'Symfony\\Component\\VarDumper\\Cloner\\Stub' => __DIR__ . '/..' . '/symfony/var-dumper/Cloner/Stub.php',
         'Symfony\\Component\\VarDumper\\Cloner\\VarCloner' => __DIR__ . '/..' . '/symfony/var-dumper/Cloner/VarCloner.php',
         'Symfony\\Component\\VarDumper\\Command\\Descriptor\\CliDescriptor' => __DIR__ . '/..' . '/symfony/var-dumper/Command/Descriptor/CliDescriptor.php',
@@ -3350,7 +3400,6 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\VarDumper\\Exception\\ThrowingCasterException' => __DIR__ . '/..' . '/symfony/var-dumper/Exception/ThrowingCasterException.php',
         'Symfony\\Component\\VarDumper\\Server\\Connection' => __DIR__ . '/..' . '/symfony/var-dumper/Server/Connection.php',
         'Symfony\\Component\\VarDumper\\Server\\DumpServer' => __DIR__ . '/..' . '/symfony/var-dumper/Server/DumpServer.php',
-        'Symfony\\Component\\VarDumper\\Test\\VarDumperTestTrait' => __DIR__ . '/..' . '/symfony/var-dumper/Test/VarDumperTestTrait.php',
         'Symfony\\Component\\VarDumper\\VarDumper' => __DIR__ . '/..' . '/symfony/var-dumper/VarDumper.php',
         'Symfony\\Component\\WebLink\\EventListener\\AddLinkHeaderListener' => __DIR__ . '/..' . '/symfony/web-link/EventListener/AddLinkHeaderListener.php',
         'Symfony\\Component\\WebLink\\GenericLinkProvider' => __DIR__ . '/..' . '/symfony/web-link/GenericLinkProvider.php',
@@ -3365,6 +3414,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Component\\Yaml\\Exception\\RuntimeException' => __DIR__ . '/..' . '/symfony/yaml/Exception/RuntimeException.php',
         'Symfony\\Component\\Yaml\\Inline' => __DIR__ . '/..' . '/symfony/yaml/Inline.php',
         'Symfony\\Component\\Yaml\\Parser' => __DIR__ . '/..' . '/symfony/yaml/Parser.php',
+        'Symfony\\Component\\Yaml\\ParserState' => __DIR__ . '/..' . '/symfony/yaml/ParserState.php',
         'Symfony\\Component\\Yaml\\Tag\\TaggedValue' => __DIR__ . '/..' . '/symfony/yaml/Tag/TaggedValue.php',
         'Symfony\\Component\\Yaml\\Unescaper' => __DIR__ . '/..' . '/symfony/yaml/Unescaper.php',
         'Symfony\\Component\\Yaml\\Yaml' => __DIR__ . '/..' . '/symfony/yaml/Yaml.php',
@@ -3382,6 +3432,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Contracts\\HttpClient\\ResponseStreamInterface' => __DIR__ . '/..' . '/symfony/http-client-contracts/ResponseStreamInterface.php',
         'Symfony\\Contracts\\Service\\Attribute\\Required' => __DIR__ . '/..' . '/symfony/service-contracts/Attribute/Required.php',
         'Symfony\\Contracts\\Service\\Attribute\\SubscribedService' => __DIR__ . '/..' . '/symfony/service-contracts/Attribute/SubscribedService.php',
+        'Symfony\\Contracts\\Service\\ContainerAwareInterface' => __DIR__ . '/..' . '/symfony/service-contracts/ContainerAwareInterface.php',
         'Symfony\\Contracts\\Service\\ResetInterface' => __DIR__ . '/..' . '/symfony/service-contracts/ResetInterface.php',
         'Symfony\\Contracts\\Service\\ServiceCollectionInterface' => __DIR__ . '/..' . '/symfony/service-contracts/ServiceCollectionInterface.php',
         'Symfony\\Contracts\\Service\\ServiceLocatorTrait' => __DIR__ . '/..' . '/symfony/service-contracts/ServiceLocatorTrait.php',
@@ -3397,6 +3448,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Symfony\\Polyfill\\Intl\\Grapheme\\Grapheme' => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme/Grapheme.php',
         'Symfony\\Polyfill\\Intl\\Normalizer\\Normalizer' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/Normalizer.php',
         'Symfony\\Polyfill\\Mbstring\\Mbstring' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/Mbstring.php',
+        'Symfony\\Polyfill\\Php85\\Php85' => __DIR__ . '/..' . '/symfony/polyfill-php85/Php85.php',
         'Symfony\\Polyfill\\Uuid\\Uuid' => __DIR__ . '/..' . '/symfony/polyfill-uuid/Uuid.php',
         'Tobscure\\JsonApi\\AbstractSerializer' => __DIR__ . '/..' . '/tobscure/json-api/src/AbstractSerializer.php',
         'Tobscure\\JsonApi\\Collection' => __DIR__ . '/..' . '/tobscure/json-api/src/Collection.php',
@@ -3606,9 +3658,6 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'Webauthn\\U2FPublicKey' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/U2FPublicKey.php',
         'Webauthn\\Util\\Base64' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/Util/Base64.php',
         'Webauthn\\Util\\CoseSignatureFixer' => __DIR__ . '/..' . '/web-auth/webauthn-lib/src/Util/CoseSignatureFixer.php',
-        'Webmozart\\Assert\\Assert' => __DIR__ . '/..' . '/webmozart/assert/src/Assert.php',
-        'Webmozart\\Assert\\InvalidArgumentException' => __DIR__ . '/..' . '/webmozart/assert/src/InvalidArgumentException.php',
-        'Webmozart\\Assert\\Mixin' => __DIR__ . '/..' . '/webmozart/assert/src/Mixin.php',
         'bcmath_compat\\BCMath' => __DIR__ . '/..' . '/phpseclib/bcmath_compat/src/BCMath.php',
         'enshrined\\svgSanitize\\ElementReference\\Resolver' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/ElementReference/Resolver.php',
         'enshrined\\svgSanitize\\ElementReference\\Subject' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/ElementReference/Subject.php',
@@ -3950,6 +3999,7 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
         'phpseclib3\\Math\\Common\\FiniteField\\Integer' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Math/Common/FiniteField/Integer.php',
         'phpseclib3\\Math\\PrimeField' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Math/PrimeField.php',
         'phpseclib3\\Math\\PrimeField\\Integer' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Math/PrimeField/Integer.php',
+        'phpseclib3\\Net\\SCP' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Net/SCP.php',
         'phpseclib3\\Net\\SFTP' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Net/SFTP.php',
         'phpseclib3\\Net\\SFTP\\Stream' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Net/SFTP/Stream.php',
         'phpseclib3\\Net\\SSH2' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/Net/SSH2.php',
@@ -3961,9 +4011,9 @@ class ComposerStaticInitf577684c10af21b55e694ebddac803ca
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitf577684c10af21b55e694ebddac803ca::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitf577684c10af21b55e694ebddac803ca::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitf577684c10af21b55e694ebddac803ca::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita6b35f787925a089f2646438929954ce::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita6b35f787925a089f2646438929954ce::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita6b35f787925a089f2646438929954ce::$classMap;
 
         }, null, ClassLoader::class);
     }

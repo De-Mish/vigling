@@ -18,8 +18,10 @@ use Joomla\CMS\Event\User\AfterSaveEvent;
 use Joomla\CMS\Event\User\LoginEvent;
 use Joomla\CMS\Event\User\LogoutEvent;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\LanguageFactoryAwareTrait;
 use Joomla\CMS\Language\LanguageFactoryInterface;
 use Joomla\CMS\Log\Log;
+use Joomla\CMS\Mail\MailerFactoryAwareTrait;
 use Joomla\CMS\Mail\MailTemplate;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Uri\Uri;
@@ -45,6 +47,8 @@ final class Joomla extends CMSPlugin implements SubscriberInterface
 {
     use DatabaseAwareTrait;
     use UserFactoryAwareTrait;
+    use MailerFactoryAwareTrait;
+    use LanguageFactoryAwareTrait;
 
     /**
      * Returns an array of events this subscriber will listen to.
@@ -240,7 +244,13 @@ final class Joomla extends CMSPlugin implements SubscriberInterface
             'email'    => $user['email'],
         ];
 
-        $mailer = new MailTemplate('plg_user_joomla.mail', $userLocale);
+        $mailer = new MailTemplate(
+            'plg_user_joomla.mail',
+            $userLocale,
+            $this->getMailerFactory()->createMailer(),
+            $this->getLanguageFactory(),
+            $this->getDatabase()
+        );
         $mailer->addTemplateData($data);
         $mailer->addUnsafeTags(['username', 'password', 'name', 'email']);
         $mailer->addRecipient($user['email'], $user['name']);
@@ -294,48 +304,9 @@ final class Joomla extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        $servicePath = JPATH_SITE . '/plugins/system/emailverification/src/Service/EmailVerificationService.php';
-        if (is_file($servicePath)) {
-            require_once $servicePath;
-            $serviceClass = '\\Joomla\\Plugin\\System\\Emailverification\\Service\\EmailVerificationService';
-            if (class_exists($serviceClass)) {
-                try {
-                    $db = $this->getDatabase();
-                    $serviceClass::ensureSchema($db);
-                    if ($serviceClass::enforceGraceForUser($db, (int) $instance->id)) {
-                        $instance->block = 1;
-                    }
-                } catch (\Throwable $e) {
-                    // Ignore verification check failures to avoid login hard-fail when DB/plugin is unavailable.
-                }
-            }
-        }
-
         // If the user is blocked, redirect with an error
         if ($instance->block == 1) {
-            $messageKey = 'JERROR_NOLOGIN_BLOCKED';
-            $showResend = false;
-            $resendEmail = '';
-            $resendReason = 'blocked';
-            if (isset($serviceClass) && class_exists($serviceClass)) {
-                try {
-                    $db = $this->getDatabase();
-                    if ($serviceClass::isBlockedByUnverified($db, (string) $instance->username)) {
-                        $messageKey = 'PLG_SYSTEM_EMAILVERIFICATION_ACCOUNT_BLOCKED_WARNING';
-                        $showResend = true;
-                        $resendEmail = (string) ($instance->email ?? '');
-                        $resendReason = 'email_verification_blocked';
-                        $this->getApplication()->getLanguage()->load('plg_system_emailverification', JPATH_SITE . '/plugins/system/emailverification');
-                    }
-                } catch (\Throwable $e) {
-                    // Fallback to default blocked message.
-                }
-            }
-            $this->getApplication()->setUserState('vigling.emailverification.show_resend', $showResend ? 1 : 0);
-            $this->getApplication()->setUserState('vigling.emailverification.resend_email', $resendEmail);
-            $this->getApplication()->setUserState('vigling.emailverification.reason', $resendReason);
-            $this->getApplication()->setUserState('vigling.emailverification.message', $this->getApplication()->getLanguage()->_($messageKey));
-            $this->getApplication()->enqueueMessage($this->getApplication()->getLanguage()->_($messageKey), 'warning');
+            $this->getApplication()->enqueueMessage($this->getApplication()->getLanguage()->_('JERROR_NOLOGIN_BLOCKED'), 'warning');
             $event->addResult(false);
 
             return;
@@ -372,6 +343,12 @@ final class Joomla extends CMSPlugin implements SubscriberInterface
 
         // Register the needed session variables
         $session->set('user', $instance);
+
+        // Reset the MFA check state
+        $session->set('com_users.mfa_checked', 0);
+
+        // Reset any stale deferred Remember Me request from a previous, incomplete login
+        $session->set('com_users.remember_deferred', 0);
 
         // Update the user related fields for the Joomla sessions table if tracking session metadata.
         if ($this->getApplication()->get('session_metadata', true)) {
@@ -426,7 +403,7 @@ final class Joomla extends CMSPlugin implements SubscriberInterface
         $options  = $event->getOptions();
 
         $my      = $this->getApplication()->getIdentity();
-        $session = Factory::getSession();
+        $session = $this->getApplication()->getSession();
 
         $userid = (int) $user['id'];
 

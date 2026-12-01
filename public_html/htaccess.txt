@@ -60,10 +60,6 @@ Options -Indexes
 ## These directives are only enabled if the Apache mod_rewrite module is enabled
 <IfModule mod_rewrite.c>
 	RewriteEngine On
-	# Правило для коротких URL профилей по ID
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([0-9]+)$ /index.php?option=com_users&view=profile&user_id=$1 [L]
 
 	## Begin - Rewrite rules to block out some common exploits.
 	# If you experience problems on your site then comment out the operations listed
@@ -84,10 +80,11 @@ RewriteRule ^([0-9]+)$ /index.php?option=com_users&view=profile&user_id=$1 [L]
 	## End - Rewrite rules to block out some common exploits.
 
 	## Begin - Custom redirects
-	RewriteCond %{HTTP_HOST} ^www\.vigling\.ru$ [NC]
-	RewriteRule ^(.*)$ https://vigling.ru/$1 [R=301,L]
-	RewriteCond %{HTTPS} =off
-	RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [QSA,L]
+	#
+	# If you need to redirect some pages, or set a canonical non-www to
+	# www redirect (or vice versa), place that code here. Ensure those
+	# redirects use the correct RewriteRule syntax and the [R=301,L] flags.
+	#
 	## End - Custom redirects
 
 	##

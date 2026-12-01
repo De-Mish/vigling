@@ -123,12 +123,12 @@ final class AmpResponseV5 implements ResponseInterface, StreamableInterface
         return null !== $type ? $this->info[$type] ?? null : $this->info;
     }
 
-    public function __sleep(): array
+    public function __serialize(): array
     {
         throw new \BadMethodCallException('Cannot serialize '.__CLASS__);
     }
 
-    public function __wakeup(): void
+    public function __unserialize(array $data): void
     {
         throw new \BadMethodCallException('Cannot unserialize '.__CLASS__);
     }
@@ -188,7 +188,7 @@ final class AmpResponseV5 implements ResponseInterface, StreamableInterface
         $delay = new DeferredFuture();
         $id = EventLoop::delay($timeout, $delay->complete(...));
 
-        awaitFirst((function () use ($delay, $multi) {
+        awaitFirst((static function () use ($delay, $multi) {
             yield $delay->getFuture();
 
             foreach ($multi->openHandles as $deferred) {
@@ -327,6 +327,10 @@ final class AmpResponseV5 implements ResponseInterface, StreamableInterface
             $request->setTcpConnectTimeout($originRequest->getTcpConnectTimeout());
             $request->setTlsHandshakeTimeout($originRequest->getTlsHandshakeTimeout());
             $request->setTransferTimeout($originRequest->getTransferTimeout());
+            $request->setBodySizeLimit(0);
+            if (method_exists($request, 'setInactivityTimeout')) {
+                $request->setInactivityTimeout(0);
+            }
 
             if (\in_array($status, [301, 302, 303], true)) {
                 $originRequest->removeHeader('transfer-encoding');

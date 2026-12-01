@@ -653,11 +653,13 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 							</div>
 							<div class="lk-notify-list" id="lk-notify-list"></div>
 							<div class="lk-notify-empty" id="lk-notify-empty" style="display:none; padding:16px; color:#888;">Нет уведомлений</div>
-							<div class="lk-notify-loading vg-loading" id="lk-notify-loading" role="status" aria-live="polite" style="display:none;"><span class="vg-loading__label">Загружаем уведомления…</span><span class="vg-skeleton vg-skeleton--line"></span><span class="vg-skeleton vg-skeleton--line"></span><span class="vg-skeleton vg-skeleton--line"></span></div>
+							<div class="lk-notify-loading" id="lk-notify-loading" style="display:none; padding:16px; text-align:center;">Загрузка…</div>
 						</div>
 					</div>
 					<a class="btn btn-xs btn-default" href="<?php echo Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (int) $this->data->id); ?>">
 						<i class="jsn-icon jsn-icon-cog"></i> Настройки профиля</a>
+					<a class="btn btn-xs btn-default" href="<?php echo $this->escape($zapisiUrl); ?>" data-open-tab="profile-tab11">
+						<i class="jsn-icon jsn-icon-calendar"></i> Записи</a>
 				<?php else : ?>
 					<button type="button" class="btn btn-xs btn-primary" id="lk-booking-toggle" aria-expanded="false">
 						Записаться
@@ -668,9 +670,13 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 			$lkSummary = $isOwn ? \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::summary((int) $this->data->id, (bool) $profileIsMaster) : null;
 			if ($lkSummary !== null) :
 				$lkNext = $lkSummary['next'];
+				$lkGrowth = null;
+				if ($profileIsMaster && $lkSummary['prevMonth'] > 0) {
+					$lkGrowth = (int) round(($lkSummary['month'] - $lkSummary['prevMonth']) / $lkSummary['prevMonth'] * 100);
+				}
 				?>
 			<div class="rd-lk-tiles">
-				<a class="rd-lk-tile rd-lk-tile--next" href="<?php echo $zapisiUrl; ?>" data-open-tab="profile-tab11">
+				<a class="rd-lk-tile rd-lk-tile--next" href="<?php echo $this->escape($zapisiUrl); ?>" data-open-tab="profile-tab11">
 					<span class="rd-lk-tile__label">Ближайшая запись</span>
 					<?php if ($lkNext !== null) : ?>
 					<span class="rd-lk-tile__value" data-rd-time="<?php echo $this->escape($lkNext['time']); ?>">—</span>
@@ -685,6 +691,17 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 					<span class="rd-lk-tile__label">Записей на 7 дней</span>
 					<span class="rd-lk-tile__value"><?php echo (int) $lkSummary['week']; ?></span>
 					<span class="rd-lk-tile__meta">Всего предстоящих: <?php echo (int) $lkSummary['upcoming']; ?></span>
+				</div>
+				<div class="rd-lk-tile">
+					<span class="rd-lk-tile__label">Приёмов за месяц</span>
+					<span class="rd-lk-tile__value"><?php echo (int) $lkSummary['month']; ?></span>
+					<span class="rd-lk-tile__meta">
+						<?php if ($lkGrowth !== null) : ?>
+						<span class="rd-lk-growth<?php echo $lkGrowth < 0 ? ' is-down' : ''; ?>"><?php echo $lkGrowth > 0 ? '+' : ''; ?><?php echo $lkGrowth; ?>%</span> к тому же периоду прошлого месяца
+						<?php else : ?>
+						С начала месяца
+						<?php endif; ?>
+					</span>
 				</div>
 				<?php else : ?>
 				<div class="rd-lk-tile">
@@ -1304,7 +1321,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 			<div class="masters__attr-left">
 				<span class="attr_left1"></span>
 				<span class="attr_left2"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
-				<span class="attr_left3">Форма работы: <b>В салоне</b></span>
+				<span class="attr_left3">Форма работы: <b>Салон</b></span>
 			</div>
 			<div class="masters__attr-right">
 				<span class="attr-rating">4.5</span>

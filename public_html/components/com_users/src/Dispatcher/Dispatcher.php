@@ -67,6 +67,10 @@ class Dispatcher extends ComponentDispatcher
 
                 // Handle view specific models.
             case 'profile':
+                if ($user->guest == 1) {
+                    // Redirect to login page.
+                    $this->app->redirect(Route::_('index.php?option=com_users&view=login', false));
+                }
                 break;
 
             case 'remind':

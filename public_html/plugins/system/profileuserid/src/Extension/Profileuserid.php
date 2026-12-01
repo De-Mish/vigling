@@ -14,6 +14,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Router\Router;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
 
 final class Profileuserid extends CMSPlugin implements SubscriberInterface
@@ -213,6 +214,9 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		// Public profiles are visible to everyone, guests included, so these must never
 		// be treated as the private /lk cabinet regardless of how routing labelled them.
 		if ($userId > 0 && !$isLkCabinet) {
+			if ($currentUserId !== $userId && !$this->isActivePublicProfileUser($userId)) {
+				throw new \Exception(Text::_('JERROR_PAGE_NOT_FOUND'), 404);
+			}
 			$this->maybeRedirectToShortProfileUrl($app, $userId);
 			$app->setUserState('com_users.edit.profile.id', $userId);
 
@@ -289,6 +293,34 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	private function isLkPath(string $path): bool
 	{
 		return $path === 'lk' || str_starts_with($path, 'lk/');
+	}
+
+	/**
+	 * Only non-blocked accounts are shown as public specialist profiles.
+	 */
+	private function isActivePublicProfileUser(int $userId): bool
+	{
+		if ($userId <= 0) {
+			return false;
+		}
+
+		try {
+			$db = Factory::getContainer()->get(DatabaseInterface::class);
+			$query = $db->getQuery(true)
+				->select([
+					$db->quoteName('id'),
+					$db->quoteName('block'),
+				])
+				->from($db->quoteName('#__users'))
+				->where($db->quoteName('id') . ' = :uid')
+				->bind(':uid', $userId, ParameterType::INTEGER);
+			$db->setQuery($query);
+			$row = $db->loadAssoc();
+
+			return is_array($row) && (int) ($row['block'] ?? 1) === 0;
+		} catch (\Throwable $e) {
+			return true;
+		}
 	}
 
 	private function hasConflictingNumericRoute(string $segment): bool

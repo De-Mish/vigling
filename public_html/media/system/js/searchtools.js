@@ -68,6 +68,7 @@ Joomla = window.Joomla || {};
         activeDirection: 'ASC',
         // Extra
         clearListOptions: false,
+        fieldsToPreserveOnClear: [],
         listSelectAutoSubmit: 'js-select-submit-on-change',
         listSelectAutoReset: 'js-select-reset-on-change'
       };
@@ -76,6 +77,13 @@ Joomla = window.Joomla || {};
 
       // Initialise selectors
       this.theForm = document.querySelector(this.options.formSelector);
+      // Prevent duplicate initialization when joomla:updated fires
+      if (this.theForm && this.theForm.dataset.searchtoolsInitialized) {
+        return;
+      }
+      if (this.theForm) {
+        this.theForm.dataset.searchtoolsInitialized = 'true';
+      }
 
       // Filters
       this.filterButton = document.querySelector(`${this.options.formSelector} ${this.options.filterBtnSelector}`);
@@ -241,10 +249,16 @@ Joomla = window.Joomla || {};
         self.searchField.value = '';
       }
       self.getFilterFields().forEach(i => {
-        if (exceptElement && i === exceptElement || !i.closest(this.options.filterContainerSelector)) {
+        if (exceptElement && i === exceptElement || self.options.fieldsToPreserveOnClear.includes(i.name) || !i.closest(`${this.options.filterContainerSelector}, .js-stools-container-selector`)) {
           return;
         }
         i.value = '';
+        if (i.hasAttribute('data-alt-value')) {
+          i.setAttribute('data-alt-value', '');
+          i.dispatchEvent(new Event('change', {
+            bubbles: true
+          }));
+        }
         self.checkFilter(i);
       });
       if (self.clearListOptions) {

@@ -1,5 +1,5 @@
 /**
-* @vue/shared v3.5.22
+* @vue/shared v3.5.30
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -29,6 +29,7 @@ const hasOwn = (val, key) => hasOwnProperty$1.call(val, key);
 const isArray = Array.isArray;
 const isMap = val => toTypeString(val) === "[object Map]";
 const isSet = val => toTypeString(val) === "[object Set]";
+const isDate = val => toTypeString(val) === "[object Date]";
 const isFunction = val => typeof val === "function";
 const isString = val => typeof val === "string";
 const isSymbol = val => typeof val === "symbol";
@@ -153,6 +154,52 @@ const isSpecialBooleanAttr = /* @__PURE__ */makeMap(specialBooleanAttrs);
 function includeBooleanAttr(value) {
   return !!value || value === "";
 }
+function looseCompareArrays(a, b) {
+  if (a.length !== b.length) return false;
+  let equal = true;
+  for (let i = 0; equal && i < a.length; i++) {
+    equal = looseEqual(a[i], b[i]);
+  }
+  return equal;
+}
+function looseEqual(a, b) {
+  if (a === b) return true;
+  let aValidType = isDate(a);
+  let bValidType = isDate(b);
+  if (aValidType || bValidType) {
+    return aValidType && bValidType ? a.getTime() === b.getTime() : false;
+  }
+  aValidType = isSymbol(a);
+  bValidType = isSymbol(b);
+  if (aValidType || bValidType) {
+    return a === b;
+  }
+  aValidType = isArray(a);
+  bValidType = isArray(b);
+  if (aValidType || bValidType) {
+    return aValidType && bValidType ? looseCompareArrays(a, b) : false;
+  }
+  aValidType = isObject$1(a);
+  bValidType = isObject$1(b);
+  if (aValidType || bValidType) {
+    if (!aValidType || !bValidType) {
+      return false;
+    }
+    const aKeysCount = Object.keys(a).length;
+    const bKeysCount = Object.keys(b).length;
+    if (aKeysCount !== bKeysCount) {
+      return false;
+    }
+    for (const key in a) {
+      const aHasKey = a.hasOwnProperty(key);
+      const bHasKey = b.hasOwnProperty(key);
+      if (aHasKey && !bHasKey || !aHasKey && bHasKey || !looseEqual(a[key], b[key])) {
+        return false;
+      }
+    }
+  }
+  return String(a) === String(b);
+}
 const isRef$1 = val => {
   return !!(val && val["__v_isRef"] === true);
 };
@@ -165,7 +212,8 @@ const replacer = (_key, val) => {
   } else if (isMap(val)) {
     return {
       ["Map(" + val.size + ")"]: [...val.entries()].reduce((entries, _ref, i) => {
-        let [key, val2] = _ref;
+        let key = _ref[0],
+          val2 = _ref[1];
         entries[stringifySymbol(key, i) + " =>"] = val2;
         return entries;
       }, {})
@@ -194,12 +242,13 @@ const stringifySymbol = function stringifySymbol(v, i) {
 };
 
 /**
-* @vue/reactivity v3.5.22
+* @vue/reactivity v3.5.30
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
 let activeEffectScope;
 class EffectScope {
+  // TODO isolatedDeclarations "__v_skip"
   constructor(detached) {
     if (detached === void 0) {
       detached = false;
@@ -222,6 +271,7 @@ class EffectScope {
      */
     this.cleanups = [];
     this._isPaused = false;
+    this.__v_skip = true;
     this.parent = activeEffectScope;
     if (!detached && activeEffectScope) {
       this.index = (activeEffectScope.scopes || (activeEffectScope.scopes = [])).push(this) - 1;
@@ -566,11 +616,9 @@ function removeSub(link, soft) {
   if (soft === void 0) {
     soft = false;
   }
-  const {
-    dep,
-    prevSub,
-    nextSub
-  } = link;
+  const dep = link.dep,
+    prevSub = link.prevSub,
+    nextSub = link.nextSub;
   if (prevSub) {
     prevSub.nextSub = nextSub;
     link.prevSub = void 0;
@@ -593,10 +641,8 @@ function removeSub(link, soft) {
   }
 }
 function removeDep(link) {
-  const {
-    prevDep,
-    nextDep
-  } = link;
+  const prevDep = link.prevDep,
+    nextDep = link.nextDep;
   if (prevDep) {
     prevDep.nextDep = nextDep;
     link.prevDep = void 0;
@@ -617,9 +663,7 @@ function resetTracking() {
   shouldTrack = last === void 0 ? true : last;
 }
 function cleanupEffect(e) {
-  const {
-    cleanup
-  } = e;
+  const cleanup = e.cleanup;
   e.cleanup = void 0;
   if (cleanup) {
     const prevSub = activeSub;
@@ -740,9 +784,9 @@ function addSub(link) {
   }
 }
 const targetMap = /* @__PURE__ */new WeakMap();
-const ITERATE_KEY = Symbol("");
-const MAP_KEY_ITERATE_KEY = Symbol("");
-const ARRAY_ITERATE_KEY = Symbol("");
+const ITERATE_KEY = /* @__PURE__ */Symbol("");
+const MAP_KEY_ITERATE_KEY = /* @__PURE__ */Symbol("");
+const ARRAY_ITERATE_KEY = /* @__PURE__ */Symbol("");
 function track(target, type, key) {
   if (shouldTrack && activeSub) {
     let depsMap = targetMap.get(target);
@@ -836,10 +880,16 @@ function shallowReadArray(arr) {
   track(arr = toRaw(arr), "iterate", ARRAY_ITERATE_KEY);
   return arr;
 }
+function toWrapped(target, item) {
+  if (isReadonly(target)) {
+    return isReactive(target) ? toReadonly(toReactive(item)) : toReadonly(item);
+  }
+  return toReactive(item);
+}
 const arrayInstrumentations = {
   __proto__: null,
   [Symbol.iterator]() {
-    return iterator(this, Symbol.iterator, toReactive);
+    return iterator(this, Symbol.iterator, item => toWrapped(this, item));
   },
   concat() {
     for (var _len2 = arguments.length, args = new Array(_len2), _key3 = 0; _key3 < _len2; _key3++) {
@@ -849,7 +899,7 @@ const arrayInstrumentations = {
   },
   entries() {
     return iterator(this, "entries", value => {
-      value[1] = toReactive(value[1]);
+      value[1] = toWrapped(this, value[1]);
       return value;
     });
   },
@@ -857,16 +907,16 @@ const arrayInstrumentations = {
     return apply(this, "every", fn, thisArg, void 0, arguments);
   },
   filter(fn, thisArg) {
-    return apply(this, "filter", fn, thisArg, v => v.map(toReactive), arguments);
+    return apply(this, "filter", fn, thisArg, v => v.map(item => toWrapped(this, item)), arguments);
   },
   find(fn, thisArg) {
-    return apply(this, "find", fn, thisArg, toReactive, arguments);
+    return apply(this, "find", fn, thisArg, item => toWrapped(this, item), arguments);
   },
   findIndex(fn, thisArg) {
     return apply(this, "findIndex", fn, thisArg, void 0, arguments);
   },
   findLast(fn, thisArg) {
-    return apply(this, "findLast", fn, thisArg, toReactive, arguments);
+    return apply(this, "findLast", fn, thisArg, item => toWrapped(this, item), arguments);
   },
   findLastIndex(fn, thisArg) {
     return apply(this, "findLastIndex", fn, thisArg, void 0, arguments);
@@ -950,7 +1000,7 @@ const arrayInstrumentations = {
     return noTracking(this, "unshift", args);
   },
   values() {
-    return iterator(this, "values", toReactive);
+    return iterator(this, "values", item => toWrapped(this, item));
   }
 };
 function iterator(self, method, wrapValue) {
@@ -981,7 +1031,7 @@ function apply(self, method, fn, thisArg, wrappedRetFn, args) {
   if (arr !== self) {
     if (needsWrap) {
       wrappedFn = function wrappedFn(item, index) {
-        return fn.call(this, toReactive(item), index, self);
+        return fn.call(this, toWrapped(self, item), index, self);
       };
     } else if (fn.length > 2) {
       wrappedFn = function wrappedFn(item, index) {
@@ -994,11 +1044,18 @@ function apply(self, method, fn, thisArg, wrappedRetFn, args) {
 }
 function reduce(self, method, fn, args) {
   const arr = shallowReadArray(self);
+  const needsWrap = arr !== self && !isShallow(self);
   let wrappedFn = fn;
+  let wrapInitialAccumulator = false;
   if (arr !== self) {
-    if (!isShallow(self)) {
+    if (needsWrap) {
+      wrapInitialAccumulator = args.length === 0;
       wrappedFn = function wrappedFn(acc, item, index) {
-        return fn.call(this, acc, toReactive(item), index, self);
+        if (wrapInitialAccumulator) {
+          wrapInitialAccumulator = false;
+          acc = toWrapped(self, acc);
+        }
+        return fn.call(this, acc, toWrapped(self, item), index, self);
       };
     } else if (fn.length > 3) {
       wrappedFn = function wrappedFn(acc, item, index) {
@@ -1006,7 +1063,8 @@ function reduce(self, method, fn, args) {
       };
     }
   }
-  return arr[method](wrappedFn, ...args);
+  const result = arr[method](wrappedFn, ...args);
+  return wrapInitialAccumulator ? toWrapped(self, result) : result;
 }
 function searchProxy(self, method, args) {
   const arr = toRaw(self);
@@ -1110,13 +1168,14 @@ class MutableReactiveHandler extends BaseReactiveHandler {
   }
   set(target, key, value, receiver) {
     let oldValue = target[key];
+    const isArrayWithIntegerKey = isArray(target) && isIntegerKey(key);
     if (!this._isShallow) {
       const isOldValueReadonly = isReadonly(oldValue);
       if (!isShallow(value) && !isReadonly(value)) {
         oldValue = toRaw(oldValue);
         value = toRaw(value);
       }
-      if (!isArray(target) && isRef(oldValue) && !isRef(value)) {
+      if (!isArrayWithIntegerKey && isRef(oldValue) && !isRef(value)) {
         if (isOldValueReadonly) {
           return true;
         } else {
@@ -1125,7 +1184,7 @@ class MutableReactiveHandler extends BaseReactiveHandler {
         }
       }
     }
-    const hadKey = isArray(target) && isIntegerKey(key) ? Number(key) < target.length : hasOwn(target, key);
+    const hadKey = isArrayWithIntegerKey ? Number(key) < target.length : hasOwn(target, key);
     const result = Reflect.set(target, key, value, isRef(target) ? target : receiver);
     if (target === toRaw(receiver)) {
       if (!hadKey) {
@@ -1187,13 +1246,14 @@ function createIterableMethod(method, isReadonly2, isShallow2) {
     const innerIterator = target[method](...arguments);
     const wrap = isShallow2 ? toShallow : isReadonly2 ? toReadonly : toReactive;
     !isReadonly2 && track(rawTarget, "iterate", isKeyOnly ? MAP_KEY_ITERATE_KEY : ITERATE_KEY);
-    return {
+    return extend(
+    // inheriting all iterator properties
+    Object.create(innerIterator), {
       // iterator protocol
       next() {
-        const {
-          value,
-          done
-        } = innerIterator.next();
+        const _innerIterator$next = innerIterator.next(),
+          value = _innerIterator$next.value,
+          done = _innerIterator$next.done;
         return done ? {
           value,
           done
@@ -1201,12 +1261,8 @@ function createIterableMethod(method, isReadonly2, isShallow2) {
           value: isPair ? [wrap(value[0]), wrap(value[1])] : wrap(value),
           done
         };
-      },
-      // iterable protocol
-      [Symbol.iterator]() {
-        return this;
       }
-    };
+    });
   };
 }
 function createReadonlyMethod(type) {
@@ -1226,9 +1282,8 @@ function createInstrumentations(readonly, shallow) {
         }
         track(rawTarget, "get", rawKey);
       }
-      const {
-        has
-      } = getProto(rawTarget);
+      const _getProto = getProto(rawTarget),
+        has = _getProto.has;
       const wrap = shallow ? toShallow : readonly ? toReadonly : toReactive;
       if (has.call(rawTarget, key)) {
         return wrap(target.get(key));
@@ -1273,15 +1328,14 @@ function createInstrumentations(readonly, shallow) {
     clear: createReadonlyMethod("clear")
   } : {
     add(value) {
-      if (!shallow && !isShallow(value) && !isReadonly(value)) {
-        value = toRaw(value);
-      }
       const target = toRaw(this);
       const proto = getProto(target);
-      const hadKey = proto.has.call(target, value);
+      const rawValue = toRaw(value);
+      const valueToAdd = !shallow && !isShallow(value) && !isReadonly(value) ? rawValue : value;
+      const hadKey = proto.has.call(target, valueToAdd) || hasChanged(value, valueToAdd) && proto.has.call(target, value) || hasChanged(rawValue, valueToAdd) && proto.has.call(target, rawValue);
       if (!hadKey) {
-        target.add(value);
-        trigger(target, "add", value, value);
+        target.add(valueToAdd);
+        trigger(target, "add", valueToAdd, valueToAdd);
       }
       return this;
     },
@@ -1290,10 +1344,9 @@ function createInstrumentations(readonly, shallow) {
         value = toRaw(value);
       }
       const target = toRaw(this);
-      const {
-        has,
-        get
-      } = getProto(target);
+      const _getProto2 = getProto(target),
+        has = _getProto2.has,
+        get = _getProto2.get;
       let hadKey = has.call(target, key);
       if (!hadKey) {
         key = toRaw(key);
@@ -1310,10 +1363,9 @@ function createInstrumentations(readonly, shallow) {
     },
     delete(key) {
       const target = toRaw(this);
-      const {
-        has,
-        get
-      } = getProto(target);
+      const _getProto3 = getProto(target),
+        has = _getProto3.has,
+        get = _getProto3.get;
       let hadKey = has.call(target, key);
       if (!hadKey) {
         key = toRaw(key);
@@ -1388,18 +1440,22 @@ function targetTypeMap(rawType) {
 function getTargetType(value) {
   return value["__v_skip"] || !Object.isExtensible(value) ? 0 /* INVALID */ : targetTypeMap(toRawType(value));
 }
+// @__NO_SIDE_EFFECTS__
 function reactive(target) {
-  if (isReadonly(target)) {
+  if (/* @__PURE__ */isReadonly(target)) {
     return target;
   }
   return createReactiveObject(target, false, mutableHandlers, mutableCollectionHandlers, reactiveMap);
 }
+// @__NO_SIDE_EFFECTS__
 function shallowReactive(target) {
   return createReactiveObject(target, false, shallowReactiveHandlers, shallowCollectionHandlers, shallowReactiveMap);
 }
+// @__NO_SIDE_EFFECTS__
 function readonly(target) {
   return createReactiveObject(target, true, readonlyHandlers, readonlyCollectionHandlers, readonlyMap);
 }
+// @__NO_SIDE_EFFECTS__
 function shallowReadonly(target) {
   return createReactiveObject(target, true, shallowReadonlyHandlers, shallowReadonlyCollectionHandlers, shallowReadonlyMap);
 }
@@ -1422,24 +1478,29 @@ function createReactiveObject(target, isReadonly2, baseHandlers, collectionHandl
   proxyMap.set(target, proxy);
   return proxy;
 }
+// @__NO_SIDE_EFFECTS__
 function isReactive(value) {
-  if (isReadonly(value)) {
-    return isReactive(value["__v_raw"]);
+  if (/* @__PURE__ */isReadonly(value)) {
+    return /* @__PURE__ */isReactive(value["__v_raw"]);
   }
   return !!(value && value["__v_isReactive"]);
 }
+// @__NO_SIDE_EFFECTS__
 function isReadonly(value) {
   return !!(value && value["__v_isReadonly"]);
 }
+// @__NO_SIDE_EFFECTS__
 function isShallow(value) {
   return !!(value && value["__v_isShallow"]);
 }
+// @__NO_SIDE_EFFECTS__
 function isProxy(value) {
   return value ? !!value["__v_raw"] : false;
 }
+// @__NO_SIDE_EFFECTS__
 function toRaw(observed) {
   const raw = observed && observed["__v_raw"];
-  return raw ? toRaw(raw) : observed;
+  return raw ? /* @__PURE__ */toRaw(raw) : observed;
 }
 function markRaw(value) {
   if (!hasOwn(value, "__v_skip") && Object.isExtensible(value)) {
@@ -1447,16 +1508,19 @@ function markRaw(value) {
   }
   return value;
 }
-const toReactive = value => isObject$1(value) ? reactive(value) : value;
-const toReadonly = value => isObject$1(value) ? readonly(value) : value;
+const toReactive = value => isObject$1(value) ? /* @__PURE__ */reactive(value) : value;
+const toReadonly = value => isObject$1(value) ? /* @__PURE__ */readonly(value) : value;
+
+// @__NO_SIDE_EFFECTS__
 function isRef(r) {
   return r ? r["__v_isRef"] === true : false;
 }
+// @__NO_SIDE_EFFECTS__
 function ref(value) {
   return createRef(value, false);
 }
 function createRef(rawValue, shallow) {
-  if (isRef(rawValue)) {
+  if (/* @__PURE__ */isRef(rawValue)) {
     return rawValue;
   }
   return new RefImpl(rawValue, shallow);
@@ -1490,13 +1554,13 @@ class RefImpl {
   }
 }
 function unref(ref2) {
-  return isRef(ref2) ? ref2.value : ref2;
+  return /* @__PURE__ */isRef(ref2) ? ref2.value : ref2;
 }
 const shallowUnwrapHandlers = {
   get: (target, key, receiver) => key === "__v_raw" ? target : unref(Reflect.get(target, key, receiver)),
   set: (target, key, value, receiver) => {
     const oldValue = target[key];
-    if (isRef(oldValue) && !isRef(value)) {
+    if (/* @__PURE__ */isRef(oldValue) && ! /* @__PURE__ */isRef(value)) {
       oldValue.value = value;
       return true;
     } else {
@@ -1507,6 +1571,7 @@ const shallowUnwrapHandlers = {
 function proxyRefs(objectWithRefs) {
   return isReactive(objectWithRefs) ? objectWithRefs : new Proxy(objectWithRefs, shallowUnwrapHandlers);
 }
+// @__NO_SIDE_EFFECTS__
 function toRefs(object) {
   const ret = isArray(object) ? new Array(object.length) : {};
   for (const key in object) {
@@ -1521,21 +1586,39 @@ class ObjectRefImpl {
     this._defaultValue = _defaultValue;
     this["__v_isRef"] = true;
     this._value = void 0;
+    this._raw = toRaw(_object);
+    let shallow = true;
+    let obj = _object;
+    if (!isArray(_object) || !isIntegerKey(String(_key))) {
+      do {
+        shallow = !isProxy(obj) || isShallow(obj);
+      } while (shallow && (obj = obj["__v_raw"]));
+    }
+    this._shallow = shallow;
   }
   get value() {
-    const val = this._object[this._key];
+    let val = this._object[this._key];
+    if (this._shallow) {
+      val = unref(val);
+    }
     return this._value = val === void 0 ? this._defaultValue : val;
   }
   set value(newVal) {
+    if (this._shallow && /* @__PURE__ */isRef(this._raw[this._key])) {
+      const nestedRef = this._object[this._key];
+      if (/* @__PURE__ */isRef(nestedRef)) {
+        nestedRef.value = newVal;
+        return;
+      }
+    }
     this._object[this._key] = newVal;
   }
   get dep() {
-    return getDepFromReactive(toRaw(this._object), this._key);
+    return getDepFromReactive(this._raw, this._key);
   }
 }
 function propertyToRef(source, key, defaultValue) {
-  const val = source[key];
-  return isRef(val) ? val : new ObjectRefImpl(source, key, defaultValue);
+  return new ObjectRefImpl(source, key, defaultValue);
 }
 class ComputedRefImpl {
   constructor(fn, setter, isSSR) {
@@ -1606,6 +1689,7 @@ class ComputedRefImpl {
     }
   }
 }
+// @__NO_SIDE_EFFECTS__
 function computed$1(getterOrOptions, debugOptions, isSSR) {
   if (isSSR === void 0) {
     isSSR = false;
@@ -1638,14 +1722,13 @@ function watch$1(source, cb, options) {
   if (options === void 0) {
     options = EMPTY_OBJ;
   }
-  const {
-    immediate,
-    deep,
-    once,
-    scheduler,
-    augmentJob,
-    call
-  } = options;
+  const _options = options,
+    immediate = _options.immediate,
+    deep = _options.deep,
+    once = _options.once,
+    scheduler = _options.scheduler,
+    augmentJob = _options.augmentJob,
+    call = _options.call;
   const reactiveGetter = source2 => {
     if (deep) return source2;
     if (isShallow(source2) || deep === false || deep === 0) return traverse(source2, 1);
@@ -1818,7 +1901,7 @@ function traverse(value, depth, seen) {
 }
 
 /**
-* @vue/runtime-core v3.5.22
+* @vue/runtime-core v3.5.30
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -1841,9 +1924,7 @@ function warn$1(msg) {
       var _a, _b;
       return (_b = (_a = a.toString) == null ? void 0 : _a.call(a)) != null ? _b : JSON.stringify(a);
     }).join(""), instance && instance.proxy, trace.map(_ref => {
-      let {
-        vnode
-      } = _ref;
+      let vnode = _ref.vnode;
       return "at <" + formatComponentName(instance, vnode.type) + ">";
     }).join("\n"), trace]);
   } else {
@@ -1887,10 +1968,8 @@ function formatTrace(trace) {
   return logs;
 }
 function formatTraceEntry(_ref2) {
-  let {
-    vnode,
-    recurseCount
-  } = _ref2;
+  let vnode = _ref2.vnode,
+    recurseCount = _ref2.recurseCount;
   const postfix = recurseCount > 0 ? "... (" + recurseCount + " recursive calls)" : "";
   const isRoot = vnode.component ? vnode.component.parent == null : false;
   const open = " at <" + formatComponentName(vnode.component, vnode.type, isRoot);
@@ -1954,10 +2033,9 @@ function handleError$1(err, instance, type, throwInDev) {
     throwInDev = true;
   }
   const contextVNode = instance ? instance.vnode : null;
-  const {
-    errorHandler,
-    throwUnhandledErrorInProduction
-  } = instance && instance.appContext.config || EMPTY_OBJ;
+  const _ref3 = instance && instance.appContext.config || EMPTY_OBJ,
+    errorHandler = _ref3.errorHandler,
+    throwUnhandledErrorInProduction = _ref3.throwUnhandledErrorInProduction;
   if (instance) {
     let cur = instance.parent;
     const exposedInstance = instance.proxy;
@@ -2171,7 +2249,12 @@ function withDirectives(vnode, directives) {
   const instance = getComponentPublicInstance(currentRenderingInstance);
   const bindings = vnode.dirs || (vnode.dirs = []);
   for (let i = 0; i < directives.length; i++) {
-    let [dir, value, arg, modifiers = EMPTY_OBJ] = directives[i];
+    let _directives$i = directives[i],
+      dir = _directives$i[0],
+      value = _directives$i[1],
+      arg = _directives$i[2],
+      _directives$i$ = _directives$i[3],
+      modifiers = _directives$i$ === void 0 ? EMPTY_OBJ : _directives$i$;
     if (dir) {
       if (isFunction(dir)) {
         dir = {
@@ -2210,10 +2293,132 @@ function invokeDirectiveHook(vnode, prevVNode, instance, name) {
     }
   }
 }
-const TeleportEndKey = Symbol("_vte");
+function provide(key, value) {
+  if (currentInstance) {
+    let provides = currentInstance.provides;
+    const parentProvides = currentInstance.parent && currentInstance.parent.provides;
+    if (parentProvides === provides) {
+      provides = currentInstance.provides = Object.create(parentProvides);
+    }
+    provides[key] = value;
+  }
+}
+function inject(key, defaultValue, treatDefaultAsFactory) {
+  if (treatDefaultAsFactory === void 0) {
+    treatDefaultAsFactory = false;
+  }
+  const instance = getCurrentInstance();
+  if (instance || currentApp) {
+    let provides = currentApp ? currentApp._context.provides : instance ? instance.parent == null || instance.ce ? instance.vnode.appContext && instance.vnode.appContext.provides : instance.parent.provides : void 0;
+    if (provides && key in provides) {
+      return provides[key];
+    } else if (arguments.length > 1) {
+      return treatDefaultAsFactory && isFunction(defaultValue) ? defaultValue.call(instance && instance.proxy) : defaultValue;
+    } else ;
+  }
+}
+const ssrContextKey = /* @__PURE__ */Symbol.for("v-scx");
+const useSSRContext = () => {
+  {
+    const ctx = inject(ssrContextKey);
+    return ctx;
+  }
+};
+function watch(source, cb, options) {
+  return doWatch(source, cb, options);
+}
+function doWatch(source, cb, options) {
+  if (options === void 0) {
+    options = EMPTY_OBJ;
+  }
+  const _options = options,
+    immediate = _options.immediate;
+    _options.deep;
+    const flush = _options.flush;
+    _options.once;
+  const baseWatchOptions = extend({}, options);
+  const runsImmediately = cb && immediate || !cb && flush !== "post";
+  let ssrCleanup;
+  if (isInSSRComponentSetup) {
+    if (flush === "sync") {
+      const ctx = useSSRContext();
+      ssrCleanup = ctx.__watcherHandles || (ctx.__watcherHandles = []);
+    } else if (!runsImmediately) {
+      const watchStopHandle = () => {};
+      watchStopHandle.stop = NOOP;
+      watchStopHandle.resume = NOOP;
+      watchStopHandle.pause = NOOP;
+      return watchStopHandle;
+    }
+  }
+  const instance = currentInstance;
+  baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
+  let isPre = false;
+  if (flush === "post") {
+    baseWatchOptions.scheduler = job => {
+      queuePostRenderEffect(job, instance && instance.suspense);
+    };
+  } else if (flush !== "sync") {
+    isPre = true;
+    baseWatchOptions.scheduler = (job, isFirstRun) => {
+      if (isFirstRun) {
+        job();
+      } else {
+        queueJob(job);
+      }
+    };
+  }
+  baseWatchOptions.augmentJob = job => {
+    if (cb) {
+      job.flags |= 4;
+    }
+    if (isPre) {
+      job.flags |= 2;
+      if (instance) {
+        job.id = instance.uid;
+        job.i = instance;
+      }
+    }
+  };
+  const watchHandle = watch$1(source, cb, baseWatchOptions);
+  if (isInSSRComponentSetup) {
+    if (ssrCleanup) {
+      ssrCleanup.push(watchHandle);
+    } else if (runsImmediately) {
+      watchHandle();
+    }
+  }
+  return watchHandle;
+}
+function instanceWatch(source, value, options) {
+  const publicThis = this.proxy;
+  const getter = isString(source) ? source.includes(".") ? createPathGetter(publicThis, source) : () => publicThis[source] : source.bind(publicThis, publicThis);
+  let cb;
+  if (isFunction(value)) {
+    cb = value;
+  } else {
+    cb = value.handler;
+    options = value;
+  }
+  const reset = setCurrentInstance(this);
+  const res = doWatch(getter, cb.bind(publicThis), options);
+  reset();
+  return res;
+}
+function createPathGetter(ctx, path) {
+  const segments = path.split(".");
+  return () => {
+    let cur = ctx;
+    for (let i = 0; i < segments.length && cur; i++) {
+      cur = cur[segments[i]];
+    }
+    return cur;
+  };
+}
+const TeleportEndKey = /* @__PURE__ */Symbol("_vte");
 const isTeleport = type => type.__isTeleport;
-const leaveCbKey = Symbol("_leaveCb");
-const enterCbKey = Symbol("_enterCb");
+const leaveCbKey = /* @__PURE__ */Symbol("_leaveCb");
+const enterCbKey = /* @__PURE__ */Symbol("_enterCb");
 function useTransitionState() {
   const state = {
     isMounted: false,
@@ -2257,10 +2462,8 @@ const recursiveGetSubtree = instance => {
 const BaseTransitionImpl = {
   name: "BaseTransition",
   props: BaseTransitionPropsValidators,
-  setup(props, _ref7) {
-    let {
-      slots
-    } = _ref7;
+  setup(props, _ref8) {
+    let slots = _ref8.slots;
     const instance = getCurrentInstance();
     const state = useTransitionState();
     return () => {
@@ -2270,9 +2473,7 @@ const BaseTransitionImpl = {
       }
       const child = findNonCommentChild(children);
       const rawProps = toRaw(props);
-      const {
-        mode
-      } = rawProps;
+      const mode = rawProps.mode;
       if (state.isLeaving) {
         return emptyPlaceholder(child);
       }
@@ -2341,9 +2542,7 @@ function findNonCommentChild(children) {
 }
 const BaseTransition = BaseTransitionImpl;
 function getLeavingNodesForType(state, vnode) {
-  const {
-    leavingVNodes
-  } = state;
+  const leavingVNodes = state.leavingVNodes;
   let leavingVNodesCache = leavingVNodes.get(vnode.type);
   if (!leavingVNodesCache) {
     leavingVNodesCache = /* @__PURE__ */Object.create(null);
@@ -2352,23 +2551,22 @@ function getLeavingNodesForType(state, vnode) {
   return leavingVNodesCache;
 }
 function resolveTransitionHooks(vnode, props, state, instance, postClone) {
-  const {
-    appear,
-    mode,
-    persisted = false,
-    onBeforeEnter,
-    onEnter,
-    onAfterEnter,
-    onEnterCancelled,
-    onBeforeLeave,
-    onLeave,
-    onAfterLeave,
-    onLeaveCancelled,
-    onBeforeAppear,
-    onAppear,
-    onAfterAppear,
-    onAppearCancelled
-  } = props;
+  const appear = props.appear,
+    mode = props.mode,
+    _props$persisted = props.persisted,
+    persisted = _props$persisted === void 0 ? false : _props$persisted,
+    onBeforeEnter = props.onBeforeEnter,
+    onEnter = props.onEnter,
+    onAfterEnter = props.onAfterEnter,
+    onEnterCancelled = props.onEnterCancelled,
+    onBeforeLeave = props.onBeforeLeave,
+    onLeave = props.onLeave,
+    onAfterLeave = props.onAfterLeave,
+    onLeaveCancelled = props.onLeaveCancelled,
+    onBeforeAppear = props.onBeforeAppear,
+    onAppear = props.onAppear,
+    onAfterAppear = props.onAfterAppear,
+    onAppearCancelled = props.onAppearCancelled;
   const key = String(vnode.key);
   const leavingVNodesCache = getLeavingNodesForType(state, vnode);
   const callHook = (hook, args) => {
@@ -2406,6 +2604,7 @@ function resolveTransitionHooks(vnode, props, state, instance, postClone) {
       callHook(hook, [el]);
     },
     enter(el) {
+      if (leavingVNodesCache[key] === vnode) return;
       let hook = onEnter;
       let afterHook = onAfterEnter;
       let cancelHook = onEnterCancelled;
@@ -2419,7 +2618,7 @@ function resolveTransitionHooks(vnode, props, state, instance, postClone) {
         }
       }
       let called = false;
-      const done = el[enterCbKey] = cancelled => {
+      el[enterCbKey] = cancelled => {
         if (called) return;
         called = true;
         if (cancelled) {
@@ -2432,6 +2631,7 @@ function resolveTransitionHooks(vnode, props, state, instance, postClone) {
         }
         el[enterCbKey] = void 0;
       };
+      const done = el[enterCbKey].bind(null, false);
       if (hook) {
         callAsyncHook(hook, [el, done]);
       } else {
@@ -2449,7 +2649,7 @@ function resolveTransitionHooks(vnode, props, state, instance, postClone) {
       }
       callHook(onBeforeLeave, [el]);
       let called = false;
-      const done = el[leaveCbKey] = cancelled => {
+      el[leaveCbKey] = cancelled => {
         if (called) return;
         called = true;
         remove();
@@ -2463,6 +2663,7 @@ function resolveTransitionHooks(vnode, props, state, instance, postClone) {
           delete leavingVNodesCache[key2];
         }
       };
+      const done = el[leaveCbKey].bind(null, false);
       leavingVNodesCache[key2] = vnode;
       if (onLeave) {
         callAsyncHook(onLeave, [el, done]);
@@ -2495,10 +2696,8 @@ function getInnerChild$1(vnode) {
   if (vnode.component) {
     return vnode.component.subTree;
   }
-  const {
-    shapeFlag,
-    children
-  } = vnode;
+  const shapeFlag = vnode.shapeFlag,
+    children = vnode.children;
   if (children) {
     if (shapeFlag & 16) {
       return children[0];
@@ -2544,6 +2743,10 @@ function getTransitionRawChildren(children, keepComment, parentKey) {
 function markAsyncBoundary(instance) {
   instance.ids = [instance.ids[0] + instance.ids[2]++ + "-", 0, 0];
 }
+function isTemplateRefKey(refs, key) {
+  let desc;
+  return !!((desc = Object.getOwnPropertyDescriptor(refs, key)) && !desc.configurable);
+}
 const pendingSetRefMap = /* @__PURE__ */new WeakMap();
 function setRef(rawRef, oldRawRef, parentSuspense, vnode, isUnmount) {
   if (isUnmount === void 0) {
@@ -2561,16 +2764,23 @@ function setRef(rawRef, oldRawRef, parentSuspense, vnode, isUnmount) {
   }
   const refValue = vnode.shapeFlag & 4 ? getComponentPublicInstance(vnode.component) : vnode.el;
   const value = isUnmount ? null : refValue;
-  const {
-    i: owner,
-    r: ref
-  } = rawRef;
+  const owner = rawRef.i,
+    ref = rawRef.r;
   const oldRef = oldRawRef && oldRawRef.r;
   const refs = owner.refs === EMPTY_OBJ ? owner.refs = {} : owner.refs;
   const setupState = owner.setupState;
   const rawSetupState = toRaw(setupState);
   const canSetSetupRef = setupState === EMPTY_OBJ ? NO : key => {
+    if (isTemplateRefKey(refs, key)) {
+      return false;
+    }
     return hasOwn(rawSetupState, key);
+  };
+  const canSetRef = (ref2, key) => {
+    if (key && isTemplateRefKey(refs, key)) {
+      return false;
+    }
+    return true;
   };
   if (oldRef != null && oldRef !== ref) {
     invalidatePendingSetRef(oldRawRef);
@@ -2580,10 +2790,10 @@ function setRef(rawRef, oldRawRef, parentSuspense, vnode, isUnmount) {
         setupState[oldRef] = null;
       }
     } else if (isRef(oldRef)) {
-      {
+      const oldRawRefAtom = oldRawRef;
+      if (canSetRef(oldRef, oldRawRefAtom.k)) {
         oldRef.value = null;
       }
-      const oldRawRefAtom = oldRawRef;
       if (oldRawRefAtom.k) refs[oldRawRefAtom.k] = null;
     }
   }
@@ -2595,7 +2805,7 @@ function setRef(rawRef, oldRawRef, parentSuspense, vnode, isUnmount) {
     if (_isString || _isRef) {
       const doSet = () => {
         if (rawRef.f) {
-          const existing = _isString ? canSetSetupRef(ref) ? setupState[ref] : refs[ref] : ref.value ;
+          const existing = _isString ? canSetSetupRef(ref) ? setupState[ref] : refs[ref] : canSetRef() || !rawRef.k ? ref.value : refs[rawRef.k];
           if (isUnmount) {
             isArray(existing) && remove(existing, refValue);
           } else {
@@ -2607,7 +2817,7 @@ function setRef(rawRef, oldRawRef, parentSuspense, vnode, isUnmount) {
                 }
               } else {
                 const newVal = [refValue];
-                {
+                if (canSetRef(ref, rawRef.k)) {
                   ref.value = newVal;
                 }
                 if (rawRef.k) refs[rawRef.k] = newVal;
@@ -2622,7 +2832,7 @@ function setRef(rawRef, oldRawRef, parentSuspense, vnode, isUnmount) {
             setupState[ref] = value;
           }
         } else if (_isRef) {
-          {
+          if (canSetRef(ref, rawRef.k)) {
             ref.value = value;
           }
           if (rawRef.k) refs[rawRef.k] = value;
@@ -2749,7 +2959,7 @@ const COMPONENTS = "components";
 function resolveComponent(name, maybeSelfReference) {
   return resolveAsset(COMPONENTS, name, true, maybeSelfReference) || name;
 }
-const NULL_DYNAMIC_COMPONENT = Symbol.for("v-ndc");
+const NULL_DYNAMIC_COMPONENT = /* @__PURE__ */Symbol.for("v-ndc");
 function resolveAsset(type, name, warnMissing, maybeSelfReference) {
   if (maybeSelfReference === void 0) {
     maybeSelfReference = false;
@@ -2796,9 +3006,11 @@ function renderList(source, renderItem, cache, index) {
       ret[i] = renderItem(needsWrap ? isReadonlySource ? toReadonly(toReactive(source[i])) : toReactive(source[i]) : source[i], i, void 0, cached);
     }
   } else if (typeof source === "number") {
-    ret = new Array(source);
-    for (let i = 0; i < source; i++) {
-      ret[i] = renderItem(i + 1, i, void 0, cached);
+    {
+      ret = new Array(source);
+      for (let i = 0; i < source; i++) {
+        ret[i] = renderItem(i + 1, i, void 0, cached);
+      }
     }
   } else if (isObject$1(source)) {
     if (source[Symbol.iterator]) {
@@ -2886,23 +3098,18 @@ extend(/* @__PURE__ */Object.create(null), {
 });
 const hasSetupBinding = (state, key) => state !== EMPTY_OBJ && !state.__isScriptSetup && hasOwn(state, key);
 const PublicInstanceProxyHandlers = {
-  get(_ref0, key) {
-    let {
-      _: instance
-    } = _ref0;
+  get(_ref11, key) {
+    let instance = _ref11._;
     if (key === "__v_skip") {
       return true;
     }
-    const {
-      ctx,
-      setupState,
-      data,
-      props,
-      accessCache,
-      type,
-      appContext
-    } = instance;
-    let normalizedProps;
+    const ctx = instance.ctx,
+      setupState = instance.setupState,
+      data = instance.data,
+      props = instance.props,
+      accessCache = instance.accessCache,
+      type = instance.type,
+      appContext = instance.appContext;
     if (key[0] !== "$") {
       const n = accessCache[key];
       if (n !== void 0) {
@@ -2922,10 +3129,7 @@ const PublicInstanceProxyHandlers = {
       } else if (data !== EMPTY_OBJ && hasOwn(data, key)) {
         accessCache[key] = 2 /* DATA */;
         return data[key];
-      } else if (
-      // only cache other properties when instance has declared (thus stable)
-      // props
-      (normalizedProps = instance.propsOptions[0]) && hasOwn(normalizedProps, key)) {
+      } else if (hasOwn(props, key)) {
         accessCache[key] = 3 /* PROPS */;
         return props[key];
       } else if (ctx !== EMPTY_OBJ && hasOwn(ctx, key)) {
@@ -2957,15 +3161,11 @@ const PublicInstanceProxyHandlers = {
       }
     } else ;
   },
-  set(_ref1, key, value) {
-    let {
-      _: instance
-    } = _ref1;
-    const {
-      data,
-      setupState,
-      ctx
-    } = instance;
+  set(_ref12, key, value) {
+    let instance = _ref12._;
+    const data = instance.data,
+      setupState = instance.setupState,
+      ctx = instance.ctx;
     if (hasSetupBinding(setupState, key)) {
       setupState[key] = value;
       return true;
@@ -2984,20 +3184,17 @@ const PublicInstanceProxyHandlers = {
     }
     return true;
   },
-  has(_ref10, key) {
-    let {
-      _: {
-        data,
-        setupState,
-        accessCache,
-        ctx,
-        appContext,
-        propsOptions,
-        type
-      }
-    } = _ref10;
-    let normalizedProps, cssModules;
-    return !!(accessCache[key] || data !== EMPTY_OBJ && key[0] !== "$" && hasOwn(data, key) || hasSetupBinding(setupState, key) || (normalizedProps = propsOptions[0]) && hasOwn(normalizedProps, key) || hasOwn(ctx, key) || hasOwn(publicPropertiesMap, key) || hasOwn(appContext.config.globalProperties, key) || (cssModules = type.__cssModules) && cssModules[key]);
+  has(_ref13, key) {
+    let _ref13$_ = _ref13._,
+      data = _ref13$_.data,
+      setupState = _ref13$_.setupState,
+      accessCache = _ref13$_.accessCache,
+      ctx = _ref13$_.ctx,
+      appContext = _ref13$_.appContext,
+      props = _ref13$_.props,
+      type = _ref13$_.type;
+    let cssModules;
+    return !!(accessCache[key] || data !== EMPTY_OBJ && key[0] !== "$" && hasOwn(data, key) || hasSetupBinding(setupState, key) || hasOwn(props, key) || hasOwn(ctx, key) || hasOwn(publicPropertiesMap, key) || hasOwn(appContext.config.globalProperties, key) || (cssModules = type.__cssModules) && cssModules[key]);
   },
   defineProperty(target, key, descriptor) {
     if (descriptor.get != null) {
@@ -3020,39 +3217,33 @@ function applyOptions(instance) {
   if (options.beforeCreate) {
     callHook$1(options.beforeCreate, instance, "bc");
   }
-  const {
-    // state
-    data: dataOptions,
-    computed: computedOptions,
-    methods,
-    watch: watchOptions,
-    provide: provideOptions,
-    inject: injectOptions,
-    // lifecycle
-    created,
-    beforeMount,
-    mounted,
-    beforeUpdate,
-    updated,
-    activated,
-    deactivated,
-    beforeDestroy,
-    beforeUnmount,
-    destroyed,
-    unmounted,
-    render,
-    renderTracked,
-    renderTriggered,
-    errorCaptured,
-    serverPrefetch,
-    // public API
-    expose,
-    inheritAttrs,
-    // assets
-    components,
-    directives,
-    filters
-  } = options;
+  const dataOptions = options.data,
+    computedOptions = options.computed,
+    methods = options.methods,
+    watchOptions = options.watch,
+    provideOptions = options.provide,
+    injectOptions = options.inject,
+    created = options.created,
+    beforeMount = options.beforeMount,
+    mounted = options.mounted,
+    beforeUpdate = options.beforeUpdate,
+    updated = options.updated,
+    activated = options.activated,
+    deactivated = options.deactivated;
+    options.beforeDestroy;
+    const beforeUnmount = options.beforeUnmount;
+    options.destroyed;
+    const unmounted = options.unmounted,
+    render = options.render,
+    renderTracked = options.renderTracked,
+    renderTriggered = options.renderTriggered,
+    errorCaptured = options.errorCaptured,
+    serverPrefetch = options.serverPrefetch,
+    expose = options.expose,
+    inheritAttrs = options.inheritAttrs,
+    components = options.components,
+    directives = options.directives;
+    options.filters;
   if (injectOptions) {
     resolveInjections(injectOptions, ctx);
   }
@@ -3206,17 +3397,12 @@ function createWatcher(raw, ctx, publicThis, key) {
 }
 function resolveMergedOptions(instance) {
   const base = instance.type;
-  const {
-    mixins,
-    extends: extendsOptions
-  } = base;
-  const {
-    mixins: globalMixins,
-    optionsCache: cache,
-    config: {
-      optionMergeStrategies
-    }
-  } = instance.appContext;
+  const mixins = base.mixins,
+    extendsOptions = base.extends;
+  const _instance$appContext = instance.appContext,
+    globalMixins = _instance$appContext.mixins,
+    cache = _instance$appContext.optionsCache,
+    optionMergeStrategies = _instance$appContext.config.optionMergeStrategies;
   const cached = cache.get(base);
   let resolved;
   if (cached) {
@@ -3241,10 +3427,8 @@ function mergeOptions(to, from, strats, asMixin) {
   if (asMixin === void 0) {
     asMixin = false;
   }
-  const {
-    mixins,
-    extends: extendsOptions
-  } = from;
+  const mixins = from.mixins,
+    extendsOptions = from.extends;
   if (extendsOptions) {
     mergeOptions(to, extendsOptions, strats, true);
   }
@@ -3470,28 +3654,284 @@ function createAppAPI(render, hydrate) {
   };
 }
 let currentApp = null;
-function provide(key, value) {
-  if (!currentInstance) ; else {
-    let provides = currentInstance.provides;
-    const parentProvides = currentInstance.parent && currentInstance.parent.provides;
-    if (parentProvides === provides) {
-      provides = currentInstance.provides = Object.create(parentProvides);
+const getModelModifiers = (props, modelName) => {
+  return modelName === "modelValue" || modelName === "model-value" ? props.modelModifiers : props[modelName + "Modifiers"] || props[camelize(modelName) + "Modifiers"] || props[hyphenate(modelName) + "Modifiers"];
+};
+function emit(instance, event) {
+  if (instance.isUnmounted) return;
+  const props = instance.vnode.props || EMPTY_OBJ;
+  for (var _len5 = arguments.length, rawArgs = new Array(_len5 > 2 ? _len5 - 2 : 0), _key5 = 2; _key5 < _len5; _key5++) {
+    rawArgs[_key5 - 2] = arguments[_key5];
+  }
+  let args = rawArgs;
+  const isModelListener = event.startsWith("update:");
+  const modifiers = isModelListener && getModelModifiers(props, event.slice(7));
+  if (modifiers) {
+    if (modifiers.trim) {
+      args = rawArgs.map(a => isString(a) ? a.trim() : a);
     }
-    provides[key] = value;
+    if (modifiers.number) {
+      args = rawArgs.map(looseToNumber);
+    }
+  }
+  let handlerName;
+  let handler = props[handlerName = toHandlerKey(event)] ||
+  // also try camelCase event handler (#2249)
+  props[handlerName = toHandlerKey(camelize(event))];
+  if (!handler && isModelListener) {
+    handler = props[handlerName = toHandlerKey(hyphenate(event))];
+  }
+  if (handler) {
+    callWithAsyncErrorHandling(handler, instance, 6, args);
+  }
+  const onceHandler = props[handlerName + "Once"];
+  if (onceHandler) {
+    if (!instance.emitted) {
+      instance.emitted = {};
+    } else if (instance.emitted[handlerName]) {
+      return;
+    }
+    instance.emitted[handlerName] = true;
+    callWithAsyncErrorHandling(onceHandler, instance, 6, args);
   }
 }
-function inject(key, defaultValue, treatDefaultAsFactory) {
-  if (treatDefaultAsFactory === void 0) {
-    treatDefaultAsFactory = false;
+const mixinEmitsCache = /* @__PURE__ */new WeakMap();
+function normalizeEmitsOptions(comp, appContext, asMixin) {
+  if (asMixin === void 0) {
+    asMixin = false;
   }
-  const instance = getCurrentInstance();
-  if (instance || currentApp) {
-    let provides = currentApp ? currentApp._context.provides : instance ? instance.parent == null || instance.ce ? instance.vnode.appContext && instance.vnode.appContext.provides : instance.parent.provides : void 0;
-    if (provides && key in provides) {
-      return provides[key];
-    } else if (arguments.length > 1) {
-      return treatDefaultAsFactory && isFunction(defaultValue) ? defaultValue.call(instance && instance.proxy) : defaultValue;
-    } else ;
+  const cache = asMixin ? mixinEmitsCache : appContext.emitsCache;
+  const cached = cache.get(comp);
+  if (cached !== void 0) {
+    return cached;
+  }
+  const raw = comp.emits;
+  let normalized = {};
+  let hasExtends = false;
+  if (!isFunction(comp)) {
+    const extendEmits = raw2 => {
+      const normalizedFromExtend = normalizeEmitsOptions(raw2, appContext, true);
+      if (normalizedFromExtend) {
+        hasExtends = true;
+        extend(normalized, normalizedFromExtend);
+      }
+    };
+    if (!asMixin && appContext.mixins.length) {
+      appContext.mixins.forEach(extendEmits);
+    }
+    if (comp.extends) {
+      extendEmits(comp.extends);
+    }
+    if (comp.mixins) {
+      comp.mixins.forEach(extendEmits);
+    }
+  }
+  if (!raw && !hasExtends) {
+    if (isObject$1(comp)) {
+      cache.set(comp, null);
+    }
+    return null;
+  }
+  if (isArray(raw)) {
+    raw.forEach(key => normalized[key] = null);
+  } else {
+    extend(normalized, raw);
+  }
+  if (isObject$1(comp)) {
+    cache.set(comp, normalized);
+  }
+  return normalized;
+}
+function isEmitListener(options, key) {
+  if (!options || !isOn(key)) {
+    return false;
+  }
+  key = key.slice(2).replace(/Once$/, "");
+  return hasOwn(options, key[0].toLowerCase() + key.slice(1)) || hasOwn(options, hyphenate(key)) || hasOwn(options, key);
+}
+function markAttrsAccessed() {
+}
+function renderComponentRoot(instance) {
+  const Component = instance.type,
+    vnode = instance.vnode,
+    proxy = instance.proxy,
+    withProxy = instance.withProxy,
+    _instance$propsOption4 = instance.propsOptions,
+    propsOptions = _instance$propsOption4[0],
+    slots = instance.slots,
+    attrs = instance.attrs,
+    emit = instance.emit,
+    render = instance.render,
+    renderCache = instance.renderCache,
+    props = instance.props,
+    data = instance.data,
+    setupState = instance.setupState,
+    ctx = instance.ctx,
+    inheritAttrs = instance.inheritAttrs;
+  const prev = setCurrentRenderingInstance(instance);
+  let result;
+  let fallthroughAttrs;
+  try {
+    if (vnode.shapeFlag & 4) {
+      const proxyToUse = withProxy || proxy;
+      const thisProxy = !!("production" !== "production") && setupState.__isScriptSetup ? new Proxy(proxyToUse, {
+        get(target, key, receiver) {
+          warn$1("Property '" + String(key) + "' was accessed via 'this'. Avoid using 'this' in templates.");
+          return Reflect.get(target, key, receiver);
+        }
+      }) : proxyToUse;
+      result = normalizeVNode(render.call(thisProxy, proxyToUse, renderCache, !!("production" !== "production") ? shallowReadonly(props) : props, setupState, data, ctx));
+      fallthroughAttrs = attrs;
+    } else {
+      const render2 = Component;
+      if (!!("production" !== "production") && attrs === props) ;
+      result = normalizeVNode(render2.length > 1 ? render2(!!("production" !== "production") ? shallowReadonly(props) : props, !!("production" !== "production") ? {
+        get attrs() {
+          markAttrsAccessed();
+          return shallowReadonly(attrs);
+        },
+        slots,
+        emit
+      } : {
+        attrs,
+        slots,
+        emit
+      }) : render2(!!("production" !== "production") ? shallowReadonly(props) : props, null));
+      fallthroughAttrs = Component.props ? attrs : getFunctionalFallthrough(attrs);
+    }
+  } catch (err) {
+    blockStack.length = 0;
+    handleError$1(err, instance, 1);
+    result = createVNode(Comment);
+  }
+  let root = result;
+  if (fallthroughAttrs && inheritAttrs !== false) {
+    const keys = Object.keys(fallthroughAttrs);
+    const _root = root,
+      shapeFlag = _root.shapeFlag;
+    if (keys.length) {
+      if (shapeFlag & (1 | 6)) {
+        if (propsOptions && keys.some(isModelListener)) {
+          fallthroughAttrs = filterModelListeners(fallthroughAttrs, propsOptions);
+        }
+        root = cloneVNode(root, fallthroughAttrs, false, true);
+      }
+    }
+  }
+  if (vnode.dirs) {
+    root = cloneVNode(root, null, false, true);
+    root.dirs = root.dirs ? root.dirs.concat(vnode.dirs) : vnode.dirs;
+  }
+  if (vnode.transition) {
+    setTransitionHooks(root, vnode.transition);
+  }
+  {
+    result = root;
+  }
+  setCurrentRenderingInstance(prev);
+  return result;
+}
+const getFunctionalFallthrough = attrs => {
+  let res;
+  for (const key in attrs) {
+    if (key === "class" || key === "style" || isOn(key)) {
+      (res || (res = {}))[key] = attrs[key];
+    }
+  }
+  return res;
+};
+const filterModelListeners = (attrs, props) => {
+  const res = {};
+  for (const key in attrs) {
+    if (!isModelListener(key) || !(key.slice(9) in props)) {
+      res[key] = attrs[key];
+    }
+  }
+  return res;
+};
+function shouldUpdateComponent(prevVNode, nextVNode, optimized) {
+  const prevProps = prevVNode.props,
+    prevChildren = prevVNode.children,
+    component = prevVNode.component;
+  const nextProps = nextVNode.props,
+    nextChildren = nextVNode.children,
+    patchFlag = nextVNode.patchFlag;
+  const emits = component.emitsOptions;
+  if (nextVNode.dirs || nextVNode.transition) {
+    return true;
+  }
+  if (optimized && patchFlag >= 0) {
+    if (patchFlag & 1024) {
+      return true;
+    }
+    if (patchFlag & 16) {
+      if (!prevProps) {
+        return !!nextProps;
+      }
+      return hasPropsChanged(prevProps, nextProps, emits);
+    } else if (patchFlag & 8) {
+      const dynamicProps = nextVNode.dynamicProps;
+      for (let i = 0; i < dynamicProps.length; i++) {
+        const key = dynamicProps[i];
+        if (hasPropValueChanged(nextProps, prevProps, key) && !isEmitListener(emits, key)) {
+          return true;
+        }
+      }
+    }
+  } else {
+    if (prevChildren || nextChildren) {
+      if (!nextChildren || !nextChildren.$stable) {
+        return true;
+      }
+    }
+    if (prevProps === nextProps) {
+      return false;
+    }
+    if (!prevProps) {
+      return !!nextProps;
+    }
+    if (!nextProps) {
+      return true;
+    }
+    return hasPropsChanged(prevProps, nextProps, emits);
+  }
+  return false;
+}
+function hasPropsChanged(prevProps, nextProps, emitsOptions) {
+  const nextKeys = Object.keys(nextProps);
+  if (nextKeys.length !== Object.keys(prevProps).length) {
+    return true;
+  }
+  for (let i = 0; i < nextKeys.length; i++) {
+    const key = nextKeys[i];
+    if (hasPropValueChanged(nextProps, prevProps, key) && !isEmitListener(emitsOptions, key)) {
+      return true;
+    }
+  }
+  return false;
+}
+function hasPropValueChanged(nextProps, prevProps, key) {
+  const nextProp = nextProps[key];
+  const prevProp = prevProps[key];
+  if (key === "style" && isObject$1(nextProp) && isObject$1(prevProp)) {
+    return !looseEqual(nextProp, prevProp);
+  }
+  return nextProp !== prevProp;
+}
+function updateHOCHostEl(_ref14, el) {
+  let vnode = _ref14.vnode,
+    parent = _ref14.parent;
+  while (parent) {
+    const root = parent.subTree;
+    if (root.suspense && root.suspense.activeBranch === vnode) {
+      root.el = vnode.el;
+    }
+    if (root === vnode) {
+      (vnode = parent.vnode).el = el;
+      parent = parent.parent;
+    } else {
+      break;
+    }
   }
 }
 const internalObjectProto = {};
@@ -3522,15 +3962,12 @@ function initProps(instance, rawProps, isStateful, isSSR) {
   instance.attrs = attrs;
 }
 function updateProps(instance, rawProps, rawPrevProps, optimized) {
-  const {
-    props,
-    attrs,
-    vnode: {
-      patchFlag
-    }
-  } = instance;
+  const props = instance.props,
+    attrs = instance.attrs,
+    patchFlag = instance.vnode.patchFlag;
   const rawCurrentProps = toRaw(props);
-  const [options] = instance.propsOptions;
+  const _instance$propsOption5 = instance.propsOptions,
+    options = _instance$propsOption5[0];
   let hasAttrsChanged = false;
   if (
   // always force full diff in dev
@@ -3602,7 +4039,9 @@ function updateProps(instance, rawProps, rawPrevProps, optimized) {
   }
 }
 function setFullProps(instance, rawProps, props, attrs) {
-  const [options, needCastKeys] = instance.propsOptions;
+  const _instance$propsOption6 = instance.propsOptions,
+    options = _instance$propsOption6[0],
+    needCastKeys = _instance$propsOption6[1];
   let hasAttrsChanged = false;
   let rawCastValues;
   if (rawProps) {
@@ -3643,9 +4082,7 @@ function resolvePropValue(options, props, key, value, instance, isAbsent) {
     if (hasDefault && value === void 0) {
       const defaultValue = opt.default;
       if (opt.type !== Function && !opt.skipFactory && isFunction(defaultValue)) {
-        const {
-          propsDefaults
-        } = instance;
+        const propsDefaults = instance.propsDefaults;
         if (key in propsDefaults) {
           value = propsDefaults[key];
         } else {
@@ -3687,7 +4124,9 @@ function normalizePropsOptions(comp, appContext, asMixin) {
   if (!isFunction(comp)) {
     const extendProps = raw2 => {
       hasExtends = true;
-      const [props, keys] = normalizePropsOptions(raw2, appContext, true);
+      const _normalizePropsOption = normalizePropsOptions(raw2, appContext, true),
+        props = _normalizePropsOption[0],
+        keys = _normalizePropsOption[1];
       extend(normalized, props);
       if (keys) needCastKeys.push(...keys);
     };
@@ -3813,10 +4252,8 @@ const initSlots = (instance, children, optimized) => {
   }
 };
 const updateSlots = (instance, children, optimized) => {
-  const {
-    vnode,
-    slots
-  } = instance;
+  const vnode = instance.vnode,
+    slots = instance.slots;
   let needDeletionCheck = true;
   let deletionComparisonTarget = EMPTY_OBJ;
   if (vnode.shapeFlag & 32) {
@@ -3861,20 +4298,19 @@ function baseCreateRenderer(options, createHydrationFns) {
   }
   const target = getGlobalThis();
   target.__VUE__ = true;
-  const {
-    insert: hostInsert,
-    remove: hostRemove,
-    patchProp: hostPatchProp,
-    createElement: hostCreateElement,
-    createText: hostCreateText,
-    createComment: hostCreateComment,
-    setText: hostSetText,
-    setElementText: hostSetElementText,
-    parentNode: hostParentNode,
-    nextSibling: hostNextSibling,
-    setScopeId: hostSetScopeId = NOOP,
-    insertStaticContent: hostInsertStaticContent
-  } = options;
+  const hostInsert = options.insert,
+    hostRemove = options.remove,
+    hostPatchProp = options.patchProp,
+    hostCreateElement = options.createElement,
+    hostCreateText = options.createText,
+    hostCreateComment = options.createComment,
+    hostSetText = options.setText,
+    hostSetElementText = options.setElementText,
+    hostParentNode = options.parentNode,
+    hostNextSibling = options.nextSibling,
+    _options$setScopeId = options.setScopeId,
+    hostSetScopeId = _options$setScopeId === void 0 ? NOOP : _options$setScopeId,
+    hostInsertStaticContent = options.insertStaticContent;
   const patch = function patch(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized) {
     if (anchor === void 0) {
       anchor = null;
@@ -3906,11 +4342,9 @@ function baseCreateRenderer(options, createHydrationFns) {
       optimized = false;
       n2.dynamicChildren = null;
     }
-    const {
-      type,
-      ref,
-      shapeFlag
-    } = n2;
+    const type = n2.type,
+      ref = n2.ref,
+      shapeFlag = n2.shapeFlag;
     switch (type) {
       case Text:
         processText(n1, n2, container, anchor);
@@ -3961,13 +4395,13 @@ function baseCreateRenderer(options, createHydrationFns) {
     }
   };
   const mountStaticNode = (n2, container, anchor, namespace) => {
-    [n2.el, n2.anchor] = hostInsertStaticContent(n2.children, container, anchor, namespace, n2.el, n2.anchor);
+    var _hostInsertStaticCont = hostInsertStaticContent(n2.children, container, anchor, namespace, n2.el, n2.anchor);
+    n2.el = _hostInsertStaticCont[0];
+    n2.anchor = _hostInsertStaticCont[1];
   };
-  const moveStaticNode = (_ref11, container, nextSibling) => {
-    let {
-      el,
-      anchor
-    } = _ref11;
+  const moveStaticNode = (_ref15, container, nextSibling) => {
+    let el = _ref15.el,
+      anchor = _ref15.anchor;
     let next;
     while (el && el !== anchor) {
       next = hostNextSibling(el);
@@ -3976,11 +4410,9 @@ function baseCreateRenderer(options, createHydrationFns) {
     }
     hostInsert(anchor, container, nextSibling);
   };
-  const removeStaticNode = _ref12 => {
-    let {
-      el,
-      anchor
-    } = _ref12;
+  const removeStaticNode = _ref16 => {
+    let el = _ref16.el,
+      anchor = _ref16.anchor;
     let next;
     while (el && el !== anchor) {
       next = hostNextSibling(el);
@@ -3998,18 +4430,26 @@ function baseCreateRenderer(options, createHydrationFns) {
     if (n1 == null) {
       mountElement(n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
     } else {
-      patchElement(n1, n2, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
+      const customElement = n1.el && n1.el._isVueCE ? n1.el : null;
+      try {
+        if (customElement) {
+          customElement._beginPatch();
+        }
+        patchElement(n1, n2, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
+      } finally {
+        if (customElement) {
+          customElement._endPatch();
+        }
+      }
     }
   };
   const mountElement = (vnode, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized) => {
     let el;
     let vnodeHook;
-    const {
-      props,
-      shapeFlag,
-      transition,
-      dirs
-    } = vnode;
+    const props = vnode.props,
+      shapeFlag = vnode.shapeFlag,
+      transition = vnode.transition,
+      dirs = vnode.dirs;
     el = vnode.el = hostCreateElement(vnode.type, namespace, props && props.is, props);
     if (shapeFlag & 8) {
       hostSetElementText(el, vnode.children);
@@ -4077,11 +4517,9 @@ function baseCreateRenderer(options, createHydrationFns) {
   };
   const patchElement = (n1, n2, parentComponent, parentSuspense, namespace, slotScopeIds, optimized) => {
     const el = n2.el = n1.el;
-    let {
-      patchFlag,
-      dynamicChildren,
-      dirs
-    } = n2;
+    let patchFlag = n2.patchFlag,
+      dynamicChildren = n2.dynamicChildren,
+      dirs = n2.dirs;
     patchFlag |= n1.patchFlag & 16;
     const oldProps = n1.props || EMPTY_OBJ;
     const newProps = n2.props || EMPTY_OBJ;
@@ -4188,11 +4626,9 @@ function baseCreateRenderer(options, createHydrationFns) {
   const processFragment = (n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized) => {
     const fragmentStartAnchor = n2.el = n1 ? n1.el : hostCreateText("");
     const fragmentEndAnchor = n2.anchor = n1 ? n1.anchor : hostCreateText("");
-    let {
-      patchFlag,
-      dynamicChildren,
-      slotScopeIds: fragmentSlotScopeIds
-    } = n2;
+    let patchFlag = n2.patchFlag,
+      dynamicChildren = n2.dynamicChildren,
+      fragmentSlotScopeIds = n2.slotScopeIds;
     if (fragmentSlotScopeIds) {
       slotScopeIds = slotScopeIds ? slotScopeIds.concat(fragmentSlotScopeIds) : fragmentSlotScopeIds;
     }
@@ -4209,7 +4645,7 @@ function baseCreateRenderer(options, createHydrationFns) {
       if (patchFlag > 0 && patchFlag & 64 && dynamicChildren &&
       // #2715 the previous fragment could've been a BAILed one as a result
       // of renderSlot() with no valid children
-      n1.dynamicChildren) {
+      n1.dynamicChildren && n1.dynamicChildren.length === dynamicChildren.length) {
         patchBlockChildren(n1.dynamicChildren, dynamicChildren, container, parentComponent, parentSuspense, namespace, slotScopeIds);
         if (
         // #2080 if the stable fragment has a key, it's a <template v-for> that may
@@ -4274,17 +4710,14 @@ function baseCreateRenderer(options, createHydrationFns) {
     const componentUpdateFn = () => {
       if (!instance.isMounted) {
         let vnodeHook;
-        const {
-          el,
-          props
-        } = initialVNode;
-        const {
-          bm,
-          m,
-          parent,
-          root,
-          type
-        } = instance;
+        const _initialVNode = initialVNode;
+          _initialVNode.el;
+          const props = _initialVNode.props;
+        const bm = instance.bm,
+          m = instance.m,
+          parent = instance.parent,
+          root = instance.root,
+          type = instance.type;
         const isAsyncWrapperVNode = isAsyncWrapper(initialVNode);
         toggleRecurse(instance, false);
         if (bm) {
@@ -4295,10 +4728,8 @@ function baseCreateRenderer(options, createHydrationFns) {
         }
         toggleRecurse(instance, true);
         {
-          if (root.ce &&
-          // @ts-expect-error _def is private
-          root.ce._def.shadowRoot !== false) {
-            root.ce._injectChildStyle(type);
+          if (root.ce && root.ce._hasShadowRoot()) {
+            root.ce._injectChildStyle(type, instance.parent ? instance.parent.type : void 0);
           }
           const subTree = instance.subTree = renderComponentRoot(instance);
           patch(null, subTree, container, anchor, instance, parentSuspense, namespace);
@@ -4317,13 +4748,11 @@ function baseCreateRenderer(options, createHydrationFns) {
         instance.isMounted = true;
         initialVNode = container = anchor = null;
       } else {
-        let {
-          next,
-          bu,
-          u,
-          parent,
-          vnode
-        } = instance;
+        let next = instance.next,
+          bu = instance.bu,
+          u = instance.u,
+          parent = instance.parent,
+          vnode = instance.vnode;
         {
           const nonHydratedAsyncRoot = locateNonHydratedAsyncRoot(instance);
           if (nonHydratedAsyncRoot) {
@@ -4332,9 +4761,9 @@ function baseCreateRenderer(options, createHydrationFns) {
               updateComponentPreRender(instance, next, optimized);
             }
             nonHydratedAsyncRoot.asyncDep.then(() => {
-              if (!instance.isUnmounted) {
-                componentUpdateFn();
-              }
+              queuePostRenderEffect(() => {
+                if (!instance.isUnmounted) update();
+              }, parentSuspense);
             });
             return;
           }
@@ -4404,10 +4833,8 @@ function baseCreateRenderer(options, createHydrationFns) {
     const c1 = n1 && n1.children;
     const prevShapeFlag = n1 ? n1.shapeFlag : 0;
     const c2 = n2.children;
-    const {
-      patchFlag,
-      shapeFlag
-    } = n2;
+    const patchFlag = n2.patchFlag,
+      shapeFlag = n2.shapeFlag;
     if (patchFlag > 0) {
       if (patchFlag & 128) {
         patchKeyedChildren(c1, c2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
@@ -4552,8 +4979,8 @@ function baseCreateRenderer(options, createHydrationFns) {
         const nextChild = c2[nextIndex];
         const anchorVNode = c2[nextIndex + 1];
         const anchor = nextIndex + 1 < l2 ?
-        // #13559, fallback to el placeholder for unresolved async component
-        anchorVNode.el || anchorVNode.placeholder : parentAnchor;
+        // #13559, #14173 fallback to el placeholder for unresolved async component
+        anchorVNode.el || resolveAsyncComponentPlaceholder(anchorVNode) : parentAnchor;
         if (newIndexToOldIndexMap[i] === 0) {
           patch(null, nextChild, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
         } else if (moved) {
@@ -4570,13 +4997,11 @@ function baseCreateRenderer(options, createHydrationFns) {
     if (parentSuspense === void 0) {
       parentSuspense = null;
     }
-    const {
-      el,
-      type,
-      transition,
-      children,
-      shapeFlag
-    } = vnode;
+    const el = vnode.el,
+      type = vnode.type,
+      transition = vnode.transition,
+      children = vnode.children,
+      shapeFlag = vnode.shapeFlag;
     if (shapeFlag & 6) {
       _move(vnode.component.subTree, container, anchor, moveType);
       return;
@@ -4608,11 +5033,9 @@ function baseCreateRenderer(options, createHydrationFns) {
         hostInsert(el, container, anchor);
         queuePostRenderEffect(() => transition.enter(el), parentSuspense);
       } else {
-        const {
-          leave,
-          delayLeave,
-          afterLeave
-        } = transition;
+        const leave = transition.leave,
+          delayLeave = transition.delayLeave,
+          afterLeave = transition.afterLeave;
         const remove2 = () => {
           if (vnode.ctx.isUnmounted) {
             hostRemove(el);
@@ -4647,17 +5070,15 @@ function baseCreateRenderer(options, createHydrationFns) {
     if (optimized === void 0) {
       optimized = false;
     }
-    const {
-      type,
-      props,
-      ref,
-      children,
-      dynamicChildren,
-      shapeFlag,
-      patchFlag,
-      dirs,
-      cacheIndex
-    } = vnode;
+    const type = vnode.type,
+      props = vnode.props,
+      ref = vnode.ref,
+      children = vnode.children,
+      dynamicChildren = vnode.dynamicChildren,
+      shapeFlag = vnode.shapeFlag,
+      patchFlag = vnode.patchFlag,
+      dirs = vnode.dirs,
+      cacheIndex = vnode.cacheIndex;
     if (patchFlag === -2) {
       optimized = false;
     }
@@ -4716,12 +5137,10 @@ function baseCreateRenderer(options, createHydrationFns) {
     }
   };
   const remove = vnode => {
-    const {
-      type,
-      el,
-      anchor,
-      transition
-    } = vnode;
+    const type = vnode.type,
+      el = vnode.el,
+      anchor = vnode.anchor,
+      transition = vnode.transition;
     if (type === Fragment) {
       {
         removeFragment(el, anchor);
@@ -4739,10 +5158,8 @@ function baseCreateRenderer(options, createHydrationFns) {
       }
     };
     if (vnode.shapeFlag & 1 && transition && !transition.persisted) {
-      const {
-        leave,
-        delayLeave
-      } = transition;
+      const leave = transition.leave,
+        delayLeave = transition.delayLeave;
       const performLeave = () => leave(el, performRemove);
       if (delayLeave) {
         delayLeave(vnode.el, performRemove, performLeave);
@@ -4763,15 +5180,13 @@ function baseCreateRenderer(options, createHydrationFns) {
     hostRemove(end);
   };
   const unmountComponent = (instance, parentSuspense, doRemove) => {
-    const {
-      bum,
-      scope,
-      job,
-      subTree,
-      um,
-      m,
-      a
-    } = instance;
+    const bum = instance.bum,
+      scope = instance.scope,
+      job = instance.job,
+      subTree = instance.subTree,
+      um = instance.um,
+      m = instance.m,
+      a = instance.a;
     invalidateMount(m);
     invalidateMount(a);
     if (bum) {
@@ -4816,9 +5231,11 @@ function baseCreateRenderer(options, createHydrationFns) {
   };
   let isFlushing = false;
   const render = (vnode, container, namespace) => {
+    let instance;
     if (vnode == null) {
       if (container._vnode) {
         unmount(container._vnode, null, null, true);
+        instance = container._vnode.component;
       }
     } else {
       patch(container._vnode || null, vnode, container, null, null, null, namespace);
@@ -4826,7 +5243,7 @@ function baseCreateRenderer(options, createHydrationFns) {
     container._vnode = vnode;
     if (!isFlushing) {
       isFlushing = true;
-      flushPreFlushCbs();
+      flushPreFlushCbs(instance);
       flushPostFlushCbs();
       isFlushing = false;
     }
@@ -4850,18 +5267,14 @@ function baseCreateRenderer(options, createHydrationFns) {
     createApp: createAppAPI(render)
   };
 }
-function resolveChildrenNamespace(_ref13, currentNamespace) {
-  let {
-    type,
-    props
-  } = _ref13;
+function resolveChildrenNamespace(_ref17, currentNamespace) {
+  let type = _ref17.type,
+    props = _ref17.props;
   return currentNamespace === "svg" && type === "foreignObject" || currentNamespace === "mathml" && type === "annotation-xml" && props && props.encoding && props.encoding.includes("html") ? void 0 : currentNamespace;
 }
-function toggleRecurse(_ref14, allowed) {
-  let {
-    effect,
-    job
-  } = _ref14;
+function toggleRecurse(_ref18, allowed) {
+  let effect = _ref18.effect,
+    job = _ref18.job;
   if (allowed) {
     effect.flags |= 32;
     job.flags |= 4;
@@ -4886,9 +5299,10 @@ function traverseStaticChildren(n1, n2, shallow) {
           c2.el = c1.el;
         }
       }
-      if (c2.type === Text &&
-      // avoid cached text nodes retaining detached dom nodes
-      c2.patchFlag !== -1) {
+      if (c2.type === Text) {
+        if (c2.patchFlag === -1) {
+          c2 = ch2[i] = cloneIfMounted(c2);
+        }
         c2.el = c1.el;
       }
       if (c2.type === Comment && !c2.el) {
@@ -4952,384 +5366,15 @@ function invalidateMount(hooks) {
     for (let i = 0; i < hooks.length; i++) hooks[i].flags |= 8;
   }
 }
-const ssrContextKey = Symbol.for("v-scx");
-const useSSRContext = () => {
-  {
-    const ctx = inject(ssrContextKey);
-    return ctx;
+function resolveAsyncComponentPlaceholder(anchorVnode) {
+  if (anchorVnode.placeholder) {
+    return anchorVnode.placeholder;
   }
-};
-function watch(source, cb, options) {
-  return doWatch(source, cb, options);
-}
-function doWatch(source, cb, options) {
-  if (options === void 0) {
-    options = EMPTY_OBJ;
+  const instance = anchorVnode.component;
+  if (instance) {
+    return resolveAsyncComponentPlaceholder(instance.subTree);
   }
-  const {
-    immediate,
-    deep,
-    flush,
-    once
-  } = options;
-  const baseWatchOptions = extend({}, options);
-  const runsImmediately = cb && immediate || !cb && flush !== "post";
-  let ssrCleanup;
-  if (isInSSRComponentSetup) {
-    if (flush === "sync") {
-      const ctx = useSSRContext();
-      ssrCleanup = ctx.__watcherHandles || (ctx.__watcherHandles = []);
-    } else if (!runsImmediately) {
-      const watchStopHandle = () => {};
-      watchStopHandle.stop = NOOP;
-      watchStopHandle.resume = NOOP;
-      watchStopHandle.pause = NOOP;
-      return watchStopHandle;
-    }
-  }
-  const instance = currentInstance;
-  baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
-  let isPre = false;
-  if (flush === "post") {
-    baseWatchOptions.scheduler = job => {
-      queuePostRenderEffect(job, instance && instance.suspense);
-    };
-  } else if (flush !== "sync") {
-    isPre = true;
-    baseWatchOptions.scheduler = (job, isFirstRun) => {
-      if (isFirstRun) {
-        job();
-      } else {
-        queueJob(job);
-      }
-    };
-  }
-  baseWatchOptions.augmentJob = job => {
-    if (cb) {
-      job.flags |= 4;
-    }
-    if (isPre) {
-      job.flags |= 2;
-      if (instance) {
-        job.id = instance.uid;
-        job.i = instance;
-      }
-    }
-  };
-  const watchHandle = watch$1(source, cb, baseWatchOptions);
-  if (isInSSRComponentSetup) {
-    if (ssrCleanup) {
-      ssrCleanup.push(watchHandle);
-    } else if (runsImmediately) {
-      watchHandle();
-    }
-  }
-  return watchHandle;
-}
-function instanceWatch(source, value, options) {
-  const publicThis = this.proxy;
-  const getter = isString(source) ? source.includes(".") ? createPathGetter(publicThis, source) : () => publicThis[source] : source.bind(publicThis, publicThis);
-  let cb;
-  if (isFunction(value)) {
-    cb = value;
-  } else {
-    cb = value.handler;
-    options = value;
-  }
-  const reset = setCurrentInstance(this);
-  const res = doWatch(getter, cb.bind(publicThis), options);
-  reset();
-  return res;
-}
-function createPathGetter(ctx, path) {
-  const segments = path.split(".");
-  return () => {
-    let cur = ctx;
-    for (let i = 0; i < segments.length && cur; i++) {
-      cur = cur[segments[i]];
-    }
-    return cur;
-  };
-}
-const getModelModifiers = (props, modelName) => {
-  return modelName === "modelValue" || modelName === "model-value" ? props.modelModifiers : props[modelName + "Modifiers"] || props[camelize(modelName) + "Modifiers"] || props[hyphenate(modelName) + "Modifiers"];
-};
-function emit(instance, event) {
-  if (instance.isUnmounted) return;
-  const props = instance.vnode.props || EMPTY_OBJ;
-  for (var _len6 = arguments.length, rawArgs = new Array(_len6 > 2 ? _len6 - 2 : 0), _key6 = 2; _key6 < _len6; _key6++) {
-    rawArgs[_key6 - 2] = arguments[_key6];
-  }
-  let args = rawArgs;
-  const isModelListener = event.startsWith("update:");
-  const modifiers = isModelListener && getModelModifiers(props, event.slice(7));
-  if (modifiers) {
-    if (modifiers.trim) {
-      args = rawArgs.map(a => isString(a) ? a.trim() : a);
-    }
-    if (modifiers.number) {
-      args = rawArgs.map(looseToNumber);
-    }
-  }
-  let handlerName;
-  let handler = props[handlerName = toHandlerKey(event)] ||
-  // also try camelCase event handler (#2249)
-  props[handlerName = toHandlerKey(camelize(event))];
-  if (!handler && isModelListener) {
-    handler = props[handlerName = toHandlerKey(hyphenate(event))];
-  }
-  if (handler) {
-    callWithAsyncErrorHandling(handler, instance, 6, args);
-  }
-  const onceHandler = props[handlerName + "Once"];
-  if (onceHandler) {
-    if (!instance.emitted) {
-      instance.emitted = {};
-    } else if (instance.emitted[handlerName]) {
-      return;
-    }
-    instance.emitted[handlerName] = true;
-    callWithAsyncErrorHandling(onceHandler, instance, 6, args);
-  }
-}
-const mixinEmitsCache = /* @__PURE__ */new WeakMap();
-function normalizeEmitsOptions(comp, appContext, asMixin) {
-  if (asMixin === void 0) {
-    asMixin = false;
-  }
-  const cache = asMixin ? mixinEmitsCache : appContext.emitsCache;
-  const cached = cache.get(comp);
-  if (cached !== void 0) {
-    return cached;
-  }
-  const raw = comp.emits;
-  let normalized = {};
-  let hasExtends = false;
-  if (!isFunction(comp)) {
-    const extendEmits = raw2 => {
-      const normalizedFromExtend = normalizeEmitsOptions(raw2, appContext, true);
-      if (normalizedFromExtend) {
-        hasExtends = true;
-        extend(normalized, normalizedFromExtend);
-      }
-    };
-    if (!asMixin && appContext.mixins.length) {
-      appContext.mixins.forEach(extendEmits);
-    }
-    if (comp.extends) {
-      extendEmits(comp.extends);
-    }
-    if (comp.mixins) {
-      comp.mixins.forEach(extendEmits);
-    }
-  }
-  if (!raw && !hasExtends) {
-    if (isObject$1(comp)) {
-      cache.set(comp, null);
-    }
-    return null;
-  }
-  if (isArray(raw)) {
-    raw.forEach(key => normalized[key] = null);
-  } else {
-    extend(normalized, raw);
-  }
-  if (isObject$1(comp)) {
-    cache.set(comp, normalized);
-  }
-  return normalized;
-}
-function isEmitListener(options, key) {
-  if (!options || !isOn(key)) {
-    return false;
-  }
-  key = key.slice(2).replace(/Once$/, "");
-  return hasOwn(options, key[0].toLowerCase() + key.slice(1)) || hasOwn(options, hyphenate(key)) || hasOwn(options, key);
-}
-function markAttrsAccessed() {
-}
-function renderComponentRoot(instance) {
-  const {
-    type: Component,
-    vnode,
-    proxy,
-    withProxy,
-    propsOptions: [propsOptions],
-    slots,
-    attrs,
-    emit,
-    render,
-    renderCache,
-    props,
-    data,
-    setupState,
-    ctx,
-    inheritAttrs
-  } = instance;
-  const prev = setCurrentRenderingInstance(instance);
-  let result;
-  let fallthroughAttrs;
-  try {
-    if (vnode.shapeFlag & 4) {
-      const proxyToUse = withProxy || proxy;
-      const thisProxy = !!("production" !== "production") && setupState.__isScriptSetup ? new Proxy(proxyToUse, {
-        get(target, key, receiver) {
-          warn$1("Property '" + String(key) + "' was accessed via 'this'. Avoid using 'this' in templates.");
-          return Reflect.get(target, key, receiver);
-        }
-      }) : proxyToUse;
-      result = normalizeVNode(render.call(thisProxy, proxyToUse, renderCache, !!("production" !== "production") ? shallowReadonly(props) : props, setupState, data, ctx));
-      fallthroughAttrs = attrs;
-    } else {
-      const render2 = Component;
-      if (!!("production" !== "production") && attrs === props) ;
-      result = normalizeVNode(render2.length > 1 ? render2(!!("production" !== "production") ? shallowReadonly(props) : props, !!("production" !== "production") ? {
-        get attrs() {
-          markAttrsAccessed();
-          return shallowReadonly(attrs);
-        },
-        slots,
-        emit
-      } : {
-        attrs,
-        slots,
-        emit
-      }) : render2(!!("production" !== "production") ? shallowReadonly(props) : props, null));
-      fallthroughAttrs = Component.props ? attrs : getFunctionalFallthrough(attrs);
-    }
-  } catch (err) {
-    blockStack.length = 0;
-    handleError$1(err, instance, 1);
-    result = createVNode(Comment);
-  }
-  let root = result;
-  if (fallthroughAttrs && inheritAttrs !== false) {
-    const keys = Object.keys(fallthroughAttrs);
-    const {
-      shapeFlag
-    } = root;
-    if (keys.length) {
-      if (shapeFlag & (1 | 6)) {
-        if (propsOptions && keys.some(isModelListener)) {
-          fallthroughAttrs = filterModelListeners(fallthroughAttrs, propsOptions);
-        }
-        root = cloneVNode(root, fallthroughAttrs, false, true);
-      }
-    }
-  }
-  if (vnode.dirs) {
-    root = cloneVNode(root, null, false, true);
-    root.dirs = root.dirs ? root.dirs.concat(vnode.dirs) : vnode.dirs;
-  }
-  if (vnode.transition) {
-    setTransitionHooks(root, vnode.transition);
-  }
-  {
-    result = root;
-  }
-  setCurrentRenderingInstance(prev);
-  return result;
-}
-const getFunctionalFallthrough = attrs => {
-  let res;
-  for (const key in attrs) {
-    if (key === "class" || key === "style" || isOn(key)) {
-      (res || (res = {}))[key] = attrs[key];
-    }
-  }
-  return res;
-};
-const filterModelListeners = (attrs, props) => {
-  const res = {};
-  for (const key in attrs) {
-    if (!isModelListener(key) || !(key.slice(9) in props)) {
-      res[key] = attrs[key];
-    }
-  }
-  return res;
-};
-function shouldUpdateComponent(prevVNode, nextVNode, optimized) {
-  const {
-    props: prevProps,
-    children: prevChildren,
-    component
-  } = prevVNode;
-  const {
-    props: nextProps,
-    children: nextChildren,
-    patchFlag
-  } = nextVNode;
-  const emits = component.emitsOptions;
-  if (nextVNode.dirs || nextVNode.transition) {
-    return true;
-  }
-  if (optimized && patchFlag >= 0) {
-    if (patchFlag & 1024) {
-      return true;
-    }
-    if (patchFlag & 16) {
-      if (!prevProps) {
-        return !!nextProps;
-      }
-      return hasPropsChanged(prevProps, nextProps, emits);
-    } else if (patchFlag & 8) {
-      const dynamicProps = nextVNode.dynamicProps;
-      for (let i = 0; i < dynamicProps.length; i++) {
-        const key = dynamicProps[i];
-        if (nextProps[key] !== prevProps[key] && !isEmitListener(emits, key)) {
-          return true;
-        }
-      }
-    }
-  } else {
-    if (prevChildren || nextChildren) {
-      if (!nextChildren || !nextChildren.$stable) {
-        return true;
-      }
-    }
-    if (prevProps === nextProps) {
-      return false;
-    }
-    if (!prevProps) {
-      return !!nextProps;
-    }
-    if (!nextProps) {
-      return true;
-    }
-    return hasPropsChanged(prevProps, nextProps, emits);
-  }
-  return false;
-}
-function hasPropsChanged(prevProps, nextProps, emitsOptions) {
-  const nextKeys = Object.keys(nextProps);
-  if (nextKeys.length !== Object.keys(prevProps).length) {
-    return true;
-  }
-  for (let i = 0; i < nextKeys.length; i++) {
-    const key = nextKeys[i];
-    if (nextProps[key] !== prevProps[key] && !isEmitListener(emitsOptions, key)) {
-      return true;
-    }
-  }
-  return false;
-}
-function updateHOCHostEl(_ref15, el) {
-  let {
-    vnode,
-    parent
-  } = _ref15;
-  while (parent) {
-    const root = parent.subTree;
-    if (root.suspense && root.suspense.activeBranch === vnode) {
-      root.el = vnode.el;
-    }
-    if (root === vnode) {
-      (vnode = parent.vnode).el = el;
-      parent = parent.parent;
-    } else {
-      break;
-    }
-  }
+  return null;
 }
 const isSuspense = type => type.__isSuspense;
 function queueEffectWithSuspense(fn, suspense) {
@@ -5343,10 +5388,10 @@ function queueEffectWithSuspense(fn, suspense) {
     queuePostFlushCb(fn);
   }
 }
-const Fragment = Symbol.for("v-fgt");
-const Text = Symbol.for("v-txt");
-const Comment = Symbol.for("v-cmt");
-const Static = Symbol.for("v-stc");
+const Fragment = /* @__PURE__ */Symbol.for("v-fgt");
+const Text = /* @__PURE__ */Symbol.for("v-txt");
+const Comment = /* @__PURE__ */Symbol.for("v-cmt");
+const Static = /* @__PURE__ */Symbol.for("v-stc");
 const blockStack = [];
 let currentBlock = null;
 function openBlock(disableTracking) {
@@ -5389,18 +5434,14 @@ function isVNode(value) {
 function isSameVNodeType(n1, n2) {
   return n1.type === n2.type && n1.key === n2.key;
 }
-const normalizeKey = _ref17 => {
-  let {
-    key
-  } = _ref17;
+const normalizeKey = _ref20 => {
+  let key = _ref20.key;
   return key != null ? key : null;
 };
-const normalizeRef = _ref18 => {
-  let {
-    ref,
-    ref_key,
-    ref_for
-  } = _ref18;
+const normalizeRef = _ref21 => {
+  let ref = _ref21.ref,
+    ref_key = _ref21.ref_key,
+    ref_for = _ref21.ref_for;
   if (typeof ref === "number") {
     ref = "" + ref;
   }
@@ -5528,10 +5569,9 @@ function _createVNode(type, props, children, patchFlag, dynamicProps, isBlockNod
   }
   if (props) {
     props = guardReactiveProps(props);
-    let {
-      class: klass,
-      style
-    } = props;
+    let _props = props,
+      klass = _props.class,
+      style = _props.style;
     if (klass && !isString(klass)) {
       props.class = normalizeClass(klass);
     }
@@ -5556,13 +5596,11 @@ function cloneVNode(vnode, extraProps, mergeRef, cloneTransition) {
   if (cloneTransition === void 0) {
     cloneTransition = false;
   }
-  const {
-    props,
-    ref,
-    patchFlag,
-    children,
-    transition
-  } = vnode;
+  const props = vnode.props,
+    ref = vnode.ref,
+    patchFlag = vnode.patchFlag,
+    children = vnode.children,
+    transition = vnode.transition;
   const mergedProps = extraProps ? mergeProps(props || {}, extraProps) : props;
   const cloned = {
     __v_isVNode: true,
@@ -5642,9 +5680,7 @@ function cloneIfMounted(child) {
 }
 function normalizeChildren(vnode, children) {
   let type = 0;
-  const {
-    shapeFlag
-  } = vnode;
+  const shapeFlag = vnode.shapeFlag;
   if (children == null) {
     children = null;
   } else if (isArray(children)) {
@@ -5853,10 +5889,9 @@ function setupComponent(instance, isSSR, optimized) {
     optimized = false;
   }
   isSSR && setInSSRSetupState(isSSR);
-  const {
-    props,
-    children
-  } = instance.vnode;
+  const _instance$vnode = instance.vnode,
+    props = _instance$vnode.props,
+    children = _instance$vnode.children;
   const isStateful = isStatefulComponent(instance);
   initProps(instance, props, isStateful, isSSR);
   initSlots(instance, children, optimized || isSSR);
@@ -5868,9 +5903,7 @@ function setupStatefulComponent(instance, isSSR) {
   const Component = instance.type;
   instance.accessCache = /* @__PURE__ */Object.create(null);
   instance.proxy = new Proxy(instance.ctx, PublicInstanceProxyHandlers);
-  const {
-    setup
-  } = Component;
+  const setup = Component.setup;
   if (setup) {
     pauseTracking();
     const setupContext = instance.setupContext = setup.length > 1 ? createSetupContext(instance) : null;
@@ -5919,14 +5952,11 @@ function finishComponentSetup(instance, isSSR, skipOptions) {
     if (!isSSR && compile && !Component.render) {
       const template = Component.template || resolveMergedOptions(instance).template;
       if (template) {
-        const {
-          isCustomElement,
-          compilerOptions
-        } = instance.appContext.config;
-        const {
-          delimiters,
-          compilerOptions: componentCompilerOptions
-        } = Component;
+        const _instance$appContext$ = instance.appContext.config,
+          isCustomElement = _instance$appContext$.isCustomElement,
+          compilerOptions = _instance$appContext$.compilerOptions;
+        const delimiters = Component.delimiters,
+          componentCompilerOptions = Component.compilerOptions;
         const finalCompilerOptions = extend(extend({
           isCustomElement,
           delimiters
@@ -6003,7 +6033,7 @@ function formatComponentName(instance, Component, isRoot) {
       name = match[1];
     }
   }
-  if (!name && instance && instance.parent) {
+  if (!name && instance) {
     const inferFromRegistry = registry => {
       for (const key in registry) {
         if (registry[key] === Component) {
@@ -6011,7 +6041,7 @@ function formatComponentName(instance, Component, isRoot) {
         }
       }
     };
-    name = inferFromRegistry(instance.components || instance.parent.type.components) || inferFromRegistry(instance.appContext.components);
+    name = inferFromRegistry(instance.components) || instance.parent && inferFromRegistry(instance.parent.type.components) || inferFromRegistry(instance.appContext.components);
   }
   return name ? classify(name) : isRoot ? "App" : "Anonymous";
 }
@@ -6047,10 +6077,10 @@ function h(type, propsOrChildren, children) {
     setBlockTracking(1);
   }
 }
-const version = "3.5.22";
+const version = "3.5.30";
 
 /**
-* @vue/runtime-dom v3.5.22
+* @vue/runtime-dom v3.5.30
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -6134,7 +6164,7 @@ const nodeOps = {
 };
 const TRANSITION = "transition";
 const ANIMATION = "animation";
-const vtcKey = Symbol("_vtc");
+const vtcKey = /* @__PURE__ */Symbol("_vtc");
 const DOMTransitionPropsValidators = {
   name: String,
   type: String,
@@ -6160,9 +6190,7 @@ const decorate$1 = t => {
   return t;
 };
 const Transition = /* @__PURE__ */decorate$1((props, _ref) => {
-  let {
-    slots
-  } = _ref;
+  let slots = _ref.slots;
   return h(BaseTransition, resolveTransitionProps(props), slots);
 });
 const callHook = function callHook(hook, args) {
@@ -6188,33 +6216,42 @@ function resolveTransitionProps(rawProps) {
   if (rawProps.css === false) {
     return baseProps;
   }
-  const {
-    name = "v",
-    type,
-    duration,
-    enterFromClass = name + "-enter-from",
-    enterActiveClass = name + "-enter-active",
-    enterToClass = name + "-enter-to",
-    appearFromClass = enterFromClass,
-    appearActiveClass = enterActiveClass,
-    appearToClass = enterToClass,
-    leaveFromClass = name + "-leave-from",
-    leaveActiveClass = name + "-leave-active",
-    leaveToClass = name + "-leave-to"
-  } = rawProps;
+  const _rawProps$name = rawProps.name,
+    name = _rawProps$name === void 0 ? "v" : _rawProps$name,
+    type = rawProps.type,
+    duration = rawProps.duration,
+    _rawProps$enterFromCl = rawProps.enterFromClass,
+    enterFromClass = _rawProps$enterFromCl === void 0 ? name + "-enter-from" : _rawProps$enterFromCl,
+    _rawProps$enterActive = rawProps.enterActiveClass,
+    enterActiveClass = _rawProps$enterActive === void 0 ? name + "-enter-active" : _rawProps$enterActive,
+    _rawProps$enterToClas = rawProps.enterToClass,
+    enterToClass = _rawProps$enterToClas === void 0 ? name + "-enter-to" : _rawProps$enterToClas,
+    _rawProps$appearFromC = rawProps.appearFromClass,
+    appearFromClass = _rawProps$appearFromC === void 0 ? enterFromClass : _rawProps$appearFromC,
+    _rawProps$appearActiv = rawProps.appearActiveClass,
+    appearActiveClass = _rawProps$appearActiv === void 0 ? enterActiveClass : _rawProps$appearActiv,
+    _rawProps$appearToCla = rawProps.appearToClass,
+    appearToClass = _rawProps$appearToCla === void 0 ? enterToClass : _rawProps$appearToCla,
+    _rawProps$leaveFromCl = rawProps.leaveFromClass,
+    leaveFromClass = _rawProps$leaveFromCl === void 0 ? name + "-leave-from" : _rawProps$leaveFromCl,
+    _rawProps$leaveActive = rawProps.leaveActiveClass,
+    leaveActiveClass = _rawProps$leaveActive === void 0 ? name + "-leave-active" : _rawProps$leaveActive,
+    _rawProps$leaveToClas = rawProps.leaveToClass,
+    leaveToClass = _rawProps$leaveToClas === void 0 ? name + "-leave-to" : _rawProps$leaveToClas;
   const durations = normalizeDuration(duration);
   const enterDuration = durations && durations[0];
   const leaveDuration = durations && durations[1];
-  const {
-    onBeforeEnter,
-    onEnter,
-    onEnterCancelled,
-    onLeave,
-    onLeaveCancelled,
-    onBeforeAppear = onBeforeEnter,
-    onAppear = onEnter,
-    onAppearCancelled = onEnterCancelled
-  } = baseProps;
+  const onBeforeEnter = baseProps.onBeforeEnter,
+    onEnter = baseProps.onEnter,
+    onEnterCancelled = baseProps.onEnterCancelled,
+    onLeave = baseProps.onLeave,
+    onLeaveCancelled = baseProps.onLeaveCancelled,
+    _baseProps$onBeforeAp = baseProps.onBeforeAppear,
+    onBeforeAppear = _baseProps$onBeforeAp === void 0 ? onBeforeEnter : _baseProps$onBeforeAp,
+    _baseProps$onAppear = baseProps.onAppear,
+    onAppear = _baseProps$onAppear === void 0 ? onEnter : _baseProps$onAppear,
+    _baseProps$onAppearCa = baseProps.onAppearCancelled,
+    onAppearCancelled = _baseProps$onAppearCa === void 0 ? onEnterCancelled : _baseProps$onAppearCa;
   const finishEnter = (el, isAppear, done, isCancelled) => {
     el._enterCancelled = isCancelled;
     removeTransitionClass(el, isAppear ? appearToClass : enterToClass);
@@ -6336,11 +6373,10 @@ function whenTransitionEnds(el, expectedType, explicitTimeout, resolve) {
   if (explicitTimeout != null) {
     return setTimeout(resolveIfNotStale, explicitTimeout);
   }
-  const {
-    type,
-    timeout,
-    propCount
-  } = getTransitionInfo(el, expectedType);
+  const _getTransitionInfo = getTransitionInfo(el, expectedType),
+    type = _getTransitionInfo.type,
+    timeout = _getTransitionInfo.timeout,
+    propCount = _getTransitionInfo.propCount;
   if (!type) {
     return resolve();
   }
@@ -6426,18 +6462,14 @@ function patchClass(el, value, isSVG) {
     el.className = value;
   }
 }
-const vShowOriginalDisplay = Symbol("_vod");
-const vShowHidden = Symbol("_vsh");
+const vShowOriginalDisplay = /* @__PURE__ */Symbol("_vod");
+const vShowHidden = /* @__PURE__ */Symbol("_vsh");
 const vShow = {
   // used for prop mismatch check during hydration
   name: "show",
   beforeMount(el, _ref2, _ref3) {
-    let {
-      value
-    } = _ref2;
-    let {
-      transition
-    } = _ref3;
+    let value = _ref2.value;
+    let transition = _ref3.transition;
     el[vShowOriginalDisplay] = el.style.display === "none" ? "" : el.style.display;
     if (transition && value) {
       transition.beforeEnter(el);
@@ -6446,24 +6478,16 @@ const vShow = {
     }
   },
   mounted(el, _ref4, _ref5) {
-    let {
-      value
-    } = _ref4;
-    let {
-      transition
-    } = _ref5;
+    let value = _ref4.value;
+    let transition = _ref5.transition;
     if (transition && value) {
       transition.enter(el);
     }
   },
   updated(el, _ref6, _ref7) {
-    let {
-      value,
-      oldValue
-    } = _ref6;
-    let {
-      transition
-    } = _ref7;
+    let value = _ref6.value,
+      oldValue = _ref6.oldValue;
+    let transition = _ref7.transition;
     if (!value === !oldValue) return;
     if (transition) {
       if (value) {
@@ -6480,9 +6504,7 @@ const vShow = {
     }
   },
   beforeUnmount(el, _ref8) {
-    let {
-      value
-    } = _ref8;
+    let value = _ref8.value;
     setDisplay(el, value);
   }
 };
@@ -6490,7 +6512,7 @@ function setDisplay(el, value) {
   el.style.display = value ? el[vShowOriginalDisplay] : "none";
   el[vShowHidden] = !value;
 }
-const CSS_VAR_TEXT = Symbol("");
+const CSS_VAR_TEXT = /* @__PURE__ */Symbol("");
 const displayRE = /(?:^|;)\s*display\s*:/;
 function patchStyle(el, prev, next) {
   const style = el.style;
@@ -6647,7 +6669,7 @@ function addEventListener(el, event, handler, options) {
 function removeEventListener(el, event, handler, options) {
   el.removeEventListener(event, handler, options);
 }
-const veiKey = Symbol("_vei");
+const veiKey = /* @__PURE__ */Symbol("_vei");
 function patchEvent(el, rawName, prevValue, nextValue, instance) {
   if (instance === void 0) {
     instance = null;
@@ -6657,7 +6679,9 @@ function patchEvent(el, rawName, prevValue, nextValue, instance) {
   if (nextValue && existingInvoker) {
     existingInvoker.value = nextValue;
   } else {
-    const [name, options] = parseName(rawName);
+    const _parseName = parseName(rawName),
+      name = _parseName[0],
+      options = _parseName[1];
     if (nextValue) {
       const invoker = invokers[rawName] = createInvoker(nextValue, instance);
       addEventListener(el, name, invoker, options);
@@ -6729,7 +6753,11 @@ const patchProp = (el, key, prevValue, nextValue, namespace, parentComponent) =>
     }
   } else if (
   // #11081 force set props for possible async custom element
-  el._isVueCE && (/[A-Z]/.test(key) || !isString(nextValue))) {
+  el._isVueCE && (
+  // #12408 check if it's declared prop or it's async custom element
+  shouldSetAsPropForVueCE(el, key) ||
+  // @ts-expect-error _def is private
+  el._def.__asyncLoader && (/[A-Z]/.test(key) || !isString(nextValue)))) {
     patchDOMProp(el, camelize(key), nextValue, parentComponent, key);
   } else {
     if (key === "true-value") {
@@ -6753,6 +6781,9 @@ function shouldSetAsProp(el, key, value, isSVG) {
   if (key === "spellcheck" || key === "draggable" || key === "translate" || key === "autocorrect") {
     return false;
   }
+  if (key === "sandbox" && el.tagName === "IFRAME") {
+    return false;
+  }
   if (key === "form") {
     return false;
   }
@@ -6773,6 +6804,16 @@ function shouldSetAsProp(el, key, value, isSVG) {
   }
   return key in el;
 }
+function shouldSetAsPropForVueCE(el, key) {
+  const props =
+  // @ts-expect-error _def is private
+  el._def.props;
+  if (!props) {
+    return false;
+  }
+  const camelKey = camelize(key);
+  return Array.isArray(props) ? props.some(prop => camelize(prop) === camelKey) : Object.keys(props).some(prop => camelize(prop) === camelKey);
+}
 const getModelAssigner = vnode => {
   const fn = vnode.props["onUpdate:modelValue"] || false;
   return isArray(fn) ? value => invokeArrayFns(fn, value) : fn;
@@ -6787,32 +6828,27 @@ function onCompositionEnd(e) {
     target.dispatchEvent(new Event("input"));
   }
 }
-const assignKey = Symbol("_assign");
+const assignKey = /* @__PURE__ */Symbol("_assign");
+function castValue(value, trim, number) {
+  if (trim) value = value.trim();
+  if (number) value = looseToNumber(value);
+  return value;
+}
 const vModelText = {
   created(el, _ref1, vnode) {
-    let {
-      modifiers: {
-        lazy,
-        trim,
-        number
-      }
-    } = _ref1;
+    let _ref1$modifiers = _ref1.modifiers,
+      lazy = _ref1$modifiers.lazy,
+      trim = _ref1$modifiers.trim,
+      number = _ref1$modifiers.number;
     el[assignKey] = getModelAssigner(vnode);
     const castToNumber = number || vnode.props && vnode.props.type === "number";
     addEventListener(el, lazy ? "change" : "input", e => {
       if (e.target.composing) return;
-      let domValue = el.value;
-      if (trim) {
-        domValue = domValue.trim();
-      }
-      if (castToNumber) {
-        domValue = looseToNumber(domValue);
-      }
-      el[assignKey](domValue);
+      el[assignKey](castValue(el.value, trim, castToNumber));
     });
-    if (trim) {
+    if (trim || castToNumber) {
       addEventListener(el, "change", () => {
-        el.value = el.value.trim();
+        el.value = castValue(el.value, trim, castToNumber);
       });
     }
     if (!lazy) {
@@ -6823,21 +6859,16 @@ const vModelText = {
   },
   // set value on mounted so it's after min/max for type="range"
   mounted(el, _ref10) {
-    let {
-      value
-    } = _ref10;
+    let value = _ref10.value;
     el.value = value == null ? "" : value;
   },
   beforeUpdate(el, _ref11, vnode) {
-    let {
-      value,
-      oldValue,
-      modifiers: {
-        lazy,
-        trim,
-        number
-      }
-    } = _ref11;
+    let value = _ref11.value,
+      oldValue = _ref11.oldValue,
+      _ref11$modifiers = _ref11.modifiers,
+      lazy = _ref11$modifiers.lazy,
+      trim = _ref11$modifiers.trim,
+      number = _ref11$modifiers.number;
     el[assignKey] = getModelAssigner(vnode);
     if (el.composing) return;
     const elValue = (number || el.type === "number") && !/^0\d/.test(el.value) ? looseToNumber(el.value) : el.value;
@@ -6871,6 +6902,7 @@ const modifierGuards = {
   exact: (e, modifiers) => systemModifiers.some(m => e[m + "Key"] && !modifiers.includes(m))
 };
 const withModifiers = (fn, modifiers) => {
+  if (!fn) return fn;
   const cache = fn._withMods || (fn._withMods = {});
   const cacheKey = modifiers.join(".");
   return cache[cacheKey] || (cache[cacheKey] = function (event) {
@@ -6915,9 +6947,7 @@ function ensureRenderer() {
 }
 const createApp = function createApp() {
   const app = ensureRenderer().createApp(...arguments);
-  const {
-    mount
-  } = app;
+  const mount = app.mount;
   app.mount = containerOrSelector => {
     const container = normalizeContainer(containerOrSelector);
     if (!container) return;
@@ -7200,6 +7230,7 @@ class Api {
     this.canCreate = options.canCreate || false;
     this.canEdit = options.canEdit || false;
     this.canDelete = options.canDelete || false;
+    this.hasMediaActionPlugins = options.hasMediaActionPlugins !== false;
   }
 
   /**
@@ -7610,7 +7641,7 @@ function render$v(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$v.render = render$v;
-script$v.__file = "administrator/components/com_media/resources/scripts/components/browser/table/row.vue";
+script$v.__file = "media_source/com_media/src/components/browser/table/row.vue";
 
 var script$u = {
   name: 'MediaBrowserTable',
@@ -7765,7 +7796,7 @@ function render$u(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$u.render = render$u;
-script$u.__file = "administrator/components/com_media/resources/scripts/components/browser/table/table.vue";
+script$u.__file = "media_source/com_media/src/components/browser/table/table.vue";
 
 var script$t = {
   name: 'MediaBrowserActionItemEdit',
@@ -7814,7 +7845,7 @@ function render$t(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$t.render = render$t;
-script$t.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/edit.vue";
+script$t.__file = "media_source/com_media/src/components/browser/actionItems/edit.vue";
 
 var script$s = {
   name: 'MediaBrowserActionItemDelete',
@@ -7860,7 +7891,7 @@ function render$s(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$s.render = render$s;
-script$s.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/delete.vue";
+script$s.__file = "media_source/com_media/src/components/browser/actionItems/delete.vue";
 
 var script$r = {
   name: 'MediaBrowserActionItemDownload',
@@ -7906,7 +7937,7 @@ function render$r(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$r.render = render$r;
-script$r.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/download.vue";
+script$r.__file = "media_source/com_media/src/components/browser/actionItems/download.vue";
 
 var script$q = {
   name: 'MediaBrowserActionItemPreview',
@@ -7952,7 +7983,7 @@ function render$q(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$q.render = render$q;
-script$q.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/preview.vue";
+script$q.__file = "media_source/com_media/src/components/browser/actionItems/preview.vue";
 
 var script$p = {
   name: 'MediaBrowserActionItemRename',
@@ -7999,7 +8030,7 @@ function render$p(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$p.render = render$p;
-script$p.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/rename.vue";
+script$p.__file = "media_source/com_media/src/components/browser/actionItems/rename.vue";
 
 var script$o = {
   name: 'MediaBrowserActionItemShare',
@@ -8045,7 +8076,7 @@ function render$o(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$o.render = render$o;
-script$o.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/share.vue";
+script$o.__file = "media_source/com_media/src/components/browser/actionItems/share.vue";
 
 var script$n = {
   name: 'MediaBrowserActionItemToggle',
@@ -8087,7 +8118,7 @@ function render$n(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$n.render = render$n;
-script$n.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/toggle.vue";
+script$n.__file = "media_source/com_media/src/components/browser/actionItems/toggle.vue";
 
 var script$m = {
   name: 'MediaBrowserActionItemsContainer',
@@ -8122,7 +8153,7 @@ var script$m = {
     },
     canOpenEditView() {
       // @TODO pass the array of allowed to edit files from PHP
-      return ['jpg', 'jpeg', 'png'].includes(this.item.extension.toLowerCase());
+      return api.hasMediaActionPlugins && ['jpg', 'jpeg', 'png'].includes(this.item.extension.toLowerCase());
     },
   },
   watch: {
@@ -8467,7 +8498,7 @@ function render$m(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$m.render = render$m;
-script$m.__file = "administrator/components/com_media/resources/scripts/components/browser/actionItems/actionItemsContainer.vue";
+script$m.__file = "media_source/com_media/src/components/browser/actionItems/actionItemsContainer.vue";
 
 var script$l = {
   name: 'MediaBrowserItemDirectory',
@@ -8587,7 +8618,7 @@ function render$l(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$l.render = render$l;
-script$l.__file = "administrator/components/com_media/resources/scripts/components/browser/items/directory.vue";
+script$l.__file = "media_source/com_media/src/components/browser/items/directory.vue";
 
 var script$k = {
   name: 'MediaBrowserItemFile',
@@ -8703,7 +8734,7 @@ function render$k(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$k.render = render$k;
-script$k.__file = "administrator/components/com_media/resources/scripts/components/browser/items/file.vue";
+script$k.__file = "media_source/com_media/src/components/browser/items/file.vue";
 
 var script$j = {
   name: 'MediaBrowserItemImage',
@@ -8712,7 +8743,7 @@ var script$j = {
   },
   props: {
     item: { type: Object, required: true },
-    focused: { type: Boolean, required: true, default: false },
+    focused: { type: Boolean, default: false },
   },
   emits: ['toggle-settings'],
   data() {
@@ -8845,7 +8876,7 @@ function render$j(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$j.render = render$j;
-script$j.__file = "administrator/components/com_media/resources/scripts/components/browser/items/image.vue";
+script$j.__file = "media_source/com_media/src/components/browser/items/image.vue";
 
 var script$i = {
   name: 'MediaBrowserItemVideo',
@@ -8956,7 +8987,7 @@ function render$i(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$i.render = render$i;
-script$i.__file = "administrator/components/com_media/resources/scripts/components/browser/items/video.vue";
+script$i.__file = "media_source/com_media/src/components/browser/items/video.vue";
 
 var script$h = {
   name: 'MediaBrowserItemAudio',
@@ -9069,7 +9100,7 @@ function render$h(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$h.render = render$h;
-script$h.__file = "administrator/components/com_media/resources/scripts/components/browser/items/audio.vue";
+script$h.__file = "media_source/com_media/src/components/browser/items/audio.vue";
 
 var script$g = {
   name: 'MediaBrowserItemDocument',
@@ -9186,7 +9217,7 @@ function render$g(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$g.render = render$g;
-script$g.__file = "administrator/components/com_media/resources/scripts/components/browser/items/document.vue";
+script$g.__file = "media_source/com_media/src/components/browser/items/document.vue";
 
 var MediaBrowserItem = {
   props: {
@@ -9414,7 +9445,7 @@ function render$f(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$f.render = render$f;
-script$f.__file = "administrator/components/com_media/resources/scripts/components/infobar/infobar.vue";
+script$f.__file = "media_source/com_media/src/components/infobar/infobar.vue";
 
 function sortArray(array, by, direction) {
   return array.sort((a, b) => {
@@ -9538,8 +9569,7 @@ var script$e = {
     /* Unselect all browser items */
     unselectAllBrowserItems(event) {
       const clickedDelete = !!((event.target.id !== undefined && event.target.id === 'mediaDelete'));
-      const notClickedBrowserItems = (this.$refs.browserItems
-        && !this.$refs.browserItems.contains(event.target))
+      const notClickedBrowserItems = (this.$refs.browserItems && !this.$refs.browserItems.contains(event.target))
         || event.target === this.$refs.browserItems;
 
       const notClickedInfobar = this.$refs.infobar !== undefined
@@ -9716,7 +9746,7 @@ function render$e(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$e.render = render$e;
-script$e.__file = "administrator/components/com_media/resources/scripts/components/browser/browser.vue";
+script$e.__file = "media_source/com_media/src/components/browser/browser.vue";
 
 var script$d = {
   name: 'MediaTree',
@@ -9836,7 +9866,7 @@ function render$d(_ctx, _cache, $props, $setup, $data, $options) {
           role: "treeitem",
           "aria-level": $props.level,
           "aria-setsize": $options.directories.length,
-          "aria-posinset": index,
+          "aria-posinset": index + 1,
           tabindex: $options.getTabindex(item),
           onClick: withModifiers($event => ($options.onItemClick(item)), ["stop","prevent"]),
           onKeyup: [
@@ -9879,7 +9909,7 @@ function render$d(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$d.render = render$d;
-script$d.__file = "administrator/components/com_media/resources/scripts/components/tree/tree.vue";
+script$d.__file = "media_source/com_media/src/components/tree/tree.vue";
 
 var script$c = {
   name: 'MediaDrive',
@@ -9986,7 +10016,7 @@ function render$c(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$c.render = render$c;
-script$c.__file = "administrator/components/com_media/resources/scripts/components/tree/drive.vue";
+script$c.__file = "media_source/com_media/src/components/tree/drive.vue";
 
 var script$b = {
   name: 'MediaDisk',
@@ -10039,7 +10069,7 @@ function render$b(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$b.render = render$b;
-script$b.__file = "administrator/components/com_media/resources/scripts/components/tree/disk.vue";
+script$b.__file = "media_source/com_media/src/components/tree/disk.vue";
 
 var script$a = {
   name: 'MediaBreadcrumb',
@@ -10148,7 +10178,7 @@ function render$a(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$a.render = render$a;
-script$a.__file = "administrator/components/com_media/resources/scripts/components/breadcrumb/breadcrumb.vue";
+script$a.__file = "media_source/com_media/src/components/breadcrumb/breadcrumb.vue";
 
 var script$9 = {
   name: 'MediaToolbar',
@@ -10421,7 +10451,7 @@ function render$9(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$9.render = render$9;
-script$9.__file = "administrator/components/com_media/resources/scripts/components/toolbar/toolbar.vue";
+script$9.__file = "media_source/com_media/src/components/toolbar/toolbar.vue";
 
 var script$8 = {
   name: 'MediaUpload',
@@ -10497,7 +10527,7 @@ function render$8(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$8.render = render$8;
-script$8.__file = "administrator/components/com_media/resources/scripts/components/upload/upload.vue";
+script$8.__file = "media_source/com_media/src/components/upload/upload.vue";
 
 /**
  * defines a focus group
@@ -11605,7 +11635,7 @@ function render$6(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$6.render = render$6;
-script$6.__file = "administrator/components/com_media/resources/scripts/components/modals/modal.vue";
+script$6.__file = "media_source/com_media/src/components/modals/modal.vue";
 
 var script$5 = {
   name: 'MediaCreateFolderModal',
@@ -11778,7 +11808,7 @@ function render$5(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$5.render = render$5;
-script$5.__file = "administrator/components/com_media/resources/scripts/components/modals/create-folder-modal.vue";
+script$5.__file = "media_source/com_media/src/components/modals/create-folder-modal.vue";
 
 var script$4 = {
   name: 'MediaPreviewModal',
@@ -11902,7 +11932,7 @@ function render$4(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$4.render = render$4;
-script$4.__file = "administrator/components/com_media/resources/scripts/components/modals/preview-modal.vue";
+script$4.__file = "media_source/com_media/src/components/modals/preview-modal.vue";
 
 var script$3 = {
   name: 'MediaRenameModal',
@@ -12039,7 +12069,7 @@ function render$3(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$3.render = render$3;
-script$3.__file = "administrator/components/com_media/resources/scripts/components/modals/rename-modal.vue";
+script$3.__file = "media_source/com_media/src/components/modals/rename-modal.vue";
 
 /**
  * Translate plugin
@@ -12209,7 +12239,7 @@ function render$2(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$2.render = render$2;
-script$2.__file = "administrator/components/com_media/resources/scripts/components/modals/share-modal.vue";
+script$2.__file = "media_source/com_media/src/components/modals/share-modal.vue";
 
 var script$1 = {
   name: 'MediaShareModal',
@@ -12279,7 +12309,7 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script$1.render = render$1;
-script$1.__file = "administrator/components/com_media/resources/scripts/components/modals/confirm-delete-modal.vue";
+script$1.__file = "media_source/com_media/src/components/modals/confirm-delete-modal.vue";
 
 var script = {
   name: 'MediaApp',
@@ -12378,7 +12408,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 }
 
 script.render = render;
-script.__file = "administrator/components/com_media/resources/scripts/components/app.vue";
+script.__file = "media_source/com_media/src/components/app.vue";
 
 /**
  * Media Event bus - used for communication between joomla and vue
@@ -14182,10 +14212,9 @@ const deleteSelectedItems = context => {
   }
   context.commit(SET_IS_LOADING, true);
   // Get the selected items from the store
-  const {
-    selectedItems,
-    search
-  } = context.state;
+  const _context$state = context.state,
+    selectedItems = _context$state.selectedItems,
+    search = _context$state.search;
   if (selectedItems.length > 0) {
     selectedItems.forEach(item => {
       if (typeof item.canDelete !== 'undefined' && item.canDelete === false || search && !item.name.toLowerCase().includes(search.toLowerCase())) {
@@ -14420,12 +14449,8 @@ var mutations = {
    */
   [RENAME_SUCCESS]: (state, payload) => {
     state.selectedItems[state.selectedItems.length - 1].name = payload.newName;
-    const {
-      item
-    } = payload;
-    const {
-      oldPath
-    } = payload;
+    const item = payload.item;
+    const oldPath = payload.oldPath;
     if (item.type === 'file') {
       const index = state.files.findIndex(file => file.path === oldPath);
       state.files.splice(index, 1, item);
@@ -14458,7 +14483,10 @@ var mutations = {
    * @param payload the item
    */
   [SELECT_BROWSER_ITEM]: (state, payload) => {
-    state.selectedItems.push(payload);
+    const isSelected = state.selectedItems.some(item => item.path === payload.path);
+    if (!isSelected) {
+      state.selectedItems.push(payload);
+    }
   },
   /**
    * Select browser items
@@ -14625,11 +14653,9 @@ var mutations = {
    * @param payload object with the item, the width and the height
    */
   [UPDATE_ITEM_PROPERTIES]: (state, payload) => {
-    const {
-      item,
-      width,
-      height
-    } = payload;
+    const item = payload.item,
+      width = payload.width,
+      height = payload.height;
     const index = state.files.findIndex(file => file.path === item.path);
     state.files[index].width = width;
     state.files[index].height = height;
