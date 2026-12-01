@@ -142,6 +142,16 @@ final class SiteApplication extends CMSApplication
             ) {
                 return;
             }
+
+            $profileId = (int) $this->getUserState('com_users.edit.profile.id', 0);
+            if (
+                $profileId > 0
+                && $input->getCmd('option') === 'com_users'
+                && $input->getCmd('view') === 'profile'
+                && $input->getCmd('layout', '') !== 'edit'
+            ) {
+                return;
+            }
         }
 
         if (!$menus->authorise($itemid)) {

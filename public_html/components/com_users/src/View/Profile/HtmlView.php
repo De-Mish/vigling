@@ -161,6 +161,10 @@ class HtmlView extends BaseHtmlView
             throw new \Exception(Text::_('JERROR_USERS_PROFILE_NOT_FOUND'), 404);
         }
 
+        if ((int) ($this->data->block ?? 0) === 1 && (int) $this->getCurrentUser()->id !== (int) $this->data->id) {
+            throw new \Exception(Text::_('JERROR_PAGE_NOT_FOUND'), 404);
+        }
+
         PluginHelper::importPlugin('content');
         $this->data->text = '';
         Factory::getApplication()->triggerEvent('onContentPrepare', ['com_users.user', &$this->data, &$this->data->params, 0]);
