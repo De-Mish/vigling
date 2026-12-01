@@ -23,11 +23,8 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	{
 		return [
 			'onAfterInitialise' => ['onAfterInitialise', 100],
-			'onAfterRoute' => [
-				['onAfterRoute', -500],
-				// Last pass: keep Itemid cleared after other system plugins (guest /{id} profiles).
-				['onAfterRouteGuestProfileAccess', -10000],
-			],
+			// Run late so guest Itemid stays cleared before SiteApplication::authorise().
+			'onAfterRoute' => ['onAfterRoute', -10000],
 		];
 	}
 
@@ -234,31 +231,6 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		}
 
 		$app->setUserState('com_users.edit.profile.id', $currentUserId);
-	}
-
-	public function onAfterRouteGuestProfileAccess(AfterRouteEvent $event): void
-	{
-		$app = $event->getApplication();
-		if (!$app->isClient('site') || (int) $app->getIdentity()->id > 0) {
-			return;
-		}
-		$input = $app->input;
-		if ($input->get('option') !== 'com_users' || $input->get('view') !== 'profile' || $input->get('layout') === 'edit') {
-			return;
-		}
-		$userId = (int) $input->getInt('user_id', 0);
-		if ($userId <= 0) {
-			$path = $this->currentSitePath();
-			if (preg_match('/^[1-9][0-9]*$/', $path)) {
-				$userId = (int) $path;
-				$input->set('user_id', $userId);
-			}
-		}
-		$isLkCabinet = $this->isLkPath($this->currentSitePath()) && $userId <= 0;
-		if ($userId <= 0 || $isLkCabinet) {
-			return;
-		}
-		$this->ensureGuestPublicProfileAccess($app, $input, $userId);
 	}
 
 	private function ensureGuestPublicProfileAccess($app, $input, int $userId): void
