@@ -22,8 +22,9 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	{
 		return [
 			'onAfterInitialise' => ['onAfterInitialise', 100],
-			// Run last among system plugins so Itemid stays cleared before authorise().
-			'onAfterRoute' => ['onAfterRoute', -10000],
+			// Run after other routers/plugins so guest public profiles keep Itemid cleared
+			// before SiteApplication::authorise() runs at the end of route().
+			'onAfterRoute' => ['onAfterRoute', -500],
 		];
 	}
 
