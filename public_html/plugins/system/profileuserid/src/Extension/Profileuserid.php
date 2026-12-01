@@ -14,6 +14,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Router\Router;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
 
 final class Profileuserid extends CMSPlugin implements SubscriberInterface
@@ -22,7 +23,9 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	{
 		return [
 			'onAfterInitialise' => ['onAfterInitialise', 100],
-			'onAfterRoute' => 'onAfterRoute',
+			// Run after other routers/plugins so guest public profiles keep Itemid cleared
+			// before SiteApplication::authorise() runs at the end of route().
+			'onAfterRoute' => ['onAfterRoute', -500],
 		];
 	}
 
@@ -197,33 +200,47 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 			return;
 		}
 		$userId = (int) $input->get('user_id', 0);
-		$activeMenu = $app->getMenu()->getActive();
-		$menuAlias = (string) ($activeMenu->alias ?? '');
-		$menuPath = (string) ($activeMenu->path ?? '');
-		$isLkContext = ($menuAlias === 'lk' || $menuPath === 'lk' || str_starts_with($menuPath, 'lk/'));
+		if ($userId <= 0) {
+			$path = $this->currentSitePath();
+			if (preg_match('/^[1-9][0-9]*$/', $path)) {
+				$userId = (int) $path;
+				$input->set('user_id', $userId);
+			}
+		}
+		$currentUserId = (int) $app->getIdentity()->id;
+		$isLkCabinet = $this->isLkPath($this->currentSitePath()) && $userId <= 0;
 
-		// Hard guard: /lk is private. Do not allow opening foreign profiles through user_id.
-		if ($isLkContext) {
-			$currentUserId = (int) $app->getIdentity()->id;
-			if ($currentUserId <= 0) {
-				$app->setUserState('com_users.edit.profile.id', null);
-				$app->redirect(Route::_('index.php?option=com_users&view=login', false));
-				return;
+		// A resolved user_id means a public profile URL (/<id> or ?user_id=<id>).
+		// Public profiles are visible to everyone, guests included, so these must never
+		// be treated as the private /lk cabinet regardless of how routing labelled them.
+		if ($userId > 0 && !$isLkCabinet) {
+			if ($currentUserId !== $userId && !$this->isActivePublicProfileUser($userId)) {
+				throw new \Exception(Text::_('JERROR_PAGE_NOT_FOUND'), 404);
 			}
-			if ($userId > 0 && $userId !== $currentUserId) {
-				$app->redirect(Route::_('index.php?option=com_users&view=profile', false));
-				return;
+			$this->maybeRedirectToShortProfileUrl($app, $userId);
+			$app->setUserState('com_users.edit.profile.id', $userId);
+
+			// Guests inherit the Registered-only /lk menu Itemid during routing, which makes
+			// SiteApplication::authorise() redirect them to login before the view runs.
+			// Clearing it here (onAfterRoute fires before authorise) lets guests view profiles.
+			if ($currentUserId === 0) {
+				$input->set('Itemid', 0);
+				$menu = $app->getMenu();
+				if (is_object($menu) && method_exists($menu, 'setActive')) {
+					$menu->setActive(0);
+				}
 			}
-			$app->setUserState('com_users.edit.profile.id', $currentUserId);
 			return;
 		}
 
-		if ($userId > 0) {
-		    $this->maybeRedirectToShortProfileUrl($app, $userId);
-			$app->setUserState('com_users.edit.profile.id', $userId);
-		} else {
+		// No target user_id: this is the private /lk cabinet. Guests must authenticate.
+		if ($currentUserId <= 0) {
 			$app->setUserState('com_users.edit.profile.id', null);
+			$app->redirect(Route::_('index.php?option=com_users&view=login', false));
+			return;
 		}
+
+		$app->setUserState('com_users.edit.profile.id', $currentUserId);
 	}
 
 	private function maybeRedirectToShortProfileUrl($app, int $userId): void
@@ -255,7 +272,8 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 
 	private function currentSitePath(): string
 	{
-		$path = trim((string) Uri::getInstance()->getPath(), '/');
+		$requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+		$path = trim($requestPath !== '' ? rawurldecode($requestPath) : (string) Uri::getInstance()->getPath(), '/');
 		$base = trim((string) Uri::root(true), '/');
 		if ($base !== '') {
 			if ($path === $base) {
@@ -275,6 +293,34 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	private function isLkPath(string $path): bool
 	{
 		return $path === 'lk' || str_starts_with($path, 'lk/');
+	}
+
+	/**
+	 * Only non-blocked accounts are shown as public specialist profiles.
+	 */
+	private function isActivePublicProfileUser(int $userId): bool
+	{
+		if ($userId <= 0) {
+			return false;
+		}
+
+		try {
+			$db = Factory::getContainer()->get(DatabaseInterface::class);
+			$query = $db->getQuery(true)
+				->select([
+					$db->quoteName('id'),
+					$db->quoteName('block'),
+				])
+				->from($db->quoteName('#__users'))
+				->where($db->quoteName('id') . ' = :uid')
+				->bind(':uid', $userId, ParameterType::INTEGER);
+			$db->setQuery($query);
+			$row = $db->loadAssoc();
+
+			return is_array($row) && (int) ($row['block'] ?? 1) === 0;
+		} catch (\Throwable $e) {
+			return true;
+		}
 	}
 
 	private function hasConflictingNumericRoute(string $segment): bool
