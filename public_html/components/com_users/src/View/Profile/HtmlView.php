@@ -16,6 +16,7 @@ use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\Component\Users\Administrator\Helper\Mfa;
 use Joomla\Component\Users\Site\Model\ProfileModel;
@@ -96,9 +97,31 @@ class HtmlView extends BaseHtmlView
         }
 
         if ($user->guest && $viewingUserId == 0) {
+            $viewingUserId = (int) $app->getInput()->getInt('user_id', 0);
+        }
+
+        if ($user->guest && $viewingUserId == 0) {
+            $path = trim((string) parse_url(Uri::getInstance()->toString(), PHP_URL_PATH), '/');
+            if ($path !== '') {
+                $segments = explode('/', str_replace('\\', '/', $path));
+                $last = (string) end($segments);
+                if (preg_match('/^[1-9][0-9]*$/', $last)) {
+                    $viewingUserId = (int) $last;
+                }
+            }
+        }
+
+        $layout = $app->getInput()->getCmd('layout', '');
+        $isCabinetOnly = $layout !== 'edit' && $viewingUserId === 0;
+
+        if ($user->guest && $isCabinetOnly) {
             $app->enqueueMessage(Text::_('JGLOBAL_YOU_MUST_LOGIN_FIRST'), 'warning');
             $app->redirect(Route::_('index.php?option=com_users&view=login', false));
             return false;
+        }
+
+        if ($user->guest && $viewingUserId > 0) {
+            $app->setUserState('com_users.edit.profile.id', $viewingUserId);
         }
 
         /** @var ProfileModel $model */

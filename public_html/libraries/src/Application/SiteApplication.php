@@ -111,6 +111,39 @@ final class SiteApplication extends CMSApplication
         $menus = $this->getMenu();
         $user  = Factory::getUser();
 
+        // Public numeric profile URLs are expected to be visible to guests.
+        // During routing they may temporarily inherit Registered-only /lk menu
+        // Itemid, which triggers an early redirect to login before the profile
+        // view logic runs. Make authorisation unconditional for numeric paths.
+        if ($user->id == 0) {
+            $requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+            $path = trim($requestPath !== '' ? rawurldecode($requestPath) : (string) Uri::getInstance()->getPath(), '/');
+            $base = trim((string) Uri::root(true), '/');
+            if ($base !== '') {
+                if ($path === $base) {
+                    $path = '';
+                } elseif (str_starts_with($path, $base . '/')) {
+                    $path = substr($path, strlen($base) + 1);
+                }
+            }
+            if (str_starts_with($path, 'index.php')) {
+                $path = trim(substr($path, strlen('index.php')), '/');
+            }
+            if ($path !== '' && preg_match('/^[1-9][0-9]*$/', $path)) {
+                return;
+            }
+
+            $input = $this->input;
+            if (
+                $input->getCmd('option') === 'com_users'
+                && $input->getCmd('view') === 'profile'
+                && $input->getCmd('layout', '') !== 'edit'
+                && (int) $input->getInt('user_id', 0) > 0
+            ) {
+                return;
+            }
+        }
+
         if (!$menus->authorise($itemid)) {
             if ($user->id == 0) {
                 // Set the data
