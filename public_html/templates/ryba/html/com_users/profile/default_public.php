@@ -2574,6 +2574,9 @@ if ($bookingPaused) : ?>
 		if (!target) {
 			return;
 		}
+		if (target.getAttribute('data-booking-disabled') === '1' || target.classList.contains('is-disabled')) {
+			return;
+		}
 		event.preventDefault();
 		event.stopImmediatePropagation();
 		if (window.QuickAuth && typeof window.QuickAuth.show === 'function') {

@@ -114,7 +114,7 @@ final class SiteApplication extends CMSApplication
         // Public numeric profile URLs are expected to be visible to guests.
         // During routing they may temporarily inherit Registered-only /lk menu
         // Itemid, which triggers an early redirect to login before the profile
-        // view logic runs. Make authorisation unconditional for numeric paths.
+        // view logic runs. Vigling: guests may open any /{user_id} public profile.
         if ($user->id == 0) {
             $requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
             $path = trim($requestPath !== '' ? rawurldecode($requestPath) : (string) Uri::getInstance()->getPath(), '/');
