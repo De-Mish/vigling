@@ -101,13 +101,21 @@ class HtmlView extends BaseHtmlView
         }
 
         if ($user->guest && $viewingUserId == 0) {
-            $path = trim((string) parse_url(Uri::getInstance()->toString(), PHP_URL_PATH), '/');
-            if ($path !== '') {
-                $segments = explode('/', str_replace('\\', '/', $path));
-                $last = (string) end($segments);
-                if (preg_match('/^[1-9][0-9]*$/', $last)) {
-                    $viewingUserId = (int) $last;
+            $requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+            $path = trim($requestPath !== '' ? rawurldecode($requestPath) : (string) Uri::getInstance()->getPath(), '/');
+            $base = trim((string) Uri::root(true), '/');
+            if ($base !== '') {
+                if ($path === $base) {
+                    $path = '';
+                } elseif (str_starts_with($path, $base . '/')) {
+                    $path = substr($path, strlen($base) + 1);
                 }
+            }
+            if (str_starts_with($path, 'index.php')) {
+                $path = trim(substr($path, strlen('index.php')), '/');
+            }
+            if ($path !== '' && preg_match('/^[1-9][0-9]*$/', $path)) {
+                $viewingUserId = (int) $path;
             }
         }
 
