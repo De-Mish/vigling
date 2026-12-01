@@ -23,9 +23,11 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	{
 		return [
 			'onAfterInitialise' => ['onAfterInitialise', 100],
-			// Run after other routers/plugins so guest public profiles keep Itemid cleared
-			// before SiteApplication::authorise() runs at the end of route().
-			'onAfterRoute' => ['onAfterRoute', -500],
+			'onAfterRoute' => [
+				['onAfterRoute', -500],
+				// Last pass: keep Itemid cleared after other system plugins (guest /{id} profiles).
+				['onAfterRouteGuestProfileAccess', -10000],
+			],
 		];
 	}
 
@@ -214,21 +216,12 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		// Public profiles are visible to everyone, guests included, so these must never
 		// be treated as the private /lk cabinet regardless of how routing labelled them.
 		if ($userId > 0 && !$isLkCabinet) {
-			if ($currentUserId !== $userId && !$this->isActivePublicProfileUser($userId)) {
-				throw new \Exception(Text::_('JERROR_PAGE_NOT_FOUND'), 404);
-			}
 			$this->maybeRedirectToShortProfileUrl($app, $userId);
 			$app->setUserState('com_users.edit.profile.id', $userId);
+			$this->ensureGuestPublicProfileAccess($app, $input, $userId);
 
-			// Guests inherit the Registered-only /lk menu Itemid during routing, which makes
-			// SiteApplication::authorise() redirect them to login before the view runs.
-			// Clearing it here (onAfterRoute fires before authorise) lets guests view profiles.
-			if ($currentUserId === 0) {
-				$input->set('Itemid', 0);
-				$menu = $app->getMenu();
-				if (is_object($menu) && method_exists($menu, 'setActive')) {
-					$menu->setActive(0);
-				}
+			if ($currentUserId !== $userId && !$this->isActivePublicProfileUser($userId)) {
+				throw new \Exception(Text::_('JERROR_PAGE_NOT_FOUND'), 404);
 			}
 			return;
 		}
@@ -241,6 +234,44 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		}
 
 		$app->setUserState('com_users.edit.profile.id', $currentUserId);
+	}
+
+	public function onAfterRouteGuestProfileAccess(AfterRouteEvent $event): void
+	{
+		$app = $event->getApplication();
+		if (!$app->isClient('site') || (int) $app->getIdentity()->id > 0) {
+			return;
+		}
+		$input = $app->input;
+		if ($input->get('option') !== 'com_users' || $input->get('view') !== 'profile' || $input->get('layout') === 'edit') {
+			return;
+		}
+		$userId = (int) $input->getInt('user_id', 0);
+		if ($userId <= 0) {
+			$path = $this->currentSitePath();
+			if (preg_match('/^[1-9][0-9]*$/', $path)) {
+				$userId = (int) $path;
+				$input->set('user_id', $userId);
+			}
+		}
+		$isLkCabinet = $this->isLkPath($this->currentSitePath()) && $userId <= 0;
+		if ($userId <= 0 || $isLkCabinet) {
+			return;
+		}
+		$this->ensureGuestPublicProfileAccess($app, $input, $userId);
+	}
+
+	private function ensureGuestPublicProfileAccess($app, $input, int $userId): void
+	{
+		if ((int) $app->getIdentity()->id > 0) {
+			return;
+		}
+		$app->setUserState('com_users.edit.profile.id', $userId);
+		$input->set('Itemid', 0);
+		$menu = $app->getMenu();
+		if (is_object($menu) && method_exists($menu, 'setActive')) {
+			$menu->setActive(0);
+		}
 	}
 
 	private function maybeRedirectToShortProfileUrl($app, int $userId): void
