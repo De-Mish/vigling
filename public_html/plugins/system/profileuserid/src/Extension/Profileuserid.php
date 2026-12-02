@@ -17,6 +17,10 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
 
+/**
+ * Routes /{user_id} to com_users profile; /lk stays login-only. Guests: Itemid cleared before authorise().
+ * Part of Vigling guest public profiles bundle (PR #287).
+ */
 final class Profileuserid extends CMSPlugin implements SubscriberInterface
 {
 	public static function getSubscribedEvents(): array
