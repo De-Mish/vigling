@@ -13,6 +13,7 @@ namespace Joomla\Component\Users\Site\Dispatcher;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Dispatcher\ComponentDispatcher;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -68,8 +69,15 @@ class Dispatcher extends ComponentDispatcher
                 // Handle view specific models.
             case 'profile':
                 if ($user->guest == 1) {
-                    // Redirect to login page.
-                    $this->app->redirect(Route::_('index.php?option=com_users&view=login', false));
+                    if ($this->input->getCmd('layout', '') === 'edit') {
+                        $this->app->redirect(Route::_('index.php?option=com_users&view=login', false));
+                        break;
+                    }
+
+                    $publicId = $this->resolveGuestPublicProfileUserId();
+                    if ($publicId <= 0) {
+                        $this->app->redirect(Route::_('index.php?option=com_users&view=login', false));
+                    }
                 }
                 break;
 
@@ -80,5 +88,32 @@ class Dispatcher extends ComponentDispatcher
                     $this->app->redirect(Route::_('index.php?option=com_users&view=profile', false));
                 }
         }
+    }
+
+    /**
+     * Vigling: guests may view public master profiles (/id or user_id); /lk cabinet requires login.
+     */
+    private function resolveGuestPublicProfileUserId(): int
+    {
+        $publicId = (int) $this->input->getInt('user_id', 0);
+        if ($publicId <= 0 && isset($_GET['user_id'])) {
+            $publicId = (int) $_GET['user_id'];
+        }
+        if ($publicId <= 0) {
+            $publicId = (int) $this->app->getUserState('com_users.edit.profile.id', 0);
+        }
+        if ($publicId <= 0) {
+            $requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+            $path = trim($requestPath !== '' ? rawurldecode($requestPath) : (string) Uri::getInstance()->getPath(), '/');
+            $base = trim((string) Uri::root(true), '/');
+            if ($base !== '' && str_starts_with($path, $base . '/')) {
+                $path = substr($path, strlen($base) + 1);
+            }
+            if (preg_match('/^[1-9][0-9]*$/', $path)) {
+                $publicId = (int) $path;
+            }
+        }
+
+        return $publicId;
     }
 }
