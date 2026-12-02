@@ -75,15 +75,9 @@ $breadcrumbLinkIsClosed = static function ($link): bool {
 					<?php endif; */ ?>
 					<meta itemprop="position" content="<?php echo $key + 1; ?>">
 				</li>
-			<?php elseif ($show_last) :
-				// Render last item if reqd. ?>
-				<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="active">
-					<span itemprop="name" class="<?php echo trim((string) $item->name) === 'Профиль' ? 'vg-breadcrumb-hide-profile' : ''; ?>">
-						<?php echo $item->name; ?>
-					</span>
-					<meta itemprop="position" content="<?php echo $key + 1; ?>">
-				</li>
-			<?php endif;
+			<?php
+			// Last (active) crumb intentionally omitted — current page title is shown in profile content.
+			endif;
 		endforeach; ?>
 	</ul>
 </div>
