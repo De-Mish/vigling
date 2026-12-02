@@ -408,33 +408,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 			<div class="container">
 				<?php if ($this->countModules('breadcrumbs')) : ?>
 					<jdoc:include type="modules" name="breadcrumbs" style="none" />
-				<?php elseif ($option === 'com_users' && $view === 'profile') : ?>
-					<?php
-					$profileUserId = $input->getInt('user_id', 0);
-					$profileBreadName = 'Профиль';
-					$profileBreadExtra = null;
-					if ($profileUserId > 0) {
-						$profileUser = User::getInstance($profileUserId);
-						if ($profileUser && $profileUser->id) {
-							$profileBreadExtra = $profileUser->name;
-						}
-					}
-					?>
-					<div aria-label="breadcrumbs" role="navigation">
-						<ul itemscope itemtype="https://schema.org/BreadcrumbList" class="breadcrumb breadcrumbs">
-							<?php if ($profileBreadExtra) : ?>
-							<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="active">
-								<span itemprop="name"><?php echo htmlspecialchars($profileBreadExtra); ?></span>
-								<meta itemprop="position" content="1">
-							</li>
-							<?php else : ?>
-							<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="active">
-								<span itemprop="name" class="vg-breadcrumb-hide-profile"><?php echo $profileBreadName; ?></span>
-								<meta itemprop="position" content="1">
-							</li>
-							<?php endif; ?>
-						</ul>
-					</div>
 				<?php endif; ?>
 				<jdoc:include type="message" />
 				<?php $sbar = (!$isApplicationGuidePage && !$isContactsPage && !$isPrivacyPolicyPage && !$isUserAgreementPage && $this->countModules('sidebar')) ? 'w_sidebar' : 'wo_sidebar'; ?>

@@ -153,6 +153,12 @@ html body .form-horizontal .cancel {
   display: none !important;
 }
 
+html body.view-profile .breadcrumb li.active,
+html body.view_profile .breadcrumb li.active,
+.breadcrumb li.active[itemprop="itemListElement"] {
+  display: none !important;
+}
+
 html body .btn__time-zapis:hover,
 html body .btn__time-zapis:focus,
 html body .calc__btn .btn-next:hover,
