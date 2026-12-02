@@ -3137,13 +3137,14 @@ html body .contacts-settings-page .contacts-hover-tab__img {
   html body #easyprofile.view_profile-public > .clearFloat {
     display: none;
   }
-  html body #easyprofile.view_profile-public > .vg-profile-back-wrap {
-    grid-column: 1 / -1;
-    grid-row: 1;
+  html body #easyprofile.view_profile-public > .vg-profile-back-wrap,
+  html body .vg-profile-back,
+  html body a.vg-profile-back[data-vg-catalog-back="1"] {
+    display: none !important;
   }
   html body #easyprofile.view_profile-public > .masters__big-img-cont {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 1;
     float: none;
     width: auto;
     max-width: none;
@@ -3153,7 +3154,7 @@ html body .contacts-settings-page .contacts-hover-tab__img {
   }
   html body #easyprofile.view_profile-public > .masters__big-info {
     grid-column: 2;
-    grid-row: 2 / span 30;
+    grid-row: 1 / span 30;
     position: sticky;
     top: 96px;
     align-self: start;
