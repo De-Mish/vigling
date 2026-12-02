@@ -1982,3 +1982,15 @@ html body .review__master h2,
 html body .master__about h2 {
   font-size: 22px;
 }
+
+@media (min-width: 1021px) and (display-mode: browser) {
+  html body #easyprofile.view_profile-public .master__about-left > h2 {
+    margin-bottom: 22px !important;
+  }
+  html body #easyprofile.view_profile-public .master__about-left > h2 + p {
+    margin-top: 0 !important;
+  }
+  html body #easyprofile.view_profile-public .master__about-left > h2 + p + br {
+    display: none !important;
+  }
+}

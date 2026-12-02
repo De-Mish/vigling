@@ -1572,6 +1572,17 @@ html body .master__services--fullbleed h2.accordionItemHeading2 {
   text-transform: none;
   color: var(--rd-ink);
 }
+html body .master__services--fullbleed .accordionItem.opened > h2.accordionItemHeading2,
+html body .master__services--fullbleed .accordionItem.opened > h2.accordionItemHeading {
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+html body section.master__block--stock .accordionItem.opened .stockCategory > h2.accordionItemHeading2 {
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
 html body .master__services--fullbleed .accordionItem .accordionItemHeading::after,
 html body .master__services--fullbleed .accordionItem > h2.accordionItemHeading2::after,
 html body .master__services .accordionItem.opened > .accordionItemHeading::after,
@@ -4078,6 +4089,11 @@ html body.view-profile #content > .container {
   html body :is(#content, #home-feed) .category .category__item:has(.rd-mhead) .category__content-info > a.category_cinfo-name,
   html body :is(#content, #home-feed) .category .category__item:has(.rd-mhead) .category__content-info > .category_cinfo-specs,
   html body :is(#content, #home-feed) .category .category__item:has(.rd-mhead) .category__content-info > .rd-mchip {
+    display: none !important;
+  }
+
+  /* /poisk-aktsij: master name link duplicates rd-mhead on promotion cards */
+  html body #content .category.jsn_stockList:not(.search-catalog):not(.course-catalog) .category__content-info > a.category_cinfo-name {
     display: none !important;
   }
 
