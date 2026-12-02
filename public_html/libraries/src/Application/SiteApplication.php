@@ -152,6 +152,11 @@ final class SiteApplication extends CMSApplication
             ) {
                 return;
             }
+
+            // After routing fixes in profileuserid: guest + numeric path, any component string.
+            if ($path !== '' && preg_match('/^[1-9][0-9]*$/', $path) && (int) $input->getInt('user_id', 0) === (int) $path) {
+                return;
+            }
         }
 
         if (!$menus->authorise($itemid)) {

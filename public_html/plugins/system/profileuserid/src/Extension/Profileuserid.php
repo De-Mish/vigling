@@ -73,7 +73,7 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	 */
 	public function parseNumericProfile(&$router, &$uri)
 	{
-		$path = trim((string) $uri->getPath(), '/');
+		$path = $this->normalizeRawPath(trim((string) $uri->getPath(), '/'));
 		if (!preg_match('/^[1-9][0-9]*$/', $path)) {
 			return [];
 		}
@@ -174,6 +174,11 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 			return;
 		}
 
+		// /{user_id} must work for guests even when the active menu still points at /lk.
+		if ($this->handleNumericPublicProfileRequest($app)) {
+			return;
+		}
+
 		if ($this->handleEmailVerificationBridge($app)) {
 			return;
 		}
@@ -233,6 +238,38 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		$app->setUserState('com_users.edit.profile.id', $currentUserId);
 	}
 
+	/**
+	 * Force com_users profile for a single numeric path segment; open to guests (active users only).
+	 */
+	private function handleNumericPublicProfileRequest($app): bool
+	{
+		$path = $this->currentSitePath();
+		if (!preg_match('/^[1-9][0-9]*$/', $path) || $this->hasConflictingNumericRoute($path)) {
+			return false;
+		}
+
+		$userId = (int) $path;
+		$input = $app->input;
+		if ($input->get('layout') === 'edit') {
+			return false;
+		}
+
+		$input->set('option', 'com_users');
+		$input->set('view', 'profile');
+		$input->set('user_id', $userId);
+
+		$currentUserId = (int) $app->getIdentity()->id;
+		$this->maybeRedirectToShortProfileUrl($app, $userId);
+		$app->setUserState('com_users.edit.profile.id', $userId);
+		$this->ensureGuestPublicProfileAccess($app, $input, $userId);
+
+		if ($currentUserId !== $userId && !$this->isActivePublicProfileUser($userId)) {
+			throw new \Exception(Text::_('JERROR_PAGE_NOT_FOUND'), 404);
+		}
+
+		return true;
+	}
+
 	private function ensureGuestPublicProfileAccess($app, $input, int $userId): void
 	{
 		if ((int) $app->getIdentity()->id > 0) {
@@ -277,6 +314,13 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 	{
 		$requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
 		$path = trim($requestPath !== '' ? rawurldecode($requestPath) : (string) Uri::getInstance()->getPath(), '/');
+
+		return $this->normalizeRawPath($path);
+	}
+
+	private function normalizeRawPath(string $path): string
+	{
+		$path = trim($path, '/');
 		$base = trim((string) Uri::root(true), '/');
 		if ($base !== '') {
 			if ($path === $base) {
@@ -334,7 +378,7 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 				continue;
 			}
 			$route = trim((string) ($item->route ?? $item->alias ?? ''), '/');
-			if ($route === $segment || (int) ($item->parent_id ?? 0) === 1) {
+			if ($route === $segment) {
 				return true;
 			}
 		}
