@@ -23,6 +23,8 @@ $app = Factory::getApplication();
 $currentUser = $app->getIdentity();
 $profileOwnerId = (int) ($this->data->id ?? 0);
 $isLkEmbed = !empty($this->lkEmbed);
+$isGuestViewer = (int) $currentUser->id === 0;
+$guestBookingQuickAuthTitle = 'Авторизуйтесь, чтобы записаться';
 
 $jcfields = [];
 if (!empty($this->data->jcfields)) {
@@ -1904,7 +1906,7 @@ if ($bookingPaused) : ?>
 							<div class="priceList__item-coll price__coll1 service-name"><?php echo $this->escape($catTitle . ' - ' . (string) ($item['name'] ?? '')); ?></div>
 							<div class="priceList__item-coll price__coll2 service-price">от <?php echo number_format((int) ($item['price'] ?? 0), 0, '.', ' '); ?> <span class="price_span">₽</span></div>
 							<div class="priceList__item-coll price__coll3"><?php echo (int) ($item['duration'] ?? 0); ?> мин</div>
-							<button type="button" id="btn_order" class="btn_add-master plus" aria-label="<?php echo $this->escape('Записаться: ' . (string) ($item['name'] ?? '')); ?>" data-booking-toggle="1" data-toggle="modal" data-target="#zapis" data-service-id="<?php echo $this->escape((string) ($item['svc_id'] ?? '')); ?>" data-service-name="<?php echo $this->escape((string) ($item['name'] ?? '')); ?>" data-srv-time="<?php echo $this->escape($srvTime); ?>"></button>
+							<button type="button" id="btn_order" class="btn_add-master plus" aria-label="<?php echo $this->escape('Записаться: ' . (string) ($item['name'] ?? '')); ?>" data-booking-toggle="1"<?php if ($isGuestViewer) : ?> data-requires-login="1"<?php else : ?> data-toggle="modal" data-target="#zapis"<?php endif; ?> data-service-id="<?php echo $this->escape((string) ($item['svc_id'] ?? '')); ?>" data-service-name="<?php echo $this->escape((string) ($item['name'] ?? '')); ?>" data-srv-time="<?php echo $this->escape($srvTime); ?>"></button>
 							<div class="clearFloat"></div>
 							<?php
 							$serviceRecommendation = trim((string) ($item['recommendation'] ?? ''));
@@ -1976,12 +1978,14 @@ if ($bookingPaused) : ?>
 										data-booking-disabled="<?php echo $stockIsSoldOut ? '1' : '0'; ?>"
 										title="<?php echo $stockIsSoldOut ? 'Акция закончилась' : 'Записаться на акцию'; ?>"
 										aria-label="<?php echo $stockIsSoldOut ? 'Акция закончилась' : 'Записаться на акцию'; ?>"
-										<?php if (!$stockIsSoldOut) : ?>
-										data-toggle="modal"
-										data-target="#zapis"
-										<?php elseif ($stockIsSoldOut) : ?>
+										<?php if ($stockIsSoldOut) : ?>
 										disabled="disabled"
 										aria-disabled="true"
+										<?php elseif ($isGuestViewer) : ?>
+										data-requires-login="1"
+										<?php else : ?>
+										data-toggle="modal"
+										data-target="#zapis"
 										<?php endif; ?>
 										data-booking-kind="stock"
 										data-service-id="<?php echo $this->escape((string) ($stockItem['svc_id'] ?? '')); ?>"
@@ -2167,12 +2171,14 @@ if ($bookingPaused) : ?>
 									data-booking-disabled="<?php echo $courseButtonDisabled ? '1' : '0'; ?>"
 									title="<?php echo $this->escape($courseButtonTitle); ?>"
 									aria-label="<?php echo $this->escape($courseButtonTitle); ?>"
-									<?php if (!$courseButtonDisabled) : ?>
-									data-toggle="modal"
-									data-target="#zapis"
-									<?php elseif ($courseButtonDisabled) : ?>
+									<?php if ($courseButtonDisabled) : ?>
 									disabled="disabled"
 									aria-disabled="true"
+									<?php elseif ($isGuestViewer) : ?>
+									data-requires-login="1"
+									<?php else : ?>
+									data-toggle="modal"
+									data-target="#zapis"
 									<?php endif; ?>
 									data-booking-kind="course"
 									data-course-id="<?php echo $courseId; ?>"
@@ -2263,12 +2269,14 @@ if ($bookingPaused) : ?>
 									data-booking-disabled="<?php echo $searchButtonDisabled ? '1' : '0'; ?>"
 									title="<?php echo $this->escape($searchButtonTitle); ?>"
 									aria-label="<?php echo $this->escape($searchButtonTitle); ?>"
-									<?php if (!$searchButtonDisabled) : ?>
-									data-toggle="modal"
-									data-target="#zapis"
-									<?php elseif ($searchButtonDisabled) : ?>
+									<?php if ($searchButtonDisabled) : ?>
 									disabled="disabled"
 									aria-disabled="true"
+									<?php elseif ($isGuestViewer) : ?>
+									data-requires-login="1"
+									<?php else : ?>
+									data-toggle="modal"
+									data-target="#zapis"
 									<?php endif; ?>
 									data-booking-kind="search"
 									data-search-id="<?php echo $searchId; ?>"
@@ -2565,10 +2573,17 @@ if ($bookingPaused) : ?>
 	</div>
 </section>
 
-<?php if ((int) $currentUser->id === 0) : ?>
+<?php if ($isGuestViewer) : ?>
 <script>
 (function () {
-	var selector = '.btn_add-master, [data-booking-toggle], [data-target="#zapis"]';
+	var selector = '.btn_add-master[data-booking-toggle="1"], .btn_add-master[data-requires-login="1"], [data-booking-toggle][data-target="#zapis"]';
+	var title = <?php echo json_encode($guestBookingQuickAuthTitle, JSON_UNESCAPED_UNICODE); ?>;
+	function promptLogin() {
+		if (window.QuickAuth && typeof window.QuickAuth.show === 'function') {
+			window.QuickAuth.show('', { title: title });
+			return;
+		}
+	}
 	window.addEventListener('click', function (event) {
 		var target = event.target && event.target.closest ? event.target.closest(selector) : null;
 		if (!target) {
@@ -2578,10 +2593,9 @@ if ($bookingPaused) : ?>
 			return;
 		}
 		event.preventDefault();
+		event.stopPropagation();
 		event.stopImmediatePropagation();
-		if (window.QuickAuth && typeof window.QuickAuth.show === 'function') {
-			window.QuickAuth.show('', { title: 'Авторизуйтесь, чтобы записаться' });
-		}
+		promptLogin();
 	}, true);
 })();
 </script>
@@ -2646,6 +2660,20 @@ if ($bookingPaused) : ?>
 			}
 		})();
 		var isLoggedIn = <?php echo $currentUser->id > 0 ? 'true' : 'false'; ?>;
+		function promptGuestBookingLogin() {
+			var title = <?php echo json_encode($guestBookingQuickAuthTitle, JSON_UNESCAPED_UNICODE); ?>;
+			if (window.QuickAuth && typeof window.QuickAuth.show === 'function') {
+				window.QuickAuth.show('', { title: title });
+				return;
+			}
+		}
+		if (!isLoggedIn && bookingModal && window.jQuery && typeof jQuery.fn.modal === 'function') {
+			jQuery(bookingModal).on('show.bs.modal', function (e) {
+				e.preventDefault();
+				promptGuestBookingLogin();
+				return false;
+			});
+		}
 		var hasWorkSchedule = <?php echo !empty($hasWorkSchedule) ? 'true' : 'false'; ?>;
 		var quickAuthUrl = <?php echo json_encode(Route::_('index.php?option=com_ajax&plugin=Quickauth&format=json', false)); ?>;
 		var bookingMasterName = <?php echo json_encode($displayName); ?>;
@@ -3696,6 +3724,13 @@ if ($bookingPaused) : ?>
 		document.querySelectorAll('.btn_add-master[data-booking-toggle="1"]').forEach(function (button) {
 			button.addEventListener('click', function (e) {
 				if (this.disabled || this.getAttribute('data-booking-disabled') === '1') {
+					return;
+				}
+				if (!isLoggedIn || this.getAttribute('data-requires-login') === '1') {
+					e.preventDefault();
+					e.stopPropagation();
+					e.stopImmediatePropagation();
+					promptGuestBookingLogin();
 					return;
 				}
 				activeBookingButton = this;
