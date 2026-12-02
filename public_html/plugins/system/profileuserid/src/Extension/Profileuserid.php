@@ -174,8 +174,8 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 			return;
 		}
 
-		// /{user_id} must work for guests even when the active menu still points at /lk.
-		if ($this->handleNumericPublicProfileRequest($app)) {
+		// Public profile: /{id} (SEF), .htaccess ?user_id=, or menu-routed com_users profile.
+		if ($this->handleGuestPublicProfileRequest($app)) {
 			return;
 		}
 
@@ -230,27 +230,59 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 
 		// No target user_id: this is the private /lk cabinet. Guests must authenticate.
 		if ($currentUserId <= 0) {
+			if ($this->resolvePublicProfileUserId($app) > 0) {
+				$this->handleGuestPublicProfileRequest($app);
+				return;
+			}
 			$app->setUserState('com_users.edit.profile.id', null);
 			$app->redirect(Route::_('index.php?option=com_users&view=login', false));
 			return;
 		}
 
 		$app->setUserState('com_users.edit.profile.id', $currentUserId);
+
+		$this->finalizeGuestPublicProfileAccess($app);
 	}
 
 	/**
-	 * Force com_users profile for a single numeric path segment; open to guests (active users only).
+	 * Profile id from SEF /{id}, .htaccess query, or routed input (vigling.ru uses both).
 	 */
-	private function handleNumericPublicProfileRequest($app): bool
+	private function resolvePublicProfileUserId($app): int
 	{
+		$input = $app->input;
+		$userId = (int) $input->getInt('user_id', 0);
+		if ($userId <= 0 && isset($_GET['user_id'])) {
+			$userId = (int) $_GET['user_id'];
+		}
+		if ($userId > 0) {
+			return $userId;
+		}
+
 		$path = $this->currentSitePath();
-		if (!preg_match('/^[1-9][0-9]*$/', $path) || $this->hasConflictingNumericRoute($path)) {
+		if (preg_match('/^[1-9][0-9]*$/', $path) && !$this->hasConflictingNumericRoute($path)) {
+			return (int) $path;
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Open active (block=0) profiles to guests; clear Registered /lk Itemid before authorise().
+	 */
+	private function handleGuestPublicProfileRequest($app): bool
+	{
+		$input = $app->input;
+		if ($input->get('layout') === 'edit') {
 			return false;
 		}
 
-		$userId = (int) $path;
-		$input = $app->input;
-		if ($input->get('layout') === 'edit') {
+		$userId = $this->resolvePublicProfileUserId($app);
+		if ($userId <= 0) {
+			return false;
+		}
+
+		$path = $this->currentSitePath();
+		if ($this->isLkPath($path) && !preg_match('/^[1-9][0-9]*$/', $path)) {
 			return false;
 		}
 
@@ -259,7 +291,9 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		$input->set('user_id', $userId);
 
 		$currentUserId = (int) $app->getIdentity()->id;
-		$this->maybeRedirectToShortProfileUrl($app, $userId);
+		if (preg_match('/^[1-9][0-9]*$/', $path)) {
+			$this->maybeRedirectToShortProfileUrl($app, $userId);
+		}
 		$app->setUserState('com_users.edit.profile.id', $userId);
 		$this->ensureGuestPublicProfileAccess($app, $input, $userId);
 
@@ -268,6 +302,20 @@ final class Profileuserid extends CMSPlugin implements SubscriberInterface
 		}
 
 		return true;
+	}
+
+	private function finalizeGuestPublicProfileAccess($app): void
+	{
+		if ((int) $app->getIdentity()->id > 0) {
+			return;
+		}
+		$userId = $this->resolvePublicProfileUserId($app);
+		if ($userId <= 0 || $app->input->get('layout') === 'edit') {
+			return;
+		}
+		if ($app->input->getCmd('option') === 'com_users' && $app->input->getCmd('view') === 'profile') {
+			$this->ensureGuestPublicProfileAccess($app, $app->input, $userId);
+		}
 	}
 
 	private function ensureGuestPublicProfileAccess($app, $input, int $userId): void
