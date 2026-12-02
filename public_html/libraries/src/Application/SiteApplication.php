@@ -134,11 +134,14 @@ final class SiteApplication extends CMSApplication
             }
 
             $input = $this->input;
+            $profileUid = (int) $input->getInt('user_id', 0);
+            if ($profileUid <= 0 && isset($_GET['user_id'])) {
+                $profileUid = (int) $_GET['user_id'];
+            }
             if (
-                $input->getCmd('option') === 'com_users'
-                && $input->getCmd('view') === 'profile'
+                $profileUid > 0
+                && ($input->getCmd('view', '') === 'profile' || $input->getCmd('option', '') === 'com_users')
                 && $input->getCmd('layout', '') !== 'edit'
-                && (int) $input->getInt('user_id', 0) > 0
             ) {
                 return;
             }

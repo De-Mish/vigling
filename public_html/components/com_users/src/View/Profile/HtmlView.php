@@ -98,6 +98,9 @@ class HtmlView extends BaseHtmlView
 
         if ($user->guest && $viewingUserId == 0) {
             $viewingUserId = (int) $app->getInput()->getInt('user_id', 0);
+            if ($viewingUserId <= 0 && isset($_GET['user_id'])) {
+                $viewingUserId = (int) $_GET['user_id'];
+            }
         }
 
         if ($user->guest && $viewingUserId == 0) {
