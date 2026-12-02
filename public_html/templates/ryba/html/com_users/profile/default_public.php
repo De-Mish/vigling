@@ -25,6 +25,7 @@ $profileOwnerId = (int) ($this->data->id ?? 0);
 $isLkEmbed = !empty($this->lkEmbed);
 $isGuestViewer = (int) $currentUser->id === 0;
 $guestBookingQuickAuthTitle = 'Авторизуйтесь, чтобы записаться';
+$guestCallQuickAuthTitle = 'Авторизуйтесь, чтобы позвонить мастеру';
 
 $jcfields = [];
 if (!empty($this->data->jcfields)) {
@@ -2520,7 +2521,11 @@ if ($bookingPaused) : ?>
 			<p><span><?php echo $this->escape('Обо мне: "' . $aboutText . '"'); ?></span></p><br>
 			<?php if ($phonePublic && $phone !== '') : ?>
 			<div class="master__about-call">
+				<?php if ($isGuestViewer) : ?>
+				<a class="master__about-call-link" href="#" role="button" data-requires-login="1" data-quickauth-title="<?php echo $this->escape($guestCallQuickAuthTitle); ?>"><i class="vg-i vg-i--phone" aria-hidden="true"></i>Позвонить мастеру</a>
+				<?php else : ?>
 				<a class="master__about-call-link" href="tel:<?php echo $this->escape(preg_replace('/[^\d\+]/', '', $phone)); ?>" target="_blank" rel="noopener noreferrer"><i class="vg-i vg-i--phone" aria-hidden="true"></i>Позвонить мастеру</a>
+				<?php endif; ?>
 			</div>
 			<?php endif; ?>
 			<?php if ($socialLinks !== []) : ?>
@@ -2576,9 +2581,10 @@ if ($bookingPaused) : ?>
 <?php if ($isGuestViewer) : ?>
 <script>
 (function () {
-	var selector = '.btn_add-master[data-booking-toggle="1"], .btn_add-master[data-requires-login="1"], [data-booking-toggle][data-target="#zapis"]';
-	var title = <?php echo json_encode($guestBookingQuickAuthTitle, JSON_UNESCAPED_UNICODE); ?>;
-	function promptLogin() {
+	var selector = '.btn_add-master[data-booking-toggle="1"], .btn_add-master[data-requires-login="1"], [data-booking-toggle][data-target="#zapis"], a.master__about-call-link[data-requires-login="1"]';
+	var defaultTitle = <?php echo json_encode($guestBookingQuickAuthTitle, JSON_UNESCAPED_UNICODE); ?>;
+	function promptLogin(target) {
+		var title = (target && target.getAttribute('data-quickauth-title')) || defaultTitle;
 		if (window.QuickAuth && typeof window.QuickAuth.show === 'function') {
 			window.QuickAuth.show('', { title: title });
 			return;
@@ -2595,7 +2601,7 @@ if ($bookingPaused) : ?>
 		event.preventDefault();
 		event.stopPropagation();
 		event.stopImmediatePropagation();
-		promptLogin();
+		promptLogin(target);
 	}, true);
 })();
 </script>
