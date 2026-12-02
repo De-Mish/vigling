@@ -5228,11 +5228,11 @@ body#home .home-search-links a.homepage-link-btn:focus {
   content: "";
   display: inline-block;
   vertical-align: middle;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.11);
-  background: #fff;
+  box-shadow: none;
+  background: #9e9e9e;
   background-image: none;
   position: relative;
 }
@@ -5244,9 +5244,9 @@ body#home .home-search-links a.homepage-link-btn:focus {
   top: 50%;
   transform: translateY(-50%);
   text-align: center;
-  color: #f9ce54;
+  color: #fff;
   font-family: "GothamPro-Bold", Arial, sans-serif;
-  font-size: 19.8px;
+  font-size: 17.8px;
   font-weight: 700;
   font-style: normal;
   line-height: 1;
@@ -5255,7 +5255,7 @@ body#home .home-search-links a.homepage-link-btn:focus {
   display: inline-block;
   margin-left: 10px;
   vertical-align: middle;
-  font-size: 14px;
+  font-size: 13px;
   font-family: "GothamPro-Medium", sans-serif;
   color: #333;
 }
