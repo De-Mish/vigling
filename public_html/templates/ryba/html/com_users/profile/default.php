@@ -24,24 +24,29 @@ if (!$isOwn && $profileOwnerId > 0) {
 	return;
 }
 $openZapisi = false;
-$openAktsiiArchive = false;
-$openKursyArchive = false;
-$openModeliArchive = false;
 $lkTabWidth = '25%';
 $lkDefaultTab = 'profile-tab11';
-$aktsiiListUrl = '';
-$aktsiiArchiveUrl = '';
-$kursyListUrl = '';
-$kursyArchiveUrl = '';
-$modeliListUrl = '';
-$modeliArchiveUrl = '';
-$repeatStockBase = '';
 $profileGroups = $profileOwnerId > 0 ? Access::getGroupsByUser($profileOwnerId, false) : [];
 $profileIsMaster = class_exists(\Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::class, false)
 	? \Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::isMasterGroupList($profileGroups)
 	: (in_array(3, array_map('intval', (array) $profileGroups), true) || in_array(8, array_map('intval', (array) $profileGroups), true));
 $profileIsAdministrator = in_array(8, $profileGroups, true) || in_array(7, $profileGroups, true) || in_array(6, $profileGroups, true);
 $showMasterPublicCard = $isOwn && $profileIsMaster;
+if ($isOwn && $profileIsMaster) {
+	$archiveInput = Factory::getApplication()->getInput();
+	$archiveQuery = '';
+	if ($archiveInput->getCmd('aktsii', '') === 'archive') {
+		$archiveQuery = 'aktsii=archive';
+	} elseif ($archiveInput->getCmd('kursy', '') === 'archive') {
+		$archiveQuery = 'kursy=archive';
+	} elseif ($archiveInput->getCmd('modeli', '') === 'archive') {
+		$archiveQuery = 'modeli=archive';
+	}
+	if ($archiveQuery !== '') {
+		Factory::getApplication()->redirect(Route::_('index.php?option=com_users&task=profile.edit&user_id=' . $profileOwnerId . '&' . $archiveQuery, false));
+		return;
+	}
+}
 $profileMasterType = '';
 $roleLabel = 'Клиент';
 $avatarUrl = '';
@@ -616,29 +621,13 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 					}
 					$openZapisi = in_array(Factory::getApplication()->getInput()->getCmd('zapisi', ''), ['day', 'week', 'month'], true);
-					$openAktsiiArchive = Factory::getApplication()->getInput()->getCmd('aktsii', '') === 'archive';
-					$openKursyArchive = Factory::getApplication()->getInput()->getCmd('kursy', '') === 'archive';
-					$openModeliArchive = Factory::getApplication()->getInput()->getCmd('modeli', '') === 'archive';
-					$lkVisibleTabCount = $profileIsClient ? ($showActivationTab ? 4 : 3) : ($showActivationTab ? 8 : 7);
+					$lkVisibleTabCount = $showActivationTab ? 4 : 3;
 					$lkTabWidth = rtrim(rtrim(number_format(100 / $lkVisibleTabCount, 4, '.', ''), '0'), '.') . '%';
 					$lkDefaultTab = 'profile-tab11';
-					if ($openAktsiiArchive) {
-						$lkDefaultTab = 'profile-tab4';
-					} elseif ($openKursyArchive) {
-						$lkDefaultTab = 'profile-tab5';
-					} elseif ($openModeliArchive) {
-						$lkDefaultTab = 'profile-tab6';
-					} elseif ($showActivationTab && !$openZapisi) {
+					if ($showActivationTab && !$openZapisi) {
 						$lkDefaultTab = $activationTabName;
 					}
 					$zapisiUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['zapisi' => 'day']);
-					$aktsiiListUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl();
-					$aktsiiArchiveUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['aktsii' => 'archive']);
-					$kursyListUrl = $aktsiiListUrl;
-					$kursyArchiveUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['kursy' => 'archive']);
-					$modeliListUrl = $aktsiiListUrl;
-					$modeliArchiveUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['modeli' => 'archive']);
-					$repeatStockBase = Route::_('index.php?option=com_users&view=profile&layout=edit', false);
 					?>
 					<div class="lk-notify-wrap" style="display:inline-block; position:relative; vertical-align:middle;">
 						<button type="button" class="btn btn-xs btn-default lk-notify-btn" id="lk-notify-toggle" aria-expanded="false" aria-haspopup="true" title="Уведомления">
@@ -666,52 +655,6 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 					</button>
 				<?php endif; ?>
 			</div>
-			<?php
-			$lkSummary = $isOwn ? \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::summary((int) $this->data->id, (bool) $profileIsMaster) : null;
-			if ($lkSummary !== null) :
-				$lkNext = $lkSummary['next'];
-				$lkGrowth = null;
-				if ($profileIsMaster && $lkSummary['prevMonth'] > 0) {
-					$lkGrowth = (int) round(($lkSummary['month'] - $lkSummary['prevMonth']) / $lkSummary['prevMonth'] * 100);
-				}
-				?>
-			<div class="rd-lk-tiles">
-				<a class="rd-lk-tile rd-lk-tile--next" href="<?php echo $this->escape($zapisiUrl); ?>" data-open-tab="profile-tab11">
-					<span class="rd-lk-tile__label">Ближайшая запись</span>
-					<?php if ($lkNext !== null) : ?>
-					<span class="rd-lk-tile__value" data-rd-time="<?php echo $this->escape($lkNext['time']); ?>">—</span>
-					<?php if ($lkNext['service'] !== '') : ?><span class="rd-lk-tile__meta"><?php echo $this->escape($lkNext['service']); ?></span><?php endif; ?>
-					<?php else : ?>
-					<span class="rd-lk-tile__value">Нет записей</span>
-					<span class="rd-lk-tile__meta">Предстоящих записей пока нет</span>
-					<?php endif; ?>
-				</a>
-				<?php if ($profileIsMaster) : ?>
-				<div class="rd-lk-tile">
-					<span class="rd-lk-tile__label">Записей на 7 дней</span>
-					<span class="rd-lk-tile__value"><?php echo (int) $lkSummary['week']; ?></span>
-					<span class="rd-lk-tile__meta">Всего предстоящих: <?php echo (int) $lkSummary['upcoming']; ?></span>
-				</div>
-				<div class="rd-lk-tile">
-					<span class="rd-lk-tile__label">Приёмов за месяц</span>
-					<span class="rd-lk-tile__value"><?php echo (int) $lkSummary['month']; ?></span>
-					<span class="rd-lk-tile__meta">
-						<?php if ($lkGrowth !== null) : ?>
-						<span class="rd-lk-growth<?php echo $lkGrowth < 0 ? ' is-down' : ''; ?>"><?php echo $lkGrowth > 0 ? '+' : ''; ?><?php echo $lkGrowth; ?>%</span> к тому же периоду прошлого месяца
-						<?php else : ?>
-						С начала месяца
-						<?php endif; ?>
-					</span>
-				</div>
-				<?php else : ?>
-				<div class="rd-lk-tile">
-					<span class="rd-lk-tile__label">Всего визитов</span>
-					<span class="rd-lk-tile__value"><?php echo (int) $lkSummary['visits']; ?></span>
-					<span class="rd-lk-tile__meta">Предстоит: <?php echo (int) $lkSummary['upcoming']; ?></span>
-				</div>
-				<?php endif; ?>
-			</div>
-			<?php endif; ?>
 		</div>
 		<?php if (!$isOwn && (int) $this->data->id > 0) : ?>
 		<div id="lk-booking-block" class="view_profile-booking" style="display:none;">
@@ -777,10 +720,6 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						]
 						: [
 							['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
-							['index' => '3', 'link' => 'profile-tab3', 'label' => 'Услуги и цены'],
-							['index' => '4', 'link' => 'profile-tab4', 'label' => 'Акции'],
-							['index' => '5', 'link' => 'profile-tab5', 'label' => 'Курсы'],
-							['index' => '6', 'link' => 'profile-tab6', 'label' => 'Поиск моделей'],
 							['index' => '7', 'link' => 'profile-tab7', 'label' => 'Уведомления'],
 							['index' => '10', 'link' => 'profile-tab10', 'label' => 'Избранное'],
 						];
@@ -821,361 +760,6 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 				</ul>
 				<div class="z-container">
 					<?php echo $this->loadTemplate('appointments'); ?>
-					<?php if (!$profileIsClient) : ?>
-					<div class="z-content" data-index="3" data-name="profile-tab3" style="display: none;">
-						<div class="z-content-inner">
-							<fieldset id="jsn_addinfo" class="jsn-form-fieldset" data-index="3" data-name="profile-tab3">
-								<legend style="display: none;">Услуги и цены</legend>
-								<div class="pricesValue">
-									<?php if (!empty($pricesStructuredWithIds)) : ?>
-										<?php foreach ($pricesStructuredWithIds as $cat) : ?>
-										<label class="checkbox type_master_open">
-											<?php echo $this->escape((string) ($cat['title'] ?? 'Категория')); ?><b></b>
-											<div class="flex_wrap">
-												<div class="service__wrap">
-													<?php foreach ((array) ($cat['items'] ?? []) as $item) : ?>
-													<p class="service__item service__item--readonly">
-														<span class="service-name"><?php echo $this->escape($formatProfileServiceDisplayName((string) ($cat['title'] ?? ''), (string) ($item['name'] ?? ''))); ?></span>
-														<span class="time"><label>Время:</label><?php echo (int) ($item['duration'] ?? 0); ?>&nbsp;мин.</span>
-														<span class="time2"><label>Перерыв:</label><?php echo (int) ($item['pause_min'] ?? 0); ?>&nbsp;мин.</span>
-														<span class="price"><label>Стоимость:</label><?php echo number_format((int) ($item['price'] ?? 0), 0, '', ' '); ?>&nbsp;₽</span>
-														<?php
-														$serviceRecommendation = trim((string) ($item['recommendation'] ?? ''));
-														include JPATH_ROOT . '/templates/ryba/html/service-recommendation.php';
-														?>
-													</p>
-													<?php endforeach; ?>
-												</div>
-											</div>
-										</label>
-										<?php endforeach; ?>
-									<?php else : ?>
-										<fieldset id="jform_vyberite_usl" class="readonly">Услуги и цены не заполнены</fieldset>
-									<?php endif; ?>
-								</div>
-							</fieldset>
-						</div>
-					</div>
-						<div class="z-content<?php echo $openAktsiiArchive ? ' z-active' : ''; ?>" data-index="4" data-name="profile-tab4"<?php echo $openAktsiiArchive ? '' : ' style="display: none;"'; ?>>
-							<div class="z-content-inner">
-							<fieldset id="jsn_stocks" class="jsn-form-fieldset" data-index="4" data-name="profile-tab4">
-								<legend style="display: none;">Акции</legend>
-								<div class="stocks-subnav" role="navigation" aria-label="Акции">
-									<a class="stocks-subnav__btn<?php echo $openAktsiiArchive ? '' : ' is-active'; ?>" href="<?php echo $this->escape($aktsiiListUrl !== '' ? $aktsiiListUrl : Route::_('index.php?option=com_users&view=profile', false)); ?>">Акции</a>
-									<a class="stocks-subnav__btn<?php echo $openAktsiiArchive ? ' is-active' : ''; ?>" href="<?php echo $this->escape($aktsiiArchiveUrl !== '' ? $aktsiiArchiveUrl : Route::_('index.php?option=com_users&view=profile&aktsii=archive', false)); ?>">Архив</a>
-								</div>
-								<div class="stock_pricesValue"<?php echo $openAktsiiArchive ? ' hidden' : ''; ?>>
-									<?php if (!empty($stockPricesStructuredWithIds)) : ?>
-										<?php foreach ($stockPricesStructuredWithIds as $cat) : ?>
-										<label class="checkbox type_master_open">
-											<?php echo $this->escape((string) ($cat['title'] ?? 'Категория')); ?><b></b>
-											<div class="flex_wrap">
-												<div class="service__wrap">
-													<?php foreach ((array) ($cat['items'] ?? []) as $item) : ?>
-													<p class="service__item service__item--readonly">
-														<span class="service-name"><?php echo $this->escape($formatProfileServiceDisplayName((string) ($cat['title'] ?? ''), (string) ($item['name'] ?? ''))); ?></span>
-														<span class="time"><label>Время:</label><?php echo (int) ($item['duration'] ?? 0); ?>&nbsp;мин.</span>
-														<span class="time2"><label>Перерыв:</label><?php echo (int) ($item['pause_min'] ?? 0); ?>&nbsp;мин.</span>
-														<span class="price"><label>Стоимость:</label><?php echo number_format((int) ($item['price'] ?? 0), 0, '', ' '); ?>&nbsp;₽</span>
-														<?php
-														$serviceRecommendation = trim((string) ($item['recommendation'] ?? ''));
-														include JPATH_ROOT . '/templates/ryba/html/service-recommendation.php';
-														?>
-													</p>
-													<?php endforeach; ?>
-												</div>
-											</div>
-										</label>
-										<?php endforeach; ?>
-									<?php else : ?>
-										<fieldset id="jform_stocks_servis" class="readonly">Акции не заполнены</fieldset>
-									<?php endif; ?>
-								</div>
-								<div class="stocks-archive"<?php echo $openAktsiiArchive ? '' : ' hidden'; ?>>
-									<?php
-									$archivedStockCards = [];
-									foreach ((array) $archivedStockPricesStructuredWithIds as $archivedCat) {
-										$archivedCatTitle = (string) ($archivedCat['title'] ?? '');
-										foreach ((array) ($archivedCat['items'] ?? []) as $archivedItem) {
-											$archivedStockCards[] = [
-												'cat' => $archivedCatTitle,
-												'item' => $archivedItem,
-											];
-										}
-									}
-									?>
-									<?php if ($archivedStockCards === []) : ?>
-										<p class="stocks-archive__empty">Архив пуст</p>
-									<?php else : ?>
-										<div class="stocks-archive__list">
-											<?php foreach ($archivedStockCards as $archivedCard) :
-												$archivedItem = $archivedCard['item'];
-												$archivedCatTitle = $archivedCard['cat'];
-												$archivedName = $formatProfileServiceDisplayName($archivedCatTitle, (string) ($archivedItem['name'] ?? ''));
-												$archivedOriginal = (int) ($archivedItem['count_stock_original'] ?? 0);
-												if ($archivedOriginal <= 0) {
-													$archivedOriginal = (int) ($archivedItem['count_stock'] ?? 0);
-												}
-												$archivedId = (int) ($archivedItem['stock_service_id'] ?? 0);
-												$repeatHref = $repeatStockBase !== ''
-													? $repeatStockBase . (strpos($repeatStockBase, '?') === false ? '?' : '&') . 'repeat_stock=' . $archivedId
-													: Route::_('index.php?option=com_users&view=profile&layout=edit&repeat_stock=' . $archivedId, false);
-											?>
-											<article class="stocks-archive__card">
-												<div class="stocks-archive__card-body">
-													<div class="stocks-archive__name"><?php echo $this->escape($archivedName); ?></div>
-													<div class="stocks-archive__row"><label>Время:</label> <?php echo (int) ($archivedItem['duration'] ?? 0); ?> мин.</div>
-													<div class="stocks-archive__row"><label>Перерыв:</label> <?php echo (int) ($archivedItem['pause_min'] ?? 0); ?> мин.</div>
-													<div class="stocks-archive__row"><label>Акционная стоимость:</label> <?php echo number_format((int) ($archivedItem['price'] ?? 0), 0, '', ' '); ?> ₽</div>
-													<div class="stocks-archive__row"><label>Цена без скидки:</label> <?php echo number_format((int) ($archivedItem['old_price'] ?? 0), 0, '', ' '); ?> ₽</div>
-													<?php if (trim((string) ($archivedItem['about_stock'] ?? '')) !== '') : ?>
-													<div class="stocks-archive__row"><label>Условия акции:</label> <?php echo $this->escape(trim((string) $archivedItem['about_stock'])); ?></div>
-													<?php endif; ?>
-													<?php if (trim((string) ($archivedItem['recommendation'] ?? '')) !== '') : ?>
-													<div class="stocks-archive__row"><label>Описание услуги:</label> <?php echo $this->escape(trim((string) $archivedItem['recommendation'])); ?></div>
-													<?php endif; ?>
-													<div class="stocks-archive__row"><label>Всего предложений:</label> <?php echo $archivedOriginal; ?></div>
-												</div>
-												<a class="stocks-archive__repeat" href="<?php echo $this->escape($repeatHref); ?>">Повторить</a>
-											</article>
-											<?php endforeach; ?>
-										</div>
-									<?php endif; ?>
-								</div>
-								</fieldset>
-							</div>
-						</div>
-						<div class="z-content<?php echo $openKursyArchive ? ' z-active' : ''; ?>" data-index="5" data-name="profile-tab5"<?php echo $openKursyArchive ? '' : ' style="display: none;"'; ?>>
-							<div class="z-content-inner">
-							<fieldset id="jsn_courses" class="jsn-form-fieldset" data-index="5" data-name="profile-tab5">
-								<legend style="display: none;">Курсы</legend>
-								<div class="stocks-subnav" role="navigation" aria-label="Курсы">
-									<a class="stocks-subnav__btn<?php echo $openKursyArchive ? '' : ' is-active'; ?>" href="<?php echo $this->escape($kursyListUrl !== '' ? $kursyListUrl : Route::_('index.php?option=com_users&view=profile', false)); ?>">Курсы</a>
-									<a class="stocks-subnav__btn<?php echo $openKursyArchive ? ' is-active' : ''; ?>" href="<?php echo $this->escape($kursyArchiveUrl !== '' ? $kursyArchiveUrl : Route::_('index.php?option=com_users&view=profile&kursy=archive', false)); ?>">Архив</a>
-								</div>
-								<div class="coursesValue"<?php echo $openKursyArchive ? ' hidden' : ''; ?>>
-									<?php if (!empty($coursesStructured)) : ?>
-										<?php foreach ((array) $coursesStructured as $course) : ?>
-										<?php
-											$courseTitle = trim((string) ($course['title'] ?? $course['description'] ?? ''));
-											$courseDescription = trim((string) ($course['description'] ?? ''));
-											$courseCategoryTitle = trim((string) ($course['category_title'] ?? ''));
-											$coursePrice = (int) ($course['price'] ?? 0);
-											$courseDurationMin = (int) ($course['duration_min'] ?? 0);
-											$courseCapacity = (int) ($course['capacity'] ?? 1);
-											$courseBookingMode = trim((string) ($course['booking_mode'] ?? 'free'));
-											$courseSlotUtc = trim((string) ($course['slot_start_utc'] ?? ''));
-											$courseSlotDisplay = '';
-											$courseSlotIso = '';
-											if ($courseSlotUtc !== '') {
-												try {
-													$courseSlotDate = new \DateTimeImmutable($courseSlotUtc, new \DateTimeZone('UTC'));
-													$courseSlotIso = $courseSlotDate->setTimezone(new \DateTimeZone('UTC'))->format(\DateTimeInterface::ATOM);
-													$courseSlotDisplay = $courseSlotDate->format('d.m.Y H:i');
-												} catch (\Throwable $e) {
-													$courseSlotDisplay = $courseSlotUtc;
-												}
-											}
-										?>
-										<label class="checkbox type_master_open">
-											<?php echo $this->escape($courseTitle !== '' ? $courseTitle : 'Курс'); ?><b></b>
-											<div class="flex_wrap">
-												<div class="service__wrap">
-													<p class="service__item service__item--readonly course__item--readonly">
-														<?php if ($courseCategoryTitle !== '') : ?>
-														<span class="service-name">Категория: <?php echo $this->escape($courseCategoryTitle); ?></span>
-														<?php endif; ?>
-														<?php if ($courseDescription !== '' && $courseDescription !== $courseTitle) : ?>
-														<span class="course-description"><label>Описание:</label><?php echo $this->escape($courseDescription); ?></span>
-														<?php endif; ?>
-														<span class="price"><label>Стоимость:</label><?php echo number_format((int) $coursePrice, 0, '', ' '); ?>&nbsp;₽</span>
-														<span class="time"><label>Время:</label><?php echo $courseDurationMin; ?>&nbsp;мин.</span>
-														<span class="time2"><label>Лимит мест:</label><?php echo max(1, $courseCapacity); ?></span>
-														<?php if ($courseBookingMode !== 'fixed') : ?>
-														<span class="time2"><label>Одновременно участников:</label><?php echo max(1, (int) ($course['concurrent_participants'] ?? 1)); ?></span>
-														<?php endif; ?>
-														<span class="course-mode"><label>Режим:</label><?php echo $this->escape($courseBookingMode === 'fixed' ? 'Фиксированная дата' : 'Любое время'); ?></span>
-														<?php if ($courseSlotDisplay !== '') : ?>
-														<span class="course-slot"><label>Дата и время:</label><span class="lk-time-utc" data-time-utc="<?php echo $this->escape($courseSlotIso); ?>"><?php echo $this->escape($courseSlotDisplay); ?></span></span>
-														<?php endif; ?>
-													</p>
-												</div>
-											</div>
-										</label>
-										<?php endforeach; ?>
-									<?php else : ?>
-										<fieldset id="jform_courses_servis" class="readonly">Курсы не заполнены</fieldset>
-									<?php endif; ?>
-								</div>
-								<div class="stocks-archive"<?php echo $openKursyArchive ? '' : ' hidden'; ?>>
-									<?php if ($archivedCoursesStructured === []) : ?>
-										<p class="stocks-archive__empty">Архив пуст</p>
-									<?php else : ?>
-										<div class="stocks-archive__list">
-											<?php foreach ($archivedCoursesStructured as $archivedCourse) :
-												$archivedTitle = trim((string) ($archivedCourse['title'] ?? $archivedCourse['description'] ?? ''));
-												$archivedId = (int) ($archivedCourse['id'] ?? 0);
-												$archivedCapacity = max(1, (int) ($archivedCourse['capacity'] ?? 1));
-												if ((string) ($archivedCourse['booking_mode'] ?? '') === 'fixed' && (int) ($archivedCourse['slot_capacity_total'] ?? 0) > 0) {
-													$archivedCapacity = (int) $archivedCourse['slot_capacity_total'];
-												}
-												$archivedBooked = max(0, (int) ($archivedCourse['booking_count'] ?? 0));
-												$repeatHref = $repeatStockBase !== ''
-													? $repeatStockBase . (strpos($repeatStockBase, '?') === false ? '?' : '&') . 'repeat_course=' . $archivedId
-													: Route::_('index.php?option=com_users&view=profile&layout=edit&repeat_course=' . $archivedId, false);
-												$archivedSlot = trim((string) ($archivedCourse['slot_start_utc'] ?? ''));
-												$archivedSlotLabel = '';
-												if ($archivedSlot !== '') {
-													try {
-														$archivedSlotLabel = (new \DateTimeImmutable($archivedSlot, new \DateTimeZone('UTC')))->format('d.m.Y H:i');
-													} catch (\Throwable $e) {
-														$archivedSlotLabel = $archivedSlot;
-													}
-												}
-											?>
-											<article class="stocks-archive__card">
-												<div class="stocks-archive__card-body">
-													<div class="stocks-archive__name"><?php echo $this->escape($archivedTitle !== '' ? $archivedTitle : 'Курс'); ?></div>
-													<?php if (trim((string) ($archivedCourse['category_title'] ?? '')) !== '') : ?>
-													<div class="stocks-archive__row"><label>Категория:</label> <?php echo $this->escape(trim((string) $archivedCourse['category_title'])); ?></div>
-													<?php endif; ?>
-													<?php if (trim((string) ($archivedCourse['description'] ?? '')) !== '' && trim((string) $archivedCourse['description']) !== $archivedTitle) : ?>
-													<div class="stocks-archive__row"><label>Описание:</label> <?php echo $this->escape(trim((string) $archivedCourse['description'])); ?></div>
-													<?php endif; ?>
-													<div class="stocks-archive__row"><label>Стоимость:</label> <?php echo number_format((int) ($archivedCourse['price'] ?? 0), 0, '', ' '); ?> ₽</div>
-													<div class="stocks-archive__row"><label>Время:</label> <?php echo (int) ($archivedCourse['duration_min'] ?? 0); ?> мин.</div>
-													<div class="stocks-archive__row"><label>Лимит мест:</label> <?php echo $archivedCapacity; ?></div>
-													<div class="stocks-archive__row"><label>Записано:</label> <?php echo $archivedBooked; ?></div>
-													<div class="stocks-archive__row"><label>Режим:</label> <?php echo $this->escape((string) ($archivedCourse['booking_mode'] ?? '') === 'fixed' ? 'Фиксированная дата' : 'Любое время'); ?></div>
-													<?php if ($archivedSlotLabel !== '') : ?>
-													<div class="stocks-archive__row"><label>Дата и время:</label> <?php echo $this->escape($archivedSlotLabel); ?></div>
-													<?php endif; ?>
-												</div>
-												<a class="stocks-archive__repeat" href="<?php echo $this->escape($repeatHref); ?>">Повторить</a>
-											</article>
-											<?php endforeach; ?>
-										</div>
-									<?php endif; ?>
-								</div>
-								</fieldset>
-							</div>
-						</div>
-						<div class="z-content<?php echo $openModeliArchive ? ' z-active' : ''; ?>" data-index="6" data-name="profile-tab6"<?php echo $openModeliArchive ? '' : ' style="display: none;"'; ?>>
-							<div class="z-content-inner">
-							<fieldset id="jsn_searches" class="jsn-form-fieldset" data-index="6" data-name="profile-tab6">
-								<legend style="display: none;">Поиск моделей</legend>
-								<div class="stocks-subnav" role="navigation" aria-label="Поиск моделей">
-									<a class="stocks-subnav__btn<?php echo $openModeliArchive ? '' : ' is-active'; ?>" href="<?php echo $this->escape($modeliListUrl !== '' ? $modeliListUrl : Route::_('index.php?option=com_users&view=profile', false)); ?>">Поиск моделей</a>
-									<a class="stocks-subnav__btn<?php echo $openModeliArchive ? ' is-active' : ''; ?>" href="<?php echo $this->escape($modeliArchiveUrl !== '' ? $modeliArchiveUrl : Route::_('index.php?option=com_users&view=profile&modeli=archive', false)); ?>">Архив</a>
-								</div>
-								<div class="searchesValue"<?php echo $openModeliArchive ? ' hidden' : ''; ?>>
-									<?php if (!empty($searchesStructured)) : ?>
-										<?php foreach ((array) $searchesStructured as $search) : ?>
-										<?php
-											$searchTitle = trim((string) ($search['title'] ?? $search['description'] ?? ''));
-											$searchDescription = trim((string) ($search['description'] ?? ''));
-											$searchCategoryTitle = trim((string) ($search['category_title'] ?? ''));
-											$searchPrice = (int) ($search['price'] ?? 0);
-											$searchDurationMin = (int) ($search['duration_min'] ?? 0);
-											$searchCapacity = (int) ($search['capacity'] ?? 1);
-											$searchBookingMode = trim((string) ($search['booking_mode'] ?? 'free'));
-											$searchSlotUtc = trim((string) ($search['slot_start_utc'] ?? ''));
-											$searchSlotDisplay = '';
-											$searchSlotIso = '';
-											if ($searchSlotUtc !== '') {
-												try {
-													$searchSlotDate = new \DateTimeImmutable($searchSlotUtc, new \DateTimeZone('UTC'));
-													$searchSlotIso = $searchSlotDate->setTimezone(new \DateTimeZone('UTC'))->format(\DateTimeInterface::ATOM);
-													$searchSlotDisplay = $searchSlotDate->format('d.m.Y H:i');
-												} catch (\Throwable $e) {
-													$searchSlotDisplay = $searchSlotUtc;
-												}
-											}
-										?>
-										<?php $searchShownDescription = $searchDescription !== '' ? $searchDescription : $searchTitle; ?>
-										<label class="checkbox type_master_open">
-											<b></b>
-											<div class="flex_wrap">
-												<div class="service__wrap">
-													<p class="service__item service__item--readonly course__item--readonly">
-														<?php if ($searchCategoryTitle !== '') : ?>
-														<span class="service-name">Категория: <?php echo $this->escape($searchCategoryTitle); ?></span>
-														<?php endif; ?>
-														<?php if ($searchShownDescription !== '') : ?>
-														<span class="course-description"><label>Описание:</label><?php echo $this->escape($searchShownDescription); ?></span>
-														<?php endif; ?>
-														<span class="price"><label>Стоимость:</label><?php echo number_format((int) $searchPrice, 0, '', ' '); ?>&nbsp;₽</span>
-														<span class="time"><label>Время:</label><?php echo $searchDurationMin; ?>&nbsp;мин.</span>
-														<span class="time2"><label>Лимит мест:</label><?php echo max(1, $searchCapacity); ?></span>
-														<span class="course-mode"><label>Режим:</label><?php echo $this->escape($searchBookingMode === 'fixed' ? 'Фиксированная дата' : 'Любое время'); ?></span>
-														<?php if ($searchSlotDisplay !== '') : ?>
-														<span class="course-slot"><label>Дата и время:</label><span class="lk-time-utc" data-time-utc="<?php echo $this->escape($searchSlotIso); ?>"><?php echo $this->escape($searchSlotDisplay); ?></span></span>
-														<?php endif; ?>
-													</p>
-												</div>
-											</div>
-										</label>
-										<?php endforeach; ?>
-									<?php else : ?>
-										<fieldset id="jform_searches_servis" class="readonly">Поиск моделей не заполнен</fieldset>
-									<?php endif; ?>
-								</div>
-								<div class="stocks-archive"<?php echo $openModeliArchive ? '' : ' hidden'; ?>>
-									<?php if ($archivedSearchesStructured === []) : ?>
-										<p class="stocks-archive__empty">Архив пуст</p>
-									<?php else : ?>
-										<div class="stocks-archive__list">
-											<?php foreach ($archivedSearchesStructured as $archivedSearch) :
-												$archivedTitle = trim((string) ($archivedSearch['title'] ?? $archivedSearch['description'] ?? ''));
-												$archivedId = (int) ($archivedSearch['id'] ?? 0);
-												$archivedCapacity = max(1, (int) ($archivedSearch['capacity'] ?? 1));
-												if ((string) ($archivedSearch['booking_mode'] ?? '') === 'fixed' && (int) ($archivedSearch['slot_capacity_total'] ?? 0) > 0) {
-													$archivedCapacity = (int) $archivedSearch['slot_capacity_total'];
-												}
-												$archivedBooked = max(0, (int) ($archivedSearch['booking_count'] ?? 0));
-												$repeatHref = $repeatStockBase !== ''
-													? $repeatStockBase . (strpos($repeatStockBase, '?') === false ? '?' : '&') . 'repeat_search=' . $archivedId
-													: Route::_('index.php?option=com_users&view=profile&layout=edit&repeat_search=' . $archivedId, false);
-												$archivedSlot = trim((string) ($archivedSearch['slot_start_utc'] ?? ''));
-												$archivedSlotLabel = '';
-												if ($archivedSlot !== '') {
-													try {
-														$archivedSlotLabel = (new \DateTimeImmutable($archivedSlot, new \DateTimeZone('UTC')))->format('d.m.Y H:i');
-													} catch (\Throwable $e) {
-														$archivedSlotLabel = $archivedSlot;
-													}
-												}
-											?>
-											<article class="stocks-archive__card">
-												<div class="stocks-archive__card-body">
-													<?php if (trim((string) ($archivedSearch['description'] ?? '')) === '') : ?>
-													<div class="stocks-archive__name"><?php echo $this->escape($archivedTitle !== '' ? $archivedTitle : 'Поиск моделей'); ?></div>
-													<?php endif; ?>
-													<?php if (trim((string) ($archivedSearch['category_title'] ?? '')) !== '') : ?>
-													<div class="stocks-archive__row"><label>Категория:</label> <?php echo $this->escape(trim((string) $archivedSearch['category_title'])); ?></div>
-													<?php endif; ?>
-													<?php if (trim((string) ($archivedSearch['description'] ?? '')) !== '') : ?>
-													<div class="stocks-archive__row"><label>Описание:</label> <?php echo $this->escape(trim((string) $archivedSearch['description'])); ?></div>
-													<?php endif; ?>
-													<div class="stocks-archive__row"><label>Стоимость:</label> <?php echo number_format((int) ($archivedSearch['price'] ?? 0), 0, '', ' '); ?> ₽</div>
-													<div class="stocks-archive__row"><label>Время:</label> <?php echo (int) ($archivedSearch['duration_min'] ?? 0); ?> мин.</div>
-													<div class="stocks-archive__row"><label>Лимит мест:</label> <?php echo $archivedCapacity; ?></div>
-													<div class="stocks-archive__row"><label>Записано:</label> <?php echo $archivedBooked; ?></div>
-													<div class="stocks-archive__row"><label>Режим:</label> <?php echo $this->escape((string) ($archivedSearch['booking_mode'] ?? '') === 'fixed' ? 'Фиксированная дата' : 'Любое время'); ?></div>
-													<?php if ($archivedSlotLabel !== '') : ?>
-													<div class="stocks-archive__row"><label>Дата и время:</label> <?php echo $this->escape($archivedSlotLabel); ?></div>
-													<?php endif; ?>
-												</div>
-												<a class="stocks-archive__repeat" href="<?php echo $this->escape($repeatHref); ?>">Повторить</a>
-											</article>
-											<?php endforeach; ?>
-										</div>
-									<?php endif; ?>
-								</div>
-								</fieldset>
-							</div>
-						</div>
-						<?php endif; ?>
 					<?php if (!$profileIsClient) : ?>
 						<div class="z-content" data-index="7" data-name="profile-tab7" style="display: none;">
 							<div class="z-content-inner">
@@ -1441,21 +1025,12 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		return document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
 	}
 	var zapisiTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab11"]');
-	var aktsiiTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab4"]');
 	var markedTab = document.querySelector('#jsn-profile-tabs > li.z-tab.z-active');
 	var activeTab = markedTab || tabs[0];
 	try {
 		var params = new URLSearchParams(window.location.search);
 		if (zapisiTab && params.has('zapisi')) {
 			activeTab = zapisiTab;
-		} else if (aktsiiTab && params.get('aktsii') === 'archive') {
-			activeTab = aktsiiTab;
-		} else if (document.getElementById('jsn_courses') && params.get('kursy') === 'archive') {
-			var coursesTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab5"]');
-			if (coursesTab) activeTab = coursesTab;
-		} else if (document.getElementById('jsn_searches') && params.get('modeli') === 'archive') {
-			var searchesTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab6"]');
-			if (searchesTab) activeTab = searchesTab;
 		}
 	} catch (e) {}
 	function showTab(tab) {
