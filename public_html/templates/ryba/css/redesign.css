@@ -1771,19 +1771,12 @@ html body #zapis .zapis__lesson-picker-title {
   font-weight: 700;
   color: var(--rd-ink);
 }
-html body #zapis .screen-course-multi .calendar__master--lesson {
-  margin: 0;
-}
-html body #zapis .screen-course-multi .calendar__master--lesson:not(.slick-initialized) {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(220px, 1fr);
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-html body #zapis .screen-course-multi .calendar__master--lesson .calendar__master-item .btns-m .btn-select {
-  min-width: 4.25rem;
+html body #zapis .screen1 .zapis__step-meta {
+  margin: -4px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--rd-mute);
 }
 html body #zapis .zapis__course-lesson-remind {
   display: grid;

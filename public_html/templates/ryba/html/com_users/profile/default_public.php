@@ -2320,6 +2320,7 @@ if ($bookingPaused) : ?>
 					<div class="screen screen1">
 						<div class="calc__body">
 							<h2>Выберите дату и время</h2>
+							<p class="zapis__step-meta" id="zapis__step-meta" hidden></p>
 							<div id="zapis__reserved-notice" class="zapis-reserved-notice" role="status" hidden>
 								<span class="zapis-reserved-notice__text"></span>
 								<button type="button" class="zapis-reserved-notice__close" aria-label="Закрыть">&times;</button>
@@ -2721,6 +2722,8 @@ if ($bookingPaused) : ?>
 		var multiLessonBookingActive = false;
 		var multiLessonBookingMode = '';
 		var multiLessonParts = [];
+		var multiLessonStepIndex = 0;
+		var multiLessonSavedSlots = {};
 		var authMode = 'register';
 		var redirectAfterClose = false;
 		var redirectAfterCloseUrl = '';
@@ -3778,9 +3781,13 @@ if ($bookingPaused) : ?>
 
 		bookingForm.addEventListener('change', function (e) {
 			var target = e.target;
-			if (target && target.name === 'time' && target.type === 'radio') {
+			if (!target || target.type !== 'radio') {
+				return;
+			}
+			var slotName = String(target.name || '');
+			if (slotName === 'time' || slotName.indexOf('time_lesson_') === 0) {
 				lastPickedSlot = target;
-				if (!multiLessonBookingActive) {
+				if (slotName === 'time') {
 					showScreen('screen1');
 				}
 			}
@@ -3819,7 +3826,11 @@ if ($bookingPaused) : ?>
 				activeBookingButton = this;
 				hideReservedNotice();
 				updateSummaryFromButton(this);
-				if (!isMultiLessonCourseBooking() && !isFixedCourseBooking()) {
+				var preloadLessons = parseInteger(this.getAttribute('data-course-lessons'), 1);
+				var preloadCourseMode = String(this.getAttribute('data-course-booking-mode') || 'free').trim() || 'free';
+				var skipCalendarPreload = isFixedCourseBooking()
+					|| (String(this.getAttribute('data-booking-kind') || '') === 'course' && preloadLessons > 1 && preloadCourseMode === 'fixed');
+				if (!skipCalendarPreload) {
 					ensureBookingCalendar().then(function () {
 						setTimeout(function () { initZapisCalendar(0); }, 350);
 					});
@@ -4141,54 +4152,136 @@ if ($bookingPaused) : ?>
 			return 'time_lesson_' + Math.max(1, parseInteger(partNo, 1));
 		}
 
+		function buildLessonCalendarHtml(partNo, durationMin, courseId) {
+			var radioName = lessonCalendarRadioName(partNo);
+			var html = '';
+			bookingCalendarDays.forEach(function (day) {
+				if (!day || !day.date) {
+					return;
+				}
+				var slots = Array.isArray(day.slots) ? day.slots : [];
+				var visibleSlots = slots.filter(function (slotTime) {
+					return slotVisibleForLesson(day, slotTime, durationMin, courseId);
+				});
+				html += '<div class="calendar__master-item">';
+				var dayView = String(day.date_view == null ? '' : day.date_view);
+				var dayParts = dayView.split('.');
+				if (dayParts.length === 3 && parseInt(dayParts[2], 10) === new Date().getFullYear()) {
+					dayView = dayParts[0] + '.' + dayParts[1];
+				}
+				html += '<span class="mas-date">' + escapeBookingText(dayView || formatDate(day.date)) + ' <b>' + escapeBookingText(day.dow) + '</b></span>';
+				if (!visibleSlots.length) {
+					html += '<span class="line-no"></span></div>';
+					return;
+				}
+				html += '<p class="btns-m">';
+				visibleSlots.forEach(function (slotTime) {
+					var time = String(slotTime);
+					var slotId = ('lesson-' + partNo + '-' + day.date + '-' + time).replace(/[^a-zA-Z0-9\-_]/g, '-');
+					var utc = day.slot_utc && day.slot_utc[time] ? String(day.slot_utc[time]) : '';
+					var reserved = day.slot_reserved && day.slot_reserved[time] ? String(day.slot_reserved[time]).trim() : '';
+					var ownerBlock = !!(day.slot_owner_block && String(day.slot_owner_block[time]) === '1');
+					var attrs = '';
+					if (ownerBlock) {
+						attrs += ' data-owner-block="1" disabled';
+					}
+					if (reserved) {
+						attrs += ' data-reserved="' + escapeBookingText(reserved) + '"';
+					}
+					var labelClass = 'btn-select' + (ownerBlock ? ' owner-block' : (reserved ? ' reserved' : ''));
+					html += '<input type="radio" id="' + escapeBookingText(slotId) + '" name="' + escapeBookingText(radioName) + '" value="' + escapeBookingText(String(day.date) + ' ' + time) + '" data-time-utc="' + escapeBookingText(utc) + '"' + attrs + '>';
+					html += '<label for="' + escapeBookingText(slotId) + '" class="' + labelClass + '">' + escapeBookingText(time) + '</label>';
+				});
+				html += '</p></div>';
+			});
+			return html;
+		}
+
+		function renderLessonCalendarInto(calEl, partNo, durationMin, courseId) {
+			if (!calEl) {
+				return;
+			}
+			if (window.jQuery) {
+				var $cal = jQuery(calEl);
+				if ($cal.hasClass('slick-initialized') && typeof $cal.slick === 'function') {
+					try { $cal.slick('unslick'); } catch (e) {}
+				}
+			}
+			calEl.innerHTML = buildLessonCalendarHtml(partNo, durationMin, courseId);
+			calEl.classList.remove('preload');
+		}
+
+		function getMultiLessonPartsNeedingTime() {
+			var parts = [];
+			multiLessonParts.forEach(function (part, index) {
+				if (String(part.booked) === 'true' || part.booked === true) {
+					return;
+				}
+				if (multiLessonBookingMode === 'fixed') {
+					return;
+				}
+				parts.push({
+					part: part,
+					partNo: Math.max(1, parseInteger(part.part_no, index + 1)),
+					durationMin: Math.max(15, parseInteger(part.duration_min, 60))
+				});
+			});
+			return parts;
+		}
+
+		function resetScreen1MultiLessonUi() {
+			var meta = bookingModal.querySelector('#zapis__step-meta');
+			if (meta) {
+				meta.hidden = true;
+				meta.textContent = '';
+			}
+		}
+
+		function updateScreen1MultiLessonUi() {
+			var meta = bookingModal.querySelector('#zapis__step-meta');
+			if (!meta) {
+				return;
+			}
+			if (!multiLessonBookingActive || multiLessonBookingMode === 'fixed') {
+				resetScreen1MultiLessonUi();
+				return;
+			}
+			var pending = getMultiLessonPartsNeedingTime();
+			var current = pending[multiLessonStepIndex];
+			if (!current) {
+				meta.hidden = true;
+				meta.textContent = '';
+				return;
+			}
+			meta.hidden = false;
+			meta.textContent = 'Занятие ' + current.partNo + ' из ' + pending.length + ' · ' + current.durationMin + ' мин';
+		}
+
+		function renderCurrentMultiLessonCalendar() {
+			var pending = getMultiLessonPartsNeedingTime();
+			var current = pending[multiLessonStepIndex];
+			var cal = bookingModal.querySelector('.screen1 .calendar__master');
+			if (!cal || !current) {
+				return;
+			}
+			var courseId = parseInteger((bookingForm.querySelector('#zapis__course-id') || {}).value, 0);
+			renderLessonCalendarInto(cal, current.partNo, current.durationMin, courseId);
+			var saved = multiLessonSavedSlots[current.partNo];
+			if (saved && saved.inputId) {
+				var savedInput = document.getElementById(saved.inputId);
+				if (savedInput && !savedInput.disabled) {
+					savedInput.checked = true;
+					lastPickedSlot = savedInput;
+				}
+			}
+		}
+
 		function renderMultiLessonCalendars() {
 			var courseId = parseInteger((bookingForm.querySelector('#zapis__course-id') || {}).value, 0);
 			bookingForm.querySelectorAll('.calendar__master--lesson').forEach(function (calEl) {
 				var partNo = Math.max(1, parseInteger(calEl.getAttribute('data-part'), 1));
 				var durationMin = Math.max(15, parseInteger(calEl.getAttribute('data-duration-min'), 60));
-				var radioName = lessonCalendarRadioName(partNo);
-				var html = '';
-				bookingCalendarDays.forEach(function (day) {
-					if (!day || !day.date) {
-						return;
-					}
-					var slots = Array.isArray(day.slots) ? day.slots : [];
-					var visibleSlots = slots.filter(function (slotTime) {
-						return slotVisibleForLesson(day, slotTime, durationMin, courseId);
-					});
-					html += '<div class="calendar__master-item">';
-					var dayView = String(day.date_view == null ? '' : day.date_view);
-					var dayParts = dayView.split('.');
-					if (dayParts.length === 3 && parseInt(dayParts[2], 10) === new Date().getFullYear()) {
-						dayView = dayParts[0] + '.' + dayParts[1];
-					}
-					html += '<span class="mas-date">' + escapeBookingText(dayView || formatDate(day.date)) + ' <b>' + escapeBookingText(day.dow) + '</b></span>';
-					if (!visibleSlots.length) {
-						html += '<span class="line-no"></span></div>';
-						return;
-					}
-					html += '<p class="btns-m">';
-					visibleSlots.forEach(function (slotTime) {
-						var time = String(slotTime);
-						var slotId = ('lesson-' + partNo + '-' + day.date + '-' + time).replace(/[^a-zA-Z0-9\-_]/g, '-');
-						var utc = day.slot_utc && day.slot_utc[time] ? String(day.slot_utc[time]) : '';
-						var reserved = day.slot_reserved && day.slot_reserved[time] ? String(day.slot_reserved[time]).trim() : '';
-						var ownerBlock = !!(day.slot_owner_block && String(day.slot_owner_block[time]) === '1');
-						var attrs = '';
-						if (ownerBlock) {
-							attrs += ' data-owner-block="1" disabled';
-						}
-						if (reserved) {
-							attrs += ' data-reserved="' + escapeBookingText(reserved) + '"';
-						}
-						var labelClass = 'btn-select' + (ownerBlock ? ' owner-block' : (reserved ? ' reserved' : ''));
-						html += '<input type="radio" id="' + escapeBookingText(slotId) + '" name="' + escapeBookingText(radioName) + '" value="' + escapeBookingText(String(day.date) + ' ' + time) + '" data-time-utc="' + escapeBookingText(utc) + '"' + attrs + '>';
-						html += '<label for="' + escapeBookingText(slotId) + '" class="' + labelClass + '">' + escapeBookingText(time) + '</label>';
-					});
-					html += '</p></div>';
-				});
-				calEl.innerHTML = html;
-				calEl.classList.remove('preload');
+				renderLessonCalendarInto(calEl, partNo, durationMin, courseId);
 			});
 		}
 
@@ -4329,22 +4422,39 @@ if ($bookingPaused) : ?>
 					}
 				} else {
 					var radioName = lessonCalendarRadioName(partNo);
-					var selected = bookingForm.querySelector('input[name="' + radioName + '"]:checked');
-					if (!selected) {
+					var saved = multiLessonSavedSlots[partNo];
+					var selected = saved ? null : bookingForm.querySelector('input[name="' + radioName + '"]:checked');
+					var utc = '';
+					if (saved) {
+						utc = String(saved.timeUtc || '').trim();
+						if (!utc && saved.value) {
+							var savedParts = splitDateTime(saved.value);
+							if (!savedParts) {
+								throw new Error('lesson-time-invalid:' + partNo);
+							}
+							var savedDate = new Date(savedParts.date + 'T' + savedParts.time + ':00');
+							if (isNaN(savedDate.getTime())) {
+								throw new Error('lesson-time-invalid:' + partNo);
+							}
+							utc = savedDate.toISOString();
+						}
+					} else if (selected) {
+						utc = String(selected.getAttribute('data-time-utc') || '').trim();
+						if (!utc) {
+							var selectedParts = splitDateTime(selected.value);
+							if (!selectedParts) {
+								throw new Error('lesson-time-invalid:' + partNo);
+							}
+							var fallback = new Date(selectedParts.date + 'T' + selectedParts.time + ':00');
+							if (isNaN(fallback.getTime())) {
+								throw new Error('lesson-time-invalid:' + partNo);
+							}
+							utc = fallback.toISOString();
+						}
+					} else {
 						throw new Error('lesson-time-required:' + partNo);
 					}
-					var utc = String(selected.getAttribute('data-time-utc') || '').trim();
-					if (!utc) {
-						var selectedParts = splitDateTime(selected.value);
-						if (!selectedParts) {
-							throw new Error('lesson-time-invalid:' + partNo);
-						}
-						var fallback = new Date(selectedParts.date + 'T' + selectedParts.time + ':00');
-						if (isNaN(fallback.getTime())) {
-							throw new Error('lesson-time-invalid:' + partNo);
-						}
-						utc = fallback.toISOString();
-					} else if (utc.indexOf('T') === -1) {
+					if (utc.indexOf('T') === -1) {
 						utc = utc.replace(' ', 'T');
 						if (utc.slice(-1) !== 'Z' && utc.indexOf('+') === -1) {
 							utc += 'Z';
@@ -4374,6 +4484,11 @@ if ($bookingPaused) : ?>
 			hideErrors();
 			hideReservedNotice();
 			multiLessonBookingActive = false;
+			multiLessonBookingMode = '';
+			multiLessonParts = [];
+			multiLessonStepIndex = 0;
+			multiLessonSavedSlots = {};
+			resetScreen1MultiLessonUi();
 			showScreen('screen1');
 			lastPickedSlot = null;
 			bookingForm.reset();
@@ -4384,14 +4499,19 @@ if ($bookingPaused) : ?>
 			redirectAfterCloseUrl = '';
 			syncNotifyButtonVisibility();
 			if (isMultiLessonCourseBooking()) {
-				buildMultiLessonBookingScreen();
-				showScreen('screen-course-multi');
+				multiLessonBookingActive = true;
+				multiLessonParts = parseCoursePartsAttr(activeBookingButton);
+				multiLessonBookingMode = String(activeBookingButton.getAttribute('data-course-booking-mode') || 'free').trim() || 'free';
 				if (multiLessonBookingMode === 'fixed') {
+					buildMultiLessonBookingScreen();
+					showScreen('screen-course-multi');
 					return;
 				}
+				updateScreen1MultiLessonUi();
+				showScreen('screen1');
 				ensureBookingCalendar().then(function () {
-					renderMultiLessonCalendars();
-					setTimeout(function () { initMultiLessonCalendars(0); }, 0);
+					renderCurrentMultiLessonCalendar();
+					setTimeout(function () { initZapisCalendar(0); }, 0);
 				});
 				return;
 			}
@@ -4459,6 +4579,78 @@ if ($bookingPaused) : ?>
 					return;
 				}
 				if (screen.classList.contains('screen1')) {
+					if (multiLessonBookingActive && multiLessonBookingMode !== 'fixed') {
+						var pendingLessons = getMultiLessonPartsNeedingTime();
+						var currentLesson = pendingLessons[multiLessonStepIndex];
+						if (!currentLesson) {
+							setError(screen, 'Нет занятий для записи');
+							return;
+						}
+						var lessonRadioName = lessonCalendarRadioName(currentLesson.partNo);
+						var lessonSelected = null;
+						if (lastPickedSlot && lastPickedSlot.name === lessonRadioName && lastPickedSlot.checked && !lastPickedSlot.disabled && !lastPickedSlot.closest('.slick-cloned')) {
+							lessonSelected = lastPickedSlot;
+						}
+						if (!lessonSelected) {
+							lessonSelected = bookingForm.querySelector('.slick-slide:not(.slick-cloned) input[name="' + lessonRadioName + '"]:checked')
+								|| bookingForm.querySelector('input[name="' + lessonRadioName + '"]:checked');
+						}
+						if (lessonSelected && reservedKindOf(lessonSelected)) {
+							lessonSelected.checked = false;
+							showReservedNotice(reservedKindOf(lessonSelected));
+							return;
+						}
+						if (!lessonSelected) {
+							setError(screen, 'Выберите дату и время');
+							return;
+						}
+						var lessonSelectedParts = splitDateTime(lessonSelected.value);
+						if (!lessonSelectedParts) {
+							setError(screen, 'Неверный формат времени');
+							return;
+						}
+						multiLessonSavedSlots[currentLesson.partNo] = {
+							inputId: lessonSelected.id,
+							value: lessonSelected.value,
+							timeUtc: String(lessonSelected.getAttribute('data-time-utc') || '').trim(),
+							date: lessonSelectedParts.date,
+							time: lessonSelectedParts.time
+						};
+						if (multiLessonStepIndex < pendingLessons.length - 1) {
+							multiLessonStepIndex++;
+							lastPickedSlot = null;
+							hideErrors();
+							updateScreen1MultiLessonUi();
+							renderCurrentMultiLessonCalendar();
+							setTimeout(function () { initZapisCalendar(0); }, 0);
+							return;
+						}
+						try {
+							var multiData = collectMultiLessonBookingPayload();
+							var lessonsJsonInput = bookingForm.querySelector('#zapis__course-lessons-json');
+							if (lessonsJsonInput) {
+								lessonsJsonInput.value = JSON.stringify(multiData.lessons);
+							}
+							if (multiData.firstUtc) {
+								bookingForm.querySelector('#zapis__booking-time-utc').value = multiData.firstUtc;
+							}
+						} catch (lessonErr) {
+							setError(screen, 'Проверьте время занятий');
+							return;
+						}
+						var firstLesson = pendingLessons[0];
+						var firstSaved = firstLesson ? multiLessonSavedSlots[firstLesson.partNo] : null;
+						if (firstSaved) {
+							bookingForm.querySelector('#req_date').textContent = formatDate(firstSaved.date);
+							bookingForm.querySelector('#req_time').textContent = firstSaved.time;
+							bookingForm.querySelector('#zapis__booking-date').value = firstSaved.date;
+							bookingForm.querySelector('#zapis__booking-time').value = firstSaved.time;
+							bookingForm.querySelector('#zapis__time-combined').value = firstSaved.date + ' ' + firstSaved.time;
+						}
+						resetScreen1MultiLessonUi();
+						showScreen('screen2');
+						return;
+					}
 					var selected = null;
 					if (lastPickedSlot && lastPickedSlot.checked && !lastPickedSlot.disabled && !lastPickedSlot.closest('.slick-cloned')) {
 						selected = lastPickedSlot;
