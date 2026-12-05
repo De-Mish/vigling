@@ -1183,6 +1183,9 @@ final class UserCoursesService
             return;
         }
 
+        $partNo = max(1, $partNo);
+        $slotId = self::resolveCourseSlotId($db, $courseId, $slotId, $partNo);
+
         $durationMin = max(15, $durationMin);
         $capacity = max(1, $capacity);
         $start = new \DateTimeImmutable($slotStartUtc, new \DateTimeZone('UTC'));
@@ -1252,7 +1255,7 @@ final class UserCoursesService
         ];
         if (self::lessonsSchemaReady($db)) {
             $slotColumns[] = $db->quoteName('part_no');
-            $slotValues[] = (string) max(1, $partNo);
+            $slotValues[] = (string) $partNo;
         }
 
         $slotQuery = $db->getQuery(true)
@@ -1260,6 +1263,34 @@ final class UserCoursesService
             ->columns($slotColumns)
             ->values(implode(', ', $slotValues));
         $db->setQuery($slotQuery)->execute();
+    }
+
+    private static function resolveCourseSlotId(DatabaseInterface $db, int $courseId, int $slotId, int $partNo): int
+    {
+        if ($courseId <= 0) {
+            return 0;
+        }
+
+        $partNo = max(1, $partNo);
+        if ($slotId > 0) {
+            $slotInfo = self::loadSlotInfo($db, $slotId);
+            if ($slotInfo !== null
+                && (int) ($slotInfo['course_id'] ?? 0) === $courseId
+                && (!self::lessonsSchemaReady($db) || (int) ($slotInfo['part_no'] ?? 1) === $partNo)) {
+                return $slotId;
+            }
+        }
+
+        $query = $db->getQuery(true)
+            ->select($db->quoteName('id'))
+            ->from($db->quoteName('#__vigling_course_slots'))
+            ->where($db->quoteName('course_id') . ' = ' . $courseId);
+        if (self::lessonsSchemaReady($db)) {
+            $query->where($db->quoteName('part_no') . ' = ' . $partNo);
+        }
+        $db->setQuery($query);
+
+        return (int) $db->loadResult();
     }
 
     private static function detachBookingsFromSlot(DatabaseInterface $db, int $slotId): void
