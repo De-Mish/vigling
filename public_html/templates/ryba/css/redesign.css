@@ -98,7 +98,8 @@ html body .btn__time-zapis,
 html body .calc__btn .btn-next,
 html body .btn-fin,
 html body #prof,
-html body .quick-auth-form .btn__time-zapis,
+html body .quick-auth-modal .quick-auth-form .btn__time-zapis,
+html body .quick-auth-form button[type="submit"],
 html body .pwa-install-actions .btn,
 html body .reg-type-page #member-registration .btn.validate,
 html body .reg-type-page #member-registration .com-users-registration__submit .controls .btn.validate {
@@ -111,6 +112,13 @@ html body .reg-type-page #member-registration .com-users-registration__submit .c
   color: var(--rd-ink);
   border-radius: var(--rd-r-pill) !important;
   box-shadow: none;
+}
+
+html body .quick-auth-modal .quick-auth-form .btn__time-zapis,
+html body .quick-auth-form button[type="submit"] {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 html body a.btn__time-zapis,

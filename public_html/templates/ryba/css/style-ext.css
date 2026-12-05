@@ -4036,7 +4036,9 @@ div[role="tooltip"][id^="tip-"] {
 .quick-auth-modal__switch a { text-decoration: underline; }
 .quick-auth-form .btn__time-zapis {
   margin-top: 8px;
+  margin-left: 0;
   width: 100%;
+  max-width: 100%;
   cursor: pointer;
 }
 
