@@ -2648,6 +2648,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (concurrent > capacity) {
                         concurrent = capacity;
                     }
+                    var bookingMode = String(row.bookingMode || 'free') === 'fixed' ? 'fixed' : 'free';
+                    var slotLocal = String(row.slotStartLocal || '').trim();
+                    var slotUtc = slotStartUtc;
+                    var part = {
+                        duration_min: row.duration,
+                        capacity: capacity,
+                        slot_start_utc: bookingMode === 'fixed' && slotUtc !== '' ? slotUtc : '',
+                        slot_start_local: bookingMode === 'fixed' ? slotLocal : ''
+                    };
                     return {
                         id: parseInt(row.id || 0, 10) || 0,
                         category_id: row.categoryId,
@@ -2658,13 +2667,11 @@ document.addEventListener('DOMContentLoaded', function () {
                         duration_min: row.duration,
                         capacity: capacity,
                         concurrent_participants: concurrent,
-                        booking_mode: String(row.bookingMode || 'free') === 'fixed' ? 'fixed' : 'free',
-                        slot_start_utc: String(row.bookingMode || 'free') === 'fixed' && slotStartUtc !== ''
-                            ? slotStartUtc
-                            : '',
-                        slot_start_local: String(row.bookingMode || 'free') === 'fixed'
-                            ? String(row.slotStartLocal || '').trim()
-                            : ''
+                        booking_mode: bookingMode,
+                        slot_start_utc: part.slot_start_utc,
+                        slot_start_local: part.slot_start_local,
+                        lessons_count: 1,
+                        parts: [part]
                     };
                 })
         };
@@ -2700,7 +2707,28 @@ document.addEventListener('DOMContentLoaded', function () {
         };
     }
 
+    function courseRowPayloadEligible(row) {
+        var $row = $(row);
+        var catId = parseInt($row.attr('data-category-id') || '0', 10) || 0;
+        var title = String($row.find('.course-title-input').val() || '').trim();
+        var price = parseInt($row.find('.course-price-input').val() || '0', 10) || 0;
+        var duration = parseInt($row.find('.course-duration-select').val() || '0', 10) || 0;
+        return catId > 0 && title !== '' && price > 0 && duration > 0;
+    }
+    function syncCourseMediaUploadInputs() {
+        $('#jform_courses_servis .service__item').each(function () {
+            var eligible = courseRowPayloadEligible(this);
+            $(this).find('.course-media-file-input').prop('disabled', !eligible);
+        });
+    }
+    function syncCourseSlotHiddenValues() {
+        $('#jform_courses_servis .course-slot-input').each(function () {
+            syncFixedSlotHidden(this);
+        });
+    }
     function syncCoursePayloadInput() {
+        syncCourseSlotHiddenValues();
+        syncCourseMediaUploadInputs();
         $('#jform_vigling_courses_payload').val(JSON.stringify(buildCoursePayload()));
     }
 

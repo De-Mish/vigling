@@ -4886,7 +4886,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				var partDuration = partNode.querySelector('.course-duration-select');
 				var partCapacity = partNode.querySelector('.course-capacity-input');
 				var partSlot = partNode.querySelector('.course-slot-input');
-				var partLocal = partSlot ? String(partSlot.value || '') : '';
+				var partLocal = partSlot ? snapDatetimeLocalMinutes(String(partSlot.value || '')) : '';
 				return {
 					duration: parseInt(partDuration ? String(partDuration.value || '0') : '0', 10) || 0,
 					capacity: parseInt(partCapacity ? String(partCapacity.value || '1') : '1', 10) || 1,
@@ -4917,6 +4917,35 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			});
 		});
 		return rows;
+	}
+	function courseRowPayloadEligible(row) {
+		if (!row) {
+			return false;
+		}
+		var catId = parseInt(String(row.getAttribute('data-category-id') || '0'), 10) || 0;
+		var title = String((row.querySelector('.course-title-input') || {}).value || '').trim();
+		var price = parseInt(String((row.querySelector('.course-price-input') || {}).value || '0'), 10) || 0;
+		var parts = coursePartNodes(row);
+		if (!parts.length) {
+			return false;
+		}
+		var hasEmptyDuration = parts.some(function (partNode) {
+			var durationEl = partNode.querySelector('.course-duration-select');
+			return (parseInt(String(durationEl ? durationEl.value : '0'), 10) || 0) <= 0;
+		});
+		var firstDuration = parseInt(String((parts[0].querySelector('.course-duration-select') || {}).value || '0'), 10) || 0;
+		return catId > 0 && title !== '' && price > 0 && firstDuration > 0 && !hasEmptyDuration;
+	}
+	function syncCourseMediaUploadInputs() {
+		document.querySelectorAll('#jform_courses_servis .service__item').forEach(function (row) {
+			var fileInput = row.querySelector('.course-media-file-input');
+			if (fileInput) {
+				fileInput.disabled = !courseRowPayloadEligible(row);
+			}
+		});
+	}
+	function syncAllCourseSlotHiddenValues() {
+		document.querySelectorAll('#jform_courses_servis .course-slot-input').forEach(syncFixedSlotHidden);
 	}
 	function buildViglingCoursesPayload(rows) {
 		var items = [];
@@ -5551,6 +5580,8 @@ if (searchesHolder) {
 		input.value = JSON.stringify(payload);
 	}
 	function rebuildCatalogPayloads() {
+		syncAllCourseSlotHiddenValues();
+		syncCourseMediaUploadInputs();
 		var serviceRows = resolveCatalogRows(collectServiceRows(), pendingServiceRows);
 		var stockRows = resolveCatalogRows(collectStockRows(), pendingStockRows);
 		var courseRows = resolveCatalogRows(collectCourseRows(), pendingCourseRows);

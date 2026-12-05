@@ -1994,3 +1994,98 @@ html body .master__about h2 {
     display: none !important;
   }
 }
+
+/* Master registration: course and model-search offer cards (aligned with profile-edit). */
+html body #content #easyprofile.registration fieldset#jform_courses_servis > label.type_master_open,
+html body #content #easyprofile.registration fieldset#jform_searches_servis > label.type_master_open {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 800;
+  color: var(--vg-ink, #111);
+}
+html body #content #easyprofile.registration #jform_courses_servis .service_list .service__item,
+html body #content #easyprofile.registration #jform_searches_servis .service_list .service__item {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 14px !important;
+  padding: 16px !important;
+  border: 0 !important;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .09);
+}
+html body #content #easyprofile.registration #jform_courses_servis .service_list .service__item::after,
+html body #content #easyprofile.registration #jform_searches_servis .service_list .service__item::after {
+  display: none !important;
+}
+html body #content #easyprofile.registration #jform_courses_servis .stock_key,
+html body #content #easyprofile.registration #jform_searches_servis .stock_key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vg-gold, #f7cc53);
+  color: var(--vg-ink, #111);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html body #content #easyprofile.registration #jform_courses_servis .service__item input[type="text"],
+html body #content #easyprofile.registration #jform_courses_servis .service__item input[type="number"],
+html body #content #easyprofile.registration #jform_courses_servis .service__item input[type="url"],
+html body #content #easyprofile.registration #jform_courses_servis .service__item input[type="date"],
+html body #content #easyprofile.registration #jform_courses_servis .service__item input[type="file"],
+html body #content #easyprofile.registration #jform_courses_servis .service__item select,
+html body #content #easyprofile.registration #jform_courses_servis .service__item textarea,
+html body #content #easyprofile.registration #jform_searches_servis .service__item input[type="text"],
+html body #content #easyprofile.registration #jform_searches_servis .service__item input[type="number"],
+html body #content #easyprofile.registration #jform_searches_servis .service__item input[type="date"],
+html body #content #easyprofile.registration #jform_searches_servis .service__item input[type="file"],
+html body #content #easyprofile.registration #jform_searches_servis .service__item select,
+html body #content #easyprofile.registration #jform_searches_servis .service__item textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+}
+html body #content #easyprofile.profile-edit #jform_courses_servis .course_part {
+  display: block;
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8f9fb;
+}
+html body #content #easyprofile.profile-edit #jform_courses_servis .course_part-title {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vg-ink, #111);
+}
+@media (max-width: 768px) {
+  html body #content #easyprofile.registration #jform_courses_servis .service_list .service__item,
+  html body #content #easyprofile.registration #jform_searches_servis .service_list .service__item {
+    padding: 14px !important;
+    border-radius: 16px;
+  }
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_desc label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_title label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_media label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_price label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_duration label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_capacity label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_concurrent label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_mode label,
+  html body #content #easyprofile.registration #jform_courses_servis .service__item .course_slot label {
+    min-width: 0 !important;
+    flex: 0 0 100%;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5d636b;
+  }
+}
