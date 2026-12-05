@@ -1639,6 +1639,10 @@ html body .master__services--fullbleed .accordionItem > button:first-child {
   font-weight: 700;
   box-shadow: none !important;
 }
+html body section.master__block .master__services--fullbleed .accordionItem > button:first-child,
+html body section.master__block .master__services--fullbleed .accordionItem > button.master__section-label-btn {
+  margin: 0 !important;
+}
 html body .master__services--fullbleed .stockList__item {
   background: var(--rd-accent-soft);
   border: 0;
@@ -3705,18 +3709,21 @@ html body section.master__block--services > .container::before {
   font: 800 16px/1 var(--rd-font);
 }
 
-html body section.master__block .accordionItem > button[type="button"] {
+html body section.master__block .accordionItem > button[type="button"],
+html body section.master__block .accordionItem > button.master__section-label-btn {
   display: flex !important;
   align-items: center;
   width: 100% !important;
   height: 44px !important;
   padding: 0 16px !important;
-  margin: 0 0 12px !important;
+  margin: 0 !important;
+  border: 0 !important;
   border-radius: var(--rd-r-input) !important;
   background: var(--blk) !important;
   color: var(--blk-ink) !important;
   font: 800 16px/1 var(--rd-font) !important;
   text-align: left;
+  box-shadow: none !important;
 }
 
 html body section.master__block .master__offer-box {
@@ -3976,14 +3983,42 @@ html body .master__about-call a.master__about-call-link:focus-visible {
     text-align: center !important;
   }
 
-  html body #zapis .screen1 .calendar__master-item {
+  html body #zapis .screen1 .calendar__master-item,
+  html body #zapis .screen-course-multi .calendar__master--lesson .calendar__master-item {
     max-height: calc(100vh - 250px);
     max-height: calc(100dvh - 250px);
+    overflow: visible;
   }
 
-  html body #zapis .screen1 .calendar__master-item .btns-m {
+  html body #zapis .screen1 .calendar__master-item .btns-m,
+  html body #zapis .screen-course-multi .calendar__master--lesson .calendar__master-item .btns-m {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 0 2px;
     max-height: calc(100vh - 318px);
     max-height: calc(100dvh - 318px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html body #zapis .screen1 .calendar__master:not(.slick-initialized),
+  html body #zapis .screen-course-multi .calendar__master--lesson:not(.slick-initialized) {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html body #zapis .screen1 .calendar__master:not(.slick-initialized) .calendar__master-item,
+  html body #zapis .screen-course-multi .calendar__master--lesson:not(.slick-initialized) .calendar__master-item {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+    opacity: 1 !important;
   }
 }
 
@@ -4327,6 +4362,50 @@ html body #easyprofile.view_profile-public .masters__big-info-head-master-online
 
 html body section.master__block--services .accordionItem:not(:last-child) {
   margin-bottom: 2px;
+}
+
+html body section.master__block .accordionWrapper {
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: var(--rd-r-card);
+  background: var(--blk-soft);
+}
+
+html body section.master__block--services {
+  padding-bottom: 0 !important;
+}
+
+html body section.master__block--stock,
+html body section.master__block--courses,
+html body section.master__block--search {
+  padding-top: 0 !important;
+}
+
+html body section.master__block .accordionItem > button.master__section-label-btn,
+html body section.master__block .accordionItem > button[type="button"] {
+  margin-bottom: 0 !important;
+}
+
+html body section.master__block .accordionItem > button[type="button"] + .accordionItem.opened,
+html body section.master__block .master__offer-box__body.accordionItem.opened {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+html body section.master__block .master__offer-box.accordionItem.opened {
+  margin-bottom: 0 !important;
+}
+
+html body section.master__block--services .accordionWrapper > .accordionItem:last-child {
+  margin-bottom: 0;
+}
+
+#zapis.in .calendar__master.preload .calendar__master-item,
+#zapis.show .calendar__master.preload .calendar__master-item,
+#zapis.in .calendar__master--lesson.preload .calendar__master-item,
+#zapis.show .calendar__master--lesson.preload .calendar__master-item {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 /* Empty day on the appointments page: quiet grey line with a gold dot */

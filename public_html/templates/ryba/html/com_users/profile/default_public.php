@@ -1377,7 +1377,9 @@ if ($bookingPaused) : ?>
 			pointer-events: auto;
 		}
 		#zapis.show .calendar__master.preload .calendar__master-item,
-		#zapis.in .calendar__master.preload .calendar__master-item {
+		#zapis.in .calendar__master.preload .calendar__master-item,
+		#zapis.show .calendar__master--lesson.preload .calendar__master-item,
+		#zapis.in .calendar__master--lesson.preload .calendar__master-item {
 			opacity: 1;
 		}
 		#zapis .screen1 .calendar__master:not(.slick-initialized),
@@ -1661,9 +1663,10 @@ if ($bookingPaused) : ?>
 			#zapis .screen1 .calendar__master .slick-slide > div {
 				height: auto !important;
 			}
-			#zapis .screen1 .calendar__master-item {
+			#zapis .screen1 .calendar__master-item,
+			#zapis .screen-course-multi .calendar__master--lesson .calendar__master-item {
 				max-height: calc(100vh - 260px);
-				overflow: hidden;
+				overflow: visible;
 			}
 			#zapis .screen1 .calendar__master-item .btns-m {
 				max-height: calc(100vh - 360px);
@@ -1895,9 +1898,9 @@ if ($bookingPaused) : ?>
 	<section class="master__services master__services--fullbleed master__block master__block--stock">
 		<div class="container">
 			<div class="accordionWrapper">
-				<div class="accordionItem opened">
-					<button style="color:green; font-weight:bold; background-color:#fff; border-radius:5px" type="button">Акционные услуги:</button>
-					<div class="accordionItem opened">
+				<div class="accordionItem opened master__offer-box">
+					<button class="master__section-label-btn" type="button">Акционные услуги:</button>
+					<div class="accordionItem opened master__offer-box__body">
 						<?php
 						$stockAccCounter = 0;
 						foreach ((array) $stockPricesStructuredWithIds as $stockCategory) :
@@ -1984,9 +1987,9 @@ if ($bookingPaused) : ?>
 	<section class="master__services master__services--fullbleed master__block master__block--courses">
 		<div class="container">
 			<div class="accordionWrapper">
-				<div style="background-color:#e8f0c8; border-radius:10px; padding:5px; margin-bottom:5px" class="accordionItem opened master__offer-box">
-					<button style="color:#475329; font-weight:bold; background-color:#fff; border-radius:5px" type="button">Курсы:</button>
-					<div class="accordionItem opened">
+				<div class="accordionItem opened master__offer-box">
+					<button class="master__section-label-btn" type="button">Курсы:</button>
+					<div class="accordionItem opened master__offer-box__body">
 						<div class="stockList">
 							<?php foreach ((array) $coursesStructured as $courseItem) : ?>
 							<?php
@@ -2199,9 +2202,9 @@ if ($bookingPaused) : ?>
 	<section class="master__services master__services--fullbleed master__block master__block--search">
 		<div class="container">
 			<div class="accordionWrapper">
-				<div style="background-color:#e8f0c8; border-radius:10px; padding:5px; margin-bottom:5px" class="accordionItem opened master__offer-box">
-					<button style="color:#475329; font-weight:bold; background-color:#fff; border-radius:5px" type="button">Поиск моделей:</button>
-					<div class="accordionItem opened">
+				<div class="accordionItem opened master__offer-box">
+					<button class="master__section-label-btn" type="button">Поиск моделей:</button>
+					<div class="accordionItem opened master__offer-box__body">
 						<div class="stockList">
 							<?php foreach ((array) $searchesStructured as $searchItem) : ?>
 							<?php
@@ -3943,6 +3946,12 @@ if ($bookingPaused) : ?>
 					throw new Error((res && res.message) ? res.message : 'Не удалось загрузить свободное время');
 				}
 				renderBookingCalendar(res.days || []);
+				if (cal) {
+					cal.classList.remove('preload');
+				}
+				bookingModal.querySelectorAll('.calendar__master--lesson.preload').forEach(function (lessonCal) {
+					lessonCal.classList.remove('preload');
+				});
 				if (typeof res.has_schedule !== 'undefined') {
 					hasWorkSchedule = !!res.has_schedule;
 				}
@@ -4179,7 +4188,7 @@ if ($bookingPaused) : ?>
 					html += '</p></div>';
 				});
 				calEl.innerHTML = html;
-				calEl.classList.add('preload');
+				calEl.classList.remove('preload');
 			});
 		}
 
