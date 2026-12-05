@@ -512,6 +512,7 @@ $durationJson = json_encode($durationOptions);
                     <fieldset id="jsn_courses" class="jsn-form-fieldset">
                         <legend style="display:none;">Курсы</legend>
                         <div class="control-group stock_prices-group">
+                            <div class="control-label"><label for="jform_courses_servis">Курсы</label></div>
                             <div class="controls">
                                 <fieldset id="jform_courses_servis">Выберите специальность, чтобы добавить курс</fieldset>
                                 <input type="hidden" name="jform[vigling_courses_payload]" id="jform_vigling_courses_payload" value="" />
@@ -526,6 +527,7 @@ $durationJson = json_encode($durationOptions);
                     <fieldset id="jsn_searches" class="jsn-form-fieldset">
                         <legend style="display:none;">Поиск моделей</legend>
                         <div class="control-group stock_prices-group">
+                            <div class="control-label"><label for="jform_searches_servis">Поиск моделей</label></div>
                             <div class="controls">
                                 <fieldset id="jform_searches_servis">Выберите специальность, чтобы добавить поиск</fieldset>
                                 <input type="hidden" name="jform[vigling_searches_payload]" id="jform_vigling_searches_payload" value="" />
@@ -2539,7 +2541,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '<span class="course_mode"><label>Режим записи:</label><select class="course-mode-select"><option value="free">Любое время</option><option value="fixed">Фиксированная дата</option></select><span class="course_slot"><label>Дата и время:</label>' + fixedSlotFieldsHtml('course') + '</span></span>' +
             '<span class="course_capacity"><label>Лимит мест:</label><input type="number" min="1" step="1" class="course-capacity-input" value="1" /></span>' +
             '<span class="course_concurrent"><label>Одновременно участников:</label><input type="number" min="1" step="1" class="course-concurrent-input" value="1" /></span>' +
-            '<i class="stock-remove" title="Удалить"></i>' +
+            '<button type="button" class="btn-remove-service">Удалить</button>' +
         '</p>');
 
         row.attr('data-category-id', String(catId));
@@ -2565,7 +2567,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '<span class="search_duration"><label>Длительность:</label><select class="search-duration-select">' + durationOptionsHtml() + '</select>&nbsp;мин.</span>' +
             '<span class="search_mode"><label>Режим записи:</label><select class="search-mode-select"><option value="free">Любое время</option><option value="fixed">Фиксированная дата</option></select><span class="search_slot"><label>Дата и время:</label>' + fixedSlotFieldsHtml('search') + '</span></span>' +
             '<span class="search_capacity"><label>Лимит мест:</label><input type="number" min="1" step="1" class="search-capacity-input" value="1" /></span>' +
-            '<i class="stock-remove" title="Удалить"></i>' +
+            '<button type="button" class="btn-remove-service">Удалить</button>' +
         '</p>');
 
         row.attr('data-category-id', String(catId));
@@ -2636,7 +2638,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function buildCoursePayload() {
         return {
-            version: 2,
+            version: 1,
             items: serializeCourseRows()
                 .filter(function (row) {
                     return row.categoryId && String(row.title || '').trim() && row.price > 0 && row.duration > 0;
@@ -2648,6 +2650,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (concurrent > capacity) {
                         concurrent = capacity;
                     }
+                    var bookingMode = String(row.bookingMode || 'free') === 'fixed' ? 'fixed' : 'free';
+                    var slotLocal = String(row.slotStartLocal || '').trim();
+                    var slotUtc = slotStartUtc;
+                    var part = {
+                        duration_min: row.duration,
+                        capacity: capacity,
+                        slot_start_utc: bookingMode === 'fixed' && slotUtc !== '' ? slotUtc : '',
+                        slot_start_local: bookingMode === 'fixed' ? slotLocal : ''
+                    };
                     return {
                         id: parseInt(row.id || 0, 10) || 0,
                         category_id: row.categoryId,
@@ -2658,13 +2669,11 @@ document.addEventListener('DOMContentLoaded', function () {
                         duration_min: row.duration,
                         capacity: capacity,
                         concurrent_participants: concurrent,
-                        booking_mode: String(row.bookingMode || 'free') === 'fixed' ? 'fixed' : 'free',
-                        slot_start_utc: String(row.bookingMode || 'free') === 'fixed' && slotStartUtc !== ''
-                            ? slotStartUtc
-                            : '',
-                        slot_start_local: String(row.bookingMode || 'free') === 'fixed'
-                            ? String(row.slotStartLocal || '').trim()
-                            : ''
+                        booking_mode: bookingMode,
+                        slot_start_utc: part.slot_start_utc,
+                        slot_start_local: part.slot_start_local,
+                        lessons_count: 1,
+                        parts: [part]
                     };
                 })
         };
@@ -2700,7 +2709,28 @@ document.addEventListener('DOMContentLoaded', function () {
         };
     }
 
+    function courseRowPayloadEligible(row) {
+        var $row = $(row);
+        var catId = parseInt($row.attr('data-category-id') || '0', 10) || 0;
+        var title = String($row.find('.course-title-input').val() || '').trim();
+        var price = parseInt($row.find('.course-price-input').val() || '0', 10) || 0;
+        var duration = parseInt($row.find('.course-duration-select').val() || '0', 10) || 0;
+        return catId > 0 && title !== '' && price > 0 && duration > 0;
+    }
+    function syncCourseMediaUploadInputs() {
+        $('#jform_courses_servis .service__item').each(function () {
+            var eligible = courseRowPayloadEligible(this);
+            $(this).find('.course-media-file-input').prop('disabled', !eligible);
+        });
+    }
+    function syncCourseSlotHiddenValues() {
+        $('#jform_courses_servis .course-slot-input').each(function () {
+            syncFixedSlotHidden(this);
+        });
+    }
     function syncCoursePayloadInput() {
+        syncCourseSlotHiddenValues();
+        syncCourseMediaUploadInputs();
         $('#jform_vigling_courses_payload').val(JSON.stringify(buildCoursePayload()));
     }
 
@@ -3378,7 +3408,7 @@ document.addEventListener('DOMContentLoaded', function () {
         addCourseRow($(this).closest('label'));
     });
 
-    $('#jform_courses_servis').on('click', '.stock-remove', function () {
+    $('#jform_courses_servis').on('click', '.btn-remove-service', function () {
         $(this).closest('.service__item').remove();
         updateTabsContainerHeight();
         persistDraftState();
@@ -3411,7 +3441,7 @@ document.addEventListener('DOMContentLoaded', function () {
         addSearchRow($(this).closest('label'));
     });
 
-    $('#jform_searches_servis').on('click', '.stock-remove', function () {
+    $('#jform_searches_servis').on('click', '.btn-remove-service', function () {
         $(this).closest('.service__item').remove();
         updateTabsContainerHeight();
         persistDraftState();

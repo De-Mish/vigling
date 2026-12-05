@@ -4795,8 +4795,10 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	var modeSelect = row.querySelector('.course-mode-select');
 	if (modeSelect) {
 		modeSelect.addEventListener('change', function(){
+			syncAllCourseSlotHiddenValues();
 			syncCourseModeState(row);
 			syncCourseEditConstraints(row);
+			pendingCourseRows = collectCourseRows();
 		});
 	}
 	[onlineToggle, linkToggle].forEach(function(toggle){ if (toggle) toggle.addEventListener('change', function(){ syncCourseModeState(row); }); });
@@ -4886,7 +4888,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				var partDuration = partNode.querySelector('.course-duration-select');
 				var partCapacity = partNode.querySelector('.course-capacity-input');
 				var partSlot = partNode.querySelector('.course-slot-input');
-				var partLocal = partSlot ? String(partSlot.value || '') : '';
+				var partLocal = partSlot ? snapDatetimeLocalMinutes(String(partSlot.value || '')) : '';
 				return {
 					duration: parseInt(partDuration ? String(partDuration.value || '0') : '0', 10) || 0,
 					capacity: parseInt(partCapacity ? String(partCapacity.value || '1') : '1', 10) || 1,
@@ -4910,13 +4912,52 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				isOnline: !!(onlineToggle && onlineToggle.checked),
 				onlineUrl: onlineUrlInput ? String(onlineUrlInput.value || '').trim() : '',
 				bookingCount: parseInt(String(row.getAttribute('data-booking-count') || '0'), 10) || 0,
-				slotStartLocal: slotInput ? String(slotInput.value || '') : '',
-				slotStartUtc: normalizeDatetimeFromLocal(slotInput ? String(slotInput.value || '') : ''),
+				slotStartLocal: (function () {
+					if (parts.length && parts[0].slotStartLocal) {
+						return String(parts[0].slotStartLocal);
+					}
+					return slotInput ? snapDatetimeLocalMinutes(String(slotInput.value || '')) : '';
+				})(),
+				slotStartUtc: (function () {
+					if (parts.length && parts[0].slotStartUtc) {
+						return String(parts[0].slotStartUtc);
+					}
+					return normalizeDatetimeFromLocal(slotInput ? snapDatetimeLocalMinutes(String(slotInput.value || '')) : '');
+				})(),
 				lessonsCount: Math.max(1, parts.length),
 				parts: parts
 			});
 		});
 		return rows;
+	}
+	function courseRowPayloadEligible(row) {
+		if (!row) {
+			return false;
+		}
+		var catId = parseInt(String(row.getAttribute('data-category-id') || '0'), 10) || 0;
+		var title = String((row.querySelector('.course-title-input') || {}).value || '').trim();
+		var price = parseInt(String((row.querySelector('.course-price-input') || {}).value || '0'), 10) || 0;
+		var parts = coursePartNodes(row);
+		if (!parts.length) {
+			return false;
+		}
+		var hasEmptyDuration = parts.some(function (partNode) {
+			var durationEl = partNode.querySelector('.course-duration-select');
+			return (parseInt(String(durationEl ? durationEl.value : '0'), 10) || 0) <= 0;
+		});
+		var firstDuration = parseInt(String((parts[0].querySelector('.course-duration-select') || {}).value || '0'), 10) || 0;
+		return catId > 0 && title !== '' && price > 0 && firstDuration > 0 && !hasEmptyDuration;
+	}
+	function syncCourseMediaUploadInputs() {
+		document.querySelectorAll('#jform_courses_servis .service__item').forEach(function (row) {
+			var fileInput = row.querySelector('.course-media-file-input');
+			if (fileInput) {
+				fileInput.disabled = !courseRowPayloadEligible(row);
+			}
+		});
+	}
+	function syncAllCourseSlotHiddenValues() {
+		document.querySelectorAll('#jform_courses_servis .course-slot-input').forEach(syncFixedSlotHidden);
 	}
 	function buildViglingCoursesPayload(rows) {
 		var items = [];
@@ -5551,6 +5592,8 @@ if (searchesHolder) {
 		input.value = JSON.stringify(payload);
 	}
 	function rebuildCatalogPayloads() {
+		syncAllCourseSlotHiddenValues();
+		syncCourseMediaUploadInputs();
 		var serviceRows = resolveCatalogRows(collectServiceRows(), pendingServiceRows);
 		var stockRows = resolveCatalogRows(collectStockRows(), pendingStockRows);
 		var courseRows = resolveCatalogRows(collectCourseRows(), pendingCourseRows);

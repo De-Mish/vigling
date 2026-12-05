@@ -478,6 +478,8 @@ final class ImageUploadHelper
         }
         $relative = preg_replace('#^(images/profiler/)+#i', 'images/profiler/', $relative) ?: $relative;
         $relative = preg_replace('#^(images/portfolio/)+#i', 'images/portfolio/', $relative) ?: $relative;
+        $relative = preg_replace('#^(images/course/)+#i', 'images/course/', $relative) ?: $relative;
+        $relative = preg_replace('#^(images/search/)+#i', 'images/search/', $relative) ?: $relative;
 
         return $relative;
     }

@@ -1990,7 +1990,18 @@ if ($bookingPaused) : ?>
 								$courseTitle = trim((string) ($courseItem['title'] ?? $courseItem['description'] ?? ''));
 								$courseDescription = trim((string) ($courseItem['description'] ?? ''));
 								$courseMediaPath = trim((string) ($courseItem['media_path'] ?? ''));
-								$courseMediaUrl = $courseMediaPath !== '' ? $resolveProfileImage($courseMediaPath) : '';
+								$courseMediaUrl = '';
+								if ($courseMediaPath !== '') {
+									if (class_exists(\Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::class, false)) {
+										$courseMediaDirect = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::webUrl($courseMediaPath, true);
+										if ($courseMediaDirect !== '') {
+											$courseMediaUrl = rtrim(Uri::root(), '/') . $courseMediaDirect;
+										}
+									}
+									if ($courseMediaUrl === '') {
+										$courseMediaUrl = $resolveProfileImage($courseMediaPath);
+									}
+								}
 								$coursePrice = (int) ($courseItem['price'] ?? 0);
 								$courseDurationMin = (int) ($courseItem['duration_min'] ?? 0);
 								$courseCapacity = (int) ($courseItem['capacity'] ?? 0);
@@ -2086,8 +2097,8 @@ if ($bookingPaused) : ?>
 							?>
 							<div class="stockList__item courseList__item<?php echo $courseButtonDisabled ? ' is-unavailable' : ''; ?>">
 								<?php if ($courseMediaUrl !== '') : ?>
-								<div class="stockList__item-coll course__coll0" style="margin-bottom:10px;">
-									<img src="<?php echo $this->escape($vgImageUrl($courseMediaUrl, true)); ?>" alt="<?php echo $this->escape($courseTitle !== '' ? $courseTitle : 'Курс'); ?>" style="max-width:180px; border-radius:8px;" loading="lazy">
+								<div class="stockList__item-coll course__coll0">
+									<img src="<?php echo $this->escape($vgImageUrl($courseMediaUrl, true)); ?>" alt="<?php echo $this->escape($courseTitle !== '' ? $courseTitle : 'Курс'); ?>" loading="lazy">
 								</div>
 								<?php endif; ?>
 								<div class="stockList__item-coll stock__coll1"><?php echo $this->escape($courseTitle !== '' ? $courseTitle : 'Курс'); ?></div>
@@ -2194,7 +2205,18 @@ if ($bookingPaused) : ?>
 								$searchTitle = trim((string) ($searchItem['title'] ?? $searchItem['description'] ?? ''));
 								$searchDescription = trim((string) ($searchItem['description'] ?? ''));
 								$searchMediaPath = trim((string) ($searchItem['media_path'] ?? ''));
-								$searchMediaUrl = $searchMediaPath !== '' ? $resolveProfileImage($searchMediaPath) : '';
+								$searchMediaUrl = '';
+								if ($searchMediaPath !== '') {
+									if (class_exists(\Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::class, false)) {
+										$searchMediaDirect = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::webUrl($searchMediaPath, true);
+										if ($searchMediaDirect !== '') {
+											$searchMediaUrl = rtrim(Uri::root(), '/') . $searchMediaDirect;
+										}
+									}
+									if ($searchMediaUrl === '') {
+										$searchMediaUrl = $resolveProfileImage($searchMediaPath);
+									}
+								}
 								$searchPrice = (int) ($searchItem['price'] ?? 0);
 								$searchDurationMin = (int) ($searchItem['duration_min'] ?? 0);
 								$searchCapacity = (int) ($searchItem['capacity'] ?? 0);
@@ -2227,8 +2249,8 @@ if ($bookingPaused) : ?>
 							?>
 							<div class="stockList__item courseList__item<?php echo $searchButtonDisabled ? ' is-unavailable' : ''; ?>">
 								<?php if ($searchMediaUrl !== '') : ?>
-								<div class="stockList__item-coll course__coll0" style="margin-bottom:10px;">
-									<img src="<?php echo $this->escape($vgImageUrl($searchMediaUrl, true)); ?>" alt="<?php echo $this->escape($searchTitle !== '' ? $searchTitle : 'Поиск моделей'); ?>" style="max-width:180px; border-radius:8px;" loading="lazy">
+								<div class="stockList__item-coll course__coll0">
+									<img src="<?php echo $this->escape($vgImageUrl($searchMediaUrl, true)); ?>" alt="<?php echo $this->escape($searchTitle !== '' ? $searchTitle : 'Поиск моделей'); ?>" loading="lazy">
 								</div>
 								<?php endif; ?>
 								<?php if ($searchCategoryTitle !== '') : ?>
@@ -3751,6 +3773,9 @@ if ($bookingPaused) : ?>
 			var target = e.target;
 			if (target && target.name === 'time' && target.type === 'radio') {
 				lastPickedSlot = target;
+				if (!multiLessonBookingActive) {
+					showScreen('screen1');
+				}
 			}
 		});
 

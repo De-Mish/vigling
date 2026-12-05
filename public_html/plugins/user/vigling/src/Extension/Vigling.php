@@ -866,19 +866,46 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
             return $payloadJson;
         }
 
-        foreach ($payload['items'] as $idx => &$item) {
-            if (!is_array($item)) {
-                continue;
-            }
-
-            $name = isset($names[$idx]) && is_scalar($names[$idx]) ? trim((string) $names[$idx]) : '';
+        $uploads = [];
+        foreach ($names as $idx => $name) {
+            $name = is_scalar($name) ? trim((string) $name) : '';
             $tmp = isset($tmpNames[$idx]) && is_scalar($tmpNames[$idx]) ? (string) $tmpNames[$idx] : '';
             $err = isset($errors[$idx]) ? (int) $errors[$idx] : \UPLOAD_ERR_NO_FILE;
             $size = isset($sizes[$idx]) ? (int) $sizes[$idx] : 0;
-
             if ($name === '' || $err === \UPLOAD_ERR_NO_FILE) {
                 continue;
             }
+            $uploads[] = [
+                'name' => $name,
+                'tmp' => $tmp,
+                'err' => $err,
+                'size' => $size,
+            ];
+        }
+
+        $uploadIndex = 0;
+        foreach ($payload['items'] as &$item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            while ($uploadIndex < \count($uploads)) {
+                $probe = $uploads[$uploadIndex];
+                if ($probe['name'] !== '' && $probe['err'] !== \UPLOAD_ERR_NO_FILE) {
+                    break;
+                }
+                $uploadIndex++;
+            }
+            if ($uploadIndex >= \count($uploads)) {
+                continue;
+            }
+
+            $upload = $uploads[$uploadIndex];
+            $uploadIndex++;
+            $name = $upload['name'];
+            $tmp = $upload['tmp'];
+            $err = $upload['err'];
+            $size = $upload['size'];
+
             if ($tmp === '' || $err !== \UPLOAD_ERR_OK || $size <= 0 || !is_uploaded_file($tmp)) {
                 ImageUploadHelper::warn('Изображение курса «' . $name . '» не загружено. Проверьте формат и размер (до 20 МБ).');
                 continue;

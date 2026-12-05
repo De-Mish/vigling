@@ -89,7 +89,19 @@ $extractFirstPortfolioImage = static function (string $rawValue, callable $resol
 $portfolioImage = $extractFirstPortfolioImage($portfolioRaw, $resolveImageUrl);
 $avatarImage = $resolveImageUrl($avatar, false);
 $courseImage = trim((string) ($item->media_path ?? ''));
-$courseImageUrl = $courseImage !== '' ? $resolveImageUrl($courseImage, true) : '';
+$courseImageUrl = '';
+if ($courseImage !== '') {
+	if (stripos(str_replace('\\', '/', $courseImage), 'images/course/') !== false
+		|| stripos(str_replace('\\', '/', ltrim($courseImage, '/')), 'course_') === 0) {
+		if (!class_exists(\Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::class)) {
+			require_once JPATH_PLUGINS . '/user/vigling/src/Helper/ImageUploadHelper.php';
+		}
+		$courseImageUrl = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::webUrl($courseImage, true);
+	}
+	if ($courseImageUrl === '') {
+		$courseImageUrl = $resolveImageUrl($courseImage, false);
+	}
+}
 
 if ($courseImageUrl !== '') {
 	$cardImage = $courseImageUrl;
