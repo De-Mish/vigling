@@ -1717,6 +1717,63 @@ html body .master__services .courseList__item .course__lesson-badge {
   font-size: 12px;
   font-weight: 700;
 }
+
+html body #zapis .screen-course-multi .zapis__course-multi-header {
+  margin-bottom: 16px;
+}
+html body #zapis .screen-course-multi .zapis__course-multi-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rd-ink);
+}
+html body #zapis .screen-course-multi .zapis__course-multi-price {
+  margin: 0;
+  font-size: 18px;
+}
+html body #zapis .zapis__course-lessons {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+html body #zapis .zapis__course-lesson-card {
+  padding: 14px;
+  border: 1px solid var(--rd-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--rd-shadow-sm, 0 2px 8px rgba(17, 17, 17, 0.06));
+}
+html body #zapis .zapis__course-lesson-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+html body #zapis .zapis__course-lesson-meta,
+html body #zapis .zapis__course-lesson-fixed-time,
+html body #zapis .zapis__course-lesson-booked {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+html body #zapis .zapis__course-lesson-booked {
+  color: var(--rd-accent-ink, #475329);
+  font-weight: 600;
+}
+html body #zapis .zapis__course-lesson-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+html body #zapis .zapis__course-lesson-field select {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+}
+html body #zapis .zapis__course-lesson-remind {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
 @media (max-width: 575px) {
   html body .master__services .courseList__item .course__lesson-duration {
     margin-left: 0;
