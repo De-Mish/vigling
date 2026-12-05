@@ -1870,10 +1870,22 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!raw) {
             return '';
         }
+        var rel = raw;
+        if (/^https?:\/\//i.test(raw)) {
+            try {
+                rel = new URL(raw).pathname || '';
+            } catch (e) {
+                rel = raw;
+            }
+        }
+        rel = String(rel || '').replace(/^\/+/, '').replace(/\\/g, '/');
+        if (/^images\/(course|search)\//i.test(rel) && !/_t\.(jpe?g|png|webp|gif)$/i.test(rel)) {
+            return '/' + rel.replace(/\.(jpe?g|png|webp|gif)$/i, '_t.jpg');
+        }
         if (/^https?:\/\//i.test(raw) || raw.charAt(0) === '/') {
             return raw;
         }
-        return '/' + raw.replace(/^\/+/, '');
+        return '/' + rel;
     }
     function updateMediaPreview($row, file, existingPath) {
         if (!$row || !$row.length) {

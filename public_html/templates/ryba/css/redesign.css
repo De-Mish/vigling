@@ -1758,15 +1758,28 @@ html body #zapis .zapis__course-lesson-booked {
   color: var(--rd-accent-ink, #475329);
   font-weight: 600;
 }
-html body #zapis .zapis__course-lesson-field {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 10px;
+html body #zapis .zapis__lesson-picker {
+  margin: 0 0 12px;
 }
-html body #zapis .zapis__course-lesson-field select {
-  width: 100%;
-  min-height: 42px;
-  border-radius: 10px;
+html body #zapis .zapis__lesson-picker-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rd-ink);
+}
+html body #zapis .screen-course-multi .calendar__master--lesson {
+  margin: 0;
+}
+html body #zapis .screen-course-multi .calendar__master--lesson:not(.slick-initialized) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+html body #zapis .screen-course-multi .calendar__master--lesson .calendar__master-item .btns-m .btn-select {
+  min-width: 4.25rem;
 }
 html body #zapis .zapis__course-lesson-remind {
   display: grid;
