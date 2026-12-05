@@ -79,7 +79,12 @@
   html body .calendar__master-item label.btn-select,html body .calendar__stock-item label.btnstk-select,html body .days__btns label{
     min-height:44px !important;display:flex !important;align-items:center;justify-content:center;border-radius:var(--vm-rc) !important;font-weight:600 !important;font-size:14px !important;border:1px solid #D4D4D4 !important;background:#fff !important;color:#111 !important;box-shadow:none !important}
   html body .calendar__master-item input:checked + label.btn-select,html body .days__btns input:checked + label{background:#F5C542 !important;border-color:#111 !important}
-  html body #zapis .calendar__master-item .btns-m{gap:8px}
+  html body #zapis .calendar__master-item .btns-m,
+  html body #zapis .screen-course-multi .calendar__master--lesson .calendar__master-item .btns-m{gap:8px;display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 2px}
+  html body #zapis.in .calendar__master.preload .calendar__master-item,
+  html body #zapis.show .calendar__master.preload .calendar__master-item,
+  html body #zapis.in .calendar__master--lesson.preload .calendar__master-item,
+  html body #zapis.show .calendar__master--lesson.preload .calendar__master-item{opacity:1 !important;visibility:visible !important}
 
   /* ---------- Text placement ---------- */
   html body .category.jsn_list .category__item{display:grid !important;grid-template-columns:72px minmax(0,1fr);grid-template-areas:"avatar info" "action action";column-gap:14px;row-gap:12px;align-items:start;padding:16px 0 18px !important;margin:0 !important;border:0 !important;border-bottom:1px solid #ECECEC !important;border-radius:0 !important;box-shadow:none !important;background:none !important;width:100% !important}
