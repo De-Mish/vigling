@@ -169,6 +169,38 @@ final class ImageUploadHelper
         return self::webUrl(self::latestRelative('images/profiler', 'avatar_' . $userId), $preferThumb);
     }
 
+    /**
+     * Course/search media URL for templates: prefers thumb, falls back to stored path when the file is not on disk.
+     */
+    public static function publicUrl(string $urlOrPath, bool $preferThumb = true): string
+    {
+        $resolved = self::webUrl($urlOrPath, $preferThumb);
+        if ($resolved !== '') {
+            return $resolved;
+        }
+
+        $relative = self::storedToRelative($urlOrPath);
+        if ($relative === '') {
+            $raw = trim($urlOrPath);
+            if ($raw === '') {
+                return '';
+            }
+            if (stripos($raw, 'http://') === 0 || stripos($raw, 'https://') === 0) {
+                $path = (string) (parse_url($raw, PHP_URL_PATH) ?: '');
+                $relative = ltrim(str_replace('\\', '/', $path), '/');
+            } else {
+                $relative = ltrim(str_replace('\\', '/', $raw), '/');
+            }
+            $relative = self::normalizeImageRelative($relative);
+        }
+        if ($relative === '' || !self::isAllowedRelative($relative)) {
+            return '';
+        }
+        $fallback = $preferThumb ? self::thumbRelative($relative) : $relative;
+
+        return '/' . ltrim($fallback, '/');
+    }
+
     public static function webUrl(string $urlOrPath, bool $preferThumb = false): string
     {
         $raw = trim($urlOrPath);

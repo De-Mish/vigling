@@ -91,13 +91,10 @@ $avatarImage = $resolveImageUrl($avatar, false);
 $courseImage = trim((string) ($item->media_path ?? ''));
 $courseImageUrl = '';
 if ($courseImage !== '') {
-	if (stripos(str_replace('\\', '/', $courseImage), 'images/course/') !== false
-		|| stripos(str_replace('\\', '/', ltrim($courseImage, '/')), 'course_') === 0) {
-		if (!class_exists(\Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::class)) {
-			require_once JPATH_PLUGINS . '/user/vigling/src/Helper/ImageUploadHelper.php';
-		}
-		$courseImageUrl = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::webUrl($courseImage, true);
+	if (!class_exists(\Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::class)) {
+		require_once JPATH_PLUGINS . '/user/vigling/src/Helper/ImageUploadHelper.php';
 	}
+	$courseImageUrl = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::publicUrl($courseImage, true);
 	if ($courseImageUrl === '') {
 		$courseImageUrl = $resolveImageUrl($courseImage, false);
 	}
@@ -111,7 +108,9 @@ if ($courseImageUrl !== '') {
 if (!class_exists(\Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::class)) {
 	require_once JPATH_PLUGINS . '/user/vigling/src/Helper/ImageUploadHelper.php';
 }
-$cardImage = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::webUrl($cardImage, true);
+if ($courseImageUrl === '') {
+	$cardImage = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::webUrl($cardImage, true);
+}
 $avatarImage = \Joomla\Plugin\User\Vigling\Helper\ImageUploadHelper::avatarWebUrl($avatarImage, (int) ($item->master_id ?? 0), true);
 
 $imgStyle = '--rd-img: url(\'' . htmlspecialchars(str_replace([' ', '(', ')', "'", '"'], ['%20', '%28', '%29', '%27', '%22'], $cardImage), ENT_QUOTES, 'UTF-8') . '\'); background-image: url(\'' . htmlspecialchars(str_replace([' ', '(', ')', "'", '"'], ['%20', '%28', '%29', '%27', '%22'], $cardImage), ENT_QUOTES, 'UTF-8') . '\');';
