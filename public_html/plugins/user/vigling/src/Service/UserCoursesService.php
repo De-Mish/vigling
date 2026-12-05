@@ -40,6 +40,27 @@ final class UserCoursesService
     }
 
     /**
+     * Whether #__vigling_course_slots has part_no (course-lessons apply may run before course_parts exists).
+     */
+    public static function courseSlotPartNoColumnReady(?DatabaseInterface $db = null): bool
+    {
+        static $ready = null;
+        if ($ready !== null) {
+            return $ready;
+        }
+
+        try {
+            $db = $db ?? Factory::getContainer()->get(DatabaseInterface::class);
+            $slots = array_change_key_case($db->getTableColumns('#__vigling_course_slots', false), CASE_LOWER);
+            $ready = isset($slots['part_no']);
+        } catch (\Throwable $e) {
+            $ready = false;
+        }
+
+        return $ready;
+    }
+
+    /**
      * ON clause for joining the slot of the first lesson (the one listings and booking buttons use).
      */
     public static function primarySlotJoinOn(DatabaseInterface $db, string $slotAlias = 'slot', string $courseAlias = 'c'): string
@@ -1193,6 +1214,10 @@ final class UserCoursesService
         $startDb = $start->format('Y-m-d H:i:s');
         $endDb = $end->format('Y-m-d H:i:s');
         $slotInfo = $slotId > 0 ? self::loadSlotInfo($db, $slotId) : null;
+        if ($slotId > 0 && $slotInfo === null) {
+            $slotId = self::resolveCourseSlotId($db, $courseId, 0, $partNo);
+            $slotInfo = $slotId > 0 ? self::loadSlotInfo($db, $slotId) : null;
+        }
         $timeChanged = true;
 
         if ($slotInfo !== null) {
@@ -1208,32 +1233,54 @@ final class UserCoursesService
             self::assertFixedSlotCanBeSaved($db, $userId, $start, $end, $slotId, $excludeBookingIds, $slotStartLocal, $durationMin, $linkedSearchSlotId);
         }
 
-        if ($slotId > 0) {
-            if ($slotInfo !== null) {
-                $holdOldTime = false;
-                if ($bookingCount > 0 && $timeChanged && $orderTable !== null) {
-                    $asked = self::askParticipantsAboutMove($db, $courseId, $slotId, $userId, $slotInfo, $startDb, $endDb);
-                    if ($asked !== null) {
-                        $holdOldTime = true;
-                        self::warn('Перенос не применён сразу: участникам (' . $asked . ') отправлен запрос. Время изменится после того, как вы подтвердите перенос в разделе «Мои записи».');
-                    } else {
-                        self::rescheduleBookingsForSlot($db, $slotId, $userId, $startDb, $endDb, $orderTable);
-                    }
+        if ($slotId > 0 && $slotInfo !== null) {
+            $holdOldTime = false;
+            if ($bookingCount > 0 && $timeChanged && $orderTable !== null) {
+                $asked = self::askParticipantsAboutMove($db, $courseId, $slotId, $userId, $slotInfo, $startDb, $endDb);
+                if ($asked !== null) {
+                    $holdOldTime = true;
+                    self::warn('Перенос не применён сразу: участникам (' . $asked . ') отправлен запрос. Время изменится после того, как вы подтвердите перенос в разделе «Мои записи».');
+                } else {
+                    self::rescheduleBookingsForSlot($db, $slotId, $userId, $startDb, $endDb, $orderTable);
                 }
-                $update = $db->getQuery(true)
-                    ->update($db->quoteName('#__vigling_course_slots'))
-                    ->set($db->quoteName('capacity_total') . ' = ' . $capacity)
-                    ->set($db->quoteName('is_active') . ' = 1')
-                    ->where($db->quoteName('id') . ' = ' . $slotId)
-                    ->where($db->quoteName('course_id') . ' = ' . $courseId);
-                if (!$holdOldTime) {
-                    $update
-                        ->set($db->quoteName('starts_at_utc') . ' = ' . $db->quote($startDb))
-                        ->set($db->quoteName('ends_at_utc') . ' = ' . $db->quote($endDb));
-                }
-                $db->setQuery($update)->execute();
-                return;
             }
+            $update = $db->getQuery(true)
+                ->update($db->quoteName('#__vigling_course_slots'))
+                ->set($db->quoteName('capacity_total') . ' = ' . $capacity)
+                ->set($db->quoteName('is_active') . ' = 1')
+                ->where($db->quoteName('id') . ' = ' . $slotId)
+                ->where($db->quoteName('course_id') . ' = ' . $courseId);
+            if (self::courseSlotPartNoColumnReady($db)) {
+                $update->set($db->quoteName('part_no') . ' = ' . $partNo);
+            }
+            if (!$holdOldTime) {
+                $update
+                    ->set($db->quoteName('starts_at_utc') . ' = ' . $db->quote($startDb))
+                    ->set($db->quoteName('ends_at_utc') . ' = ' . $db->quote($endDb));
+            }
+            $db->setQuery($update)->execute();
+
+            return;
+        }
+
+        $slotId = self::resolveCourseSlotId($db, $courseId, 0, $partNo);
+        if ($slotId > 0) {
+            self::upsertCourseSlot(
+                $db,
+                $courseId,
+                $userId,
+                $slotId,
+                $slotStartUtc,
+                $durationMin,
+                $capacity,
+                $bookingCount,
+                $orderTable,
+                $slotStartLocal,
+                $partNo,
+                $linkedSearchSlotId
+            );
+
+            return;
         }
 
         $slotColumns = [
@@ -1253,7 +1300,7 @@ final class UserCoursesService
             (string) $capacity,
             '1',
         ];
-        if (self::lessonsSchemaReady($db)) {
+        if (self::courseSlotPartNoColumnReady($db)) {
             $slotColumns[] = $db->quoteName('part_no');
             $slotValues[] = (string) $partNo;
         }
@@ -1276,7 +1323,7 @@ final class UserCoursesService
             $slotInfo = self::loadSlotInfo($db, $slotId);
             if ($slotInfo !== null
                 && (int) ($slotInfo['course_id'] ?? 0) === $courseId
-                && (!self::lessonsSchemaReady($db) || (int) ($slotInfo['part_no'] ?? 1) === $partNo)) {
+                && (!self::courseSlotPartNoColumnReady($db) || (int) ($slotInfo['part_no'] ?? 1) === $partNo)) {
                 return $slotId;
             }
         }
@@ -1285,7 +1332,7 @@ final class UserCoursesService
             ->select($db->quoteName('id'))
             ->from($db->quoteName('#__vigling_course_slots'))
             ->where($db->quoteName('course_id') . ' = ' . $courseId);
-        if (self::lessonsSchemaReady($db)) {
+        if (self::courseSlotPartNoColumnReady($db)) {
             $query->where($db->quoteName('part_no') . ' = ' . $partNo);
         }
         $db->setQuery($query);
