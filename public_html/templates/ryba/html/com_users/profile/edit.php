@@ -4795,8 +4795,10 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	var modeSelect = row.querySelector('.course-mode-select');
 	if (modeSelect) {
 		modeSelect.addEventListener('change', function(){
+			syncAllCourseSlotHiddenValues();
 			syncCourseModeState(row);
 			syncCourseEditConstraints(row);
+			pendingCourseRows = collectCourseRows();
 		});
 	}
 	[onlineToggle, linkToggle].forEach(function(toggle){ if (toggle) toggle.addEventListener('change', function(){ syncCourseModeState(row); }); });
@@ -4910,8 +4912,18 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				isOnline: !!(onlineToggle && onlineToggle.checked),
 				onlineUrl: onlineUrlInput ? String(onlineUrlInput.value || '').trim() : '',
 				bookingCount: parseInt(String(row.getAttribute('data-booking-count') || '0'), 10) || 0,
-				slotStartLocal: slotInput ? String(slotInput.value || '') : '',
-				slotStartUtc: normalizeDatetimeFromLocal(slotInput ? String(slotInput.value || '') : ''),
+				slotStartLocal: (function () {
+					if (parts.length && parts[0].slotStartLocal) {
+						return String(parts[0].slotStartLocal);
+					}
+					return slotInput ? snapDatetimeLocalMinutes(String(slotInput.value || '')) : '';
+				})(),
+				slotStartUtc: (function () {
+					if (parts.length && parts[0].slotStartUtc) {
+						return String(parts[0].slotStartUtc);
+					}
+					return normalizeDatetimeFromLocal(slotInput ? snapDatetimeLocalMinutes(String(slotInput.value || '')) : '');
+				})(),
 				lessonsCount: Math.max(1, parts.length),
 				parts: parts
 			});

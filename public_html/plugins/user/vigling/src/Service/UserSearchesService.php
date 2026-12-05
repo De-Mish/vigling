@@ -869,8 +869,15 @@ final class UserSearchesService
             return null;
         }
 
+        $masterTimezone = self::getUserTimezoneById($masterId, (string) Factory::getApplication()->get('offset', 'UTC'));
         try {
-            $startLocal = new \DateTimeImmutable($slotStartLocal, new \DateTimeZone('UTC'));
+            $tz = new \DateTimeZone($masterTimezone);
+        } catch (\Throwable $e) {
+            $tz = new \DateTimeZone('UTC');
+        }
+
+        try {
+            $startLocal = new \DateTimeImmutable($slotStartLocal, $tz);
         } catch (\Throwable $e) {
             return null;
         }

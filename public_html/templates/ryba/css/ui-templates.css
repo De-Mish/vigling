@@ -1996,6 +1996,27 @@ html body .master__about h2 {
 }
 
 /* Master registration: course and model-search offer cards (aligned with profile-edit). */
+html body #content #easyprofile.registration .control-group.stock_prices-group .control-label {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--vg-ink, #111);
+}
+html body #content #easyprofile.registration .control-group.stock_prices-group .control-label label {
+  margin: 0;
+}
+html body #content #easyprofile.registration #jform_courses_servis .service__item .btn-remove-service,
+html body #content #easyprofile.registration #jform_searches_servis .service__item .btn-remove-service {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--vg-ink, #111);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
 html body #content #easyprofile.registration fieldset#jform_courses_servis > label.type_master_open,
 html body #content #easyprofile.registration fieldset#jform_searches_servis > label.type_master_open {
   display: block;

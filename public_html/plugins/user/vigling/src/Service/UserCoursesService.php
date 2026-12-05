@@ -453,6 +453,7 @@ final class UserCoursesService
             if ($normalized === null) {
                 continue;
             }
+            $normalized = self::fillFixedSlotUtcFromLocal($normalized, $userId);
 
             $courseId = (int) ($normalized['id'] ?? 0);
             if ($courseId > 0 && isset($existingCourses[$courseId])) {
@@ -1472,8 +1473,15 @@ final class UserCoursesService
             return null;
         }
 
+        $masterTimezone = self::getUserTimezoneById($masterId, (string) Factory::getApplication()->get('offset', 'UTC'));
         try {
-            $startLocal = new \DateTimeImmutable($slotStartLocal, new \DateTimeZone('UTC'));
+            $tz = new \DateTimeZone($masterTimezone);
+        } catch (\Throwable $e) {
+            $tz = new \DateTimeZone('UTC');
+        }
+
+        try {
+            $startLocal = new \DateTimeImmutable($slotStartLocal, $tz);
         } catch (\Throwable $e) {
             return null;
         }
@@ -1482,6 +1490,47 @@ final class UserCoursesService
         $endLocal = $startLocal->modify('+' . $durationMin . ' minutes');
 
         return self::validateMasterScheduleLocal($masterId, $startLocal, $endLocal);
+    }
+
+    /**
+     * @param array<string,mixed> $normalized
+     * @return array<string,mixed>
+     */
+    private static function fillFixedSlotUtcFromLocal(array $normalized, int $masterId): array
+    {
+        if ((string) ($normalized['booking_mode'] ?? 'free') !== 'fixed') {
+            return $normalized;
+        }
+
+        $masterTimezone = self::getUserTimezoneById($masterId, (string) Factory::getApplication()->get('offset', 'UTC'));
+        try {
+            $tz = new \DateTimeZone($masterTimezone);
+        } catch (\Throwable $e) {
+            $tz = new \DateTimeZone('UTC');
+        }
+
+        $parts = isset($normalized['parts']) && is_array($normalized['parts']) ? $normalized['parts'] : [];
+        foreach ($parts as $partNo => $part) {
+            if (!is_array($part) || (string) ($part['slot_start_utc'] ?? '') !== '') {
+                continue;
+            }
+            $local = self::normalizeLocalDateTime((string) ($part['slot_start_local'] ?? ''));
+            if ($local === '') {
+                continue;
+            }
+            try {
+                $utc = (new \DateTimeImmutable($local, $tz))->setTimezone(new \DateTimeZone('UTC'));
+                $parts[$partNo]['slot_start_utc'] = self::normalizeUtcDateTime($utc->format('Y-m-d H:i:s'));
+            } catch (\Throwable $e) {
+            }
+        }
+        $normalized['parts'] = $parts;
+        if ($parts !== []) {
+            $normalized['slot_start_utc'] = (string) ($parts[1]['slot_start_utc'] ?? '');
+            $normalized['slot_start_local'] = (string) ($parts[1]['slot_start_local'] ?? '');
+        }
+
+        return $normalized;
     }
 
     private static function getUserTimezoneById(int $userId, string $fallback = 'UTC'): string
