@@ -3250,7 +3250,7 @@ if ($bookingPaused) : ?>
 						showScreen('screen-course-multi');
 						return Promise.reject(new Error('time-required'));
 					}
-				} elseif (!(isFixedCourseBooking() && applyFixedCourseSelection())) {
+				} else if (!(isFixedCourseBooking() && applyFixedCourseSelection())) {
 					setError(bookingForm.querySelector('.screen1'), 'Выберите дату и время');
 					showScreen('screen1');
 					return Promise.reject(new Error('time-required'));
