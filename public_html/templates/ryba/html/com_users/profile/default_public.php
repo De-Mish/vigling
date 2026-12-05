@@ -2004,40 +2004,53 @@ if ($bookingPaused) : ?>
 									: max(1, $courseCapacity ?: 1);
 								$courseSeatsLeft = max(0, $courseCapacityTotal - $courseBookingCount);
 								$courseIsFull = $courseSeatsLeft <= 0;
-								$courseAlreadyBooked = $courseId > 0 && !empty($currentUserCourseBookings[$courseId]);
-								if ($courseSlotId > 0 && !empty($currentUserCourseSlotBookings[$courseSlotId])) {
-									$courseAlreadyBooked = true;
-								}
 								$courseParts = array_values((array) ($courseItem['parts'] ?? []));
 								$courseLessons = max(1, count($courseParts));
+								$viewerMayRepeatCourse = (int) $currentUser->id > 0
+									&& class_exists(\Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::class, false)
+									&& \Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::isMaster($currentUser);
+								$bookedParts = (array) ($currentUserCoursePartBookings[$courseId] ?? []);
+								$courseAlreadyBooked = false;
+								if (!$viewerMayRepeatCourse) {
+									if ($courseLessons > 1) {
+										$courseAlreadyBooked = true;
+										foreach ($courseParts as $partIndex => $coursePartRow) {
+											$partNo = (int) ($coursePartRow['part_no'] ?? ($partIndex + 1));
+											if (empty($bookedParts[$partNo])) {
+												$courseAlreadyBooked = false;
+												break;
+											}
+										}
+									} elseif ($courseBookingMode === 'fixed') {
+										$courseAlreadyBooked = $courseId > 0 && !empty($currentUserCourseBookings[$courseId]);
+									} else {
+										$courseAlreadyBooked = $courseId > 0 && !empty($currentUserCourseBookings[$courseId]);
+										if ($courseSlotId > 0 && !empty($currentUserCourseSlotBookings[$courseSlotId])) {
+											$courseAlreadyBooked = true;
+										}
+									}
+								}
 								$courseServiceName = $courseTitle !== '' ? ('Курс: ' . $courseTitle) : 'Курс';
 								$courseBookPart = 1;
 								$courseStarted = false;
 								$coursePartFull = false;
-								if ($courseLessons > 1 && $courseBookingMode !== 'fixed') {
-									/*
-									 * "Any time" multi-lesson course: the client books one lesson per visit.
-									 * The button offers the first lesson they have not booked yet; an existing
-									 * participant keeps their seat, so the course-wide limit does not block them.
-									 */
-									$bookedParts = (array) ($currentUserCoursePartBookings[$courseId] ?? []);
-									$courseBookPart = 0;
-									foreach ($courseParts as $partIndex => $coursePartRow) {
-										$partNo = (int) ($coursePartRow['part_no'] ?? ($partIndex + 1));
-										if (empty($bookedParts[$partNo])) {
-											$courseBookPart = $partNo;
-											break;
-										}
-									}
-									$courseAlreadyBooked = $courseBookPart === 0;
-									if ($bookedParts !== []) {
+								$coursePartsPayload = [];
+								foreach ($courseParts as $partIndex => $coursePartRow) {
+									$payloadPartNo = (int) ($coursePartRow['part_no'] ?? ($partIndex + 1));
+									$coursePartsPayload[] = [
+										'part_no' => $payloadPartNo,
+										'duration_min' => (int) ($coursePartRow['duration_min'] ?? $courseDurationMin),
+										'slot_id' => (int) ($coursePartRow['slot_id'] ?? 0),
+										'slot_start_utc' => trim((string) ($coursePartRow['slot_start_utc'] ?? '')),
+										'slot_end_utc' => trim((string) ($coursePartRow['slot_end_utc'] ?? '')),
+										'booked' => !$viewerMayRepeatCourse && !empty($bookedParts[$payloadPartNo]),
+									];
+								}
+								if ($courseLessons === 1 && $courseBookingMode !== 'fixed') {
+									$courseBookPart = 1;
+								} elseif ($courseLessons > 1 && $courseBookingMode !== 'fixed') {
+									if ($bookedParts !== [] && !$courseIsFull) {
 										$courseIsFull = false;
-									}
-									if ($courseBookPart > 0) {
-										$nextPart = $courseParts[$courseBookPart - 1] ?? [];
-										$courseDurationMin = (int) ($nextPart['duration_min'] ?? $courseDurationMin);
-										$coursePartFull = (int) ($nextPart['booking_count'] ?? 0) >= max(1, (int) ($nextPart['capacity'] ?? 1));
-										$courseServiceName .= ' — занятие ' . $courseBookPart . ' из ' . $courseLessons;
 									}
 								} elseif ($courseLessons > 1 && $courseSlotUtc !== '') {
 									try {
@@ -2055,10 +2068,8 @@ if ($bookingPaused) : ?>
 									$courseButtonTitle = 'На курсе больше нет свободных мест';
 								} elseif ($coursePartFull) {
 									$courseButtonTitle = 'На занятие ' . $courseBookPart . ' больше нет свободных мест';
-								} elseif ($courseLessons > 1 && $courseBookingMode !== 'fixed') {
-									$courseButtonTitle = 'Записаться на занятие ' . $courseBookPart . ' из ' . $courseLessons;
 								} elseif ($courseLessons > 1) {
-									$courseButtonTitle = 'Записаться на все занятия курса';
+									$courseButtonTitle = 'Записаться на курс';
 								} else {
 									$courseButtonTitle = 'Записаться на курс';
 								}
@@ -2149,6 +2160,11 @@ if ($bookingPaused) : ?>
 									data-course-id="<?php echo $courseId; ?>"
 									data-course-slot-id="<?php echo $courseSlotId; ?>"
 									data-course-part="<?php echo max(1, $courseBookPart); ?>"
+									data-course-lessons="<?php echo (int) $courseLessons; ?>"
+									data-course-booking-mode="<?php echo $this->escape($courseBookingMode); ?>"
+									data-course-title="<?php echo $this->escape($courseTitle !== '' ? $courseTitle : 'Курс'); ?>"
+									data-course-price="<?php echo (int) $coursePrice; ?>"
+									data-course-parts="<?php echo $this->escape(json_encode($coursePartsPayload, JSON_UNESCAPED_UNICODE)); ?>"
 									data-fixed-time-utc="<?php echo $this->escape($courseSlotUtc); ?>"
 									data-service-name="<?php echo $this->escape($courseServiceName); ?>"
 									data-srv-time="<?php echo $this->escape((string) $courseDurationMin); ?>"
@@ -2288,6 +2304,22 @@ if ($bookingPaused) : ?>
 						</div>
 					</div>
 
+					<div class="screen screen-course-multi" style="display: none;">
+						<div class="calc__body">
+							<div class="zapis__course-multi-header">
+								<h2 class="zapis__course-multi-title"></h2>
+								<p class="zapis__course-multi-price"></p>
+							</div>
+							<div class="zapis__course-lessons" id="zapis__course-lessons"></div>
+							<textarea name="note" class="zapis__data-textarea zapis__course-multi-note" placeholder="Комментарий (необязательно)"></textarea>
+							<div class="error-msg" style="display:none;"></div>
+						</div>
+						<div class="calc__btn">
+							<div class="btn-next"><?php echo (int) $currentUser->id > 0 ? 'Записаться' : 'Продолжить'; ?></div>
+							<button type="button" class="close__btn" data-dismiss="modal">Отмена</button>
+						</div>
+					</div>
+
 					<div class="screen screen2" style="display: none;">
 						<div class="calc__body">
 							<h2>Запись</h2>
@@ -2417,6 +2449,7 @@ if ($bookingPaused) : ?>
 					<input id="zapis__course-id" type="hidden" name="course_id" value="0">
 					<input id="zapis__course-slot-id" type="hidden" name="course_slot_id" value="0">
 					<input id="zapis__course-part" type="hidden" name="course_part" value="1">
+					<input id="zapis__course-lessons-json" type="hidden" name="course_lessons" value="">
 					<input id="zapis__search-id" type="hidden" name="search_id" value="0">
 					<input id="zapis__search-slot-id" type="hidden" name="search_slot_id" value="0">
 					<input id="zapis__fixed-time-utc" type="hidden" name="fixed_time_utc" value="">
@@ -2655,6 +2688,10 @@ if ($bookingPaused) : ?>
 		var bookingCalendarMasterId = <?php echo (int) $profileOwnerId; ?>;
 		var activeBookingButton = null;
 		var lastPickedSlot = null;
+		var bookingReminderChoiceMap = <?php echo json_encode($bookingReminderChoices ?: [], JSON_UNESCAPED_UNICODE); ?>;
+		var multiLessonBookingActive = false;
+		var multiLessonBookingMode = '';
+		var multiLessonParts = [];
 		var authMode = 'register';
 		var redirectAfterClose = false;
 		var redirectAfterCloseUrl = '';
@@ -3171,7 +3208,33 @@ if ($bookingPaused) : ?>
 
 		function submitBooking(formTokenValue) {
 			hideErrors();
-			var chosenTime = bookingForm.querySelector('input[name="time"]:checked');
+			var multiPayload = null;
+			if (multiLessonBookingActive) {
+				try {
+					multiPayload = collectMultiLessonBookingPayload();
+				} catch (err) {
+					var errMsg = String((err && err.message) || '');
+					if (errMsg === 'lesson-empty') {
+						setError(bookingForm.querySelector('.screen-course-multi'), 'Нет занятий для записи');
+					} else if (errMsg.indexOf('lesson-time-required:') === 0) {
+						setError(bookingForm.querySelector('.screen-course-multi'), 'Выберите дату и время для занятия ' + errMsg.split(':')[1]);
+					} else if (errMsg.indexOf('lesson-time-invalid:') === 0) {
+						setError(bookingForm.querySelector('.screen-course-multi'), 'Неверное время занятия ' + errMsg.split(':')[1]);
+					} else {
+						setError(bookingForm.querySelector('.screen-course-multi'), 'Проверьте время занятий');
+					}
+					showScreen('screen-course-multi');
+					return Promise.reject(err);
+				}
+				var lessonsJsonInput = bookingForm.querySelector('#zapis__course-lessons-json');
+				if (lessonsJsonInput) {
+					lessonsJsonInput.value = JSON.stringify(multiPayload.lessons);
+				}
+				if (multiPayload.firstUtc) {
+					bookingForm.querySelector('#zapis__booking-time-utc').value = multiPayload.firstUtc;
+				}
+			}
+			var chosenTime = multiLessonBookingActive ? null : bookingForm.querySelector('input[name="time"]:checked');
 			var split = null;
 			if (chosenTime && reservedKindOf(chosenTime)) {
 				var reservedKind = reservedKindOf(chosenTime);
@@ -3181,7 +3244,13 @@ if ($bookingPaused) : ?>
 				return Promise.reject(new Error('reserved-slot'));
 			}
 			if (!chosenTime) {
-				if (!(isFixedCourseBooking() && applyFixedCourseSelection())) {
+				if (multiLessonBookingActive) {
+					if (!multiPayload || !multiPayload.firstUtc) {
+						setError(bookingForm.querySelector('.screen-course-multi'), 'Укажите время занятий');
+						showScreen('screen-course-multi');
+						return Promise.reject(new Error('time-required'));
+					}
+				} elseif (!(isFixedCourseBooking() && applyFixedCourseSelection())) {
 					setError(bookingForm.querySelector('.screen1'), 'Выберите дату и время');
 					showScreen('screen1');
 					return Promise.reject(new Error('time-required'));
@@ -3203,8 +3272,20 @@ if ($bookingPaused) : ?>
 
 				var fd = new FormData(bookingForm);
 				applyRequestToken(fd, formTokenValue || '');
+				if (multiLessonBookingActive) {
+					fd.delete('note');
+					var multiNoteField = bookingForm.querySelector('.screen-course-multi textarea[name="note"]');
+					if (multiNoteField) {
+						fd.set('note', multiNoteField.value);
+					}
+				}
 				var chosenUtc = chosenTime ? String(chosenTime.getAttribute('data-time-utc') || '').trim() : '';
-				if (chosenUtc) {
+				if (multiPayload && multiPayload.lessons) {
+					fd.set('course_lessons', JSON.stringify(multiPayload.lessons));
+					if (multiPayload.firstUtc) {
+						fd.set('time_utc', multiPayload.firstUtc);
+					}
+				} else if (chosenUtc) {
 					fd.set('time_utc', chosenUtc);
 					bookingForm.querySelector('#zapis__booking-time-utc').value = chosenUtc;
 				} else if (isFixedCourseBooking()) {
@@ -3706,7 +3787,7 @@ if ($bookingPaused) : ?>
 				activeBookingButton = this;
 				hideReservedNotice();
 				updateSummaryFromButton(this);
-				if (!isFixedCourseBooking()) {
+				if (!isMultiLessonCourseBooking() && !isFixedCourseBooking()) {
 					ensureBookingCalendar().then(function () {
 						setTimeout(function () { initZapisCalendar(0); }, 350);
 					});
@@ -3926,9 +4007,292 @@ if ($bookingPaused) : ?>
 			}
 		}
 
+		function isMultiLessonCourseBooking() {
+			if (!activeBookingButton) {
+				return false;
+			}
+			var lessons = parseInteger(activeBookingButton.getAttribute('data-course-lessons'), 1);
+			var kind = String(activeBookingButton.getAttribute('data-booking-kind') || '').trim();
+			return kind === 'course' && lessons > 1;
+		}
+
+		function parseCoursePartsAttr(button) {
+			if (!button) {
+				return [];
+			}
+			var raw = String(button.getAttribute('data-course-parts') || '').trim();
+			if (!raw) {
+				return [];
+			}
+			try {
+				var decoded = JSON.parse(raw);
+				return Array.isArray(decoded) ? decoded : [];
+			} catch (e) {
+				return [];
+			}
+		}
+
+		function buildReminderSelectHtml(name, id) {
+			var html = '<select name="' + name + '" id="' + id + '" class="zapis__remind-select course-lesson-remind">';
+			html += '<option value="">Установленное в профиле</option>';
+			Object.keys(bookingReminderChoiceMap || {}).forEach(function (minutesKey) {
+				var label = bookingReminderChoiceMap[minutesKey];
+				html += '<option value="' + parseInteger(minutesKey, 0) + '">За ' + escapeBookingText(label) + '</option>';
+			});
+			html += '</select>';
+			return html;
+		}
+
+		function slotVisibleForLesson(day, slotTime, durationMin, courseId) {
+			if (!day || !slotTime) {
+				return false;
+			}
+			var time = String(slotTime);
+			var reserved = day.slot_reserved && day.slot_reserved[time] ? String(day.slot_reserved[time]).trim() : '';
+			if (reserved) {
+				return false;
+			}
+			if (day.slot_owner_block && String(day.slot_owner_block[time]) === '1') {
+				return false;
+			}
+			var utc = day.slot_utc && day.slot_utc[time] ? String(day.slot_utc[time]) : '';
+			if (!utc) {
+				return false;
+			}
+			var startDate = new Date(utc);
+			if (isNaN(startDate.getTime()) || startDate.getTime() <= Date.now() + 60000) {
+				return false;
+			}
+			var minutes = parseTimeToMinutes(time);
+			if (minutes === null) {
+				return false;
+			}
+			var steps = Math.max(1, Math.ceil(Math.max(15, durationMin) / 15));
+			var rangeTo = day.range_to_min !== null && day.range_to_min !== undefined ? parseInteger(day.range_to_min, null) : null;
+			if (rangeTo !== null && (minutes + Math.max(15, durationMin)) > rangeTo) {
+				return false;
+			}
+			var slotsOnDay = Array.isArray(day.slots) ? day.slots : [];
+			var availableStartMins = new Set();
+			slotsOnDay.forEach(function (slotCandidate) {
+				var candidateMinutes = parseTimeToMinutes(String(slotCandidate));
+				if (candidateMinutes === null) {
+					return;
+				}
+				var candidateReserved = day.slot_reserved && day.slot_reserved[slotCandidate] ? String(day.slot_reserved[slotCandidate]).trim() : '';
+				if (candidateReserved) {
+					return;
+				}
+				if (day.slot_owner_block && String(day.slot_owner_block[slotCandidate]) === '1') {
+					return;
+				}
+				if (day.slot_anytime && day.slot_anytime[slotCandidate] && parseInteger(day.slot_anytime[slotCandidate].course_id, 0) > 0) {
+					return;
+				}
+				availableStartMins.add(candidateMinutes);
+			});
+			for (var stepIndex = 0; stepIndex < steps; stepIndex++) {
+				if (!availableStartMins.has(minutes + (stepIndex * 15))) {
+					return false;
+				}
+			}
+			return true;
+		}
+
+		function populateMultiLessonTimeOptions(partNo, durationMin) {
+			var timeSelect = bookingForm.querySelector('.course-lesson-time[data-part="' + partNo + '"]');
+			var dateSelect = bookingForm.querySelector('.course-lesson-date[data-part="' + partNo + '"]');
+			if (!timeSelect || !dateSelect) {
+				return;
+			}
+			var dateIso = String(dateSelect.value || '');
+			var day = bookingCalendarByDate[dateIso];
+			var previous = String(timeSelect.value || '');
+			var html = '<option value="">Выберите время</option>';
+			if (day && Array.isArray(day.slots)) {
+				day.slots.forEach(function (slotTime) {
+					if (!slotVisibleForLesson(day, slotTime, durationMin, parseInteger((bookingForm.querySelector('#zapis__course-id') || {}).value, 0))) {
+						return;
+					}
+					var utc = day.slot_utc && day.slot_utc[slotTime] ? String(day.slot_utc[slotTime]) : '';
+					html += '<option value="' + escapeBookingText(String(slotTime)) + '" data-time-utc="' + escapeBookingText(utc) + '">' + escapeBookingText(String(slotTime)) + '</option>';
+				});
+			}
+			timeSelect.innerHTML = html;
+			if (previous && timeSelect.querySelector('option[value="' + previous.replace(/"/g, '\\"') + '"]')) {
+				timeSelect.value = previous;
+			}
+		}
+
+		function buildMultiLessonBookingScreen() {
+			multiLessonBookingActive = true;
+			multiLessonParts = parseCoursePartsAttr(activeBookingButton);
+			multiLessonBookingMode = String(activeBookingButton.getAttribute('data-course-booking-mode') || 'free').trim() || 'free';
+			var title = String(activeBookingButton.getAttribute('data-course-title') || '').trim() || 'Курс';
+			var price = parseInteger(activeBookingButton.getAttribute('data-course-price'), 0);
+			var headerTitle = bookingModal.querySelector('.zapis__course-multi-title');
+			var headerPrice = bookingModal.querySelector('.zapis__course-multi-price');
+			if (headerTitle) {
+				headerTitle.textContent = title;
+			}
+			if (headerPrice) {
+				headerPrice.innerHTML = price > 0 ? ('<b>' + price + '</b> <i class="valuta_price">руб.</i>') : '';
+			}
+			var root = document.getElementById('zapis__course-lessons');
+			if (!root) {
+				return;
+			}
+			var html = '';
+			multiLessonParts.forEach(function (part, index) {
+				var partNo = Math.max(1, parseInteger(part.part_no, index + 1));
+				var durationMin = Math.max(15, parseInteger(part.duration_min, 60));
+				var isBooked = String(part.booked) === 'true' || part.booked === true;
+				var isFixed = multiLessonBookingMode === 'fixed';
+				html += '<section class="zapis__course-lesson-card" data-part="' + partNo + '">';
+				html += '<h3 class="zapis__course-lesson-title">Занятие ' + partNo + '</h3>';
+				html += '<p class="zapis__course-lesson-meta">Длительность: ' + durationMin + ' мин.</p>';
+				if (isBooked) {
+					html += '<p class="zapis__course-lesson-booked">Вы уже записаны на это занятие</p>';
+				} else if (isFixed) {
+					var fixedUtc = String(part.slot_start_utc || activeBookingButton.getAttribute('data-fixed-time-utc') || '').trim();
+					var fixedLabel = fixedUtc;
+					if (fixedUtc) {
+						try {
+							var fixedDate = new Date(fixedUtc.indexOf('T') === -1 ? fixedUtc.replace(' ', 'T') + 'Z' : fixedUtc);
+							if (!isNaN(fixedDate.getTime())) {
+								fixedLabel = formatDate(fixedDate.getFullYear() + '-' + String(fixedDate.getMonth() + 1).padStart(2, '0') + '-' + String(fixedDate.getDate()).padStart(2, '0'))
+									+ ' ' + String(fixedDate.getHours()).padStart(2, '0') + ':' + String(fixedDate.getMinutes()).padStart(2, '0');
+							}
+						} catch (e) {}
+					}
+					html += '<p class="zapis__course-lesson-fixed-time">Дата и время: <span data-fixed-utc="' + escapeBookingText(fixedUtc) + '">' + escapeBookingText(fixedLabel) + '</span></p>';
+				} else {
+					html += '<label class="zapis__course-lesson-field"><span>Дата</span>';
+					html += '<select class="course-lesson-date" data-part="' + partNo + '" data-duration="' + durationMin + '"><option value="">Выберите дату</option></select></label>';
+					html += '<label class="zapis__course-lesson-field"><span>Время</span>';
+					html += '<select class="course-lesson-time" data-part="' + partNo + '" data-duration="' + durationMin + '"><option value="">Выберите время</option></select></label>';
+				}
+				if (!isBooked && Object.keys(bookingReminderChoiceMap || {}).length) {
+					html += '<label class="zapis__remind zapis__course-lesson-remind" for="zapis__course-remind-' + partNo + '">';
+					html += '<span class="zapis__remind-label">Напомнить</span>';
+					html += buildReminderSelectHtml('course_remind_' + partNo, 'zapis__course-remind-' + partNo);
+					html += '</label>';
+				}
+				html += '</section>';
+			});
+			root.innerHTML = html;
+			bookingForm.querySelectorAll('.screen-course-multi .zapis__data-textarea').forEach(function (field) {
+				field.value = '';
+			});
+			var courseLessonsJson = bookingForm.querySelector('#zapis__course-lessons-json');
+			if (courseLessonsJson) {
+				courseLessonsJson.value = '';
+			}
+		}
+
+		function populateMultiLessonTimePickers() {
+			if (!multiLessonBookingActive || multiLessonBookingMode === 'fixed') {
+				return;
+			}
+			bookingCalendarDays.forEach(function (day) {
+				if (!day || !day.date) {
+					return;
+				}
+				var hasVisible = false;
+				multiLessonParts.forEach(function (part, index) {
+					if (part.booked) {
+						return;
+					}
+					var partNo = Math.max(1, parseInteger(part.part_no, index + 1));
+					var durationMin = Math.max(15, parseInteger(part.duration_min, 60));
+					var dateSelect = bookingForm.querySelector('.course-lesson-date[data-part="' + partNo + '"]');
+					if (!dateSelect) {
+						return;
+					}
+					var anySlot = (Array.isArray(day.slots) ? day.slots : []).some(function (slotTime) {
+						return slotVisibleForLesson(day, slotTime, durationMin, parseInteger((bookingForm.querySelector('#zapis__course-id') || {}).value, 0));
+					});
+					if (!anySlot) {
+						return;
+					}
+					hasVisible = true;
+					var dayView = String(day.date_view == null ? '' : day.date_view);
+					var label = dayView || formatDate(day.date);
+					if (!dateSelect.querySelector('option[value="' + day.date + '"]')) {
+						dateSelect.insertAdjacentHTML('beforeend', '<option value="' + escapeBookingText(day.date) + '">' + escapeBookingText(label) + '</option>');
+					}
+				});
+			});
+			bookingForm.querySelectorAll('.course-lesson-date').forEach(function (dateSelect) {
+				if (dateSelect.getAttribute('data-bound') === '1') {
+					return;
+				}
+				dateSelect.setAttribute('data-bound', '1');
+				dateSelect.addEventListener('change', function () {
+					var partNo = parseInteger(this.getAttribute('data-part'), 1);
+					var durationMin = Math.max(15, parseInteger(this.getAttribute('data-duration'), 60));
+					populateMultiLessonTimeOptions(partNo, durationMin);
+				});
+			});
+		}
+
+		function collectMultiLessonBookingPayload() {
+			var payload = [];
+			var firstUtc = '';
+			var lessonsCount = multiLessonParts.length;
+			multiLessonParts.forEach(function (part, index) {
+				if (part.booked) {
+					return;
+				}
+				var partNo = Math.max(1, parseInteger(part.part_no, index + 1));
+				var item = { part: partNo };
+				if (multiLessonBookingMode === 'fixed') {
+					var fixedEl = bookingForm.querySelector('.zapis__course-lesson-card[data-part="' + partNo + '"] [data-fixed-utc]');
+					var fixedUtc = fixedEl ? String(fixedEl.getAttribute('data-fixed-utc') || '').trim() : '';
+					if (fixedUtc !== '') {
+						item.time_utc = fixedUtc.indexOf('T') === -1 ? fixedUtc.replace(' ', 'T') + 'Z' : fixedUtc;
+					}
+				} else {
+					var dateSelect = bookingForm.querySelector('.course-lesson-date[data-part="' + partNo + '"]');
+					var timeSelect = bookingForm.querySelector('.course-lesson-time[data-part="' + partNo + '"]');
+					var dateIso = dateSelect ? String(dateSelect.value || '').trim() : '';
+					var timeValue = timeSelect ? String(timeSelect.value || '').trim() : '';
+					if (!dateIso || !timeValue) {
+						throw new Error('lesson-time-required:' + partNo);
+					}
+					var timeOption = timeSelect.querySelector('option[value="' + timeValue.replace(/"/g, '\\"') + '"]');
+					var utc = timeOption ? String(timeOption.getAttribute('data-time-utc') || '').trim() : '';
+					if (!utc) {
+						var fallback = new Date(dateIso + 'T' + timeValue + ':00');
+						if (isNaN(fallback.getTime())) {
+							throw new Error('lesson-time-invalid:' + partNo);
+						}
+						utc = fallback.toISOString();
+					}
+					item.time_utc = utc;
+				}
+				var remindSelect = bookingForm.querySelector('#zapis__course-remind-' + partNo);
+				if (remindSelect && String(remindSelect.value || '').trim() !== '') {
+					item.remind_minutes = parseInteger(remindSelect.value, 0);
+				}
+				if (!firstUtc && item.time_utc) {
+					firstUtc = item.time_utc;
+				}
+				payload.push(item);
+			});
+			if (payload.length === 0) {
+				throw new Error('lesson-empty');
+			}
+			return {
+				lessons: payload,
+				firstUtc: firstUtc
+			};
+		}
+
 		function openZapisCalendarScreen() {
 			hideErrors();
 			hideReservedNotice();
+			multiLessonBookingActive = false;
 			showScreen('screen1');
 			lastPickedSlot = null;
 			bookingForm.reset();
@@ -3938,6 +4302,17 @@ if ($bookingPaused) : ?>
 			redirectAfterClose = false;
 			redirectAfterCloseUrl = '';
 			syncNotifyButtonVisibility();
+			if (isMultiLessonCourseBooking()) {
+				buildMultiLessonBookingScreen();
+				showScreen('screen-course-multi');
+				if (multiLessonBookingMode === 'fixed') {
+					return;
+				}
+				ensureBookingCalendar().then(function () {
+					populateMultiLessonTimePickers();
+				});
+				return;
+			}
 			if (isFixedCourseBooking() && applyFixedCourseSelection()) {
 				showScreen('screen2');
 				return;
@@ -3963,6 +4338,42 @@ if ($bookingPaused) : ?>
 				hideErrors();
 				var screen = this.closest('.screen');
 				if (!screen) {
+					return;
+				}
+				if (screen.classList.contains('screen-course-multi')) {
+					try {
+						var multiData = collectMultiLessonBookingPayload();
+						var jsonInput = bookingForm.querySelector('#zapis__course-lessons-json');
+						if (jsonInput) {
+							jsonInput.value = JSON.stringify(multiData.lessons);
+						}
+					} catch (err) {
+						var errCode = String((err && err.message) || '');
+						if (errCode === 'lesson-empty') {
+							setError(screen, 'Нет занятий для записи');
+						} else if (errCode.indexOf('lesson-time-required:') === 0) {
+							setError(screen, 'Выберите дату и время для занятия ' + errCode.split(':')[1]);
+						} else {
+							setError(screen, 'Проверьте время занятий');
+						}
+						return;
+					}
+					if (isLoggedIn) {
+						var multiScreenBtn = this;
+						setButtonLoading(multiScreenBtn, true, 'Записываем...');
+						submitBooking()
+							.catch(function (err) {
+								if (isReservedSlotError(err)) {
+									return;
+								}
+								setError(screen, err.message || 'Ошибка записи');
+							})
+							.finally(function () {
+								setButtonLoading(multiScreenBtn, false);
+							});
+						return;
+					}
+					showScreen('screen3');
 					return;
 				}
 				if (screen.classList.contains('screen1')) {

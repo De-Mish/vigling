@@ -63,6 +63,7 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 			$event->updateEventResult(['success' => false, 'message' => 'Слишком много записей за короткое время. Попробуйте через несколько минут.']);
 			return;
 		}
+		$bookingUserMayRepeatCourse = self::bookingUserMayRepeatCourse($user);
 
 		$masterId = (int) $input->post->get('master_id', 0);
 		$bookingKind = trim((string) $input->post->get('booking_kind', 'service', 'string'));
@@ -74,6 +75,22 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 		$searchSlotId = (int) $input->post->get('search_slot_id', 0);
 		$serviceName = trim((string) $input->post->get('service_name', '', 'string'));
 		$timeUtcStr = trim((string) $input->post->get('time_utc', '', 'string'));
+		$courseLessonsPostRaw = trim((string) $input->post->get('course_lessons', '', 'string'));
+		if ($timeUtcStr === '' && $bookingKind === 'course' && $courseLessonsPostRaw !== '') {
+			$courseLessonsPreview = json_decode($courseLessonsPostRaw, true);
+			if (is_array($courseLessonsPreview)) {
+				foreach ($courseLessonsPreview as $courseLessonRow) {
+					if (!is_array($courseLessonRow)) {
+						continue;
+					}
+					$lessonTimeUtc = trim((string) ($courseLessonRow['time_utc'] ?? ''));
+					if ($lessonTimeUtc !== '') {
+						$timeUtcStr = $lessonTimeUtc;
+						break;
+					}
+				}
+			}
+		}
 		$userTz = trim((string) $input->post->get('timezone', '', 'string'));
 		if ($userTz !== '') {
 			try {
@@ -219,7 +236,9 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 		$searchContext = null;
 		$extraCourseSegments = [];
 		$linkedSearchSegments = [];
+		$multiLessonPayload = null;
 		if ($bookingKind === 'course') {
+			$multiLessonPayload = self::courseLessonBookingsFromInput($input);
 			if ($courseId <= 0) {
 				$event->updateEventResult(['success' => false, 'message' => 'Не указан курс']);
 				return;
@@ -262,7 +281,13 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 				}
 			}
 			$bookedPart = ($courseMode !== 'fixed' && $courseLessons > 1) ? $coursePart : 0;
-			if (self::hasUserCourseBooking($db, (int) $user->id, $courseId, $bookedPart)) {
+			if (
+				!$bookingUserMayRepeatCourse
+				&& (
+					($multiLessonPayload === null && self::hasUserCourseBooking($db, (int) $user->id, $courseId, $bookedPart))
+					|| ($multiLessonPayload !== null && $courseMode === 'fixed' && self::hasUserCourseBooking($db, (int) $user->id, $courseId, 0))
+				)
+			) {
 				$event->updateEventResult(['success' => false, 'message' => $bookedPart > 0 ? 'Вы уже записаны на это занятие курса' : 'Вы уже записаны на этот курс']);
 				return;
 			}
@@ -414,29 +439,129 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 		$occupiedTo->modify('+' . $occupiedMin . ' minutes');
 		$occupiedToDb = $occupiedTo->format('Y-m-d H:i:s');
 
-		$segments = [[
-			'part' => $bookingKind === 'course' ? $coursePart : 1,
-			'slot_id' => $courseSlotId,
-			'time_db' => $timeDb,
-			'time_to_db' => $timeToDb,
-			'occupied_to_db' => $occupiedToDb,
-			'start' => \DateTimeImmutable::createFromMutable($time),
-			'end' => \DateTimeImmutable::createFromMutable($occupiedTo),
-			'slot_capacity_total' => (int) ($courseContext['slot_capacity_total'] ?? 0),
-			'linked_search' => $bookingKind === 'course' ? ($courseContext['parts'][$coursePart]['linked_search'] ?? null) : null,
-		]];
-		foreach ($extraCourseSegments as $extra) {
-			$segments[] = [
-				'part' => (int) $extra['part'],
-				'slot_id' => (int) $extra['slot_id'],
-				'time_db' => $extra['time']->format('Y-m-d H:i:s'),
-				'time_to_db' => $extra['time_to']->format('Y-m-d H:i:s'),
-				'occupied_to_db' => $extra['time_to']->format('Y-m-d H:i:s'),
-				'start' => \DateTimeImmutable::createFromMutable($extra['time']),
-				'end' => \DateTimeImmutable::createFromMutable($extra['time_to']),
-				'slot_capacity_total' => (int) $extra['slot_capacity_total'],
-				'linked_search' => $courseContext['parts'][(int) $extra['part']]['linked_search'] ?? null,
-			];
+		$segments = [];
+		$courseModeForSegments = ($bookingKind === 'course' && is_array($courseContext))
+			? trim((string) ($courseContext['booking_mode'] ?? 'free'))
+			: 'free';
+		$coursePartsForSegments = ($bookingKind === 'course' && is_array($courseContext))
+			? (array) ($courseContext['parts'] ?? [])
+			: [];
+		$multiLessonCount = $bookingKind === 'course' ? max(1, count($coursePartsForSegments)) : 1;
+		if (
+			$bookingKind === 'course'
+			&& $multiLessonPayload !== null
+			&& $multiLessonCount > 1
+			&& $courseModeForSegments !== 'fixed'
+		) {
+			$payloadByPart = [];
+			foreach ($multiLessonPayload as $payloadRow) {
+				$payloadPart = (int) ($payloadRow['part'] ?? 0);
+				if ($payloadPart > 0) {
+					$payloadByPart[$payloadPart] = $payloadRow;
+				}
+			}
+			foreach ($coursePartsForSegments as $partNo => $partData) {
+				$partNo = (int) $partNo;
+				if (!isset($payloadByPart[$partNo])) {
+					continue;
+				}
+				if (!$bookingUserMayRepeatCourse && self::hasUserCourseBooking($db, (int) $user->id, $courseId, $partNo)) {
+					continue;
+				}
+				$payloadRow = $payloadByPart[$partNo];
+				$partTimeUtc = trim((string) ($payloadRow['time_utc'] ?? ''));
+				if ($partTimeUtc === '') {
+					$event->updateEventResult(['success' => false, 'message' => 'Укажите дату и время для занятия ' . $partNo]);
+					return;
+				}
+				try {
+					$partStart = \DateTime::createFromFormat(\DateTimeInterface::ATOM, $partTimeUtc);
+					if (!$partStart) {
+						$partStart = new \DateTime($partTimeUtc, $utc);
+					}
+					$partStart->setTimezone($utc);
+				} catch (\Throwable $e) {
+					$event->updateEventResult(['success' => false, 'message' => 'Неверное время занятия ' . $partNo]);
+					return;
+				}
+				$partDuration = max(15, min(480, (int) ($partData['duration_min'] ?? $durationMin)));
+				$partEnd = clone $partStart;
+				$partEnd->modify('+' . $partDuration . ' minutes');
+				$segment = [
+					'part' => $partNo,
+					'slot_id' => 0,
+					'time_db' => $partStart->format('Y-m-d H:i:s'),
+					'time_to_db' => $partEnd->format('Y-m-d H:i:s'),
+					'occupied_to_db' => $partEnd->format('Y-m-d H:i:s'),
+					'start' => \DateTimeImmutable::createFromMutable($partStart),
+					'end' => \DateTimeImmutable::createFromMutable($partEnd),
+					'slot_capacity_total' => 0,
+					'linked_search' => $partData['linked_search'] ?? null,
+				];
+				if (array_key_exists('remind_minutes', $payloadRow)) {
+					$segment['remind_minutes'] = $payloadRow['remind_minutes'];
+				}
+				$segments[] = $segment;
+			}
+			if ($segments === []) {
+				$event->updateEventResult(['success' => false, 'message' => 'Выберите занятия для записи']);
+				return;
+			}
+			$coursePart = (int) $segments[0]['part'];
+			$time = \DateTime::createFromImmutable($segments[0]['start']);
+			$timeTo = \DateTime::createFromImmutable($segments[0]['end']);
+			$timeDb = (string) $segments[0]['time_db'];
+			$timeToDb = (string) $segments[0]['time_to_db'];
+			if ($multiLessonCount > 1) {
+				$serviceName = mb_substr($serviceName . ' — занятие ' . $coursePart . ' из ' . $multiLessonCount, 0, 255);
+			}
+		}
+		if ($segments === []) {
+			$segments = [[
+				'part' => $bookingKind === 'course' ? $coursePart : 1,
+				'slot_id' => $courseSlotId,
+				'time_db' => $timeDb,
+				'time_to_db' => $timeToDb,
+				'occupied_to_db' => $occupiedToDb,
+				'start' => \DateTimeImmutable::createFromMutable($time),
+				'end' => \DateTimeImmutable::createFromMutable($occupiedTo),
+				'slot_capacity_total' => (int) ($courseContext['slot_capacity_total'] ?? 0),
+				'linked_search' => $bookingKind === 'course' ? ($courseContext['parts'][$coursePart]['linked_search'] ?? null) : null,
+			]];
+			foreach ($extraCourseSegments as $extra) {
+				$segments[] = [
+					'part' => (int) $extra['part'],
+					'slot_id' => (int) $extra['slot_id'],
+					'time_db' => $extra['time']->format('Y-m-d H:i:s'),
+					'time_to_db' => $extra['time_to']->format('Y-m-d H:i:s'),
+					'occupied_to_db' => $extra['time_to']->format('Y-m-d H:i:s'),
+					'start' => \DateTimeImmutable::createFromMutable($extra['time']),
+					'end' => \DateTimeImmutable::createFromMutable($extra['time_to']),
+					'slot_capacity_total' => (int) $extra['slot_capacity_total'],
+					'linked_search' => $courseContext['parts'][(int) $extra['part']]['linked_search'] ?? null,
+				];
+			}
+		}
+		if (
+			$bookingKind === 'course'
+			&& $multiLessonPayload !== null
+			&& $multiLessonCount > 1
+			&& $courseModeForSegments === 'fixed'
+		) {
+			$payloadByPart = [];
+			foreach ($multiLessonPayload as $payloadRow) {
+				$payloadPart = (int) ($payloadRow['part'] ?? 0);
+				if ($payloadPart > 0) {
+					$payloadByPart[$payloadPart] = $payloadRow;
+				}
+			}
+			foreach ($segments as $segmentIndex => $segment) {
+				$segmentPart = (int) ($segment['part'] ?? 1);
+				if (!isset($payloadByPart[$segmentPart]) || !array_key_exists('remind_minutes', $payloadByPart[$segmentPart])) {
+					continue;
+				}
+				$segments[$segmentIndex]['remind_minutes'] = $payloadByPart[$segmentPart]['remind_minutes'];
+			}
 		}
 
 		if ($bookingKind === 'course') {
@@ -533,7 +658,9 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 				$segment['time_to_db'],
 				$coursePartsReady ? (int) $segment['part'] : 0,
 				(int) (($segment['linked_search']['search_slot_id'] ?? 0)),
-				(int) (($segment['linked_search']['search_id'] ?? 0))
+				(int) (($segment['linked_search']['search_id'] ?? 0)),
+				0,
+				$bookingUserMayRepeatCourse
 			);
 			if ($conflict !== null) {
 				$event->updateEventResult(['success' => false, 'message' => $conflict]);
@@ -546,7 +673,8 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 				(int) $linkedSegment['course_slot_id'], (int) $linkedSegment['search_id'], (int) $linkedSegment['search_slot_id'],
 				(string) $linkedSegment['time_db'], (string) $linkedSegment['time_to_db'], null,
 				(array) $linkedSegment['context'], $hasCourseBookingColumns, $hasSearchBookingColumns,
-				(string) $linkedSegment['time_to_db'], 0, 0, 0, (int) $linkedSegment['course_slot_id']
+				(string) $linkedSegment['time_to_db'], 0, 0, 0, (int) $linkedSegment['course_slot_id'],
+				$bookingUserMayRepeatCourse
 			);
 			if ($conflict !== null) {
 				$event->updateEventResult(['success' => false, 'message' => $conflict]);
@@ -619,6 +747,7 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 		$courseColumnIndex = array_search('course_id', $columns, true);
 		$searchColumnIndex = array_search('search_id', $columns, true);
 		$searchSlotColumnIndex = array_search('search_slot_id', $columns, true);
+		$remindColumnIndex = array_search('remind_minutes', $columns, true);
 
 		$lockHeld = false;
 		$transactionStarted = false;
@@ -664,7 +793,9 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 					$segment['time_to_db'],
 					$coursePartsReady ? (int) $segment['part'] : 0,
 					(int) (($segment['linked_search']['search_slot_id'] ?? 0)),
-					(int) (($segment['linked_search']['search_id'] ?? 0))
+					(int) (($segment['linked_search']['search_id'] ?? 0)),
+					0,
+					$bookingUserMayRepeatCourse
 				);
 				if ($conflict !== null) {
 					$db->transactionRollback();
@@ -679,7 +810,8 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 					(int) $linkedSegment['course_slot_id'], (int) $linkedSegment['search_id'], (int) $linkedSegment['search_slot_id'],
 					(string) $linkedSegment['time_db'], (string) $linkedSegment['time_to_db'], null,
 					(array) $linkedSegment['context'], $hasCourseBookingColumns, $hasSearchBookingColumns,
-					(string) $linkedSegment['time_to_db'], 0, 0, 0, (int) $linkedSegment['course_slot_id']
+					(string) $linkedSegment['time_to_db'], 0, 0, 0, (int) $linkedSegment['course_slot_id'],
+					$bookingUserMayRepeatCourse
 				);
 				if ($conflict !== null) {
 					$db->transactionRollback(); $transactionStarted = false;
@@ -699,6 +831,12 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 				}
 				if ($partColumnIndex !== false) {
 					$rowValues[$partColumnIndex] = (string) (int) $segment['part'];
+				}
+				if ($remindColumnIndex !== false) {
+					$segmentRemind = array_key_exists('remind_minutes', $segment)
+						? self::validatedRemindMinutes($segment['remind_minutes'])
+						: $remindMinutes;
+					$rowValues[$remindColumnIndex] = $segmentRemind !== null ? (string) $segmentRemind : 'NULL';
 				}
 				$db->setQuery(
 					'INSERT INTO ' . $db->quoteName($table) . ' (' . implode(', ', array_map([$db, 'quoteName'], $columns)) . ') VALUES (' . implode(', ', $rowValues) . ')'
@@ -933,7 +1071,8 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 		int $coursePart = 0,
 		int $linkedSearchSlotId = 0,
 		int $linkedSearchId = 0,
-		int $linkedCourseSlotId = 0
+		int $linkedCourseSlotId = 0,
+		bool $allowRepeatCourseBooking = false
 	): ?string {
 		$groupSlotId = $bookingKind === 'course' ? $courseSlotId : ($bookingKind === 'search' ? $searchSlotId : 0);
 		if ($groupSlotId > 0 && self::groupSlotHasOpenReschedule($db, $bookingKind, $groupSlotId)) {
@@ -941,7 +1080,11 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 		}
 		$multiLesson = $bookingKind === 'course' && count((array) ($courseContext['parts'] ?? [])) > 1;
 		$isFreeMultiLesson = $multiLesson && $courseSlotId <= 0 && $coursePart > 0;
-		if ($bookingKind === 'course' && self::hasUserCourseBooking($db, $userId, $courseId, $isFreeMultiLesson ? $coursePart : 0)) {
+		if (
+			!$allowRepeatCourseBooking
+			&& $bookingKind === 'course'
+			&& self::hasUserCourseBooking($db, $userId, $courseId, $isFreeMultiLesson ? $coursePart : 0)
+		) {
 			return $isFreeMultiLesson ? 'Вы уже записаны на это занятие курса' : 'Вы уже записаны на этот курс';
 		}
 		if ($bookingKind === 'search' && self::hasUserSearchBooking($db, $userId, $searchId)) {
@@ -1727,7 +1870,12 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 
 	private static function remindMinutesFromInput($input): ?int
 	{
-		$raw = trim((string) $input->post->get('remind_minutes', '', 'string'));
+		return self::validatedRemindMinutes($input->post->get('remind_minutes', '', 'string'));
+	}
+
+	private static function validatedRemindMinutes($raw): ?int
+	{
+		$raw = trim((string) $raw);
 		if ($raw === '' || !ctype_digit($raw)) {
 			return null;
 		}
@@ -1741,6 +1889,55 @@ final class Lkbooking extends CMSPlugin implements SubscriberInterface
 		$minutes = (int) $raw;
 
 		return isset(\Viglin\Component\Pushnotify\Site\Helper\UserNotifyChoices::REMINDERS[$minutes]) ? $minutes : null;
+	}
+
+	private static function bookingUserMayRepeatCourse($user): bool
+	{
+		$class = \Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::class;
+		if (!class_exists($class, false)) {
+			$path = JPATH_PLUGINS . '/user/vigling/src/Helper/MasterGroupHelper.php';
+			if (is_file($path)) {
+				require_once $path;
+			}
+		}
+
+		return class_exists($class, false) && $class::isMaster($user);
+	}
+
+	/**
+	 * @return array<int, array{part:int, time_utc?:string, remind_minutes?:?int}>|null
+	 */
+	private static function courseLessonBookingsFromInput($input): ?array
+	{
+		$raw = trim((string) $input->post->get('course_lessons', '', 'string'));
+		if ($raw === '') {
+			return null;
+		}
+		$decoded = json_decode($raw, true);
+		if (!is_array($decoded) || $decoded === []) {
+			return null;
+		}
+		$result = [];
+		foreach ($decoded as $row) {
+			if (!is_array($row)) {
+				continue;
+			}
+			$part = max(1, (int) ($row['part'] ?? $row['part_no'] ?? 0));
+			if ($part < 1) {
+				continue;
+			}
+			$item = ['part' => $part];
+			$timeUtc = trim((string) ($row['time_utc'] ?? ''));
+			if ($timeUtc !== '') {
+				$item['time_utc'] = $timeUtc;
+			}
+			if (array_key_exists('remind_minutes', $row)) {
+				$item['remind_minutes'] = self::validatedRemindMinutes($row['remind_minutes']);
+			}
+			$result[] = $item;
+		}
+
+		return $result !== [] ? $result : null;
 	}
 
 	private static function clipUtf8(string $value, int $max): string
