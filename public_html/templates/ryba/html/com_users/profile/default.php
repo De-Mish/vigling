@@ -25,7 +25,7 @@ if (!$isOwn && $profileOwnerId > 0) {
 }
 $openZapisi = false;
 $lkTabWidth = '25%';
-$lkDefaultTab = 'profile-tab7';
+$lkDefaultTab = 'profile-tab11';
 $profileGroups = $profileOwnerId > 0 ? Access::getGroupsByUser($profileOwnerId, false) : [];
 $profileIsMaster = class_exists(\Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::class, false)
 	? \Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::isMasterGroupList($profileGroups)
@@ -119,7 +119,6 @@ if ($profileIsAdministrator) {
 }
 $profileIsClient = !$profileIsMaster && !$profileIsAdministrator && $profileMasterType !== '1' && $profileMasterType !== '2';
 $lkNotifyTabLink = $profileIsClient ? 'profile-tab5' : 'profile-tab7';
-$lkDefaultTab = $lkNotifyTabLink;
 $profileReviews = [];
 if ($isOwn && $profileIsClient && $profileOwnerId > 0) {
 	try {
@@ -623,10 +622,10 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 					}
 					$openZapisi = in_array(Factory::getApplication()->getInput()->getCmd('zapisi', ''), ['day', 'week', 'month'], true);
-					$lkVisibleTabCount = $showActivationTab ? 3 : 2;
+					$lkVisibleTabCount = $showActivationTab ? 4 : 3;
 					$lkTabWidth = rtrim(rtrim(number_format(100 / $lkVisibleTabCount, 4, '.', ''), '0'), '.') . '%';
-					$lkDefaultTab = $openZapisi ? '' : $lkNotifyTabLink;
-					if (!$openZapisi && $showActivationTab) {
+					$lkDefaultTab = 'profile-tab11';
+					if ($showActivationTab && !$openZapisi) {
 						$lkDefaultTab = $activationTabName;
 					}
 					$zapisiUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['zapisi' => 'day']);
@@ -719,10 +718,12 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 					<?php
 					$lkTabs = $profileIsClient
 						? [
+							['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
 							['index' => '5', 'link' => 'profile-tab5', 'label' => 'Уведомления'],
 							['index' => '10', 'link' => 'profile-tab10', 'label' => 'Избранное'],
 						]
 						: [
+							['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
 							['index' => '7', 'link' => 'profile-tab7', 'label' => 'Уведомления'],
 							['index' => '10', 'link' => 'profile-tab10', 'label' => 'Избранное'],
 						];
@@ -751,7 +752,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						if ($lkTabPos === $lkTabLast) {
 							$lkTabClass .= ' z-last';
 						}
-						if ($lkDefaultTab !== '' && $lkDefaultTab === $lkTab['link']) {
+						if ($lkDefaultTab === $lkTab['link']) {
 							$lkTabClass .= ' z-active';
 						}
 						if (!empty($lkTab['activation'])) {
@@ -1027,65 +1028,47 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		if (!name) return null;
 		return document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
 	}
-	var zapisiPanel = document.querySelector('#jsn-form .z-container > .z-content[data-name="profile-tab11"]');
+	var zapisiTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab11"]');
 	var markedTab = document.querySelector('#jsn-profile-tabs > li.z-tab.z-active');
 	var activeTab = markedTab || tabs[0];
-	var activePanelName = activeTab ? activeTab.getAttribute('data-link') : '';
 	try {
 		var params = new URLSearchParams(window.location.search);
-		if (zapisiPanel && params.has('zapisi')) {
-			activeTab = null;
-			activePanelName = 'profile-tab11';
+		if (zapisiTab && params.has('zapisi')) {
+			activeTab = zapisiTab;
 		}
 	} catch (e) {}
-	function panelByName(name) {
-		if (!name) return null;
-		return document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
-	}
-	function showPanel(name, tab) {
-		if (!name) return;
-		var next = panelByName(name);
+	function showTab(tab) {
+		if (!tab || tab === activeTab) return;
+		var prev = panelFor(activeTab);
+		var next = panelFor(tab);
 		if (!next) return;
-		var prev = panelByName(activePanelName);
-		if (tab === activeTab && name === activePanelName) return;
-		tabs.forEach(function(t){ t.classList.toggle('z-active', !!tab && t === tab); });
+		tabs.forEach(function(t){ t.classList.toggle('z-active', t === tab); });
 		document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
 			c.classList.toggle('z-active', c === next);
 		});
 		next.style.display = 'block';
 		next.style.opacity = '0';
 		next.offsetHeight;
-		if (prev && prev !== next) {
+		if (prev) {
 			prev.classList.add('z-tab-animating');
 			prev.style.opacity = '0';
 		}
 		next.style.opacity = '1';
 		function onPrevEnd() {
-			if (!prev || prev === next) return;
+			if (!prev) return;
 			prev.removeEventListener('transitionend', onPrevEnd);
 			prev.style.display = 'none';
 			prev.classList.remove('z-tab-animating');
 			prev.style.opacity = '';
 		}
-		if (prev && prev !== next) prev.addEventListener('transitionend', onPrevEnd);
+		if (prev) prev.addEventListener('transitionend', onPrevEnd);
 		else onPrevEnd();
-		activeTab = tab || null;
-		activePanelName = name;
+		activeTab = tab;
 		try {
-			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: name } }));
+			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: tab.getAttribute('data-link') } }));
 		} catch (err) {}
-		if (name === 'profile-tab11') {
+		if (zapisiTab && tab === zapisiTab) {
 			maybeZapisiNotify();
-		}
-	}
-	function showTab(tab) {
-		if (!tab) return;
-		showPanel(tab.getAttribute('data-link'), tab);
-	}
-	function showZapisiPanel() {
-		showPanel('profile-tab11', null);
-		if (zapisiPanel && zapisiPanel.scrollIntoView) {
-			zapisiPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		}
 	}
 	function maybeZapisiNotify() {
@@ -1094,7 +1077,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		window.ViglingPushPrompt.show({ reason: 'clients_first_visit' });
 	}
 	document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
-		var on = c.getAttribute('data-name') === activePanelName;
+		var on = activeTab && c.getAttribute('data-name') === activeTab.getAttribute('data-link');
 		c.style.display = on ? 'block' : 'none';
 		c.classList.toggle('z-active', !!on);
 		if (on) c.style.opacity = '1';
@@ -1104,16 +1087,20 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		var a = tab.querySelector('a');
 		if (a) a.addEventListener('click', function(e){ e.preventDefault(); showTab(tab); });
 	});
-	if (activePanelName) {
+	if (activeTab) {
 		try {
-			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activePanelName } }));
+			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activeTab.getAttribute('data-link') } }));
 		} catch (err) {}
 	}
 	document.querySelectorAll('[data-open-tab="profile-tab11"]').forEach(function(el){
 		el.addEventListener('click', function(e){
-			if (!zapisiPanel) return;
+			if (!zapisiTab) return;
 			e.preventDefault();
-			showZapisiPanel();
+			showTab(zapisiTab);
+			var panel = panelFor(zapisiTab);
+			if (panel && panel.scrollIntoView) {
+				panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			}
 		});
 	});
 	document.querySelectorAll('[data-open-tab="profile-tab5"], [data-open-tab="profile-tab7"]').forEach(function(el){
@@ -1605,7 +1592,6 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 	window.PUSHNOTIFY_BASE = window.PUSHNOTIFY_BASE || <?php echo json_encode($pushnotifyBase); ?>;
 	window.PUSHNOTIFY_TOKEN_NAME = window.PUSHNOTIFY_TOKEN_NAME || <?php echo json_encode($pushnotifyTokenName); ?>;
 	window.PUSHNOTIFY_TOKEN_VALUE = window.PUSHNOTIFY_TOKEN_VALUE || <?php echo json_encode($pushnotifyTokenName); ?>;
-	var toggle = document.getElementById('lk-notify-toggle');
 	var listEl = document.getElementById('lk-notify-list');
 	var emptyEl = document.getElementById('lk-notify-empty');
 	var loadingEl = document.getElementById('lk-notify-loading');
