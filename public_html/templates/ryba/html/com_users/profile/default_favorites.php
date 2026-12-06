@@ -268,12 +268,11 @@ $defaultImg = '/templates/ryba/images/master.png';
 	function resizeAll() {
 		document.querySelectorAll('#jsn_favorites .lk-fav-comment').forEach(autosize);
 	}
-	var favTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab10"]');
-	if (favTab) {
-		favTab.addEventListener('click', function () {
+	window.addEventListener('vigling:tab-shown', function (event) {
+		if (event && event.detail && event.detail.name === 'profile-tab10') {
 			window.setTimeout(resizeAll, 60);
-		});
-	}
+		}
+	});
 	window.addEventListener('resize', resizeAll);
 })();
 </script>

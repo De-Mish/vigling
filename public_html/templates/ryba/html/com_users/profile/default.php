@@ -622,8 +622,8 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 					}
 					$openZapisi = in_array(Factory::getApplication()->getInput()->getCmd('zapisi', ''), ['day', 'week', 'month'], true);
-					$lkVisibleTabCount = $showActivationTab ? 4 : 3;
-					$lkTabWidth = rtrim(rtrim(number_format(100 / $lkVisibleTabCount, 4, '.', ''), '0'), '.') . '%';
+					$lkVisibleTabCount = 2 + ($showMasterPublicCard ? 1 : 0) + ($showActivationTab ? 1 : 0);
+					$lkTabWidth = rtrim(rtrim(number_format(100 / max(1, $lkVisibleTabCount), 4, '.', ''), '0'), '.') . '%';
 					$lkDefaultTab = 'profile-tab11';
 					if ($showActivationTab && !$openZapisi) {
 						$lkDefaultTab = $activationTabName;
@@ -653,6 +653,8 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						<i class="jsn-icon jsn-icon-cog"></i> Настройки профиля</a>
 					<a class="btn btn-xs btn-default" href="<?php echo $this->escape($zapisiUrl); ?>" data-open-tab="profile-tab11">
 						<i class="jsn-icon jsn-icon-calendar"></i> Записи</a>
+					<a class="btn btn-xs btn-default" href="#" data-open-tab="profile-tab10">
+						<i class="fa fa-star" aria-hidden="true"></i> Избранное</a>
 				<?php else : ?>
 					<button type="button" class="btn btn-xs btn-primary" id="lk-booking-toggle" aria-expanded="false">
 						Записаться
@@ -716,17 +718,13 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 				<i class="z-dropdown-arrow"></i>
 				<ul id="jsn-profile-tabs" class="z-tabs-nav z-tabs-desktop">
 					<?php
-					$lkTabs = $profileIsClient
-						? [
-							['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
-							['index' => '5', 'link' => 'profile-tab5', 'label' => 'Уведомления'],
-							['index' => '10', 'link' => 'profile-tab10', 'label' => 'Избранное'],
-						]
-						: [
-							['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
-							['index' => '7', 'link' => 'profile-tab7', 'label' => 'Уведомления'],
-							['index' => '10', 'link' => 'profile-tab10', 'label' => 'Избранное'],
-						];
+					$lkTabs = [
+						['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
+						['index' => $profileIsClient ? '5' : '7', 'link' => $lkNotifyTabLink, 'label' => 'Уведомления'],
+					];
+					if ($showMasterPublicCard) {
+						$lkTabs[] = ['index' => '3', 'link' => 'profile-tab3', 'label' => 'Услуги'];
+					}
 					if ($showActivationTab) {
 						$activationTab = [
 							'index' => $activationTabIndex,
@@ -736,11 +734,8 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						];
 						if ($emailVerificationStatus === 'blocked') {
 							array_unshift($lkTabs, $activationTab);
-						} elseif ($profileIsClient) {
-							$lkTabs[] = $activationTab;
 						} else {
-							$favoritesPos = count($lkTabs) - 1;
-							array_splice($lkTabs, $favoritesPos, 0, [$activationTab]);
+							$lkTabs[] = $activationTab;
 						}
 					}
 					$lkTabLast = count($lkTabs) - 1;
@@ -764,6 +759,20 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 				</ul>
 				<div class="z-container">
 					<?php echo $this->loadTemplate('appointments'); ?>
+					<?php if ($showMasterPublicCard) : ?>
+					<div class="z-content" data-index="3" data-name="profile-tab3" style="display: none;">
+						<div class="z-content-inner">
+							<fieldset id="jsn_services" class="jsn-form-fieldset" data-index="3" data-name="profile-tab3">
+								<legend style="display: none;">Услуги</legend>
+								<?php
+								$this->lkEmbed = true;
+								$this->lkPublicMode = 'catalog';
+								echo $this->loadTemplate('public');
+								?>
+							</fieldset>
+						</div>
+					</div>
+					<?php endif; ?>
 					<?php if (!$profileIsClient) : ?>
 						<div class="z-content" data-index="7" data-name="profile-tab7" style="display: none;">
 							<div class="z-content-inner">
@@ -862,6 +871,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		<?php if ($showMasterPublicCard) : ?>
 			<?php
 			$this->lkEmbed = true;
+			$this->lkPublicMode = 'assets';
 			echo $this->loadTemplate('public');
 			?>
 		<?php endif; ?>
@@ -1000,6 +1010,12 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 .lk-notify-inbox { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .09); }
 .lk-notify-inbox-head { display: flex; justify-content: flex-end; margin-bottom: 8px; }
 .lk-notify-empty, .lk-notify-loading { padding: 16px 0; color: #888; text-align: center; }
+.view_profile-tabs .rd-pf-layout--lk-catalog { margin-top: 4px; }
+.view_profile-tabs .rd-pf-layout--lk-catalog .master__services--fullbleed {
+	margin-left: 0;
+	margin-right: 0;
+	width: 100%;
+}
 #jsn-profile-tabs > li.z-tab-activation .z-link { white-space: normal; line-height: 1.2; }
 @media (max-width: 576px) {
 	.view_profile-tabs .service__item--readonly,
@@ -1103,7 +1119,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 			}
 		});
 	});
-	document.querySelectorAll('[data-open-tab="profile-tab5"], [data-open-tab="profile-tab7"]').forEach(function(el){
+	document.querySelectorAll('[data-open-tab="profile-tab5"], [data-open-tab="profile-tab7"], [data-open-tab="profile-tab10"]').forEach(function(el){
 		el.addEventListener('click', function(e){
 			var name = el.getAttribute('data-open-tab');
 			var tab = document.querySelector('#jsn-profile-tabs [data-link="' + name + '"]');
