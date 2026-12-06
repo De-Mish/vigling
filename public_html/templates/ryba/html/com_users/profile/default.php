@@ -356,6 +356,20 @@ if ($emailVerificationStatus === 'blocked') {
 } elseif ($emailVerificationStatus === 'pending' && $activationDeadlineLabel !== '') {
 	$activationTabLabel = 'Активировать до ' . $activationDeadlineLabel;
 }
+$lkHeaderOpenZapisi = false;
+$lkDefaultPanel = 'profile-tab11';
+$lkNavTabCount = 1;
+$lkTabWidth = '100%';
+if ($isOwn) {
+	$lkHeaderOpenZapisi = in_array(Factory::getApplication()->getInput()->getCmd('zapisi', ''), ['day', 'week', 'month'], true);
+	$lkNavTabCount = 1 + ($showMasterPublicCard ? 1 : 0) + ($showActivationTab ? 1 : 0);
+	$lkDefaultPanel = 'profile-tab11';
+	if ($showActivationTab && !$lkHeaderOpenZapisi) {
+		$lkDefaultPanel = $activationTabName;
+	}
+	$lkTabWidth = rtrim(rtrim(number_format(100 / max(1, $lkNavTabCount), 4, '.', ''), '0'), '.') . '%';
+}
+$lkDefaultTab = $lkDefaultPanel;
 $defaultImg = Uri::root() . 'templates/ryba/images/master.png';
 if (!is_file(JPATH_ROOT . '/templates/ryba/images/master.png')) {
 	$defaultImg = Uri::root() . 'components/com_jsn/assets/img/default.jpg';
@@ -664,13 +678,6 @@ if ($isOwn) {
 					if (!class_exists(\Viglin\Component\Orders\Site\Helper\AppointmentsHelper::class, false)) {
 						require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 					}
-					$openZapisi = in_array(Factory::getApplication()->getInput()->getCmd('zapisi', ''), ['day', 'week', 'month'], true);
-					$lkVisibleTabCount = 2 + ($showMasterPublicCard ? 1 : 0) + ($showActivationTab ? 1 : 0);
-					$lkTabWidth = rtrim(rtrim(number_format(100 / max(1, $lkVisibleTabCount), 4, '.', ''), '0'), '.') . '%';
-					$lkDefaultTab = 'profile-tab11';
-					if ($showActivationTab && !$openZapisi) {
-						$lkDefaultTab = $activationTabName;
-					}
 					$zapisiUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['zapisi' => 'day']);
 					?>
 					<a class="btn btn-xs btn-default" href="<?php echo Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (int) $this->data->id); ?>">
@@ -737,13 +744,12 @@ if ($isOwn) {
 		</div>
 		<?php endif; ?>
 		<div class="jsn-p-fields">
-			<div id="jsn-form" class="hover clean mini flat z-icons-light z-shadows z-spaced z-tabs horizontal top-compact top view_profile-tabs">
+			<div id="jsn-form" class="hover clean mini flat z-icons-light z-shadows z-spaced z-tabs horizontal top-compact top view_profile-tabs" data-lk-default-panel="<?php echo $this->escape($lkDefaultPanel); ?>">
 				<ul class="z-tabs-nav z-tabs-mobile" style="display: none;"><li><a class="z-link" style="text-align: left;"><span class="z-title">Профиль</span><span class="z-arrow"></span></a></li></ul>
 				<i class="z-dropdown-arrow"></i>
 				<ul id="jsn-profile-tabs" class="z-tabs-nav z-tabs-desktop">
 					<?php
 					$lkTabs = [
-						['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
 						['index' => $profileIsClient ? '5' : '7', 'link' => $lkNotifyTabLink, 'label' => 'Уведомления'],
 					];
 					if ($showMasterPublicCard) {
@@ -780,6 +786,7 @@ if ($isOwn) {
 					?>
 					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
 					<?php endforeach; ?>
+					<li class="z-tab z-tab--header-only" data-index="11" data-link="profile-tab11" hidden aria-hidden="true"><a class="z-link" tabindex="-1">Записи</a></li>
 					<li class="z-tab z-tab--header-only" data-index="10" data-link="profile-tab10" hidden aria-hidden="true"><a class="z-link" tabindex="-1">Избранное</a></li>
 				</ul>
 				<div class="z-container">
@@ -1079,14 +1086,24 @@ if ($isOwn) {
 			return form.querySelectorAll('.z-container > .z-content');
 		}
 		var zapisiTab = tabForName('profile-tab11');
-		var markedTab = tabsNav.querySelector(':scope > li.z-tab.z-active:not(.z-tab--header-only)');
-		var activeTab = markedTab || tabs[0];
+		var defaultPanelName = form.getAttribute('data-lk-default-panel') || 'profile-tab11';
 		try {
 			var params = new URLSearchParams(window.location.search);
-			if (zapisiTab && params.has('zapisi')) {
-				activeTab = zapisiTab;
+			if (params.has('zapisi')) {
+				defaultPanelName = 'profile-tab11';
 			}
 		} catch (e) {}
+		var activeTab = tabForName(defaultPanelName);
+		var initPanel = panelByName(defaultPanelName);
+		if (!initPanel) {
+			var markedTab = tabsNav.querySelector(':scope > li.z-tab.z-active:not(.z-tab--header-only)');
+			activeTab = markedTab || tabsNav.querySelector(':scope > li.z-tab:not(.z-tab--header-only)');
+			initPanel = activeTab ? panelFor(activeTab) : null;
+		}
+		if (!initPanel) {
+			initPanel = panelByName('profile-tab11');
+			activeTab = zapisiTab;
+		}
 		function revealPanel(next, tabLi) {
 			allPanels().forEach(function(c) {
 				var on = c === next;
@@ -1132,13 +1149,13 @@ if ($isOwn) {
 			if (!window.ViglingPushPrompt || typeof window.ViglingPushPrompt.show !== 'function') return;
 			window.ViglingPushPrompt.show({ reason: 'clients_first_visit' });
 		}
-		var initPanel = panelFor(activeTab);
 		if (initPanel) {
 			revealPanel(initPanel, activeTab);
-		}
-		if (activeTab) {
 			try {
-				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activeTab.getAttribute('data-link') } }));
+				var initName = initPanel.getAttribute('data-name') || (activeTab && activeTab.getAttribute('data-link')) || '';
+				if (initName) {
+					window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: initName } }));
+				}
 			} catch (err) {}
 		}
 		tabsNav.addEventListener('click', function(e) {
@@ -1151,8 +1168,8 @@ if ($isOwn) {
 			showTab(tab, true);
 		});
 		document.addEventListener('click', function(e) {
-			var el = e.target && e.target.closest ? e.target.closest('[data-open-tab]') : null;
-			if (!el || !document.getElementById('easyprofile')) return;
+			var el = e.target && e.target.closest ? e.target.closest('#easyprofile [data-open-tab]') : null;
+			if (!el) return;
 			var name = el.getAttribute('data-open-tab');
 			if (!name) return;
 			e.preventDefault();
@@ -1649,7 +1666,7 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 (function(){
 	window.PUSHNOTIFY_BASE = window.PUSHNOTIFY_BASE || <?php echo json_encode($pushnotifyBase); ?>;
 	window.PUSHNOTIFY_TOKEN_NAME = window.PUSHNOTIFY_TOKEN_NAME || <?php echo json_encode($pushnotifyTokenName); ?>;
-	window.PUSHNOTIFY_TOKEN_VALUE = window.PUSHNOTIFY_TOKEN_VALUE || <?php echo json_encode($pushnotifyTokenName); ?>;
+	window.PUSHNOTIFY_TOKEN_VALUE = window.PUSHNOTIFY_TOKEN_VALUE || <?php echo json_encode($pushnotifyTokenValue); ?>;
 	var listEl = document.getElementById('lk-notify-list');
 	var emptyEl = document.getElementById('lk-notify-empty');
 	var loadingEl = document.getElementById('lk-notify-loading');
