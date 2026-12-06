@@ -581,10 +581,30 @@ if ($showMasterPublicCard) {
 		$lkPublicTailHtml = $lkPublicHtml;
 	}
 }
+
+$lkNotifyPushPanelHtml = '';
+if ($isOwn) {
+	ob_start();
+	?>
+	<div class="lk-notify-wrap lk-notify-wrap--in-tab">
+		<div class="push-notify-block lk-notify-push-menu">
+			<div class="push-notify-row push-notify-row-status">
+				<label class="push-notify-switch" title="Включить/выключить уведомления">
+					<input type="checkbox" id="pushnotify-toggle-input">
+					<span class="push-notify-slider"></span>
+				</label>
+				<span id="pushnotify-status">—</span>
+			</div>
+			<p class="push-notify-hint"><strong>Если вы не получаете PUSH-уведомления, выключите их и включите снова.</strong></p>
+		</div>
+	</div>
+	<?php
+	$lkNotifyPushPanelHtml = (string) ob_get_clean();
+}
 ?>
 <style>
-.lk-notify-btn { position: relative; }
-.lk-notify-badge { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; font-size: 11px; text-align: center; background: #c00; color: #fff; border-radius: 8px; }
+.view_profile-tabs #jsn-profile-tabs a.z-link { position: relative; }
+.lk-notify-badge { position: absolute; top: -4px; right: -2px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; font-size: 11px; text-align: center; background: #c00; color: #fff; border-radius: 8px; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
    name matches reviews → about: 30px bottom + 40px top. */
@@ -652,25 +672,6 @@ if ($showMasterPublicCard) {
 					}
 					$zapisiUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['zapisi' => 'day']);
 					?>
-					<div class="lk-notify-wrap" style="display:inline-block; position:relative; vertical-align:middle;">
-						<button type="button" class="btn btn-xs btn-default lk-notify-btn" id="lk-notify-toggle" aria-expanded="false" data-open-tab="<?php echo $this->escape($lkNotifyTabLink); ?>" title="Уведомления">
-							<i class="fa fa-bell" aria-hidden="true"></i>
-							<span class="lk-notify-label">Уведомления</span>
-							<span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span>
-						</button>
-						<?php if ($isOwn) : ?>
-						<div class="push-notify-block lk-notify-push-menu">
-							<div class="push-notify-row push-notify-row-status">
-								<label class="push-notify-switch" title="Включить/выключить уведомления">
-									<input type="checkbox" id="pushnotify-toggle-input">
-									<span class="push-notify-slider"></span>
-								</label>
-								<span id="pushnotify-status">—</span>
-							</div>
-							<p class="push-notify-hint"><strong>Если вы не получаете PUSH-уведомления, выключите их и включите снова.</strong></p>
-						</div>
-						<?php endif; ?>
-					</div>
 					<a class="btn btn-xs btn-default" href="<?php echo Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (int) $this->data->id); ?>">
 						<i class="jsn-icon jsn-icon-cog"></i> Настройки профиля</a>
 					<a class="btn btn-xs btn-default" href="<?php echo $this->escape($zapisiUrl); ?>" data-open-tab="profile-tab11">
@@ -776,7 +777,7 @@ if ($showMasterPublicCard) {
 							$lkTabClass .= ' z-tab-activation';
 						}
 					?>
-					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><span></span></a></li>
+					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
 					<?php endforeach; ?>
 				</ul>
 				<div class="z-container">
@@ -796,6 +797,7 @@ if ($showMasterPublicCard) {
 							<div class="z-content-inner">
 							<fieldset id="jsn_notify" class="jsn-form-fieldset" data-index="7" data-name="profile-tab7">
 								<legend style="display: none;">Уведомления</legend>
+								<?php echo $lkNotifyPushPanelHtml; ?>
 								<dl class="dl-horizontal">
 									<dt class="no-title">Уведомления профиля</dt>
 									<dd>
@@ -822,6 +824,7 @@ if ($showMasterPublicCard) {
 						<div class="z-content-inner">
 							<fieldset id="jsn_notify" class="jsn-form-fieldset" data-index="5" data-name="profile-tab5">
 								<legend style="display: none;">Уведомления</legend>
+								<?php echo $lkNotifyPushPanelHtml; ?>
 								<dl class="dl-horizontal">
 									<dt class="no-title">Уведомления профиля</dt>
 									<dd>
@@ -1020,7 +1023,8 @@ if ($showMasterPublicCard) {
 .push-notify-switch input:disabled + .push-notify-slider { opacity: 0.6; cursor: not-allowed; }
 .push-notify-row-status { display: flex; align-items: center; gap: 4px; }
 .push-notify-hint { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: #222; }
-.lk-notify-wrap .lk-notify-push-menu { margin-top: 8px; min-width: 220px; }
+.lk-notify-wrap--in-tab { margin: 0 0 16px; }
+.lk-notify-wrap--in-tab .lk-notify-push-menu { min-width: 0; }
 .lk-notify-inbox { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .09); }
 .lk-notify-inbox-head { display: flex; justify-content: flex-end; margin-bottom: 8px; }
 .lk-notify-empty, .lk-notify-loading { padding: 16px 0; color: #888; text-align: center; }
@@ -1067,9 +1071,10 @@ if ($showMasterPublicCard) {
 			activeTab = zapisiTab;
 		}
 	} catch (e) {}
-	function showTab(tab) {
-		if (!tab || tab === activeTab) return;
-		var prev = panelFor(activeTab);
+	function showTab(tab, force) {
+		if (!tab) return;
+		if (!force && tab === activeTab) return;
+		var prev = activeTab ? panelFor(activeTab) : null;
 		var next = panelFor(tab);
 		if (!next) return;
 		tabs.forEach(function(t){ t.classList.toggle('z-active', t === tab); });
@@ -1101,6 +1106,33 @@ if ($showMasterPublicCard) {
 			maybeZapisiNotify();
 		}
 	}
+	function openTabByName(name) {
+		if (!name) return;
+		var tab = document.querySelector('#jsn-profile-tabs [data-link="' + name + '"]');
+		var panel = document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
+		if (!panel) return;
+		if (tab) {
+			showTab(tab, true);
+			return;
+		}
+		var prev = activeTab ? panelFor(activeTab) : null;
+		tabs.forEach(function(t){ t.classList.remove('z-active'); });
+		document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
+			var on = c === panel;
+			c.style.display = on ? 'block' : 'none';
+			c.classList.toggle('z-active', on);
+			if (on) c.style.opacity = '1';
+		});
+		if (prev && prev !== panel) {
+			prev.style.display = 'none';
+			prev.classList.remove('z-active', 'z-tab-animating');
+			prev.style.opacity = '';
+		}
+		activeTab = null;
+		try {
+			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: name } }));
+		} catch (err) {}
+	}
 	function maybeZapisiNotify() {
 		if (window.PUSHNOTIFY_IS_MASTER !== true) return;
 		if (!window.ViglingPushPrompt || typeof window.ViglingPushPrompt.show !== 'function') return;
@@ -1122,24 +1154,18 @@ if ($showMasterPublicCard) {
 			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activeTab.getAttribute('data-link') } }));
 		} catch (err) {}
 	}
-	document.querySelectorAll('[data-open-tab="profile-tab11"]').forEach(function(el){
-		el.addEventListener('click', function(e){
-			if (!zapisiTab) return;
-			e.preventDefault();
-			showTab(zapisiTab);
-			var panel = panelFor(zapisiTab);
-			if (panel && panel.scrollIntoView) {
-				panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-			}
-		});
-	});
-	document.querySelectorAll('[data-open-tab="profile-tab5"], [data-open-tab="profile-tab7"], [data-open-tab="profile-tab10"]').forEach(function(el){
+	document.querySelectorAll('[data-open-tab]').forEach(function(el){
 		el.addEventListener('click', function(e){
 			var name = el.getAttribute('data-open-tab');
-			var tab = document.querySelector('#jsn-profile-tabs [data-link="' + name + '"]');
-			if (!tab) return;
+			if (!name) return;
 			e.preventDefault();
-			showTab(tab);
+			openTabByName(name);
+			if (name === 'profile-tab11' && zapisiTab) {
+				var panel = panelFor(zapisiTab);
+				if (panel && panel.scrollIntoView) {
+					panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				}
+			}
 		});
 	});
 })();
