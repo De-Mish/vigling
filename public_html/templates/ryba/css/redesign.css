@@ -918,15 +918,26 @@ html body#home .home-tile--lead .home-tile__meta {
   html body#home .home-hero .container {
     display: block;
     width: 100%;
-    max-width: 100%;
+    max-width: 1184px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  html body#home .home-hero.search__section .container::after {
+    display: none;
   }
 
   html body#home .home-tiles {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 12px;
     margin: 0;
     width: 100%;
+    max-width: 100%;
+  }
+
+  html body#home .home-tiles > li {
+    min-width: 0;
   }
 
   html body#home .home-tile {
@@ -3766,11 +3777,6 @@ html body section.master__block--stock .accordionItemHeading2 {
    ========================================================================== */
 
 @media (min-width: 1021px) {
-  html body#home .home-hero .container {
-    grid-template-areas: "search tiles";
-    align-content: start;
-  }
-
   html body#home .home-hero__search {
     align-self: center;
     margin-top: 0;
