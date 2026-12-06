@@ -765,6 +765,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 							<fieldset id="jsn_services" class="jsn-form-fieldset" data-index="3" data-name="profile-tab3">
 								<legend style="display: none;">Услуги</legend>
 								<?php
+								$this->lkEmbed = true;
 								$this->lkPublicMode = 'catalog';
 								echo $this->loadTemplate('public');
 								?>
