@@ -7,8 +7,7 @@ if (!class_exists(\Viglin\Component\Orders\Site\Helper\AppointmentsHelper::class
 	require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 }
 
-$openAktsiiArchive = Factory::getApplication()->getInput()->getCmd('aktsii', '') === 'archive';
-$openZapisi = !$openAktsiiArchive;
+$openZapisi = in_array(Factory::getApplication()->getInput()->getCmd('zapisi', ''), ['day', 'week', 'month'], true);
 $appointments = new \stdClass();
 try {
 	\Viglin\Component\Orders\Site\Helper\AppointmentsHelper::fill($appointments);
