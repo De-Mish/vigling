@@ -618,7 +618,6 @@ if ($isOwn) {
 ?>
 <style>
 .view_profile-tabs #jsn-profile-tabs a.z-link { position: relative; }
-#jsn-profile-tabs > li.z-tab--header-only { display: none !important; }
 .lk-notify-badge { position: absolute; top: -4px; right: -2px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; font-size: 11px; text-align: center; background: #c00; color: #fff; border-radius: 8px; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
@@ -786,8 +785,6 @@ if ($isOwn) {
 					?>
 					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="#" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
 					<?php endforeach; ?>
-					<li class="z-tab z-tab--header-only" data-index="11" data-link="profile-tab11" hidden aria-hidden="true"><a class="z-link" tabindex="-1">Записи</a></li>
-					<li class="z-tab z-tab--header-only" data-index="10" data-link="profile-tab10" hidden aria-hidden="true"><a class="z-link" tabindex="-1">Избранное</a></li>
 				</ul>
 				<div class="z-container">
 					<?php echo $this->loadTemplate('appointments'); ?>
@@ -854,7 +851,6 @@ if ($isOwn) {
 							</fieldset>
 						</div>
 					</div>
-						<?php echo $this->loadTemplate('favorites'); ?>
 					<?php endif; ?>
 					<?php if ($showActivationTab) : ?>
 					<div class="z-content" data-index="<?php echo $this->escape($activationTabIndex); ?>" data-name="<?php echo $this->escape($activationTabName); ?>" style="display: none;">
@@ -892,7 +888,7 @@ if ($isOwn) {
 						</div>
 					</div>
 					<?php endif; ?>
-					<?php if (!$profileIsClient) : ?>
+					<?php if ($isOwn) : ?>
 						<?php echo $this->loadTemplate('favorites'); ?>
 					<?php endif; ?>
 				</div>
@@ -1077,63 +1073,37 @@ if ($isOwn) {
 	function runLkTabs() {
 		var root = document.querySelector('#easyprofile.view_profile');
 		if (!root) return;
-		var form = root.querySelector('#jsn-form.view_profile-tabs');
+		var form = root.querySelector('#jsn-form');
 		var tabsNav = root.querySelector('#jsn-profile-tabs');
-		if (!form || !tabsNav) return;
-		var tabs = [];
-		for (var ti = 0; ti < tabsNav.children.length; ti++) {
-			var node = tabsNav.children[ti];
-			if (node.nodeType === 1 && node.classList && node.classList.contains('z-tab')) {
-				tabs.push(node);
-			}
-		}
+		var panelsRoot = form ? form.querySelector('.z-container') : null;
+		if (!form || !tabsNav || !panelsRoot) return;
+		var tabs = tabsNav.querySelectorAll('li.z-tab');
 		if (!tabs.length) return;
 		function panelByName(name) {
 			if (!name) return null;
-			return form.querySelector('.z-container > .z-content[data-name="' + name + '"]');
+			return panelsRoot.querySelector('.z-content[data-name="' + name + '"]');
 		}
-		function panelFor(tab) {
-			return tab ? panelByName(tab.getAttribute('data-link')) : null;
-		}
-		function tabForName(name, headerOnly) {
-			if (!name) return null;
-			var selector = 'li.z-tab[data-link="' + name + '"]';
-			if (headerOnly === false) {
-				selector += ':not(.z-tab--header-only)';
-			} else if (headerOnly === true) {
-				selector += '.z-tab--header-only';
-			}
-			return tabsNav.querySelector(selector);
+		function tabForName(name) {
+			return name ? tabsNav.querySelector('li.z-tab[data-link="' + name + '"]') : null;
 		}
 		function allPanels() {
-			return form.querySelectorAll('.z-container > .z-content');
+			return panelsRoot.querySelectorAll('.z-content[data-name]');
 		}
-		var zapisiTab = tabForName('profile-tab11', true) || tabForName('profile-tab11');
-		var defaultPanelName = form.getAttribute('data-lk-default-panel') || 'profile-tab11';
-		try {
-			var params = new URLSearchParams(window.location.search);
-			if (params.has('zapisi')) {
-				defaultPanelName = 'profile-tab11';
-			}
-		} catch (e) {}
-		var activeTab = tabForName(defaultPanelName, false) || tabForName(defaultPanelName, true);
-		var initPanel = panelByName(defaultPanelName);
-		if (!initPanel) {
-			var markedTab = tabsNav.querySelector('li.z-tab.z-active:not(.z-tab--header-only)');
-			activeTab = markedTab;
-			for (var mi = 0; mi < tabs.length; mi++) {
-				if (!tabs[mi].classList.contains('z-tab--header-only')) {
-					if (!activeTab) activeTab = tabs[mi];
-					break;
-				}
-			}
-			initPanel = activeTab ? panelFor(activeTab) : null;
+		function fireTabShown(name) {
+			if (!name) return;
+			try {
+				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: name } }));
+			} catch (err) {}
 		}
-		if (!initPanel) {
-			initPanel = panelByName('profile-tab11');
-			activeTab = zapisiTab;
+		function maybeZapisiNotify(name) {
+			if (name !== 'profile-tab11') return;
+			if (window.PUSHNOTIFY_IS_MASTER !== true) return;
+			if (!window.ViglingPushPrompt || typeof window.ViglingPushPrompt.show !== 'function') return;
+			window.ViglingPushPrompt.show({ reason: 'clients_first_visit' });
 		}
-		function revealPanel(next, tabLi) {
+		var activePanelName = '';
+		function revealPanel(next, tabLi, panelName) {
+			if (!next) return;
 			allPanels().forEach(function(c) {
 				var on = c === next;
 				c.classList.toggle('lk-tab-panel--open', on);
@@ -1141,75 +1111,67 @@ if ($isOwn) {
 				c.classList.remove('z-tab-animating');
 				c.style.opacity = '';
 			});
-			tabs.forEach(function(t) {
-				t.classList.toggle('z-active', t === tabLi);
-			});
-			activeTab = tabLi || null;
-		}
-		function showTab(tab, force) {
-			if (!tab) return;
-			var next = panelFor(tab);
-			if (!next) return;
-			if (!force && tab === activeTab && next.classList.contains('lk-tab-panel--open')) return;
-			revealPanel(next, tab);
-			try {
-				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: tab.getAttribute('data-link') } }));
-			} catch (err) {}
-			if (zapisiTab && tab === zapisiTab) {
-				maybeZapisiNotify();
+			for (var i = 0; i < tabs.length; i++) {
+				tabs[i].classList.toggle('z-active', tabs[i] === tabLi);
 			}
+			activePanelName = panelName || next.getAttribute('data-name') || '';
 		}
 		function openTabByName(name) {
 			if (!name) return;
-			var tab = tabForName(name, true) || tabForName(name, false);
-			if (tab) {
-				showTab(tab, true);
-				return;
-			}
 			var panel = panelByName(name);
 			if (!panel) return;
-			revealPanel(panel, null);
-			try {
-				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: name } }));
-			} catch (err) {}
+			var tabLi = tabForName(name);
+			revealPanel(panel, tabLi || null, name);
+			fireTabShown(name);
+			maybeZapisiNotify(name);
+			if (panelsRoot.scrollIntoView) {
+				panelsRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			}
 		}
-		function maybeZapisiNotify() {
-			if (window.PUSHNOTIFY_IS_MASTER !== true) return;
-			if (!window.ViglingPushPrompt || typeof window.ViglingPushPrompt.show !== 'function') return;
-			window.ViglingPushPrompt.show({ reason: 'clients_first_visit' });
+		window.ViglingLkOpenPanel = openTabByName;
+		var defaultPanelName = form.getAttribute('data-lk-default-panel') || 'profile-tab11';
+		try {
+			var params = new URLSearchParams(window.location.search);
+			if (params.has('zapisi')) {
+				defaultPanelName = 'profile-tab11';
+			}
+		} catch (e) {}
+		var initPanel = panelByName(defaultPanelName);
+		if (!initPanel) {
+			var markedTab = tabsNav.querySelector('li.z-tab.z-active');
+			initPanel = markedTab ? panelByName(markedTab.getAttribute('data-link')) : null;
+			if (!initPanel && tabs[0]) {
+				initPanel = panelByName(tabs[0].getAttribute('data-link'));
+			}
+		}
+		if (!initPanel) {
+			initPanel = panelByName('profile-tab11');
+			defaultPanelName = 'profile-tab11';
 		}
 		if (initPanel) {
-			revealPanel(initPanel, activeTab);
-			try {
-				var initName = initPanel.getAttribute('data-name') || (activeTab && activeTab.getAttribute('data-link')) || '';
-				if (initName) {
-					window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: initName } }));
-				}
-			} catch (err) {}
+			revealPanel(initPanel, tabForName(defaultPanelName), defaultPanelName);
+			fireTabShown(defaultPanelName);
 		}
 		tabsNav.addEventListener('click', function(e) {
 			var link = e.target && e.target.closest ? e.target.closest('a.z-link') : null;
 			if (!link || !tabsNav.contains(link)) return;
 			var tab = link.closest('li.z-tab');
-			if (!tab || tab.classList.contains('z-tab--header-only')) return;
+			if (!tab) return;
 			e.preventDefault();
 			e.stopImmediatePropagation();
-			showTab(tab, true);
+			var name = tab.getAttribute('data-link');
+			if (!name) return;
+			openTabByName(name);
 		}, true);
-		document.addEventListener('click', function(e) {
-			var el = e.target && e.target.closest ? e.target.closest('#easyprofile [data-open-tab]') : null;
-			if (!el) return;
+		root.addEventListener('click', function(e) {
+			var el = e.target && e.target.closest ? e.target.closest('[data-open-tab]') : null;
+			if (!el || !root.contains(el)) return;
 			var name = el.getAttribute('data-open-tab');
 			if (!name) return;
 			e.preventDefault();
+			e.stopImmediatePropagation();
 			openTabByName(name);
-			if (name === 'profile-tab11' && zapisiTab) {
-				var panel = panelFor(zapisiTab);
-				if (panel && panel.scrollIntoView) {
-					panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-				}
-			}
-		});
+		}, true);
 	}
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', runLkTabs);
