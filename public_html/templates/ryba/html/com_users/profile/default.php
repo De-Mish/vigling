@@ -604,6 +604,7 @@ if ($isOwn) {
 ?>
 <style>
 .view_profile-tabs #jsn-profile-tabs a.z-link { position: relative; }
+#jsn-profile-tabs > li.z-tab--header-only { display: none !important; }
 .lk-notify-badge { position: absolute; top: -4px; right: -2px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; font-size: 11px; text-align: center; background: #c00; color: #fff; border-radius: 8px; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
@@ -779,6 +780,7 @@ if ($isOwn) {
 					?>
 					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
 					<?php endforeach; ?>
+					<li class="z-tab z-tab--header-only" data-index="10" data-link="profile-tab10" hidden aria-hidden="true"><a class="z-link" tabindex="-1">Избранное</a></li>
 				</ul>
 				<div class="z-container">
 					<?php echo $this->loadTemplate('appointments'); ?>
@@ -1054,108 +1056,103 @@ if ($isOwn) {
 </style>
 <script>
 (function(){
-	var tabs = document.querySelectorAll('#jsn-profile-tabs > li.z-tab');
-	if (!tabs.length) return;
-	function panelFor(tab) {
-		if (!tab) return null;
-		var name = tab.getAttribute('data-link');
-		if (!name) return null;
-		return document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
-	}
-	var zapisiTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab11"]');
-	var markedTab = document.querySelector('#jsn-profile-tabs > li.z-tab.z-active');
-	var activeTab = markedTab || tabs[0];
-	try {
-		var params = new URLSearchParams(window.location.search);
-		if (zapisiTab && params.has('zapisi')) {
-			activeTab = zapisiTab;
+	function runLkTabs() {
+		var form = document.getElementById('jsn-form');
+		var tabsNav = document.getElementById('jsn-profile-tabs');
+		if (!form || !tabsNav) return;
+		var tabs = tabsNav.querySelectorAll(':scope > li.z-tab');
+		if (!tabs.length) return;
+		function panelByName(name) {
+			if (!name) return null;
+			var panel = form.querySelector('.z-container > .z-content[data-name="' + name + '"]');
+			if (panel) return panel;
+			var easy = document.getElementById('easyprofile');
+			return easy ? easy.querySelector('.z-container > .z-content[data-name="' + name + '"]') : null;
 		}
-	} catch (e) {}
-	function showTab(tab, force) {
-		if (!tab) return;
-		if (!force && tab === activeTab) return;
-		var prev = activeTab ? panelFor(activeTab) : null;
-		var next = panelFor(tab);
-		if (!next) return;
-		tabs.forEach(function(t){ t.classList.toggle('z-active', t === tab); });
-		document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
-			c.classList.toggle('z-active', c === next);
-		});
-		next.style.display = 'block';
-		next.style.opacity = '0';
-		next.offsetHeight;
-		if (prev) {
-			prev.classList.add('z-tab-animating');
-			prev.style.opacity = '0';
+		function panelFor(tab) {
+			return tab ? panelByName(tab.getAttribute('data-link')) : null;
 		}
-		next.style.opacity = '1';
-		function onPrevEnd() {
-			if (!prev) return;
-			prev.removeEventListener('transitionend', onPrevEnd);
-			prev.style.display = 'none';
-			prev.classList.remove('z-tab-animating');
-			prev.style.opacity = '';
+		function tabForName(name) {
+			return name ? tabsNav.querySelector('[data-link="' + name + '"]') : null;
 		}
-		if (prev) prev.addEventListener('transitionend', onPrevEnd);
-		else onPrevEnd();
-		activeTab = tab;
+		function allPanels() {
+			return form.querySelectorAll('.z-container > .z-content');
+		}
+		var zapisiTab = tabForName('profile-tab11');
+		var markedTab = tabsNav.querySelector(':scope > li.z-tab.z-active:not(.z-tab--header-only)');
+		var activeTab = markedTab || tabs[0];
 		try {
-			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: tab.getAttribute('data-link') } }));
-		} catch (err) {}
-		if (zapisiTab && tab === zapisiTab) {
-			maybeZapisiNotify();
+			var params = new URLSearchParams(window.location.search);
+			if (zapisiTab && params.has('zapisi')) {
+				activeTab = zapisiTab;
+			}
+		} catch (e) {}
+		function revealPanel(next, tabLi) {
+			allPanels().forEach(function(c) {
+				var on = c === next;
+				c.style.display = on ? 'block' : 'none';
+				c.classList.toggle('z-active', on);
+				c.classList.remove('z-tab-animating');
+				c.style.opacity = on ? '1' : '';
+			});
+			tabs.forEach(function(t) {
+				t.classList.toggle('z-active', t === tabLi);
+			});
+			activeTab = tabLi || null;
 		}
-	}
-	function openTabByName(name) {
-		if (!name) return;
-		var tab = document.querySelector('#jsn-profile-tabs [data-link="' + name + '"]');
-		var panel = document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
-		if (!panel) return;
-		if (tab) {
+		function showTab(tab, force) {
+			if (!tab) return;
+			var next = panelFor(tab);
+			if (!next) return;
+			if (!force && tab === activeTab && next.style.display === 'block') return;
+			revealPanel(next, tab);
+			try {
+				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: tab.getAttribute('data-link') } }));
+			} catch (err) {}
+			if (zapisiTab && tab === zapisiTab) {
+				maybeZapisiNotify();
+			}
+		}
+		function openTabByName(name) {
+			if (!name) return;
+			var tab = tabForName(name);
+			if (tab) {
+				showTab(tab, true);
+				return;
+			}
+			var panel = panelByName(name);
+			if (!panel) return;
+			revealPanel(panel, null);
+			try {
+				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: name } }));
+			} catch (err) {}
+		}
+		function maybeZapisiNotify() {
+			if (window.PUSHNOTIFY_IS_MASTER !== true) return;
+			if (!window.ViglingPushPrompt || typeof window.ViglingPushPrompt.show !== 'function') return;
+			window.ViglingPushPrompt.show({ reason: 'clients_first_visit' });
+		}
+		var initPanel = panelFor(activeTab);
+		if (initPanel) {
+			revealPanel(initPanel, activeTab);
+		}
+		if (activeTab) {
+			try {
+				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activeTab.getAttribute('data-link') } }));
+			} catch (err) {}
+		}
+		tabsNav.addEventListener('click', function(e) {
+			var link = e.target && e.target.closest ? e.target.closest('a.z-link') : null;
+			if (!link || !tabsNav.contains(link)) return;
+			var tab = link.closest('li.z-tab');
+			if (!tab || tab.classList.contains('z-tab--header-only')) return;
+			e.preventDefault();
+			e.stopPropagation();
 			showTab(tab, true);
-			return;
-		}
-		var prev = activeTab ? panelFor(activeTab) : null;
-		tabs.forEach(function(t){ t.classList.remove('z-active'); });
-		document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
-			var on = c === panel;
-			c.style.display = on ? 'block' : 'none';
-			c.classList.toggle('z-active', on);
-			if (on) c.style.opacity = '1';
 		});
-		if (prev && prev !== panel) {
-			prev.style.display = 'none';
-			prev.classList.remove('z-active', 'z-tab-animating');
-			prev.style.opacity = '';
-		}
-		activeTab = null;
-		try {
-			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: name } }));
-		} catch (err) {}
-	}
-	function maybeZapisiNotify() {
-		if (window.PUSHNOTIFY_IS_MASTER !== true) return;
-		if (!window.ViglingPushPrompt || typeof window.ViglingPushPrompt.show !== 'function') return;
-		window.ViglingPushPrompt.show({ reason: 'clients_first_visit' });
-	}
-	document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
-		var on = activeTab && c.getAttribute('data-name') === activeTab.getAttribute('data-link');
-		c.style.display = on ? 'block' : 'none';
-		c.classList.toggle('z-active', !!on);
-		if (on) c.style.opacity = '1';
-	});
-	tabs.forEach(function(tab){
-		tab.classList.toggle('z-active', tab === activeTab);
-		var a = tab.querySelector('a');
-		if (a) a.addEventListener('click', function(e){ e.preventDefault(); showTab(tab); });
-	});
-	if (activeTab) {
-		try {
-			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activeTab.getAttribute('data-link') } }));
-		} catch (err) {}
-	}
-	document.querySelectorAll('[data-open-tab]').forEach(function(el){
-		el.addEventListener('click', function(e){
+		document.addEventListener('click', function(e) {
+			var el = e.target && e.target.closest ? e.target.closest('[data-open-tab]') : null;
+			if (!el || !document.getElementById('easyprofile')) return;
 			var name = el.getAttribute('data-open-tab');
 			if (!name) return;
 			e.preventDefault();
@@ -1167,7 +1164,12 @@ if ($isOwn) {
 				}
 			}
 		});
-	});
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', runLkTabs);
+	} else {
+		runLkTabs();
+	}
 })();
 </script>
 <script>
