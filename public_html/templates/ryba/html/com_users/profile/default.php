@@ -559,6 +559,28 @@ $this->lkFavorites = $lkFavorites;
 $this->lkFavoritesAjax = Route::_('index.php?option=com_ajax&group=ajax&plugin=quickauth&format=json', false);
 $this->lkFavoritesTokenName = $pushnotifyTokenName;
 $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
+
+$lkPublicCatalogHtml = '';
+$lkPublicTailHtml = '';
+if ($showMasterPublicCard) {
+	$this->lkEmbed = true;
+	unset($this->lkPublicMode);
+	ob_start();
+	echo $this->loadTemplate('public');
+	$lkPublicHtml = (string) ob_get_clean();
+	$catalogBegin = '<!-- vigling-lk-catalog-begin -->';
+	$tailBegin = '<!-- vigling-lk-public-tail -->';
+	$bPos = strpos($lkPublicHtml, $catalogBegin);
+	$tPos = strpos($lkPublicHtml, $tailBegin);
+	if ($bPos !== false && $tPos !== false && $tPos > $bPos) {
+		$lkPublicCatalogHtml = '<div class="rd-pf-layout rd-pf-layout--lk-catalog">'
+			. substr($lkPublicHtml, $bPos + strlen($catalogBegin), $tPos - $bPos - strlen($catalogBegin))
+			. '</div>';
+		$lkPublicTailHtml = substr($lkPublicHtml, $tPos);
+	} else {
+		$lkPublicTailHtml = $lkPublicHtml;
+	}
+}
 ?>
 <style>
 .lk-notify-btn { position: relative; }
@@ -764,11 +786,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						<div class="z-content-inner">
 							<fieldset id="jsn_services" class="jsn-form-fieldset" data-index="3" data-name="profile-tab3">
 								<legend style="display: none;">Услуги</legend>
-								<?php
-								$this->lkEmbed = true;
-								$this->lkPublicMode = 'catalog';
-								echo $this->loadTemplate('public');
-								?>
+								<?php echo $lkPublicCatalogHtml; ?>
 							</fieldset>
 						</div>
 					</div>
@@ -868,12 +886,8 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 				</div>
 			</div>
 		</div>
-		<?php if ($showMasterPublicCard) : ?>
-			<?php
-			$this->lkEmbed = true;
-			$this->lkPublicMode = 'assets';
-			echo $this->loadTemplate('public');
-			?>
+		<?php if ($showMasterPublicCard && $lkPublicTailHtml !== '') : ?>
+			<?php echo $lkPublicTailHtml; ?>
 		<?php endif; ?>
 		<?php if (!$showMasterPublicCard && $profileIsMaster) : ?>
 		<div class="jsn-p-bottom">
