@@ -1203,10 +1203,12 @@ html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-row-status 
   font-weight: 700;
   color: #111;
 }
-html body #content #jsn_notify .push-notify-hint {
+html body #content #jsn_notify .push-notify-hint,
+html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint {
   margin: 8px 0 0;
 }
-html body #content #jsn_notify .push-notify-hint strong {
+html body #content #jsn_notify .push-notify-hint strong,
+html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint strong {
   font-size: 13px;
   line-height: 18px;
   font-weight: 400;

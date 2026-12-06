@@ -393,7 +393,7 @@ final class UserCoursesService
                     'slot_end_utc' => (string) ($row['ends_at_utc'] ?? ''),
                     'slot_capacity_total' => (int) ($row['capacity_total'] ?? 0),
                 ];
-            }, $rows), true);
+            }, $rows));
         } catch (\Throwable $e) {
             return [];
         }
