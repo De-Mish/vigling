@@ -23,10 +23,6 @@ $app = Factory::getApplication();
 $currentUser = $app->getIdentity();
 $profileOwnerId = (int) ($this->data->id ?? 0);
 $isLkEmbed = !empty($this->lkEmbed);
-$lkPublicMode = (string) ($this->lkPublicMode ?? 'full');
-$publicShowCatalog = in_array($lkPublicMode, ['full', 'catalog'], true);
-$publicShowTail = in_array($lkPublicMode, ['full', 'assets'], true);
-$publicCatalogOnly = $lkPublicMode === 'catalog';
 $isGuestViewer = (int) $currentUser->id === 0;
 $guestBookingQuickAuthTitle = 'Авторизуйтесь, чтобы записаться';
 $guestCallQuickAuthTitle = 'Авторизуйтесь, чтобы позвонить мастеру';
@@ -962,10 +958,6 @@ if (empty($isLkEmbed)) {
 	}
 }
 ?>
-<?php if ($publicShowCatalog) : ?>
-<?php if ($publicCatalogOnly) : ?>
-<div class="rd-pf-layout rd-pf-layout--lk-catalog">
-<?php else : ?>
 <div class="rd-pf-layout">
 <div<?php echo $isLkEmbed ? '' : ' id="easyprofile"'; ?> class="view_profile view_profile-public<?php echo $isLkEmbed ? ' view_profile-public--embed' : ''; ?>">
 	<?php if (empty($isLkEmbed)) : ?>
@@ -996,7 +988,6 @@ if (empty($isLkEmbed)) {
 		</div>
 	</div>
 	<?php endif; ?>
-	<?php if (!$publicCatalogOnly) : ?>
 	<div class="masters__big-info col-md-6">
 		<div class="masters__big-info-head">
 			<?php if (empty($isLkEmbed)) : ?>
@@ -1070,8 +1061,6 @@ if (empty($isLkEmbed)) {
 	</div>
 	<div class="clearFloat"></div>
 </div>
-	<?php endif; ?>
-<?php endif; ?>
 
 <?php
 // TEMPORARY: online booking is paused except for allowlisted masters (see BookingPauseHelper).
@@ -2319,12 +2308,7 @@ if ($bookingPaused) : ?>
 	<?php endif; ?>
 
 </div>
-<?php endif; ?>
-<?php if ($publicCatalogOnly) {
-	return;
-} ?>
 <!-- vigling-lk-public-tail -->
-<?php if ($publicShowTail) : ?>
 	<div class="modal fade" id="zapis" role="dialog" aria-labelledby="zapisModalLabel" aria-hidden="true">
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
@@ -4979,4 +4963,3 @@ if ($bookingPaused) : ?>
 	}
 })();
 </script>
-<?php endif; ?>
