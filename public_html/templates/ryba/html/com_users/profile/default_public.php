@@ -1071,6 +1071,7 @@ if (empty($isLkEmbed)) {
 	<div class="clearFloat"></div>
 </div>
 	<?php endif; ?>
+<?php endif; ?>
 
 <?php
 // TEMPORARY: online booking is paused except for allowlisted masters (see BookingPauseHelper).
