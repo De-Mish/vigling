@@ -1187,13 +1187,15 @@ html body #content .view_profile-tabs .stocks-subnav__btn.is-active {
 }
 
 /* Notifications (cabinet): one card, grey hint. */
-html body #content #jsn_notify .push-notify-block {
+html body #content #jsn_notify .push-notify-block,
+html body #content .lk-notify-wrap .lk-notify-push-menu {
   padding: 14px 16px;
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 2px 14px rgba(0, 0, 0, .09);
 }
-html body #content #jsn_notify .push-notify-row-status {
+html body #content #jsn_notify .push-notify-row-status,
+html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-row-status {
   display: flex;
   align-items: center;
   gap: 12px;

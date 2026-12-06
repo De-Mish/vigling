@@ -4724,6 +4724,12 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		open.hidden = searchId > 0;
 		options.hidden = true;
 		selected.querySelector('.course-search-selected-text').textContent = label || '';
+		var row = partNode.closest('.service__item');
+		var linkToggle = row ? row.querySelector('.course-link-search-toggle') : null;
+		if (linkToggle && searchId > 0 && !linkToggle.checked) {
+			linkToggle.checked = true;
+			syncCourseModeState(row);
+		}
 	}
 	function addCourseRow(categoryLabel, rowData) {
 	var catId = parseInt(categoryLabel.getAttribute('data-id') || '0', 10);
@@ -4906,7 +4912,17 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 					capacity: parseInt(partCapacity ? String(partCapacity.value || '1') : '1', 10) || 1,
 					slotStartLocal: partLocal,
 					slotStartUtc: normalizeDatetimeFromLocal(partLocal),
-					linkedSearch: linkToggle && linkToggle.checked ? { part_no: parseInt(partNode.getAttribute('data-part') || '1', 10) || 1, search_id: parseInt(String((partNode.querySelector('.course-linked-search-id') || {}).value || '0'), 10) || 0, search_slot_id: parseInt(String((partNode.querySelector('.course-linked-search-slot-id') || {}).value || '0'), 10) || 0 } : null,
+					linkedSearch: (function () {
+						var searchId = parseInt(String((partNode.querySelector('.course-linked-search-id') || {}).value || '0'), 10) || 0;
+						if (searchId <= 0) {
+							return null;
+						}
+						return {
+							part_no: parseInt(partNode.getAttribute('data-part') || '1', 10) || 1,
+							search_id: searchId,
+							search_slot_id: parseInt(String((partNode.querySelector('.course-linked-search-slot-id') || {}).value || '0'), 10) || 0
+						};
+					})(),
 					bookingCount: parseInt(String(partNode.getAttribute('data-booking-count') || '0'), 10) || 0
 				};
 			});

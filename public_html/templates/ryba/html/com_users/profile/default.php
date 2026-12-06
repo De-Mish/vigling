@@ -25,7 +25,7 @@ if (!$isOwn && $profileOwnerId > 0) {
 }
 $openZapisi = false;
 $lkTabWidth = '25%';
-$lkDefaultTab = 'profile-tab11';
+$lkDefaultTab = 'profile-tab7';
 $profileGroups = $profileOwnerId > 0 ? Access::getGroupsByUser($profileOwnerId, false) : [];
 $profileIsMaster = class_exists(\Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::class, false)
 	? \Joomla\Plugin\User\Vigling\Helper\MasterGroupHelper::isMasterGroupList($profileGroups)
@@ -118,6 +118,8 @@ if ($profileIsAdministrator) {
 	$roleLabel = 'Клиент';
 }
 $profileIsClient = !$profileIsMaster && !$profileIsAdministrator && $profileMasterType !== '1' && $profileMasterType !== '2';
+$lkNotifyTabLink = $profileIsClient ? 'profile-tab5' : 'profile-tab7';
+$lkDefaultTab = $lkNotifyTabLink;
 $profileReviews = [];
 if ($isOwn && $profileIsClient && $profileOwnerId > 0) {
 	try {
@@ -621,29 +623,32 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 					}
 					$openZapisi = in_array(Factory::getApplication()->getInput()->getCmd('zapisi', ''), ['day', 'week', 'month'], true);
-					$lkVisibleTabCount = $showActivationTab ? 4 : 3;
+					$lkVisibleTabCount = $showActivationTab ? 3 : 2;
 					$lkTabWidth = rtrim(rtrim(number_format(100 / $lkVisibleTabCount, 4, '.', ''), '0'), '.') . '%';
-					$lkDefaultTab = 'profile-tab11';
-					if ($showActivationTab && !$openZapisi) {
+					$lkDefaultTab = $openZapisi ? '' : $lkNotifyTabLink;
+					if (!$openZapisi && $showActivationTab) {
 						$lkDefaultTab = $activationTabName;
 					}
 					$zapisiUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['zapisi' => 'day']);
 					?>
 					<div class="lk-notify-wrap" style="display:inline-block; position:relative; vertical-align:middle;">
-						<button type="button" class="btn btn-xs btn-default lk-notify-btn" id="lk-notify-toggle" aria-expanded="false" aria-haspopup="true" title="Уведомления">
+						<button type="button" class="btn btn-xs btn-default lk-notify-btn" id="lk-notify-toggle" aria-expanded="false" data-open-tab="<?php echo $this->escape($lkNotifyTabLink); ?>" title="Уведомления">
 							<i class="fa fa-bell" aria-hidden="true"></i>
 							<span class="lk-notify-label">Уведомления</span>
 							<span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span>
 						</button>
-						<div class="lk-notify-dropdown" id="lk-notify-dropdown" style="display:none; position:absolute; top:100%; right:0; margin-top:4px; min-width:320px; max-width:400px; max-height:70vh; overflow:auto; background:#fff; border:1px solid #ddd; border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:1000;">
-							<div class="lk-notify-header" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-bottom:1px solid #eee; font-weight:bold;">
-								<span>Уведомления</span>
-								<button type="button" class="btn btn-xs btn-default" id="lk-notify-read-all" style="display:none; font-weight:normal;">Прочитать все</button>
+						<?php if ($isOwn) : ?>
+						<div class="push-notify-block lk-notify-push-menu">
+							<div class="push-notify-row push-notify-row-status">
+								<label class="push-notify-switch" title="Включить/выключить уведомления">
+									<input type="checkbox" id="pushnotify-toggle-input">
+									<span class="push-notify-slider"></span>
+								</label>
+								<span id="pushnotify-status">—</span>
 							</div>
-							<div class="lk-notify-list" id="lk-notify-list"></div>
-							<div class="lk-notify-empty" id="lk-notify-empty" style="display:none; padding:16px; color:#888;">Нет уведомлений</div>
-							<div class="lk-notify-loading" id="lk-notify-loading" style="display:none; padding:16px; text-align:center;">Загрузка…</div>
+							<p class="push-notify-hint"><strong>Если вы не получаете PUSH-уведомления, выключите их и включите снова.</strong></p>
 						</div>
+						<?php endif; ?>
 					</div>
 					<a class="btn btn-xs btn-default" href="<?php echo Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (int) $this->data->id); ?>">
 						<i class="jsn-icon jsn-icon-cog"></i> Настройки профиля</a>
@@ -714,12 +719,10 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 					<?php
 					$lkTabs = $profileIsClient
 						? [
-							['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
 							['index' => '5', 'link' => 'profile-tab5', 'label' => 'Уведомления'],
 							['index' => '10', 'link' => 'profile-tab10', 'label' => 'Избранное'],
 						]
 						: [
-							['index' => '11', 'link' => 'profile-tab11', 'label' => 'Записи'],
 							['index' => '7', 'link' => 'profile-tab7', 'label' => 'Уведомления'],
 							['index' => '10', 'link' => 'profile-tab10', 'label' => 'Избранное'],
 						];
@@ -748,7 +751,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 						if ($lkTabPos === $lkTabLast) {
 							$lkTabClass .= ' z-last';
 						}
-						if ($lkDefaultTab === $lkTab['link']) {
+						if ($lkDefaultTab !== '' && $lkDefaultTab === $lkTab['link']) {
 							$lkTabClass .= ' z-active';
 						}
 						if (!empty($lkTab['activation'])) {
@@ -766,18 +769,16 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 							<fieldset id="jsn_notify" class="jsn-form-fieldset" data-index="7" data-name="profile-tab7">
 								<legend style="display: none;">Уведомления</legend>
 								<dl class="dl-horizontal">
-									<dt class="no-title">Push-уведомления</dt>
+									<dt class="no-title">Уведомления профиля</dt>
 									<dd>
 										<?php if ($isOwn) : ?>
-										<div class="push-notify-block">
-											<div class="push-notify-row push-notify-row-status">
-												<label class="push-notify-switch" title="Включить/выключить уведомления">
-													<input type="checkbox" id="pushnotify-toggle-input">
-													<span class="push-notify-slider"></span>
-												</label>
-												<span id="pushnotify-status">—</span>
+										<div class="lk-notify-inbox">
+											<div class="lk-notify-inbox-head">
+												<button type="button" class="btn btn-xs btn-default" id="lk-notify-read-all" style="display:none;">Прочитать все</button>
 											</div>
-											<p class="push-notify-hint"><strong>Если вы не получаете PUSH-уведомления, выключите их и включите снова.</strong></p>
+											<div class="lk-notify-list" id="lk-notify-list"></div>
+											<div class="lk-notify-empty" id="lk-notify-empty" style="display:none;">Нет уведомлений</div>
+											<div class="lk-notify-loading" id="lk-notify-loading" style="display:none;">Загрузка…</div>
 										</div>
 										<?php else : ?>
 										<span>—</span>
@@ -794,18 +795,16 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 							<fieldset id="jsn_notify" class="jsn-form-fieldset" data-index="5" data-name="profile-tab5">
 								<legend style="display: none;">Уведомления</legend>
 								<dl class="dl-horizontal">
-									<dt class="no-title">Push-уведомления</dt>
+									<dt class="no-title">Уведомления профиля</dt>
 									<dd>
 										<?php if ($isOwn) : ?>
-										<div class="push-notify-block">
-											<div class="push-notify-row push-notify-row-status">
-												<label class="push-notify-switch" title="Включить/выключить уведомления">
-													<input type="checkbox" id="pushnotify-toggle-input">
-													<span class="push-notify-slider"></span>
-												</label>
-												<span id="pushnotify-status">—</span>
+										<div class="lk-notify-inbox">
+											<div class="lk-notify-inbox-head">
+												<button type="button" class="btn btn-xs btn-default" id="lk-notify-read-all" style="display:none;">Прочитать все</button>
 											</div>
-											<p class="push-notify-hint"><strong>Если вы не получаете PUSH-уведомления, выключите их и включите снова.</strong></p>
+											<div class="lk-notify-list" id="lk-notify-list"></div>
+											<div class="lk-notify-empty" id="lk-notify-empty" style="display:none;">Нет уведомлений</div>
+											<div class="lk-notify-loading" id="lk-notify-loading" style="display:none;">Загрузка…</div>
 										</div>
 										<?php else : ?>
 										<span>—</span>
@@ -996,6 +995,10 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 .push-notify-switch input:disabled + .push-notify-slider { opacity: 0.6; cursor: not-allowed; }
 .push-notify-row-status { display: flex; align-items: center; gap: 4px; }
 .push-notify-hint { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: #222; }
+.lk-notify-wrap .lk-notify-push-menu { margin-top: 8px; min-width: 220px; }
+.lk-notify-inbox { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .09); }
+.lk-notify-inbox-head { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.lk-notify-empty, .lk-notify-loading { padding: 16px 0; color: #888; text-align: center; }
 #jsn-profile-tabs > li.z-tab-activation .z-link { white-space: normal; line-height: 1.2; }
 @media (max-width: 576px) {
 	.view_profile-tabs .service__item--readonly,
@@ -1024,47 +1027,65 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		if (!name) return null;
 		return document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
 	}
-	var zapisiTab = document.querySelector('#jsn-profile-tabs [data-link="profile-tab11"]');
+	var zapisiPanel = document.querySelector('#jsn-form .z-container > .z-content[data-name="profile-tab11"]');
 	var markedTab = document.querySelector('#jsn-profile-tabs > li.z-tab.z-active');
 	var activeTab = markedTab || tabs[0];
+	var activePanelName = activeTab ? activeTab.getAttribute('data-link') : '';
 	try {
 		var params = new URLSearchParams(window.location.search);
-		if (zapisiTab && params.has('zapisi')) {
-			activeTab = zapisiTab;
+		if (zapisiPanel && params.has('zapisi')) {
+			activeTab = null;
+			activePanelName = 'profile-tab11';
 		}
 	} catch (e) {}
-	function showTab(tab) {
-		if (!tab || tab === activeTab) return;
-		var prev = panelFor(activeTab);
-		var next = panelFor(tab);
+	function panelByName(name) {
+		if (!name) return null;
+		return document.querySelector('#jsn-form .z-container > .z-content[data-name="' + name + '"]');
+	}
+	function showPanel(name, tab) {
+		if (!name) return;
+		var next = panelByName(name);
 		if (!next) return;
-		tabs.forEach(function(t){ t.classList.toggle('z-active', t === tab); });
+		var prev = panelByName(activePanelName);
+		if (tab === activeTab && name === activePanelName) return;
+		tabs.forEach(function(t){ t.classList.toggle('z-active', !!tab && t === tab); });
 		document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
 			c.classList.toggle('z-active', c === next);
 		});
 		next.style.display = 'block';
 		next.style.opacity = '0';
 		next.offsetHeight;
-		if (prev) {
+		if (prev && prev !== next) {
 			prev.classList.add('z-tab-animating');
 			prev.style.opacity = '0';
 		}
 		next.style.opacity = '1';
 		function onPrevEnd() {
-			if (!prev) return;
+			if (!prev || prev === next) return;
 			prev.removeEventListener('transitionend', onPrevEnd);
 			prev.style.display = 'none';
 			prev.classList.remove('z-tab-animating');
 			prev.style.opacity = '';
 		}
-		if (prev) prev.addEventListener('transitionend', onPrevEnd);
+		if (prev && prev !== next) prev.addEventListener('transitionend', onPrevEnd);
 		else onPrevEnd();
-		activeTab = tab;
+		activeTab = tab || null;
+		activePanelName = name;
 		try {
-			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: tab.getAttribute('data-link') } }));
+			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: name } }));
 		} catch (err) {}
-		if (zapisiTab && tab === zapisiTab) {
+		if (name === 'profile-tab11') {
 			maybeZapisiNotify();
+		}
+	}
+	function showTab(tab) {
+		if (!tab) return;
+		showPanel(tab.getAttribute('data-link'), tab);
+	}
+	function showZapisiPanel() {
+		showPanel('profile-tab11', null);
+		if (zapisiPanel && zapisiPanel.scrollIntoView) {
+			zapisiPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		}
 	}
 	function maybeZapisiNotify() {
@@ -1073,7 +1094,7 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		window.ViglingPushPrompt.show({ reason: 'clients_first_visit' });
 	}
 	document.querySelectorAll('#jsn-form .z-container > .z-content').forEach(function(c){
-		var on = activeTab && c.getAttribute('data-name') === activeTab.getAttribute('data-link');
+		var on = c.getAttribute('data-name') === activePanelName;
 		c.style.display = on ? 'block' : 'none';
 		c.classList.toggle('z-active', !!on);
 		if (on) c.style.opacity = '1';
@@ -1083,20 +1104,25 @@ $this->lkFavoritesTokenValue = $pushnotifyTokenValue;
 		var a = tab.querySelector('a');
 		if (a) a.addEventListener('click', function(e){ e.preventDefault(); showTab(tab); });
 	});
-	if (activeTab) {
+	if (activePanelName) {
 		try {
-			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activeTab.getAttribute('data-link') } }));
+			window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: activePanelName } }));
 		} catch (err) {}
 	}
 	document.querySelectorAll('[data-open-tab="profile-tab11"]').forEach(function(el){
 		el.addEventListener('click', function(e){
-			if (!zapisiTab) return;
+			if (!zapisiPanel) return;
 			e.preventDefault();
-			showTab(zapisiTab);
-			var panel = panelFor(zapisiTab);
-			if (panel && panel.scrollIntoView) {
-				panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-			}
+			showZapisiPanel();
+		});
+	});
+	document.querySelectorAll('[data-open-tab="profile-tab5"], [data-open-tab="profile-tab7"]').forEach(function(el){
+		el.addEventListener('click', function(e){
+			var name = el.getAttribute('data-open-tab');
+			var tab = document.querySelector('#jsn-profile-tabs [data-link="' + name + '"]');
+			if (!tab) return;
+			e.preventDefault();
+			showTab(tab);
 		});
 	});
 })();
@@ -1580,13 +1606,13 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 	window.PUSHNOTIFY_TOKEN_NAME = window.PUSHNOTIFY_TOKEN_NAME || <?php echo json_encode($pushnotifyTokenName); ?>;
 	window.PUSHNOTIFY_TOKEN_VALUE = window.PUSHNOTIFY_TOKEN_VALUE || <?php echo json_encode($pushnotifyTokenName); ?>;
 	var toggle = document.getElementById('lk-notify-toggle');
-	var dropdown = document.getElementById('lk-notify-dropdown');
 	var listEl = document.getElementById('lk-notify-list');
 	var emptyEl = document.getElementById('lk-notify-empty');
 	var loadingEl = document.getElementById('lk-notify-loading');
 	var badgeEl = document.getElementById('lk-notify-badge');
 	var readAllBtn = document.getElementById('lk-notify-read-all');
-	if (!toggle || !dropdown || !listEl) return;
+	var notifyTabNames = { 'profile-tab5': true, 'profile-tab7': true };
+	if (!listEl) return;
 	var baseUrl = window.PUSHNOTIFY_BASE || '';
 	var tokenName = window.PUSHNOTIFY_TOKEN_NAME || '';
 	var tokenValue = window.PUSHNOTIFY_TOKEN_VALUE || '';
@@ -1741,22 +1767,12 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 			markAllRead();
 		});
 	}
-	toggle.addEventListener('click', function(e){
-		e.stopPropagation();
-		if (dropdown.style.display !== 'block') {
-			dropdown.style.display = 'block';
-			toggle.setAttribute('aria-expanded', 'true');
+	window.addEventListener('vigling:tab-shown', function(event) {
+		var name = event && event.detail ? event.detail.name : '';
+		if (notifyTabNames[name]) {
 			loadInbox();
-		} else {
-			dropdown.style.display = 'none';
-			toggle.setAttribute('aria-expanded', 'false');
 		}
 	});
-	document.addEventListener('click', function(){
-		dropdown.style.display = 'none';
-		toggle.setAttribute('aria-expanded', 'false');
-	});
-	dropdown.addEventListener('click', function(e){ e.stopPropagation(); });
 	loadInbox();
 })();
 </script>
