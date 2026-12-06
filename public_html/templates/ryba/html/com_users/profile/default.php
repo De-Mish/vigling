@@ -784,7 +784,7 @@ if ($isOwn) {
 							$lkTabClass .= ' z-tab-activation';
 						}
 					?>
-					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
+					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="#" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
 					<?php endforeach; ?>
 					<li class="z-tab z-tab--header-only" data-index="11" data-link="profile-tab11" hidden aria-hidden="true"><a class="z-link" tabindex="-1">Записи</a></li>
 					<li class="z-tab z-tab--header-only" data-index="10" data-link="profile-tab10" hidden aria-hidden="true"><a class="z-link" tabindex="-1">Избранное</a></li>
@@ -969,8 +969,19 @@ if ($isOwn) {
 	</div>
 	<div class="clearFloat"></div>
 </div>
+<?php else : ?>
+	</div>
+</div>
 <?php endif; ?>
 <style>
+#easyprofile.view_profile #jsn-form.view_profile-tabs .z-container > .z-content {
+	display: none !important;
+}
+#easyprofile.view_profile #jsn-form.view_profile-tabs .z-container > .z-content.lk-tab-panel--open {
+	display: block !important;
+	opacity: 1 !important;
+	position: relative !important;
+}
 .view_profile-tabs .appointments-page { padding-top: 4px; }
 .view_profile-tabs .appointments-page .appointments-toolbar h1 { font-size: 22px; }
 .view_profile-tabs .z-container { position: relative; min-height: 1px; }
@@ -1064,28 +1075,40 @@ if ($isOwn) {
 <script>
 (function(){
 	function runLkTabs() {
-		var form = document.getElementById('jsn-form');
-		var tabsNav = document.getElementById('jsn-profile-tabs');
+		var root = document.querySelector('#easyprofile.view_profile');
+		if (!root) return;
+		var form = root.querySelector('#jsn-form.view_profile-tabs');
+		var tabsNav = root.querySelector('#jsn-profile-tabs');
 		if (!form || !tabsNav) return;
-		var tabs = tabsNav.querySelectorAll(':scope > li.z-tab');
+		var tabs = [];
+		for (var ti = 0; ti < tabsNav.children.length; ti++) {
+			var node = tabsNav.children[ti];
+			if (node.nodeType === 1 && node.classList && node.classList.contains('z-tab')) {
+				tabs.push(node);
+			}
+		}
 		if (!tabs.length) return;
 		function panelByName(name) {
 			if (!name) return null;
-			var panel = form.querySelector('.z-container > .z-content[data-name="' + name + '"]');
-			if (panel) return panel;
-			var easy = document.getElementById('easyprofile');
-			return easy ? easy.querySelector('.z-container > .z-content[data-name="' + name + '"]') : null;
+			return form.querySelector('.z-container > .z-content[data-name="' + name + '"]');
 		}
 		function panelFor(tab) {
 			return tab ? panelByName(tab.getAttribute('data-link')) : null;
 		}
-		function tabForName(name) {
-			return name ? tabsNav.querySelector('[data-link="' + name + '"]') : null;
+		function tabForName(name, headerOnly) {
+			if (!name) return null;
+			var selector = 'li.z-tab[data-link="' + name + '"]';
+			if (headerOnly === false) {
+				selector += ':not(.z-tab--header-only)';
+			} else if (headerOnly === true) {
+				selector += '.z-tab--header-only';
+			}
+			return tabsNav.querySelector(selector);
 		}
 		function allPanels() {
 			return form.querySelectorAll('.z-container > .z-content');
 		}
-		var zapisiTab = tabForName('profile-tab11');
+		var zapisiTab = tabForName('profile-tab11', true) || tabForName('profile-tab11');
 		var defaultPanelName = form.getAttribute('data-lk-default-panel') || 'profile-tab11';
 		try {
 			var params = new URLSearchParams(window.location.search);
@@ -1093,11 +1116,17 @@ if ($isOwn) {
 				defaultPanelName = 'profile-tab11';
 			}
 		} catch (e) {}
-		var activeTab = tabForName(defaultPanelName);
+		var activeTab = tabForName(defaultPanelName, false) || tabForName(defaultPanelName, true);
 		var initPanel = panelByName(defaultPanelName);
 		if (!initPanel) {
-			var markedTab = tabsNav.querySelector(':scope > li.z-tab.z-active:not(.z-tab--header-only)');
-			activeTab = markedTab || tabsNav.querySelector(':scope > li.z-tab:not(.z-tab--header-only)');
+			var markedTab = tabsNav.querySelector('li.z-tab.z-active:not(.z-tab--header-only)');
+			activeTab = markedTab;
+			for (var mi = 0; mi < tabs.length; mi++) {
+				if (!tabs[mi].classList.contains('z-tab--header-only')) {
+					if (!activeTab) activeTab = tabs[mi];
+					break;
+				}
+			}
 			initPanel = activeTab ? panelFor(activeTab) : null;
 		}
 		if (!initPanel) {
@@ -1107,10 +1136,10 @@ if ($isOwn) {
 		function revealPanel(next, tabLi) {
 			allPanels().forEach(function(c) {
 				var on = c === next;
-				c.style.display = on ? 'block' : 'none';
+				c.classList.toggle('lk-tab-panel--open', on);
 				c.classList.toggle('z-active', on);
 				c.classList.remove('z-tab-animating');
-				c.style.opacity = on ? '1' : '';
+				c.style.opacity = '';
 			});
 			tabs.forEach(function(t) {
 				t.classList.toggle('z-active', t === tabLi);
@@ -1121,7 +1150,7 @@ if ($isOwn) {
 			if (!tab) return;
 			var next = panelFor(tab);
 			if (!next) return;
-			if (!force && tab === activeTab && next.style.display === 'block') return;
+			if (!force && tab === activeTab && next.classList.contains('lk-tab-panel--open')) return;
 			revealPanel(next, tab);
 			try {
 				window.dispatchEvent(new CustomEvent('vigling:tab-shown', { detail: { name: tab.getAttribute('data-link') } }));
@@ -1132,7 +1161,7 @@ if ($isOwn) {
 		}
 		function openTabByName(name) {
 			if (!name) return;
-			var tab = tabForName(name);
+			var tab = tabForName(name, true) || tabForName(name, false);
 			if (tab) {
 				showTab(tab, true);
 				return;
@@ -1164,9 +1193,9 @@ if ($isOwn) {
 			var tab = link.closest('li.z-tab');
 			if (!tab || tab.classList.contains('z-tab--header-only')) return;
 			e.preventDefault();
-			e.stopPropagation();
+			e.stopImmediatePropagation();
 			showTab(tab, true);
-		});
+		}, true);
 		document.addEventListener('click', function(e) {
 			var el = e.target && e.target.closest ? e.target.closest('#easyprofile [data-open-tab]') : null;
 			if (!el) return;
