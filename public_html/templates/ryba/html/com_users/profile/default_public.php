@@ -1112,6 +1112,7 @@ if ($bookingPaused) : ?>
 })();
 </script>
 <?php endif; ?>
+<!-- vigling-lk-catalog-begin -->
 <section class="master__services master__services--fullbleed master__block master__block--services">
 	<div class="container">
 		<style>
@@ -2321,6 +2322,7 @@ if ($bookingPaused) : ?>
 <?php if ($publicCatalogOnly) {
 	return;
 } ?>
+<!-- vigling-lk-public-tail -->
 <?php if ($publicShowTail) : ?>
 	<div class="modal fade" id="zapis" role="dialog" aria-labelledby="zapisModalLabel" aria-hidden="true">
 	<div class="modal-dialog" role="document">
