@@ -252,3 +252,55 @@
 .home-feed .home-feed__pager {
   margin-bottom: 15px;
 }
+
+/* Main page catalog cards in «Новые предложения» (home feed only). */
+body#home #home-feed .category__item .category_cinfo-specs {
+  display: none !important;
+}
+
+body#home #home-feed .category__item .card-disc {
+  display: none !important;
+}
+
+body#home #home-feed .category__item .category__content-info {
+  display: flex !important;
+  flex-wrap: wrap;
+}
+
+body#home #home-feed .category__item .category__content-info > a.category_cinfo-name {
+  order: 1 !important;
+}
+
+body#home #home-feed .category__item .category__content-info > .category_cinfo-address {
+  order: 2 !important;
+  flex: 0 0 100%;
+}
+
+body#home #home-feed .category__item:has(.category__item-master) .category_cinfo-name {
+  order: 1 !important;
+}
+
+body#home #home-feed .category__item:has(.category__item-master) .category_cinfo-address {
+  order: 2 !important;
+  flex: 0 0 calc(100% - 108px) !important;
+  max-width: calc(100% - 108px);
+  margin-left: 108px !important;
+}
+
+body#home #home-feed .category__item:has(.rd-mhead) .rd-mhead {
+  order: 1 !important;
+}
+
+body#home #home-feed .category__item:has(.rd-mhead) .category__content-info > .category_cinfo-address {
+  order: 2 !important;
+}
+
+body#home #home-feed .category__item:has(.category__item-master) .category_cinfo-spec,
+body#home #home-feed .category__item .category__content-info > .category_cinfo-spec {
+  order: 3 !important;
+}
+
+body#home #home-feed .category__item .category__content-info > .card-price,
+body#home #home-feed .category__item .category__content-info > .card-head {
+  order: 4 !important;
+}
