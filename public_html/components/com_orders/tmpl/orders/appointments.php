@@ -127,12 +127,21 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		gap: 12px;
 		align-items: flex-start;
 		margin-bottom: 16px;
+		width: 100%;
+		box-sizing: border-box;
 	}
-	.appointments-page .journal-field { flex: 0 1 220px; }
+	.appointments-page #journal-form {
+		width: 100%;
+		box-sizing: border-box;
+	}
+	.appointments-page .journal-field { flex: 1 1 100%; width: 100%; max-width: 100%; }
 	.appointments-page .journal-field label { display: block; font-weight: 600; margin-bottom: 6px; line-height: 1.2; }
 	.appointments-page .journal-field input,
-	.appointments-page .journal-field textarea {
+	.appointments-page .journal-field textarea,
+	.appointments-page #journal-comment {
 		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
 		border: 1px solid #cfcfcf;
 		border-radius: 10px;
 		padding: 11px 12px;
