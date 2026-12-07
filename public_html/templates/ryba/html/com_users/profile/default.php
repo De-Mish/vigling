@@ -686,24 +686,35 @@ if ($showMasterPublicCard) {
 	}
 }
 
-$lkNotifyPushPanelHtml = '';
+$lkNotifyFlyoutHtml = '';
 if ($isOwn) {
 	ob_start();
 	?>
-	<div class="lk-notify-wrap lk-notify-wrap--in-tab">
-		<div class="push-notify-block lk-notify-push-menu">
-			<div class="push-notify-row push-notify-row-status">
-				<label class="push-notify-switch" title="Включить/выключить уведомления">
-					<input type="checkbox" id="pushnotify-toggle-input">
-					<span class="push-notify-slider"></span>
-				</label>
-				<span id="pushnotify-status">—</span>
+	<div id="lk-notify-flyout" class="lk-notify-flyout" hidden>
+		<div class="lk-notify-wrap lk-notify-wrap--flyout">
+			<div class="push-notify-block lk-notify-push-menu">
+				<div class="push-notify-row push-notify-row-status">
+					<label class="push-notify-switch" title="Включить/выключить уведомления">
+						<input type="checkbox" id="pushnotify-toggle-input">
+						<span class="push-notify-slider"></span>
+					</label>
+					<span id="pushnotify-status">—</span>
+				</div>
+				<p class="push-notify-hint"><strong>Если вы не получаете PUSH-уведомления, выключите их и включите снова.</strong></p>
 			</div>
-			<p class="push-notify-hint"><strong>Если вы не получаете PUSH-уведомления, выключите их и включите снова.</strong></p>
+		</div>
+		<div class="lk-notify-dropdown lk-notify-dropdown--flyout" id="lk-notify-dropdown">
+			<div class="lk-notify-header">
+				<span>Уведомления</span>
+				<button type="button" class="btn btn-xs btn-default" id="lk-notify-read-all" style="display:none;">Прочитать все</button>
+			</div>
+			<div class="lk-notify-list" id="lk-notify-list"></div>
+			<div class="lk-notify-empty" id="lk-notify-empty" style="display:none;">Нет уведомлений</div>
+			<div class="lk-notify-loading" id="lk-notify-loading" style="display:none;">Загрузка…</div>
 		</div>
 	</div>
 	<?php
-	$lkNotifyPushPanelHtml = (string) ob_get_clean();
+	$lkNotifyFlyoutHtml = (string) ob_get_clean();
 }
 ?>
 <style>
@@ -732,6 +743,29 @@ if ($isOwn) {
     margin-top: 12px;
     display: flex;
     flex-direction: column;
+  }
+}
+#easyprofile.view_profile .lk-appointments-heading-slot {
+  margin: 0 0 12px;
+}
+#easyprofile.view_profile .lk-appointments-heading-slot .appointments-day-heading {
+  margin: 0;
+}
+#easyprofile.view_profile .lk-notify-flyout {
+  margin: 0 0 16px;
+}
+#easyprofile.view_profile .lk-notify-flyout[hidden] {
+  display: none !important;
+}
+#easyprofile.view_profile .lk-notify-dropdown--flyout {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .09);
+  overflow: hidden;
+}
+@media (max-width: 1020px), (display-mode: standalone), (display-mode: minimal-ui) {
+  #easyprofile.view_profile .lk-appointments-heading-slot:not([hidden]) {
+    display: block;
   }
 }
 .lk-notify-badge { position: absolute; top: -4px; right: -2px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; font-size: 11px; text-align: center; background: #c00; color: #fff; border-radius: 8px; }
@@ -799,6 +833,10 @@ if ($isOwn) {
 			</div>
 			<?php endif; ?>
 		</div>
+		<?php if ($isOwn) : ?>
+		<div id="lk-appointments-heading-slot" class="lk-appointments-heading-slot" hidden></div>
+		<?php echo $lkNotifyFlyoutHtml; ?>
+		<?php endif; ?>
 		<?php if (!$isOwn && (int) $this->data->id > 0) : ?>
 		<div id="lk-booking-block" class="view_profile-booking" style="display:none;">
 			<form id="lk-booking-form" class="form-horizontal">
@@ -873,24 +911,11 @@ if ($isOwn) {
 							<div class="z-content-inner">
 							<fieldset id="jsn_notify" class="jsn-form-fieldset" data-index="7" data-name="profile-tab7">
 								<legend style="display: none;">Уведомления</legend>
-								<?php echo $lkNotifyPushPanelHtml; ?>
-								<dl class="dl-horizontal">
-									<dt class="no-title">Уведомления профиля</dt>
-									<dd>
-										<?php if ($isOwn) : ?>
-										<div class="lk-notify-inbox">
-											<div class="lk-notify-inbox-head">
-												<button type="button" class="btn btn-xs btn-default" id="lk-notify-read-all" style="display:none;">Прочитать все</button>
-											</div>
-											<div class="lk-notify-list" id="lk-notify-list"></div>
-											<div class="lk-notify-empty" id="lk-notify-empty" style="display:none;">Нет уведомлений</div>
-											<div class="lk-notify-loading" id="lk-notify-loading" style="display:none;">Загрузка…</div>
-										</div>
-										<?php else : ?>
-										<span>—</span>
-										<?php endif; ?>
-									</dd>
-								</dl>
+								<?php if ($isOwn) : ?>
+								<p class="lk-notify-panel-hint">Список уведомлений и настройки Push открываются по кнопке «Уведомления» в меню выше.</p>
+								<?php else : ?>
+								<span>—</span>
+								<?php endif; ?>
 							</fieldset>
 							</div>
 						</div>
@@ -900,24 +925,11 @@ if ($isOwn) {
 						<div class="z-content-inner">
 							<fieldset id="jsn_notify" class="jsn-form-fieldset" data-index="5" data-name="profile-tab5">
 								<legend style="display: none;">Уведомления</legend>
-								<?php echo $lkNotifyPushPanelHtml; ?>
-								<dl class="dl-horizontal">
-									<dt class="no-title">Уведомления профиля</dt>
-									<dd>
-										<?php if ($isOwn) : ?>
-										<div class="lk-notify-inbox">
-											<div class="lk-notify-inbox-head">
-												<button type="button" class="btn btn-xs btn-default" id="lk-notify-read-all" style="display:none;">Прочитать все</button>
-											</div>
-											<div class="lk-notify-list" id="lk-notify-list"></div>
-											<div class="lk-notify-empty" id="lk-notify-empty" style="display:none;">Нет уведомлений</div>
-											<div class="lk-notify-loading" id="lk-notify-loading" style="display:none;">Загрузка…</div>
-										</div>
-										<?php else : ?>
-										<span>—</span>
-										<?php endif; ?>
-									</dd>
-								</dl>
+								<?php if ($isOwn) : ?>
+								<p class="lk-notify-panel-hint">Список уведомлений и настройки Push открываются по кнопке «Уведомления» в меню выше.</p>
+								<?php else : ?>
+								<span>—</span>
+								<?php endif; ?>
 							</fieldset>
 						</div>
 					</div>
@@ -1098,11 +1110,10 @@ if ($isOwn) {
 .push-notify-switch input:disabled + .push-notify-slider { opacity: 0.6; cursor: not-allowed; }
 .push-notify-row-status { display: flex; align-items: center; gap: 4px; }
 .push-notify-hint { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: #222; }
-.lk-notify-wrap--in-tab { margin: 0 0 16px; }
-.lk-notify-wrap--in-tab .lk-notify-push-menu { min-width: 0; }
-.lk-notify-inbox { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .09); }
-.lk-notify-inbox-head { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-.lk-notify-empty, .lk-notify-loading { padding: 16px 0; color: #888; text-align: center; }
+.lk-notify-wrap--flyout { margin: 0 0 12px; }
+.lk-notify-wrap--flyout .lk-notify-push-menu { min-width: 0; }
+.lk-notify-panel-hint { margin: 0; color: #666; font-size: 14px; line-height: 1.45; }
+.lk-notify-empty, .lk-notify-loading { padding: 16px; color: #888; text-align: center; }
 .view_profile-tabs .rd-pf-layout--lk-catalog { margin-top: 4px; }
 .view_profile-tabs .rd-pf-layout--lk-catalog .master__services--fullbleed {
 	margin-left: 0;
@@ -1138,6 +1149,11 @@ if ($isOwn) {
 	if (!form || !tabsNav || !panelsRoot) return;
 	var tabs = tabsNav.querySelectorAll('li.z-tab');
 	if (!tabs.length) return;
+	var notifyTabNames = { 'profile-tab5': true, 'profile-tab7': true };
+	var notifyFlyout = document.getElementById('lk-notify-flyout');
+	var notifyDropdown = document.getElementById('lk-notify-dropdown');
+	var appointmentsHeadingSlot = document.getElementById('lk-appointments-heading-slot');
+	var appointmentsHeadingHome = null;
 	function panelByName(name) {
 		if (!name) return null;
 		if (name === 'profile-tab10') {
@@ -1183,13 +1199,52 @@ if ($isOwn) {
 		});
 		activeTab = tabLi || null;
 	}
+	function setNotifyFlyout(open) {
+		if (!notifyFlyout) return;
+		notifyFlyout.hidden = !open;
+	}
+	function isLkCompactViewport() {
+		try {
+			return window.matchMedia('(max-width: 1020px), (display-mode: standalone), (display-mode: minimal-ui)').matches;
+		} catch (err) {
+			return window.innerWidth <= 1020;
+		}
+	}
+	function syncAppointmentsDayHeading() {
+		var heading = document.querySelector('.appointments-page .appointments-day-heading');
+		if (!heading || !appointmentsHeadingSlot) return;
+		if (!appointmentsHeadingHome) {
+			appointmentsHeadingHome = { parent: heading.parentNode, next: heading.nextSibling };
+		}
+		var zapisiPanel = panelByName('profile-tab11');
+		var showInSlot = isLkCompactViewport() && zapisiPanel && zapisiPanel.style.display === 'block';
+		if (showInSlot) {
+			if (heading.parentNode !== appointmentsHeadingSlot) {
+				appointmentsHeadingSlot.appendChild(heading);
+			}
+			appointmentsHeadingSlot.hidden = false;
+		} else {
+			if (appointmentsHeadingHome.parent && heading.parentNode !== appointmentsHeadingHome.parent) {
+				appointmentsHeadingHome.parent.insertBefore(heading, appointmentsHeadingHome.next);
+			}
+			appointmentsHeadingSlot.hidden = true;
+		}
+	}
 	function openTabByName(name) {
 		if (!name) return;
 		var panel = panelByName(name);
 		if (!panel) return;
+		if (!notifyTabNames[name]) {
+			setNotifyFlyout(false);
+		}
 		revealPanel(panel, tabForName(name));
 		fireTabShown(name);
 		maybeZapisiNotify(name);
+		syncAppointmentsDayHeading();
+		if (notifyTabNames[name]) {
+			setNotifyFlyout(true);
+			return;
+		}
 		if (panel.scrollIntoView) {
 			panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		} else if (panelsRoot.scrollIntoView) {
@@ -1203,10 +1258,15 @@ if ($isOwn) {
 		if (!panel) return;
 		if (!force && tab === activeTab && panel.style.display === 'block') return;
 		revealPanel(panel, tab);
-		fireTabShown(tab.getAttribute('data-link'));
-		if (tab.getAttribute('data-link') === 'profile-tab11') {
+		var tabName = tab.getAttribute('data-link');
+		fireTabShown(tabName);
+		if (tabName === 'profile-tab11') {
 			maybeZapisiNotify('profile-tab11');
 		}
+		if (!notifyTabNames[tabName]) {
+			setNotifyFlyout(false);
+		}
+		syncAppointmentsDayHeading();
 	}
 	var defaultPanelName = form.getAttribute('data-lk-default-panel') || 'profile-tab11';
 	try {
@@ -1229,15 +1289,46 @@ if ($isOwn) {
 	if (initPanel) {
 		revealPanel(initPanel, initTab);
 		fireTabShown(initPanel.getAttribute('data-name') || defaultPanelName);
+		syncAppointmentsDayHeading();
+		if (notifyTabNames[defaultPanelName]) {
+			setNotifyFlyout(false);
+		}
 	}
 	tabsNav.addEventListener('click', function(e) {
 		var link = e.target && e.target.closest ? e.target.closest('a.z-link') : null;
 		if (!link || !tabsNav.contains(link)) return;
 		var tab = link.closest('li.z-tab');
 		if (!tab || tab.classList.contains('z-tab--external')) return;
+		var tabName = tab.getAttribute('data-link') || '';
 		e.preventDefault();
+		if (notifyTabNames[tabName]) {
+			var wasOpen = notifyFlyout && !notifyFlyout.hidden && tab === activeTab;
+			showTab(tab, true);
+			setNotifyFlyout(!wasOpen);
+			if (!wasOpen) {
+				fireTabShown(tabName);
+			}
+			return;
+		}
+		setNotifyFlyout(false);
 		showTab(tab, true);
 	});
+	if (notifyDropdown) {
+		notifyDropdown.addEventListener('click', function(ev) {
+			ev.stopPropagation();
+		});
+	}
+	document.addEventListener('click', function(ev) {
+		if (notifyFlyout && !notifyFlyout.hidden && notifyFlyout.contains(ev.target)) {
+			return;
+		}
+		if (tabsNav && ev.target && tabsNav.contains(ev.target)) {
+			return;
+		}
+		setNotifyFlyout(false);
+	});
+	window.addEventListener('resize', syncAppointmentsDayHeading);
+	window.addEventListener('vigling:tab-shown', syncAppointmentsDayHeading);
 	root.addEventListener('click', function(e) {
 		var el = e.target && e.target.closest ? e.target.closest('[data-open-tab]') : null;
 		if (!el || !root.contains(el)) return;
