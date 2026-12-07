@@ -374,6 +374,92 @@ if ($isOwn) {
 	$lkZapisiUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['zapisi' => 'day']);
 }
 $lkDefaultTab = $lkDefaultPanel;
+$lkProfileTabsNavHtml = '';
+if ($isOwn) {
+	$lkTabs = [];
+	if ($showActivationTab && $emailVerificationStatus === 'blocked') {
+		$lkTabs[] = [
+			'index' => $activationTabIndex,
+			'link' => $activationTabName,
+			'label' => $activationTabLabel,
+			'activation' => true,
+		];
+	}
+	$lkTabs[] = [
+		'external' => true,
+		'href' => $lkProfileEditUrl,
+		'label' => 'Настройки профиля',
+		'icon' => 'jsn-icon jsn-icon-cog',
+	];
+	$lkTabs[] = [
+		'index' => '11',
+		'link' => 'profile-tab11',
+		'label' => 'Записи',
+		'icon' => 'jsn-icon jsn-icon-calendar',
+	];
+	$lkTabs[] = [
+		'index' => $profileIsClient ? '5' : '7',
+		'link' => $lkNotifyTabLink,
+		'label' => 'Уведомления',
+	];
+	$lkTabs[] = [
+		'index' => '10',
+		'link' => 'profile-tab10',
+		'label' => 'Избранное',
+		'icon' => 'fa fa-star',
+	];
+	if ($showMasterPublicCard) {
+		$lkTabs[] = ['index' => '3', 'link' => 'profile-tab3', 'label' => 'Услуги'];
+	}
+	if ($showActivationTab && $emailVerificationStatus !== 'blocked') {
+		$lkTabs[] = [
+			'index' => $activationTabIndex,
+			'link' => $activationTabName,
+			'label' => $activationTabLabel,
+			'activation' => true,
+		];
+	}
+	$lkTabLast = count($lkTabs) - 1;
+	$lkTabWidth = rtrim(rtrim(number_format(100 / max(1, count($lkTabs)), 4, '.', ''), '0'), '.') . '%';
+	ob_start();
+	?>
+				<ul id="jsn-profile-tabs" class="z-tabs-nav z-tabs-desktop">
+					<?php
+					foreach ($lkTabs as $lkTabPos => $lkTab) :
+						$lkTabClass = 'z-tab';
+						if ($lkTabPos === 0) {
+							$lkTabClass .= ' z-first';
+						}
+						if ($lkTabPos === $lkTabLast) {
+							$lkTabClass .= ' z-last';
+						}
+						if (!empty($lkTab['external'])) {
+							$lkTabClass .= ' z-tab--external';
+						} elseif ($lkDefaultTab === ($lkTab['link'] ?? '')) {
+							$lkTabClass .= ' z-active';
+						}
+						if (!empty($lkTab['activation'])) {
+							$lkTabClass .= ' z-tab-activation';
+						}
+						if (!empty($lkTab['external'])) :
+					?>
+					<li class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTab['href']); ?>" style="min-height: 18px;"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><span></span></a></li>
+					<?php else : ?>
+					<?php
+						$lkTabHref = '#';
+						if (($lkTab['link'] ?? '') === 'profile-tab11' && $lkZapisiUrl !== '') {
+							$lkTabHref = $lkZapisiUrl;
+						}
+					?>
+					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTabHref); ?>" style="min-height: 18px;"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
+					<?php
+						endif;
+					endforeach;
+					?>
+				</ul>
+	<?php
+	$lkProfileTabsNavHtml = trim((string) ob_get_clean());
+}
 $defaultImg = Uri::root() . 'templates/ryba/images/master.png';
 if (!is_file(JPATH_ROOT . '/templates/ryba/images/master.png')) {
 	$defaultImg = Uri::root() . 'components/com_jsn/assets/img/default.jpg';
@@ -627,6 +713,27 @@ if ($isOwn) {
 #jsn-profile-tabs > li.z-tab > a.z-link .jsn-icon,
 #jsn-profile-tabs > li.z-tab > a.z-link .fa { margin-right: 4px; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--empty { display: none; }
+#easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+#easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav #jsn-profile-tabs {
+  width: 100%;
+  margin: 0;
+}
+@media (max-width: 480px) {
+  #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
+    flex: 1 1 100%;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+}
 .lk-notify-badge { position: absolute; top: -4px; right: -2px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; font-size: 11px; text-align: center; background: #c00; color: #fff; border-radius: 8px; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
@@ -680,7 +787,11 @@ if ($isOwn) {
 				</div>
 				<div class="jsn-p-before-fields"></div>
 			</div>
-			<?php if (!$isOwn) : ?>
+			<?php if ($isOwn && $lkProfileTabsNavHtml !== '') : ?>
+			<div class="jsn-p-opt jsn-p-opt--lk-nav">
+				<?php echo $lkProfileTabsNavHtml; ?>
+			</div>
+			<?php elseif (!$isOwn) : ?>
 			<div class="jsn-p-opt">
 				<button type="button" class="btn btn-xs btn-primary" id="lk-booking-toggle" aria-expanded="false">
 					Записаться
@@ -742,85 +853,6 @@ if ($isOwn) {
 			<div id="jsn-form" class="hover clean mini flat z-icons-light z-shadows z-spaced z-tabs horizontal top-compact top view_profile-tabs" data-lk-default-panel="<?php echo $this->escape($lkDefaultPanel); ?>">
 				<ul class="z-tabs-nav z-tabs-mobile" style="display: none;"><li><a class="z-link" style="text-align: left;"><span class="z-title">Профиль</span><span class="z-arrow"></span></a></li></ul>
 				<i class="z-dropdown-arrow"></i>
-				<ul id="jsn-profile-tabs" class="z-tabs-nav z-tabs-desktop">
-					<?php
-					$lkTabs = [];
-					if ($showActivationTab && $emailVerificationStatus === 'blocked') {
-						$lkTabs[] = [
-							'index' => $activationTabIndex,
-							'link' => $activationTabName,
-							'label' => $activationTabLabel,
-							'activation' => true,
-						];
-					}
-					$lkTabs[] = [
-						'external' => true,
-						'href' => $lkProfileEditUrl,
-						'label' => 'Настройки профиля',
-						'icon' => 'jsn-icon jsn-icon-cog',
-					];
-					$lkTabs[] = [
-						'index' => '11',
-						'link' => 'profile-tab11',
-						'label' => 'Записи',
-						'icon' => 'jsn-icon jsn-icon-calendar',
-					];
-					$lkTabs[] = [
-						'index' => $profileIsClient ? '5' : '7',
-						'link' => $lkNotifyTabLink,
-						'label' => 'Уведомления',
-					];
-					$lkTabs[] = [
-						'index' => '10',
-						'link' => 'profile-tab10',
-						'label' => 'Избранное',
-						'icon' => 'fa fa-star',
-					];
-					if ($showMasterPublicCard) {
-						$lkTabs[] = ['index' => '3', 'link' => 'profile-tab3', 'label' => 'Услуги'];
-					}
-					if ($showActivationTab && $emailVerificationStatus !== 'blocked') {
-						$lkTabs[] = [
-							'index' => $activationTabIndex,
-							'link' => $activationTabName,
-							'label' => $activationTabLabel,
-							'activation' => true,
-						];
-					}
-					$lkTabLast = count($lkTabs) - 1;
-					$lkTabWidth = rtrim(rtrim(number_format(100 / max(1, count($lkTabs)), 4, '.', ''), '0'), '.') . '%';
-					foreach ($lkTabs as $lkTabPos => $lkTab) :
-						$lkTabClass = 'z-tab';
-						if ($lkTabPos === 0) {
-							$lkTabClass .= ' z-first';
-						}
-						if ($lkTabPos === $lkTabLast) {
-							$lkTabClass .= ' z-last';
-						}
-						if (!empty($lkTab['external'])) {
-							$lkTabClass .= ' z-tab--external';
-						} elseif ($lkDefaultTab === ($lkTab['link'] ?? '')) {
-							$lkTabClass .= ' z-active';
-						}
-						if (!empty($lkTab['activation'])) {
-							$lkTabClass .= ' z-tab-activation';
-						}
-						if (!empty($lkTab['external'])) :
-					?>
-					<li class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTab['href']); ?>" style="min-height: 18px;"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><span></span></a></li>
-					<?php else : ?>
-					<?php
-						$lkTabHref = '#';
-						if (($lkTab['link'] ?? '') === 'profile-tab11' && $lkZapisiUrl !== '') {
-							$lkTabHref = $lkZapisiUrl;
-						}
-					?>
-					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTabHref); ?>" style="min-height: 18px;"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
-					<?php
-						endif;
-					endforeach;
-					?>
-				</ul>
 				<div class="z-container" id="lk-tab-panels">
 					<?php echo $this->loadTemplate('appointments'); ?>
 					<?php if ($isOwn) : ?>

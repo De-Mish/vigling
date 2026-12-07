@@ -2688,7 +2688,8 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 }
 
 #easyprofile.view_profile #jsn-form.flat #jsn-profile-tabs.z-tabs-desktop,
-#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop {
+#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop,
+#easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -2705,7 +2706,10 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 #easyprofile.view_profile #jsn-form.flat #jsn-profile-tabs.z-tabs-desktop > li.z-tab,
 #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab,
 #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-first,
-#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-last {
+#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-last,
+#easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop > li.z-tab,
+#easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop > li.z-first,
+#easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop > li.z-last {
   display: inline-block;
   float: none;
   width: auto !important;
@@ -2718,7 +2722,8 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 }
 
 #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link,
-#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link {
+#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link,
+#easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link {
   display: inline-block;
   box-sizing: border-box;
   width: auto;
