@@ -829,7 +829,8 @@ html body .master__services .stockList__item:not(.courseList__item) .btn_add-mas
    Account (cabinet and profile editing): tab strip, header actions.
    ========================================================================== */
 html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop,
-html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop {
+html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop,
+html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
@@ -843,7 +844,8 @@ html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tab
   box-sizing: border-box;
 }
 html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab,
-html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab {
+html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab,
+html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab.z-tab {
   display: block !important;
   flex: none;
   float: none !important;
@@ -853,7 +855,8 @@ html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tab
   padding: 0;
 }
 html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
-html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link {
+html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
@@ -875,8 +878,10 @@ html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tab
 }
 html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
 html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
 html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
-html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover {
+html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
+html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover {
   display: inline-flex !important;
   border: 0 !important;
   background: linear-gradient(180deg, #ffd96b, #f7b928) !important;
@@ -885,7 +890,8 @@ html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tab
 }
 @media (max-width: 1020px) {
 html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop,
-html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop {
+html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop,
+html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop {
     flex-wrap: nowrap !important;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -914,6 +920,15 @@ html body #content .jsn-p-title h3 {
 @media (max-width: 768px) {
   html body #content .jsn-p-opt > a.btn[data-open-tab="profile-tab11"] {
     display: none !important;
+  }
+  html body #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
+    display: block !important;
+    grid-template-columns: none !important;
+    margin: 12px 0 0 !important;
+  }
+  html body #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav > #jsn-profile-tabs {
+    width: 100% !important;
+    margin: 0 !important;
   }
 }
 
