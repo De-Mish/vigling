@@ -787,8 +787,11 @@ if ($isOwn) {
 					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="#" style="min-height: 18px;"><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
 					<?php endforeach; ?>
 				</ul>
-				<div class="z-container">
+				<div class="z-container" id="lk-tab-panels">
 					<?php echo $this->loadTemplate('appointments'); ?>
+					<?php if ($isOwn) : ?>
+						<?php echo $this->loadTemplate('favorites'); ?>
+					<?php endif; ?>
 					<?php if ($showMasterPublicCard) : ?>
 					<div class="z-content" data-index="3" data-name="profile-tab3" style="display: none;">
 						<div class="z-content-inner">
@@ -888,9 +891,6 @@ if ($isOwn) {
 							</fieldset>
 						</div>
 					</div>
-					<?php endif; ?>
-					<?php if ($isOwn) : ?>
-						<?php echo $this->loadTemplate('favorites'); ?>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -1063,22 +1063,32 @@ if ($isOwn) {
 </style>
 <script>
 (function(){
+	function runLkProfileTabs() {
 	var root = document.getElementById('easyprofile');
 	if (!root || !root.classList.contains('view_profile')) return;
 	var form = root.querySelector('#jsn-form');
 	var tabsNav = root.querySelector('#jsn-profile-tabs');
-	if (!form || !tabsNav) return;
+	var panelsRoot = root.querySelector('#lk-tab-panels') || (form ? form.querySelector('.z-container') : null);
+	if (!form || !tabsNav || !panelsRoot) return;
 	var tabs = tabsNav.querySelectorAll('li.z-tab');
 	if (!tabs.length) return;
 	function panelByName(name) {
 		if (!name) return null;
-		return form.querySelector('.z-container > .z-content[data-name="' + name + '"]');
+		if (name === 'profile-tab10') {
+			var fav = document.getElementById('lk-tab-panel-favorites');
+			if (fav) return fav;
+		}
+		var panel = panelsRoot.querySelector('.z-content[data-name="' + name + '"]');
+		if (panel) return panel;
+		return form.querySelector('.z-content[data-name="' + name + '"]');
 	}
 	function tabForName(name) {
 		return name ? tabsNav.querySelector('li.z-tab[data-link="' + name + '"]') : null;
 	}
 	function allPanels() {
-		return form.querySelectorAll('.z-container > .z-content[data-name]');
+		var list = panelsRoot.querySelectorAll('.z-content[data-name]');
+		if (list.length) return list;
+		return form.querySelectorAll('.z-content[data-name]');
 	}
 	function fireTabShown(name) {
 		if (!name) return;
@@ -1114,9 +1124,10 @@ if ($isOwn) {
 		revealPanel(panel, tabForName(name));
 		fireTabShown(name);
 		maybeZapisiNotify(name);
-		var box = form.querySelector('.z-container');
-		if (box && box.scrollIntoView) {
-			box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		if (panel.scrollIntoView) {
+			panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		} else if (panelsRoot.scrollIntoView) {
+			panelsRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		}
 	}
 	window.ViglingLkOpenPanel = openTabByName;
@@ -1153,22 +1164,28 @@ if ($isOwn) {
 		revealPanel(initPanel, initTab);
 		fireTabShown(initPanel.getAttribute('data-name') || defaultPanelName);
 	}
-	tabs.forEach(function(tab) {
-		var link = tab.querySelector('a.z-link');
-		if (!link) return;
-		link.addEventListener('click', function(e) {
-			e.preventDefault();
-			showTab(tab, true);
-		});
+	tabsNav.addEventListener('click', function(e) {
+		var link = e.target && e.target.closest ? e.target.closest('a.z-link') : null;
+		if (!link || !tabsNav.contains(link)) return;
+		var tab = link.closest('li.z-tab');
+		if (!tab) return;
+		e.preventDefault();
+		showTab(tab, true);
 	});
-	root.querySelectorAll('[data-open-tab]').forEach(function(el) {
-		el.addEventListener('click', function(e) {
-			var name = el.getAttribute('data-open-tab');
-			if (!name) return;
-			e.preventDefault();
-			openTabByName(name);
-		});
+	root.addEventListener('click', function(e) {
+		var el = e.target && e.target.closest ? e.target.closest('[data-open-tab]') : null;
+		if (!el || !root.contains(el)) return;
+		var name = el.getAttribute('data-open-tab');
+		if (!name) return;
+		e.preventDefault();
+		openTabByName(name);
 	});
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', runLkProfileTabs);
+	} else {
+		runLkProfileTabs();
+	}
 })();
 </script>
 <script>
