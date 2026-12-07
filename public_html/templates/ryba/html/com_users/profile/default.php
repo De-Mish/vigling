@@ -2025,8 +2025,9 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 					var items = listEl.querySelectorAll('.lk-notify-item');
 					if (items.length === 0) {
 						emptyEl.style.display = 'block';
-						var n = badgeEl ? parseInt(badgeEl.textContent, 10) : 0;
-						setUnreadUi(n > 1 ? n - 1 : 0);
+						if (!rowEl.classList.contains('lk-notify-item-read')) {
+							setUnreadUi(lastUnreadCount > 1 ? lastUnreadCount - 1 : 0);
+						}
 					}
 				}
 			});
@@ -2066,10 +2067,8 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 	}
 	window.addEventListener('vigling:tab-shown', function(event) {
 		var name = event && event.detail ? event.detail.name : '';
-		if (notifyTabNames[name]) {
-			if (!notifyTabNames[lastLkPanelName] || lastLkPanelName !== name) {
-				loadInbox(true);
-			}
+		if (notifyTabNames[name] && !notifyTabNames[lastLkPanelName]) {
+			loadInbox(true);
 		}
 		if (name) {
 			lastLkPanelName = name;
