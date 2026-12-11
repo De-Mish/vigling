@@ -17,20 +17,6 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		font-weight: 600;
 		line-height: 1.35;
 	}
-	.journal-block-hint__mark {
-		flex: 0 0 28px;
-		width: 28px;
-		height: 28px;
-		border-radius: 50%;
-		background: #f9ce54;
-		color: #111;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-weight: 700;
-		font-size: 18px;
-		line-height: 1;
-	}
 	#journal-calendar {
 		display: flex;
 		gap: 16px;
@@ -191,7 +177,6 @@ $journalBookUseModal = !empty($journalBookUseModal);
 			</div>
 			<div class="journal-block-panel" id="journal-block-panel"<?php echo $journalBookUseModal ? '' : ' hidden'; ?>>
 				<div class="journal-block-hint">
-					<span class="journal-block-hint__mark" aria-hidden="true">!</span>
 					<span>Выберите временные слоты, которые хотите заблокировать</span>
 				</div>
 				<div class="calc__body">

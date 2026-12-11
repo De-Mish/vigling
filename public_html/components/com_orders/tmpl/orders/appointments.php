@@ -107,8 +107,10 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		font-weight: 600;
 	}
 	.appointments-page .appointments-modes a.is-active {
-		background: #f9ce54;
-		color: #111;
+		background: var(--vg-gold, #f7cc53);
+		color: var(--vg-ink, #111);
+		box-shadow: var(--vg-shadow, 0 3px 10px rgba(0, 0, 0, 0.08));
+		font-weight: 600;
 	}
 	.appointments-page .appointments-sr-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 	.appointments-page .appointments-person { display: block; line-height: 1.35; }

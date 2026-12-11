@@ -540,6 +540,15 @@ html body .appointments-modes a {
   justify-content: center;
 }
 
+html body .appointments-page .appointments-modes a.is-active {
+  background-color: var(--vg-gold) !important;
+  background-image: none !important;
+  border: 0 !important;
+  color: var(--vg-ink) !important;
+  box-shadow: var(--vg-shadow);
+  font-weight: 600 !important;
+}
+
 .service-rec-toggle {
   position: relative;
 }
