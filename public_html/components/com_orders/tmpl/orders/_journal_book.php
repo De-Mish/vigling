@@ -4,6 +4,7 @@
 /** @var string $addAction */
 /** @var string $token */
 /** @var string $returnEncoded */
+$journalBookUseModal = !empty($journalBookUseModal);
 ?>
 <style>
 	.journal-block-panel[hidden] { display: none !important; }
@@ -77,34 +78,124 @@
 		color: #555;
 		box-shadow: none;
 	}
+	.journal-book-root--modal .journal-book-launcher {
+		margin-top: 18px;
+		display: flex;
+		justify-content: flex-start;
+	}
+	.journal-book-modal {
+		position: fixed;
+		inset: 0;
+		z-index: 1200;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		padding: 0;
+		box-sizing: border-box;
+	}
+	.journal-book-modal[hidden] {
+		display: none !important;
+	}
+	.journal-book-modal__backdrop {
+		position: absolute;
+		inset: 0;
+		background: rgba(17, 17, 17, 0.45);
+	}
+	.journal-book-modal__panel {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		max-width: 640px;
+		max-height: 92vh;
+		overflow: auto;
+		box-sizing: border-box;
+		margin: 0;
+		padding: 18px 16px 20px;
+		background: #fff;
+		border-radius: 16px 16px 0 0;
+		box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.18);
+	}
+	.journal-book-modal__close {
+		position: absolute;
+		top: 10px;
+		right: 12px;
+		z-index: 2;
+		width: 36px;
+		height: 36px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #eef0f3;
+		color: #111;
+		font-size: 22px;
+		line-height: 36px;
+		text-align: center;
+		cursor: pointer;
+	}
+	.journal-book-modal__panel .journal-card--calendar {
+		margin-top: 0;
+		border: 0;
+		padding: 0;
+		background: transparent;
+	}
+	.journal-book-modal__panel .journal-card--calendar h2 {
+		padding-right: 44px;
+	}
+	@media (min-width: 560px) {
+		.journal-book-modal {
+			align-items: center;
+			padding: 16px;
+		}
+		.journal-book-modal__panel {
+			border-radius: 16px;
+			max-height: min(92vh, 900px);
+		}
+	}
 </style>
-<div class="journal-card journal-card--calendar">
-	<h2>Забронировать время</h2>
-	<form id="journal-form" method="post" action="<?php echo $addAction; ?>">
-		<input type="hidden" name="<?php echo $token; ?>" value="1">
-		<input type="hidden" name="return" value="<?php echo $returnEncoded; ?>">
-		<input type="hidden" name="time_utc" id="journal-time-utc" value="">
-		<input type="hidden" name="time_to_utc" id="journal-time-to-utc" value="">
-		<div class="journal-controls">
-			<div class="journal-field">
-				<label for="journal-comment">Комментарий</label>
-				<textarea id="journal-comment" name="comment" rows="3" placeholder="Причина блокировки времени"></textarea>
+<div class="journal-book-root<?php echo $journalBookUseModal ? ' journal-book-root--modal' : ''; ?>">
+<?php if ($journalBookUseModal) : ?>
+	<div class="journal-book-launcher">
+		<button type="button" class="btn btn-primary journal-submit" id="journal-submit">Забронировать время</button>
+	</div>
+	<div class="journal-book-modal" id="journal-book-modal" hidden role="dialog" aria-modal="true" aria-labelledby="journal-book-modal-title">
+		<div class="journal-book-modal__backdrop" data-journal-modal-close tabindex="-1" aria-hidden="true"></div>
+		<div class="journal-book-modal__panel">
+			<button type="button" class="journal-book-modal__close" data-journal-modal-close aria-label="Закрыть">&times;</button>
+<?php endif; ?>
+	<div class="journal-card journal-card--calendar">
+		<h2<?php echo $journalBookUseModal ? ' id="journal-book-modal-title"' : ''; ?>>Забронировать время</h2>
+		<form id="journal-form" method="post" action="<?php echo $addAction; ?>">
+			<input type="hidden" name="<?php echo $token; ?>" value="1">
+			<input type="hidden" name="return" value="<?php echo $returnEncoded; ?>">
+			<input type="hidden" name="time_utc" id="journal-time-utc" value="">
+			<input type="hidden" name="time_to_utc" id="journal-time-to-utc" value="">
+			<div class="journal-controls">
+				<div class="journal-field">
+					<label for="journal-comment">Комментарий</label>
+					<textarea id="journal-comment" name="comment" rows="3" placeholder="Причина блокировки времени"></textarea>
+				</div>
+				<div class="journal-selected" id="journal-selected">
+					<strong>Время не выбрано</strong>
+					<span><?php echo $journalBookUseModal ? 'Выделите слоты в календаре ниже.' : 'Нажмите «Забронировать время», затем выделите слоты.'; ?></span>
+				</div>
+				<?php if (!$journalBookUseModal) : ?>
+				<div class="journal-submit-wrap">
+					<button type="submit" class="btn btn-primary journal-submit" id="journal-submit">Забронировать время</button>
+				</div>
+				<?php else : ?>
+				<div class="journal-submit-wrap">
+					<button type="submit" class="btn btn-primary journal-submit journal-submit--confirm" id="journal-form-submit">Забронировать время</button>
+				</div>
+				<?php endif; ?>
 			</div>
-			<div class="journal-selected" id="journal-selected">
-				<strong>Время не выбрано</strong>
-				<span>Нажмите «Забронировать время», затем выделите слоты.</span>
-			</div>
-			<div class="journal-submit-wrap">
-				<button type="submit" class="btn btn-primary journal-submit" id="journal-submit">Забронировать время</button>
-			</div>
-		</div>
-		<div class="journal-block-panel" id="journal-block-panel" hidden>
-			<div class="journal-block-hint">
-				<span class="journal-block-hint__mark" aria-hidden="true">!</span>
-				<span>Выберите временные слоты, которые хотите заблокировать</span>
-			</div>
-			<div class="calc__body">
-				<div class="calendar__master calendar__master--manual" id="journal-calendar">
+			<div class="journal-block-panel" id="journal-block-panel"<?php echo $journalBookUseModal ? '' : ' hidden'; ?>>
+				<div class="journal-block-hint">
+					<span class="journal-block-hint__mark" aria-hidden="true">!</span>
+					<span>Выберите временные слоты, которые хотите заблокировать</span>
+				</div>
+				<div class="calc__body">
+					<div class="calendar__master calendar__master--manual" id="journal-calendar">
 				<?php if (!empty($days)) : ?>
 					<?php foreach ($days as $day) : ?>
 						<div class="calendar__master-item" data-date="<?php echo $this->escape((string) ($day['date'] ?? '')); ?>">
@@ -136,14 +227,23 @@
 						<div class="journal-empty-text">Свободных слотов пока нет</div>
 					</div>
 				<?php endif; ?>
+					</div>
 				</div>
 			</div>
+			<div class="error-msg" id="journal-error"></div>
+		</form>
+	</div>
+<?php if ($journalBookUseModal) : ?>
 		</div>
-		<div class="error-msg" id="journal-error"></div>
-	</form>
+	</div>
+<?php endif; ?>
 </div>
 <script>
 (function(){
+	var root = document.querySelector('.journal-book-root--modal');
+	var useModal = !!root;
+	var modal = document.getElementById('journal-book-modal');
+	var opener = document.getElementById('journal-submit');
 	var form = document.getElementById('journal-form');
 	var panel = document.getElementById('journal-block-panel');
 	var cal = document.getElementById('journal-calendar');
@@ -205,8 +305,65 @@
 			applyRange(day, anchor, btn);
 		});
 	}
+	function clearJournalError() {
+		var error = document.getElementById('journal-error');
+		if (error) {
+			error.style.display = 'none';
+			error.textContent = '';
+		}
+	}
+	function validateJournalSlots(e) {
+		if (!timeInput || !timeInput.value.trim() || !timeToInput || !timeToInput.value.trim()) {
+			if (e) e.preventDefault();
+			var error = document.getElementById('journal-error');
+			if (error) {
+				error.style.display = 'block';
+				error.textContent = 'Выберите временные слоты, которые хотите заблокировать';
+			}
+			return false;
+		}
+		clearJournalError();
+		return true;
+	}
+	function openModal() {
+		if (!modal) return;
+		modal.hidden = false;
+		document.documentElement.classList.add('journal-book-modal-open');
+		if (panel) panel.hidden = false;
+		clearJournalError();
+		var closeBtn = modal.querySelector('.journal-book-modal__close');
+		if (closeBtn) closeBtn.focus();
+	}
+	function closeModal() {
+		if (!modal || modal.hidden) return;
+		modal.hidden = true;
+		document.documentElement.classList.remove('journal-book-modal-open');
+		if (opener) opener.focus();
+	}
+	if (useModal && opener && modal) {
+		opener.addEventListener('click', function(e){
+			e.preventDefault();
+			openModal();
+		});
+		modal.querySelectorAll('[data-journal-modal-close]').forEach(function(node){
+			node.addEventListener('click', function(){
+				closeModal();
+			});
+		});
+		document.addEventListener('keydown', function(e){
+			if (e.key === 'Escape' && modal && !modal.hidden) {
+				closeModal();
+			}
+		});
+	}
 	if (form) {
 		form.addEventListener('submit', function(e){
+			if (useModal) {
+				if (!validateJournalSlots(e)) {
+					return;
+				}
+				return;
+			}
 			if (panel && panel.hidden) {
 				e.preventDefault();
 				panel.hidden = false;
@@ -216,14 +373,7 @@
 				panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 				return;
 			}
-			if (!timeInput || !timeInput.value.trim() || !timeToInput || !timeToInput.value.trim()) {
-				e.preventDefault();
-				var error = document.getElementById('journal-error');
-				if (error) {
-					error.style.display = 'block';
-					error.textContent = 'Выберите временные слоты, которые хотите заблокировать';
-				}
-			}
+			validateJournalSlots(e);
 		});
 	}
 })();

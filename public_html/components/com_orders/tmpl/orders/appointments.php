@@ -168,6 +168,25 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page #journal-calendar { width: 100% !important; max-width: none; margin: 0 !important; }
 	.appointments-page #journal-calendar.preload { visibility: visible; }
 	.appointments-page .error-msg { display: none; margin-top: 12px; color: #a94442; }
+	.appointments-page .journal-book-launcher #journal-submit {
+		min-height: 44px;
+		padding: 0 20px;
+		border-radius: 999px;
+		font-weight: 600;
+	}
+	html.journal-book-modal-open {
+		overflow: hidden;
+	}
+	.appointments-page .journal-book-modal__panel .journal-submit-wrap {
+		margin-left: 0;
+		width: 100%;
+	}
+	.appointments-page .journal-book-modal__panel .journal-submit--confirm {
+		width: 100%;
+		min-height: 44px;
+		border-radius: 999px;
+		font-weight: 600;
+	}
 	.appointments-page .appointments-month-wrap {
 		width: 55%;
 		max-width: 100%;
@@ -638,7 +657,9 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		$addAction = Route::_('index.php?option=com_orders&task=orders.journalAdd');
 		$payload = viglingOrdersBuildRescheduleSlots($db, $viewerId, 15, 0, 0, 45);
 		$days = $payload['days'] ?? [];
+		$journalBookUseModal = true;
 		include __DIR__ . '/_journal_book.php';
+		unset($journalBookUseModal);
 	endif; ?>
 
 	<?php if ($mode === 'week') : ?>
