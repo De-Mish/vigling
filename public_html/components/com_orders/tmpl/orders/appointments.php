@@ -170,11 +170,17 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page #journal-calendar { width: 100% !important; max-width: none; margin: 0 !important; }
 	.appointments-page #journal-calendar.preload { visibility: visible; }
 	.appointments-page .error-msg { display: none; margin-top: 12px; color: #a94442; }
-	.appointments-page .journal-book-launcher #journal-submit {
+	.appointments-page .journal-book-launcher #journal-submit,
+	.appointments-page .journal-book-launcher #journal-submit:hover,
+	.appointments-page .journal-book-launcher #journal-submit:focus,
+	.appointments-page .journal-book-launcher #journal-submit:active {
 		min-height: 44px;
 		padding: 0 20px;
 		border-radius: 999px;
 		font-weight: 600;
+		background: #eef0f3 !important;
+		background-color: #eef0f3 !important;
+		border-color: #eef0f3 !important;
 	}
 	html.journal-book-modal-open {
 		overflow: hidden;
