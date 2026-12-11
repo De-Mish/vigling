@@ -37,6 +37,12 @@ firebase-credentials.json
 !public_html/icons/
 !public_html/icons/**
 
+# UI design review captures (tracked PNGs)
+!design-review/
+!design-review/**
+!design-review/screenshots/
+!design-review/screenshots/**
+
 # Видео
 *.mp4
 *.avi
