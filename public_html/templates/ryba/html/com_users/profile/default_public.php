@@ -2365,7 +2365,7 @@ if ($bookingPaused) : ?>
 								<label class="zapis__remind" for="zapis__remind">
 									<span class="zapis__remind-label">Напомнить</span>
 									<select name="remind_minutes" id="zapis__remind" class="zapis__remind-select">
-										<option value="">Установленное в профиле</option>
+										<option value="">Время установленное в профиле</option>
 										<?php foreach ($bookingReminderChoices as $remindMinutes => $remindLabel) : ?>
 										<option value="<?php echo (int) $remindMinutes; ?>">За <?php echo $this->escape($remindLabel); ?></option>
 										<?php endforeach; ?>
@@ -4085,7 +4085,7 @@ if ($bookingPaused) : ?>
 
 		function buildReminderSelectHtml(name, id) {
 			var html = '<select name="' + name + '" id="' + id + '" class="zapis__remind-select course-lesson-remind">';
-			html += '<option value="">Установленное в профиле</option>';
+			html += '<option value="">Время установленное в профиле</option>';
 			Object.keys(bookingReminderChoiceMap || {}).forEach(function (minutesKey) {
 				var label = bookingReminderChoiceMap[minutesKey];
 				html += '<option value="' + parseInteger(minutesKey, 0) + '">За ' + escapeBookingText(label) + '</option>';
