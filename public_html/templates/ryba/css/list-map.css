@@ -207,7 +207,7 @@ span.vg-list-map__card-name {
  
 @media (max-width: 820px) {
   .vg-list-map {
-    height: 88px;
+    height: 200px;
   }
  
   .vg-list-map.is-open {

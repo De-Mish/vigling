@@ -328,7 +328,6 @@ $doc->addStyleDeclaration('
 			<input type="hidden" name="avail_date" value="<?php echo htmlspecialchars($currentAvailDate, ENT_QUOTES, 'UTF-8'); ?>">
 		</form>
 	</div>
-	<?php include JPATH_ROOT . '/templates/ryba/html/list-filter-active-chips.php'; ?>
 	<?php include JPATH_ROOT . '/templates/ryba/html/list-category-chips.php'; ?>
 	<div class="category__body">
 		<div class="clearFloat">&nbsp;</div>
