@@ -175,7 +175,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 <?php endif; ?>
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/ui-templates.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/redesign.css'); ?>">
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/token-polish.css'); ?>">
 	<style>
 		.header-mobile__logo img {
 			border-radius: 10px !important;
@@ -564,7 +563,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 	$rdCabinetLabel = 'Войти';
 	$rdIdentity = $app->getIdentity();
 	if ($rdIdentity && !$rdIdentity->guest) {
-		$rdCabinetLabel = 'Профиль';
+		$rdCabinetLabel = 'Кабинет';
 		try {
 			require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 			$rdCabinetUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl();
@@ -819,15 +818,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 				var promptReason = results[1] || '';
 				if (!prefs || !prefs.success) return;
 				if (!promptReason || wasPromptHandled(promptReason)) return;
-				if (promptReason === 'lk_first_visit' && isProfilePage) {
-					try {
-						var visitCount = parseInt(sessionStorage.getItem('vg_lk_visit_count') || '0', 10) + 1;
-						sessionStorage.setItem('vg_lk_visit_count', String(visitCount));
-						if (visitCount < 2) return;
-					} catch (e) {
-						return;
-					}
-				}
 				if (Notification.permission === 'denied') return;
 				var needPrompt = Notification.permission === 'default' || (Notification.permission === 'granted' && (!prefs.subscribed || prefs.notifications_enabled === false));
 				if (!needPrompt) return;
