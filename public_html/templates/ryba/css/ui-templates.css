@@ -643,7 +643,8 @@ html body .master__services .priceList__item .price__coll3::before {
 /* "+" is the one action colour */
 html body .btn_add-master.plus:not(.is-disabled):not(:disabled) {
   border: 0;
-  background: linear-gradient(180deg, #ffd96b, #f7b928);
+  background: var(--vg-gold, #f7cc53);
+  background-image: none;
   color: #111;
   font-weight: 600;
   box-shadow: 0 2px 0 #d49a10, 0 6px 12px -4px rgba(0, 0, 0, .3);
@@ -825,7 +826,8 @@ html body .master__services .stockList__item:not(.courseList__item) .btn_add-mas
   }
   html body .vg-profile-bar__book {
     flex: 1 1 auto;
-    background: linear-gradient(180deg, #ffd96b, #f7b928);
+    background: var(--vg-gold, #f7cc53);
+  background-image: none;
     color: #111;
     box-shadow: 0 2px 0 #d49a10, 0 8px 14px -6px rgba(0, 0, 0, .35);
   }
@@ -1335,7 +1337,8 @@ html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint strong
     pointer-events: none;
   }
   html body #content #easyprofile.profile-edit #jsn-form #jform_vyberite_spetsialnos > label.checkbox:has(input:checked) {
-    background: linear-gradient(180deg, #ffd96b, #f7b928);
+    background: var(--vg-gold, #f7cc53);
+  background-image: none;
     color: #111;
     font-weight: 800;
   }
@@ -1594,7 +1597,8 @@ html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint strong
     font-weight: 600;
   }
   html body #content #easyprofile.profile-edit .lk-notify-subnav__btn.is-active {
-    background: linear-gradient(180deg, #ffd96b, #f7b928);
+    background: var(--vg-gold, #f7cc53);
+  background-image: none;
     color: #111;
     font-weight: 800;
   }

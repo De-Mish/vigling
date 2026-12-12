@@ -121,6 +121,7 @@ $doc->addStyleSheet(\Joomla\CMS\Uri\Uri::root(true) . '/templates/ryba/css/chose
 			<input type="hidden" name="avail_date" value="<?php echo htmlspecialchars($currentAvailDate); ?>">
 		</form>
 	</div>
+	<?php include JPATH_ROOT . '/templates/ryba/html/list-filter-active-chips.php'; ?>
 	<?php include JPATH_ROOT . '/templates/ryba/html/list-category-chips.php'; ?>
 	<div class="category__body">
 		<div class="clearFloat">&nbsp;</div>

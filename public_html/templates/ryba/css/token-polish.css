@@ -1,0 +1,127 @@
+/**
+ * Option 1 — token polish (site-wide). Revert by removing this file from index.php and deleting this sheet.
+ */
+
+/* Inter for UI; keep stack readable on body copy */
+html body,
+html body #content,
+html body .header,
+html body .rd-tabbar {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Catalog: equal-height cards, clamp address */
+@media (min-width: 769px) {
+  html body :is(#content, #home-feed) .category .category__masters {
+    align-items: stretch !important;
+  }
+  html body :is(#content, #home-feed) .category .category__masters > .category__item {
+    height: 100%;
+  }
+}
+html body :is(#content, #home-feed) .category .category__item .category__item-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+html body :is(#content, #home-feed) .category .category__item .category_cinfo-address {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Active filter chips (sidebar filters reflected above list) */
+html body .vg-filter-active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 16px 12px;
+  padding: 0;
+}
+html body .vg-filter-active-chips__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--vg-radius-pill, 999px);
+  background: var(--vg-gold, #f7cc53);
+  color: var(--vg-ink, #111);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+html body .vg-filter-active-chips__x {
+  opacity: 0.7;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Filter sidebar: 44px tap targets */
+html body #content .category .category__masters-sidebar input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+html body #content .category .category__masters-sidebar .vg-list-filter-label,
+html body #content .category .category__masters-sidebar label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* LK: header spacing, scrollable tab hint */
+html body #easyprofile.view_profile .view_profile-header .jsn-p-title {
+  margin-bottom: 10px;
+}
+html body #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
+  margin-top: 10px;
+}
+@media (max-width: 1020px) {
+  html body #easyprofile.view_profile #jsn-profile-tabs.z-tabs-desktop {
+    position: relative;
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 78%, transparent 100%);
+  }
+  html body #easyprofile.view_profile .jsn-p-opt--lk-nav::after {
+    content: "›";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--vg-text-secondary, #595959);
+    pointer-events: none;
+  }
+  html body #easyprofile.view_profile .jsn-p-opt--lk-nav {
+    position: relative;
+  }
+}
+
+/* LK: reviews block uses full content width on desktop */
+@media (min-width: 769px) {
+  html body #easyprofile.view_profile .review__master.lk-client-reviews,
+  html body #easyprofile.view_profile .lk-client-reviews {
+    max-width: none !important;
+    width: 100%;
+  }
+}
+
+/* Flat gold on profile tabs (override legacy border/gradient) */
+html body #easyprofile.view_profile #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
+html body #content.view_profile #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link {
+  background-color: var(--vg-gold, #f7cc53) !important;
+  background-image: none !important;
+  border: 0 !important;
+  color: var(--vg-ink, #111) !important;
+  box-shadow: var(--vg-shadow, 0 3px 10px rgba(0, 0, 0, 0.08));
+  font-weight: 600 !important;
+}
