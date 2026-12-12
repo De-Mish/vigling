@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Option 3 — App shell</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+body { background: #fff; }
+.header.compact { padding: 10px 16px; box-shadow: none; }
+.header.compact .title-inline { font-size: 17px; font-weight: 700; }
+.chips-scroll {
+  display: flex; gap: 8px; padding: 8px 16px 12px; overflow: hidden;
+}
+.chips-scroll span {
+  white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+  background: #f7f5ef; font-size: 12px; font-weight: 600;
+}
+.chips-scroll span.on { background: #111; color: #fff; }
+.fab {
+  position: fixed; right: 16px; bottom: 88px; width: 52px; height: 52px;
+  border-radius: 50%; background: #f7cc53; box-shadow: 0 4px 14px rgba(0,0,0,.15);
+  display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700;
+}
+.card { box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.skel { height: 12px; background: #eef0f3; border-radius: 4px; margin: 6px 0; width: 70%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge-opt">Вариант 3 · PWA</span>
+<div class="header compact">
+  <div class="logo"><span>♥</span> VIGLING</div>
+</div>
+<div class="chips-scroll">
+  <span class="on">Все</span><span>Маникюр</span><span>Брови</span><span>Массаж</span><span>+</span>
+</div>
+<article class="card">
+  <div class="hero placeholder-hero"></div>
+  <div class="card-body">
+    <div class="avatar"></div>
+    <button class="gold btn-sm">Записаться</button>
+    <h3>Константин Бетин</h3>
+    <p class="mute">Массаж · Москва</p>
+  </div>
+</article>
+<article class="card">
+  <div class="card-body" style="padding:16px">
+    <div class="skel"></div><div class="skel" style="width:50%"></div>
+    <div class="skel" style="height:80px;margin-top:12px;width:100%"></div>
+  </div>
+</article>
+<div class="fab">⌕</div>
+<div class="tabbar"><div class="active">Мастера</div><div>Акции</div><div>Курсы</div><div>Модели</div><div>Профиль</div></div>
+</div>
+</body>
+</html>

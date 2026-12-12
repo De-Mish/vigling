@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Option 2 — Discovery</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+.summary {
+  margin: 0 16px 10px; padding: 12px 14px; background: #fff; border-radius: 12px;
+  display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.tabs { display: flex; margin: 0 16px 12px; background: #eef0f3; border-radius: 999px; padding: 4px; }
+.tabs span { flex: 1; text-align: center; padding: 8px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.tabs span.on { background: #f7cc53; }
+.meta { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 12px; }
+.stars { color: #f7cc53; }
+.btn-full { width: calc(100% - 24px); margin: 10px 12px 12px; padding: 12px; display: block; }
+.card .hero { height: 160px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge-opt">Вариант 2 · Поиск и запись</span>
+<div class="header"><div class="logo"><span>♥</span> VIGLING</div><div class="h-menu"></div></div>
+<h1 class="title">Специалисты</h1>
+<div class="summary"><span>Москва · Маникюр · 3 фильтра</span><span>Изм. ▾</span></div>
+<div class="tabs"><span class="on">Список</span><span>Карта</span></div>
+<article class="card">
+  <div class="hero placeholder-hero"></div>
+  <div class="card-body">
+    <div class="avatar"></div>
+    <h3>Ольга Смирнова</h3>
+    <div class="meta"><span class="stars">★★★★☆ 4.8</span><span>от 1 500 ₽</span><span>2,3 км</span></div>
+    <p class="mute">Маникюр, педикюр · Архангельск</p>
+    <button class="gold btn-full">Записаться</button>
+  </div>
+</article>
+<article class="card" style="opacity:.85">
+  <div class="hero placeholder-hero" style="background:linear-gradient(120deg,#b8a8c9,#7b6c8a)"></div>
+  <div class="card-body">
+    <div class="avatar"></div>
+    <h3>Инна Климина</h3>
+    <div class="meta"><span class="stars">★★★★★ 5.0</span><span>от 900 ₽</span></div>
+    <p class="mute">Брови · сегодня 14:00 свободно</p>
+    <button class="gold btn-full">Записаться</button>
+  </div>
+</article>
+<div class="tabbar"><div class="active">Мастера</div><div>Акции</div><div>Курсы</div><div>Модели</div><div>Профиль</div></div>
+</div>
+</body>
+</html>

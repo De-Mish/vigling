@@ -10,7 +10,8 @@ UI review captures and design directions for [vigling.ru](https://vigling.ru):
 | Content | File |
 |---------|------|
 | Five design options + embedded screenshots | [lk-and-search-five-design-options.md](./lk-and-search-five-design-options.md) |
-| All PNG files | [screenshots/](./screenshots/) |
+| **List-page mockups (5 options)** | [mockups/](./mockups/) — mobile `poisk-spetsialistov`-style concepts |
+| Live UI captures | [screenshots/](./screenshots/) |
 
 On GitHub, open `lk-and-search-five-design-options.md` in this folder to view images inline.
 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Option 1 — Token polish</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+.chips { display: flex; gap: 6px; padding: 0 16px 10px; flex-wrap: wrap; }
+.chip { background: #eef0f3; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.chip.active { background: #f7cc53; }
+.map-teaser {
+  margin: 0 16px 12px; height: 72px; border-radius: 12px;
+  background: linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,.35)), #8a9;
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+}
+.filter-row { padding: 0 16px 8px; font-size: 12px; color: #595959; }
+.filter-row b { color: #111; }
+.card { min-height: 248px; }
+.card .hero { height: 120px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge-opt">Вариант 1 · Полировка</span>
+<div class="header"><div class="logo"><span>♥</span> VIGLING</div><div class="h-menu"></div></div>
+<h1 class="title">Все специалисты</h1>
+<p class="filter-row">Фильтры: <b>Москва</b> · <b>Маникюр</b> · <span>ещё 1</span></p>
+<div class="chips">
+  <span class="chip active">Маникюр</span><span class="chip">Парикмахер</span><span class="chip">Брови</span>
+</div>
+<div class="map-teaser">Показать на карте ▾</div>
+<article class="card">
+  <div class="hero placeholder-hero"></div>
+  <div class="card-body">
+    <div class="avatar"></div>
+    <button class="gold btn-sm">Записаться</button>
+    <h3>Ольга Смирнова</h3>
+    <p class="mute">Маникюр, педикюр</p>
+    <p class="mute">Архангельск, Ломоносовский, Поморская 41</p>
+  </div>
+</article>
+<article class="card">
+  <div class="hero placeholder-hero" style="background:linear-gradient(120deg,#a8c9b8,#6c8a7b)"></div>
+  <div class="card-body">
+    <div class="avatar"></div>
+    <button class="gold btn-sm">Записаться</button>
+    <h3>Дарья Рудик</h3>
+    <p class="mute">Брови, ресницы</p>
+    <p class="mute">Краснодар, Старокубанская 92</p>
+  </div>
+</article>
+<div class="tabbar"><div>Мастера</div><div>Акции</div><div>Курсы</div><div>Модели</div><div class="active">Кабинет</div></div>
+</div>
+</body>
+</html>

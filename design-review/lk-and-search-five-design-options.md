@@ -4,6 +4,20 @@ Reviewed live on **11 Dec 2026** (master cabinet, public catalog). Screenshots a
 
 **Current baseline (shared):** warm off-white page (`~#F7F5EF`), ink text, gold accent (`#f7cc53` / gradients), 12px rounded cards, pill CTAs, GothamPro + Inter mix, mobile PWA bottom bar vs desktop top nav.
 
+### List-page visualizations (mobile concepts)
+
+Concept mockups for **поиск специалистов** — not implemented in production:
+
+| Option | Mockup |
+|--------|--------|
+| 1 Token polish | ![](./mockups/option-01-token-polish-list.png) |
+| 2 Discovery marketplace | ![](./mockups/option-02-discovery-list.png) |
+| 3 App shell (PWA) | ![](./mockups/option-03-app-shell-list.png) |
+| 4 Premium editorial | ![](./mockups/option-04-editorial-list.png) |
+| 5 Pro efficiency (compact list) | ![](./mockups/option-05-pro-list.png) |
+
+Source HTML (regenerate PNGs): `mockups/option-0N-*.html`
+
 ---
 
 ## Option 1 — **Token polish (evolution, lowest risk)**
