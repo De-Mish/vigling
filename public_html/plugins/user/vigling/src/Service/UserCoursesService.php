@@ -1154,6 +1154,7 @@ final class UserCoursesService
         }
         $courseLinks = CourseLinkService::normalizeLinks($db, $userId, self::linksFromParts($parts), max(1, count($parts)));
 
+        $normalized['booking_mode'] = $requestedMode;
         $normalized['lessons_count'] = max(1, count($parts));
         $sourcePayloadJson = self::encodeCourseSourcePayload($courseId, $userId, $normalized, $parts);
 
