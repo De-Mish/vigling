@@ -4589,9 +4589,9 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		return html;
 	}
 	/*
-	 * One lesson of a course: its own date/time (fixed mode only), duration and seat limit.
+	 * One lesson of a course: its own date/time (fixed mode only) and duration.
 	 * Lesson 1 keeps the original class names, so code that reads the first
-	 * .course-duration-select / .course-capacity-input / .course-slot-input keeps working.
+	 * .course-duration-select / .course-slot-input keeps working.
 	 */
 	function linkedSearchLabel(search) {
 		if (!search) return '';
@@ -4616,7 +4616,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			'<span class="course_part-title">Занятие ' + partNo + '</span>' +
 			'<span class="course_slot"><label>Дата и время:</label>' + fixedSlotFieldsHtml('course') + '</span>' +
 			'<span class="course_duration"><label>Длительность:</label><select class="course-duration-select">' + durationOptionsHtml() + '</select>&nbsp;мин.</span>' +
-			'<span class="course_capacity"><label>Лимит мест:</label><input type="number" min="1" step="1" class="course-capacity-input" value="1" /></span>' +
 			linkedSearchPickerHtml(partNo) +
 			'</span>';
 	}
@@ -4630,15 +4629,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	}
 	function bindCoursePartInputs(row, partNode) {
 		bindFixedSlotInput(partNode.querySelector('.course-slot-input'));
-		var capacityInput = partNode.querySelector('.course-capacity-input');
-		if (capacityInput) {
-			['input', 'change'].forEach(function(eventName){
-				capacityInput.addEventListener(eventName, function(){
-					syncCourseModeState(row);
-					syncCourseEditConstraints(row);
-				});
-			});
-		}
 	}
 	function syncCourseParts(row) {
 		var container = row ? row.querySelector('.course_parts') : null;
@@ -4655,11 +4645,8 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			container.appendChild(partNode);
 			if (template) {
 				var tplDuration = template.querySelector('.course-duration-select');
-				var tplCapacity = template.querySelector('.course-capacity-input');
 				var newDuration = partNode.querySelector('.course-duration-select');
-				var newCapacity = partNode.querySelector('.course-capacity-input');
 				if (tplDuration && newDuration) newDuration.value = tplDuration.value;
-				if (tplCapacity && newCapacity) newCapacity.value = tplCapacity.value;
 			}
 			bindCoursePartInputs(row, partNode);
 		}
@@ -4678,12 +4665,8 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		var modeWrap = row.querySelector('.course_mode');
 		var concurrentInput = row.querySelector('.course-concurrent-input');
 		var mode = modeSelect ? String(modeSelect.value || 'free') : 'free';
-		// The course-wide seat limit is the smallest limit among its lessons.
-		var capacity = 0;
-		row.querySelectorAll('.course-capacity-input').forEach(function(input){
-			var value = parseInt(String(input.value || '0'), 10) || 0;
-			capacity = capacity === 0 ? value : Math.min(capacity, value);
-		});
+		var capacityInput = row.querySelector('.course_capacity .course-capacity-input');
+		var capacity = parseInt(String(capacityInput ? capacityInput.value || '1' : '1'), 10) || 1;
 		if (modeWrap) {
 			modeWrap.classList.toggle('is-free', mode !== 'fixed');
 		}
@@ -4746,6 +4729,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		'<span class="course_media"><label>Изображение:</label><span class="course-media-field"><input type="hidden" class="course-media-input" value="" /><input type="file" name="jform[upload_course_media][]" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif" class="course-media-file-input" data-vigling-manual="1" /><span class="media-preview-thumb" hidden><img alt=""><button type="button" class="lk-portfolio-remove media-preview-remove" title="Удалить">×</button></span><span class="course-media-current">Файл не выбран</span></span></span>' +
 		'<span class="course_price"><label>Стоимость:</label><input type="number" min="0" step="1" class="course-price-input" value="" /></span>' +
 		'<span class="course_mode"><label>Режим записи:</label><select class="course-mode-select"><option value="free">Любое время</option><option value="fixed">Фиксированная дата</option></select></span>' +
+		'<span class="course_capacity"><label>Лимит мест:</label><input type="number" min="1" step="1" class="course-capacity-input" value="1" /></span>' +
 		'<span class="course_concurrent"><label>Одновременно участников:</label><input type="number" min="1" step="1" class="course-concurrent-input" value="1" /></span>' +
 		'<label class="course_online-toggle-wrap"><input type="checkbox" class="course-online-toggle"> <span>Онлайн</span></label>' +
 		'<span class="course_online-url"><label>Ссылка на онлайн-курс:</label><input type="url" maxlength="2048" class="course-online-url-input" placeholder="Вставьте ссылку на место проведения курса" /></span>' +
@@ -4768,6 +4752,8 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		if (descriptionInput) descriptionInput.value = String(rowData.description || '');
 		if (mediaInput) mediaInput.value = String(rowData.mediaPath || '');
 		if (priceInput) priceInput.value = String(parseInt(rowData.price || '0', 10) || 0);
+		var capacityInput = row.querySelector('.course_capacity .course-capacity-input');
+		if (capacityInput) capacityInput.value = String(Math.max(1, parseInt(rowData.capacity || '1', 10) || 1));
 		if (concurrentInput) concurrentInput.value = String(Math.max(1, parseInt(rowData.concurrentParticipants || '1', 10) || 1));
 		if (modeSelect) modeSelect.value = String(rowData.bookingMode || 'free');
 		if (onlineToggle) onlineToggle.checked = !!rowData.isOnline;
@@ -4786,10 +4772,8 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		coursePartNodes(row).forEach(function(partNode, index){
 			var lesson = lessons[index] || {};
 			var durationSelect = partNode.querySelector('.course-duration-select');
-			var capacityInput = partNode.querySelector('.course-capacity-input');
 			var slotInput = partNode.querySelector('.course-slot-input');
 			if (durationSelect && lesson.duration) durationSelect.value = String(parseInt(lesson.duration, 10) || 60);
-			if (capacityInput && lesson.capacity) capacityInput.value = String(parseInt(lesson.capacity, 10) || 1);
 			if (slotInput) {
 				var localValue = lesson.slotStartLocal ? String(lesson.slotStartLocal) : formatDatetimeLocal(String(lesson.slotStartUtc || ''));
 				fillFixedSlotParts(slotInput, localValue);
@@ -4835,6 +4819,15 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			syncCourseModeState(row);
 		});
 	}
+	var capacityInputListen = row.querySelector('.course_capacity .course-capacity-input');
+	if (capacityInputListen) {
+		['input', 'change'].forEach(function(eventName){
+			capacityInputListen.addEventListener(eventName, function(){
+				syncCourseModeState(row);
+				syncCourseEditConstraints(row);
+			});
+		});
+	}
 	var mediaFileInput = row.querySelector('.course-media-file-input');
 	if (mediaFileInput) {
 		mediaFileInput.setAttribute('data-vigling-manual', '1');
@@ -4861,23 +4854,24 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			lessonsSelect.disabled = participants > 0;
 			lessonsSelect.title = participants > 0 ? 'Нельзя менять количество занятий после появления участников' : '';
 		}
+		var maxPartBookings = 0;
 		coursePartNodes(row).forEach(function(partNode){
-			var partBookings = parseInt(String(partNode.getAttribute('data-booking-count') || '0'), 10) || 0;
+			maxPartBookings = Math.max(maxPartBookings, parseInt(String(partNode.getAttribute('data-booking-count') || '0'), 10) || 0);
 			var durationSelect = partNode.querySelector('.course-duration-select');
-			var capacityInput = partNode.querySelector('.course-capacity-input');
 			if (durationSelect) {
 				var durationLocked = participants > 0 && bookingMode === 'fixed';
 				durationSelect.disabled = durationLocked;
 				durationSelect.title = durationLocked ? 'Нельзя менять длительность fixed-курса после появления участников' : '';
 			}
-			if (capacityInput) {
-				var minCapacity = Math.max(1, participants, partBookings);
-				capacityInput.min = String(minCapacity);
-				if ((parseInt(String(capacityInput.value || '0'), 10) || 0) < minCapacity) {
-					capacityInput.value = String(minCapacity);
-				}
-			}
 		});
+		var capacityInput = row.querySelector('.course_capacity .course-capacity-input');
+		if (capacityInput) {
+			var minCapacity = Math.max(1, participants, maxPartBookings);
+			capacityInput.min = String(minCapacity);
+			if ((parseInt(String(capacityInput.value || '0'), 10) || 0) < minCapacity) {
+				capacityInput.value = String(minCapacity);
+			}
+		}
 		syncCourseModeState(row);
 	}
 	function collectCourseRows() {
@@ -4889,21 +4883,21 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			var mediaInput = row.querySelector('.course-media-input');
 			var priceInput = row.querySelector('.course-price-input');
 			var durationSelect = row.querySelector('.course-duration-select');
-			var capacityInput = row.querySelector('.course-capacity-input');
+			var capacityInput = row.querySelector('.course_capacity .course-capacity-input');
 			var concurrentInput = row.querySelector('.course-concurrent-input');
 			var modeSelect = row.querySelector('.course-mode-select');
 			var slotInput = row.querySelector('.course-slot-input');
 			var onlineToggle = row.querySelector('.course-online-toggle');
 			var onlineUrlInput = row.querySelector('.course-online-url-input');
 			var linkToggle = row.querySelector('.course-link-search-toggle');
+			var courseCapacity = parseInt(capacityInput ? String(capacityInput.value || '1') : '1', 10) || 1;
 			var parts = coursePartNodes(row).map(function(partNode){
 				var partDuration = partNode.querySelector('.course-duration-select');
-				var partCapacity = partNode.querySelector('.course-capacity-input');
 				var partSlot = partNode.querySelector('.course-slot-input');
 				var partLocal = partSlot ? snapDatetimeLocalMinutes(String(partSlot.value || '')) : '';
 				return {
 					duration: parseInt(partDuration ? String(partDuration.value || '0') : '0', 10) || 0,
-					capacity: parseInt(partCapacity ? String(partCapacity.value || '1') : '1', 10) || 1,
+					capacity: courseCapacity,
 					slotStartLocal: partLocal,
 					slotStartUtc: normalizeDatetimeFromLocal(partLocal),
 					linkedSearch: linkToggle && linkToggle.checked ? { part_no: parseInt(partNode.getAttribute('data-part') || '1', 10) || 1, search_id: parseInt(String((partNode.querySelector('.course-linked-search-id') || {}).value || '0'), 10) || 0, search_slot_id: parseInt(String((partNode.querySelector('.course-linked-search-slot-id') || {}).value || '0'), 10) || 0 } : null,
@@ -4986,17 +4980,18 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				slotStartUtc: row.slotStartUtc,
 				slotStartLocal: row.slotStartLocal
 			}];
+			var courseCapacity = Math.max(1, parseInt(row.capacity || 1, 10) || 1);
 			var parts = lessons.map(function(lesson){
 				return {
 					duration_min: parseInt(lesson.duration || 0, 10) || 0,
-					capacity: Math.max(1, parseInt(lesson.capacity || 1, 10) || 1),
+					capacity: courseCapacity,
 					slot_start_utc: bookingMode === 'fixed' ? String(lesson.slotStartUtc || '').trim() : '',
 					slot_start_local: bookingMode === 'fixed' ? String(lesson.slotStartLocal || '').trim() : '',
 					linked_search: lesson.linkedSearch && parseInt(lesson.linkedSearch.search_id || 0, 10) > 0 ? lesson.linkedSearch : null
 				};
 			});
 			var duration = parts[0].duration_min;
-			var capacity = parts.reduce(function(min, part){ return Math.min(min, part.capacity); }, parts[0].capacity);
+			var capacity = Math.max(1, parseInt(row.capacity || 1, 10) || 1);
 			var concurrent = Math.max(1, parseInt(row.concurrentParticipants || 1, 10) || 1);
 			if (concurrent > capacity) {
 				concurrent = capacity;
