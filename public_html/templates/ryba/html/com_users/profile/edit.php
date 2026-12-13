@@ -893,6 +893,7 @@ $courseLessonsForBuilder = static function (array $parts, bool $keepBookings): a
 		$rows[] = [
 			'duration' => (int) ($part['duration_min'] ?? 0),
 			'capacity' => max(1, (int) ($part['capacity'] ?? 1)),
+			'topic' => (string) ($part['part_title'] ?? ''),
 			'slotStartUtc' => (string) ($part['slot_start_utc'] ?? ''),
 			'linkedSearch' => is_array($part['linked_search'] ?? null) ? $part['linked_search'] : null,
 			'bookingCount' => $keepBookings ? (int) ($part['booking_count'] ?? 0) : 0,
@@ -2586,7 +2587,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit #jform_courses_servis .service__item .course_price,
 .profile-edit #jform_courses_servis .service__item .course_duration,
 .profile-edit #jform_courses_servis .service__item .course_capacity,
-.profile-edit #jform_courses_servis .service__item .course_concurrent,
 .profile-edit #jform_courses_servis .service__item .course_mode,
 .profile-edit #jform_courses_servis .service__item .course_slot {
     display: flex !important;
@@ -2621,7 +2621,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit #jform_courses_servis .service__item .course_media label,
 .profile-edit #jform_courses_servis .service__item .course_price label,
 .profile-edit #jform_courses_servis .service__item .course_capacity label,
-.profile-edit #jform_courses_servis .service__item .course_concurrent label,
 .profile-edit #jform_courses_servis .service__item .course_mode label,
 .profile-edit #jform_courses_servis .service__item .course_slot label {
     min-width: 0 !important;
@@ -2632,7 +2631,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit #jform_courses_servis .service__item .course_title input,
 .profile-edit #jform_courses_servis .service__item .course_price input,
 .profile-edit #jform_courses_servis .service__item .course_capacity input,
-.profile-edit #jform_courses_servis .service__item .course_concurrent input,
 .profile-edit #jform_courses_servis .service__item .course_mode select {
     max-width: 100% !important;
     width: 100% !important;
@@ -2879,6 +2877,24 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit #jform_courses_servis .service__item.is-multi-lesson .course_part-title {
 	display: block !important;
 }
+.profile-edit #jform_courses_servis .service__item .course_part .course_part_topic {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	padding: 4px 0 !important;
+	gap: 4px;
+	width: 100% !important;
+}
+.profile-edit #jform_courses_servis .service__item .course_part .course_part_topic label {
+	min-width: 0 !important;
+	width: 100% !important;
+	display: block !important;
+	padding-right: 0 !important;
+}
+.profile-edit #jform_courses_servis .service__item .course_part .course_part_topic input {
+	max-width: 100% !important;
+	width: 100% !important;
+}
 /* Online mode and model-search linking */
 .profile-edit #jform_courses_servis .course_link-search-toggle-wrap,
 .profile-edit #jform_courses_servis .course_online-toggle-wrap {
@@ -2956,10 +2972,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	background: transparent;
 	font-size: 22px;
 	cursor: pointer;
-}
-/* "Одновременно участников" is shown for every booking mode and any number of lessons */
-.profile-edit #jform_courses_servis .service__item .course_concurrent {
-	display: flex !important;
 }
 .profile-edit #jform_searches_servis .stock_key {
 	margin: 12px;
@@ -3443,7 +3455,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	.profile-edit #jform_courses_servis .service__item .course_price,
 	.profile-edit #jform_courses_servis .service__item .course_duration,
 	.profile-edit #jform_courses_servis .service__item .course_capacity,
-	.profile-edit #jform_courses_servis .service__item .course_concurrent,
 	.profile-edit #jform_courses_servis .service__item .course_mode,
 	.profile-edit #jform_courses_servis .service__item .course_slot {
 		flex-direction: column !important;
@@ -3471,7 +3482,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	.profile-edit #jform_courses_servis .service__item .course_price label,
 	.profile-edit #jform_courses_servis .service__item .course_duration label,
 	.profile-edit #jform_courses_servis .service__item .course_capacity label,
-	.profile-edit #jform_courses_servis .service__item .course_concurrent label,
 	.profile-edit #jform_courses_servis .service__item .course_mode label,
 	.profile-edit #jform_courses_servis .service__item .course_slot label {
 		min-width: 0 !important;
@@ -3485,7 +3495,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	.profile-edit #jform_courses_servis .service__item .course_media .course-media-file-input,
 	.profile-edit #jform_courses_servis .service__item .course_price input,
 	.profile-edit #jform_courses_servis .service__item .course_capacity input,
-	.profile-edit #jform_courses_servis .service__item .course_concurrent input,
 	.profile-edit #jform_courses_servis .service__item .course_duration select,
 	.profile-edit #jform_courses_servis .service__item .course_mode select {
 		width: 100% !important;
@@ -4614,6 +4623,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	function coursePartHtml(partNo) {
 		return '<span class="course_part" data-part="' + partNo + '">' +
 			'<span class="course_part-title">Занятие ' + partNo + '</span>' +
+			'<span class="course_part_topic"><label>Тема занятия:</label><input type="text" maxlength="150" class="course-part-topic-input" value="" /></span>' +
 			'<span class="course_slot"><label>Дата и время:</label>' + fixedSlotFieldsHtml('course') + '</span>' +
 			'<span class="course_duration"><label>Длительность:</label><select class="course-duration-select">' + durationOptionsHtml() + '</select>&nbsp;мин.</span>' +
 			linkedSearchPickerHtml(partNo) +
@@ -4663,7 +4673,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		}
 		var modeSelect = row.querySelector('.course-mode-select');
 		var modeWrap = row.querySelector('.course_mode');
-		var concurrentInput = row.querySelector('.course-concurrent-input');
 		var mode = modeSelect ? String(modeSelect.value || 'free') : 'free';
 		var capacityInput = row.querySelector('.course_capacity .course-capacity-input');
 		var capacity = parseInt(String(capacityInput ? capacityInput.value || '1' : '1'), 10) || 1;
@@ -4680,18 +4689,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			row.querySelectorAll('.course-slot-input').forEach(function(slotInput){
 				fillFixedSlotParts(slotInput, '');
 			});
-		}
-		if (concurrentInput) {
-			var maxConcurrent = Math.max(1, capacity);
-			concurrentInput.max = String(maxConcurrent);
-			var concurrent = parseInt(String(concurrentInput.value || '1'), 10) || 1;
-			if (concurrent < 1) {
-				concurrent = 1;
-			}
-			if (concurrent > maxConcurrent) {
-				concurrent = maxConcurrent;
-			}
-			concurrentInput.value = String(concurrent);
 		}
 	}
 	function setCourseLinkedSearch(partNode, searchId, slotId, label) {
@@ -4729,8 +4726,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		'<span class="course_media"><label>Изображение:</label><span class="course-media-field"><input type="hidden" class="course-media-input" value="" /><input type="file" name="jform[upload_course_media][]" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif" class="course-media-file-input" data-vigling-manual="1" /><span class="media-preview-thumb" hidden><img alt=""><button type="button" class="lk-portfolio-remove media-preview-remove" title="Удалить">×</button></span><span class="course-media-current">Файл не выбран</span></span></span>' +
 		'<span class="course_price"><label>Стоимость:</label><input type="number" min="0" step="1" class="course-price-input" value="" /></span>' +
 		'<span class="course_mode"><label>Режим записи:</label><select class="course-mode-select"><option value="free">Любое время</option><option value="fixed">Фиксированная дата</option></select></span>' +
-		'<span class="course_capacity"><label>Лимит мест:</label><input type="number" min="1" step="1" class="course-capacity-input" value="1" /></span>' +
-		'<span class="course_concurrent"><label>Одновременно участников:</label><input type="number" min="1" step="1" class="course-concurrent-input" value="1" /></span>' +
+		'<span class="course_capacity"><label>Мест:</label><input type="number" min="1" step="1" class="course-capacity-input" value="1" /></span>' +
 		'<label class="course_online-toggle-wrap"><input type="checkbox" class="course-online-toggle"> <span>Онлайн</span></label>' +
 		'<span class="course_online-url"><label>Ссылка на онлайн-курс:</label><input type="url" maxlength="2048" class="course-online-url-input" placeholder="Вставьте ссылку на место проведения курса" /></span>' +
 		'<span class="course_lessons"><label>Количество занятий:</label><select class="course-lessons-select">' + courseLessonsOptionsHtml() + '</select></span>' +
@@ -4745,7 +4741,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		var descriptionInput = row.querySelector('.course-description-input');
 		var mediaInput = row.querySelector('.course-media-input');
 		var priceInput = row.querySelector('.course-price-input');
-		var concurrentInput = row.querySelector('.course-concurrent-input');
 		var modeSelect = row.querySelector('.course-mode-select');
 		var onlineUrlInput = row.querySelector('.course-online-url-input');
 		if (titleInput) titleInput.value = String(rowData.title || rowData.description || '');
@@ -4754,7 +4749,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		if (priceInput) priceInput.value = String(parseInt(rowData.price || '0', 10) || 0);
 		var capacityInput = row.querySelector('.course_capacity .course-capacity-input');
 		if (capacityInput) capacityInput.value = String(Math.max(1, parseInt(rowData.capacity || '1', 10) || 1));
-		if (concurrentInput) concurrentInput.value = String(Math.max(1, parseInt(rowData.concurrentParticipants || '1', 10) || 1));
 		if (modeSelect) modeSelect.value = String(rowData.bookingMode || 'free');
 		if (onlineToggle) onlineToggle.checked = !!rowData.isOnline;
 		if (onlineUrlInput) onlineUrlInput.value = String(rowData.onlineUrl || '');
@@ -4772,8 +4766,10 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 		coursePartNodes(row).forEach(function(partNode, index){
 			var lesson = lessons[index] || {};
 			var durationSelect = partNode.querySelector('.course-duration-select');
+			var topicInput = partNode.querySelector('.course-part-topic-input');
 			var slotInput = partNode.querySelector('.course-slot-input');
 			if (durationSelect && lesson.duration) durationSelect.value = String(parseInt(lesson.duration, 10) || 60);
+			if (topicInput) topicInput.value = String(lesson.topic || '');
 			if (slotInput) {
 				var localValue = lesson.slotStartLocal ? String(lesson.slotStartLocal) : formatDatetimeLocal(String(lesson.slotStartUtc || ''));
 				fillFixedSlotParts(slotInput, localValue);
@@ -4811,12 +4807,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			syncCourseParts(row);
 			syncCourseModeState(row);
 			syncCourseEditConstraints(row);
-		});
-	}
-	var concurrentInputListen = row.querySelector('.course-concurrent-input');
-	if (concurrentInputListen) {
-		concurrentInputListen.addEventListener('change', function(){
-			syncCourseModeState(row);
 		});
 	}
 	var capacityInputListen = row.querySelector('.course_capacity .course-capacity-input');
@@ -4884,7 +4874,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			var priceInput = row.querySelector('.course-price-input');
 			var durationSelect = row.querySelector('.course-duration-select');
 			var capacityInput = row.querySelector('.course_capacity .course-capacity-input');
-			var concurrentInput = row.querySelector('.course-concurrent-input');
 			var modeSelect = row.querySelector('.course-mode-select');
 			var slotInput = row.querySelector('.course-slot-input');
 			var onlineToggle = row.querySelector('.course-online-toggle');
@@ -4893,10 +4882,12 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			var courseCapacity = parseInt(capacityInput ? String(capacityInput.value || '1') : '1', 10) || 1;
 			var parts = coursePartNodes(row).map(function(partNode){
 				var partDuration = partNode.querySelector('.course-duration-select');
+				var partTopic = partNode.querySelector('.course-part-topic-input');
 				var partSlot = partNode.querySelector('.course-slot-input');
 				var partLocal = partSlot ? snapDatetimeLocalMinutes(String(partSlot.value || '')) : '';
 				return {
 					duration: parseInt(partDuration ? String(partDuration.value || '0') : '0', 10) || 0,
+					topic: partTopic ? String(partTopic.value || '').trim() : '',
 					capacity: courseCapacity,
 					slotStartLocal: partLocal,
 					slotStartUtc: normalizeDatetimeFromLocal(partLocal),
@@ -4913,7 +4904,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				price: parseInt(priceInput ? String(priceInput.value || '0') : '0', 10) || 0,
 				duration: parseInt(durationSelect ? String(durationSelect.value || '0') : '0', 10) || 0,
 				capacity: parseInt(capacityInput ? String(capacityInput.value || '1') : '1', 10) || 1,
-				concurrentParticipants: parseInt(concurrentInput ? String(concurrentInput.value || '1') : '1', 10) || 1,
 				bookingMode: modeSelect ? String(modeSelect.value || 'free') : 'free',
 				isOnline: !!(onlineToggle && onlineToggle.checked),
 				onlineUrl: onlineUrlInput ? String(onlineUrlInput.value || '').trim() : '',
@@ -4985,6 +4975,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				return {
 					duration_min: parseInt(lesson.duration || 0, 10) || 0,
 					capacity: courseCapacity,
+					part_title: String(lesson.topic || '').trim(),
 					slot_start_utc: bookingMode === 'fixed' ? String(lesson.slotStartUtc || '').trim() : '',
 					slot_start_local: bookingMode === 'fixed' ? String(lesson.slotStartLocal || '').trim() : '',
 					linked_search: lesson.linkedSearch && parseInt(lesson.linkedSearch.search_id || 0, 10) > 0 ? lesson.linkedSearch : null
@@ -4992,10 +4983,6 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 			});
 			var duration = parts[0].duration_min;
 			var capacity = Math.max(1, parseInt(row.capacity || 1, 10) || 1);
-			var concurrent = Math.max(1, parseInt(row.concurrentParticipants || 1, 10) || 1);
-			if (concurrent > capacity) {
-				concurrent = capacity;
-			}
 			var hasEmptyDuration = parts.some(function(part){ return part.duration_min <= 0; });
 			if (!categoryId || !title || !price || !duration || hasEmptyDuration) {
 				return;
@@ -5009,7 +4996,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 				price: price,
 				duration_min: duration,
 				capacity: capacity,
-				concurrent_participants: concurrent,
+				concurrent_participants: 1,
 				booking_mode: bookingMode,
 				is_online: !!row.isOnline,
 				online_url: row.isOnline ? String(row.onlineUrl || '').trim() : '',

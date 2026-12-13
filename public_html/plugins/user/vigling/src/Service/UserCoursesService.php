@@ -101,9 +101,13 @@ final class UserCoursesService
         try {
             $ids = array_keys($byId);
             if ($ready) {
+                $partSelect = [$db->quoteName('course_id'), $db->quoteName('part_no'), $db->quoteName('duration_min'), $db->quoteName('capacity')];
+                if (self::ensureCoursePartTitleColumn($db)) {
+                    $partSelect[] = $db->quoteName('part_title');
+                }
                 $db->setQuery(
                     $db->getQuery(true)
-                        ->select([$db->quoteName('course_id'), $db->quoteName('part_no'), $db->quoteName('duration_min'), $db->quoteName('capacity')])
+                        ->select($partSelect)
                         ->from($db->quoteName('#__vigling_course_parts'))
                         ->whereIn($db->quoteName('course_id'), $ids)
                 );
@@ -175,6 +179,7 @@ final class UserCoursesService
                     'part_no' => $p,
                     'duration_min' => max(0, (int) ($stored['duration_min'] ?? ($p === 1 ? ($row['duration_min'] ?? 0) : 0))),
                     'capacity' => max(1, (int) ($stored['capacity'] ?? ($row['capacity'] ?? 1))),
+                    'part_title' => trim((string) ($stored['part_title'] ?? '')),
                     'slot_id' => (int) ($slot['id'] ?? 0),
                     'slot_start_utc' => trim((string) ($slot['starts_at_utc'] ?? '')),
                     'slot_end_utc' => trim((string) ($slot['ends_at_utc'] ?? '')),
@@ -546,6 +551,41 @@ final class UserCoursesService
         return class_exists($class, false);
     }
 
+    public static function ensureCoursePartTitleColumn(?DatabaseInterface $db = null): bool
+    {
+        static $ensured = null;
+        if ($ensured !== null) {
+            return $ensured;
+        }
+
+        try {
+            $db = $db ?? Factory::getContainer()->get(DatabaseInterface::class);
+            if (!self::lessonsSchemaReady($db)) {
+                $ensured = false;
+
+                return false;
+            }
+            $columns = array_change_key_case($db->getTableColumns('#__vigling_course_parts', false), CASE_LOWER);
+            if (isset($columns['part_title'])) {
+                $ensured = true;
+
+                return true;
+            }
+            $db->setQuery(
+                'ALTER TABLE ' . $db->quoteName('#__vigling_course_parts')
+                . ' ADD COLUMN ' . $db->quoteName('part_title') . ' VARCHAR(150) NOT NULL DEFAULT ' . $db->quote('')
+                . ' AFTER ' . $db->quoteName('capacity')
+            )->execute();
+            $ensured = true;
+
+            return true;
+        } catch (\Throwable $e) {
+            $ensured = false;
+
+            return false;
+        }
+    }
+
     public static function ensureConcurrentParticipantsColumn(?DatabaseInterface $db = null): bool
     {
         static $ensured = null;
@@ -650,6 +690,7 @@ final class UserCoursesService
                 'part_no' => $i + 1,
                 'duration_min' => $partDuration,
                 'capacity' => $capacity,
+                'part_title' => self::truncateText(trim((string) ($raw['part_title'] ?? '')), 150),
                 'slot_start_utc' => $bookingMode === 'fixed' ? self::normalizeUtcDateTime((string) ($raw['slot_start_utc'] ?? '')) : '',
                 'slot_start_local' => $bookingMode === 'fixed' ? self::normalizeLocalDateTime((string) ($raw['slot_start_local'] ?? '')) : '',
                 'linked_search' => is_array($raw['linked_search'] ?? null) ? $raw['linked_search'] : [],
@@ -702,13 +743,34 @@ final class UserCoursesService
                 ->where($db->quoteName('id') . ' = ' . $courseId)
         )->execute();
 
+        $hasPartTitle = self::ensureCoursePartTitleColumn($db);
         foreach ($parts as $partNo => $part) {
+            $columns = [
+                $db->quoteName('course_id'),
+                $db->quoteName('part_no'),
+                $db->quoteName('duration_min'),
+                $db->quoteName('capacity'),
+            ];
+            $values = [
+                (string) $courseId,
+                (string) (int) $partNo,
+                (string) (int) $part['duration_min'],
+                (string) (int) $part['capacity'],
+            ];
+            $updates = [
+                $db->quoteName('duration_min') . ' = VALUES(' . $db->quoteName('duration_min') . ')',
+                $db->quoteName('capacity') . ' = VALUES(' . $db->quoteName('capacity') . ')',
+            ];
+            if ($hasPartTitle) {
+                $columns[] = $db->quoteName('part_title');
+                $values[] = $db->quote((string) ($part['part_title'] ?? ''));
+                $updates[] = $db->quoteName('part_title') . ' = VALUES(' . $db->quoteName('part_title') . ')';
+            }
             $db->setQuery(
                 'INSERT INTO ' . $db->quoteName('#__vigling_course_parts')
-                . ' (' . $db->quoteName('course_id') . ', ' . $db->quoteName('part_no') . ', ' . $db->quoteName('duration_min') . ', ' . $db->quoteName('capacity') . ')'
-                . ' VALUES (' . $courseId . ', ' . (int) $partNo . ', ' . (int) $part['duration_min'] . ', ' . (int) $part['capacity'] . ')'
-                . ' ON DUPLICATE KEY UPDATE ' . $db->quoteName('duration_min') . ' = VALUES(' . $db->quoteName('duration_min') . '), '
-                . $db->quoteName('capacity') . ' = VALUES(' . $db->quoteName('capacity') . ')'
+                . ' (' . implode(', ', $columns) . ')'
+                . ' VALUES (' . implode(', ', $values) . ')'
+                . ' ON DUPLICATE KEY UPDATE ' . implode(', ', $updates)
             )->execute();
         }
 
@@ -961,6 +1023,7 @@ final class UserCoursesService
                 'part_no' => (int) $partNo,
                 'duration_min' => (int) ($part['duration_min'] ?? 0),
                 'capacity' => (int) ($part['capacity'] ?? 1),
+                'part_title' => (string) ($part['part_title'] ?? ''),
                 'linked_search' => is_array($part['linked_search'] ?? null) ? $part['linked_search'] : null,
             ];
         }
@@ -989,6 +1052,7 @@ final class UserCoursesService
                     'part_no' => (int) $partNo,
                     'duration_min' => (int) $existingPart['duration_min'],
                     'capacity' => (int) $existingPart['capacity'],
+                    'part_title' => (string) ($existingPart['part_title'] ?? ''),
                     'slot_start_utc' => $existingMode === 'fixed' ? (string) $existingPart['slot_start_utc'] : '',
                     'slot_start_local' => '',
                 ];
