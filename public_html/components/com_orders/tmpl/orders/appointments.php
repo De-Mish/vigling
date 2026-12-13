@@ -611,7 +611,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		border-color: #f9ce54;
 	}
 	.appointments-page .appointments-daystrip__day.is-active .appointments-daystrip__dow {
-		color: #3b3636;
+		color: #111;
 	}
 	.appointments-page .appointments-more {
 		margin: 16px 0 0;

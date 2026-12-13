@@ -299,6 +299,7 @@ $doc->addStyleDeclaration('
 		}
 	</style>
 	<div class="category__head">
+		<h1 class="vg-sr-only"><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
 		<h2><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></h2>
 		<?php if ($pagination && $pagination->total > 0) : ?>
 			<span class="cat_head-res">Найдено курсов - <span><?php echo (int) $pagination->total; ?></span></span>

@@ -85,12 +85,12 @@ if ($isUserAgreementPage) {
 	$this->setMetaData('description', 'Пользовательское соглашение сервиса онлайн-записи Vigling.');
 }
 
-$this->setMetaData('viewport', 'width=device-width, initial-scale=1');
+$this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $this->language; ?>" dir="<?php echo $this->direction; ?>">
 <head>
-	<meta content="width=device-width, initial-scale=1" name="viewport">
+	<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
 	<meta content="IE=edge" http-equiv="X-UA-Compatible">
 	<link rel="icon" type="image/png" href="<?php echo htmlspecialchars($vgFaviconUrl, ENT_QUOTES, 'UTF-8'); ?>">
 	<link rel="apple-touch-icon" href="<?php echo htmlspecialchars($vgAppleIconUrl, ENT_QUOTES, 'UTF-8'); ?>">
@@ -327,7 +327,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 				<img src="<?php echo htmlspecialchars($vgMobileLogoUrl, ENT_QUOTES, 'UTF-8'); ?>" width="48" height="48" alt="Лого Vigling.ru">
 				<span class="header-mobile__sitename"><?php echo $sitename; ?></span>
 			</a>
-			<button type="button" class="header-mobile__toggle" id="header-mobile-toggle" aria-label="<?php echo htmlspecialchars($app->getLanguage()->_('JTOGGLE_NAVIGATION') ?: 'Меню'); ?>" aria-expanded="false" aria-controls="header-mobile-panel">
+			<button type="button" class="header-mobile__toggle" id="header-mobile-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-mobile-panel">
 				<span class="header-mobile__toggle-bar"></span>
 				<span class="header-mobile__toggle-bar"></span>
 				<span class="header-mobile__toggle-bar"></span>
@@ -336,7 +336,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 		<div class="header-mobile__overlay" id="header-mobile-overlay" aria-hidden="true"></div>
 		<div class="header-mobile__panel" id="header-mobile-panel" aria-hidden="true">
 			<div class="header-mobile__panel-head">
-				<button type="button" class="header-mobile__close" id="header-mobile-close" aria-label="<?php echo htmlspecialchars($app->getLanguage()->_('JCLOSE') ?: 'Закрыть'); ?>">&times;</button>
+				<button type="button" class="header-mobile__close" id="header-mobile-close" aria-label="Закрыть меню">&times;</button>
 			</div>
 			<div class="header-mobile__panel-body">
 			<nav class="header-mobile__nav">
@@ -1072,18 +1072,36 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 			var overlay = document.getElementById('header-mobile-overlay');
 			var closeBtn = document.getElementById('header-mobile-close');
 			if (!mobileHeader || !panel) return;
+			function syncPanelInert(isOpen) {
+				if ('inert' in panel) {
+					panel.inert = !isOpen;
+				}
+				if (overlay && 'inert' in overlay) {
+					overlay.inert = !isOpen;
+				}
+				panel.querySelectorAll('a, button').forEach(function (el) {
+					if (isOpen) {
+						el.removeAttribute('tabindex');
+					} else {
+						el.setAttribute('tabindex', '-1');
+					}
+				});
+			}
 			function openMenu() {
 				mobileHeader.classList.add('menu-open');
 				panel.setAttribute('aria-hidden', 'false');
 				if (overlay) overlay.setAttribute('aria-hidden', 'false');
 				if (toggle) toggle.setAttribute('aria-expanded', 'true');
+				syncPanelInert(true);
 			}
 			function closeMenu() {
 				mobileHeader.classList.remove('menu-open');
 				panel.setAttribute('aria-hidden', 'true');
 				if (overlay) overlay.setAttribute('aria-hidden', 'true');
 				if (toggle) toggle.setAttribute('aria-expanded', 'false');
+				syncPanelInert(false);
 			}
+			closeMenu();
 			if (toggle) toggle.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); mobileHeader.classList.contains('menu-open') ? closeMenu() : openMenu(); });
 			if (closeBtn) closeBtn.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); closeMenu(); });
 			if (overlay) overlay.addEventListener('click', function(e) { e.preventDefault(); closeMenu(); });

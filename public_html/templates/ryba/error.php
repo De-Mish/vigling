@@ -26,7 +26,7 @@ $this->getWebAssetManager()
 <head>
 	<meta charset="utf-8">
 	<title><?php echo $this->title; ?> <?php echo htmlspecialchars($this->error->getMessage(), ENT_QUOTES, 'UTF-8'); ?></title>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<link rel="stylesheet" href="<?php echo $base; ?>/css/style.css">
 	<link rel="icon" href="<?php echo $base; ?>/favicon.png" type="image/png">
 </head>

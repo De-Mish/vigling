@@ -91,6 +91,7 @@ $doc->addStyleSheet(\Joomla\CMS\Uri\Uri::root(true) . '/templates/ryba/css/chose
 		.category__masters-sidebar input.filed__master.vg-avail-time { width: 100%; box-sizing: border-box; }
 	</style>
 	<div class="category__head">
+		<h1 class="vg-sr-only"><?php echo htmlspecialchars($pageTitle); ?></h1>
 		<h2><?php echo htmlspecialchars($pageTitle); ?></h2>
 		<?php if ($pagination && $pagination->total > 0) : ?>
 			<span class="cat_head-res">Результатов поиска - <span><?php echo $pagination->total; ?></span></span>

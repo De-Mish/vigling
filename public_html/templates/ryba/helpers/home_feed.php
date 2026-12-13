@@ -245,6 +245,7 @@ final class VglHomeFeed
 		?>
 		<section class="search__catalog home-feed" id="<?php echo self::ANCHOR; ?>">
 			<div class="container">
+				<h1 class="vg-sr-only">Vigling — онлайн-запись к мастерам красоты</h1>
 				<h2 class="home-feed__title">Новые предложения</h2>
 				<?php
 				$cityOptions = self::cities();

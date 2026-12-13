@@ -20,7 +20,7 @@ $mhSpecs = implode(', ', (array) $specialtyParts);
 <div class="rd-mhead">
 	<a class="rd-mhead__ava" href="<?php echo htmlspecialchars($mhUrl, ENT_QUOTES, 'UTF-8'); ?>" tabindex="-1" aria-hidden="true" style="<?php echo $mhAvatarStyle; ?>"></a>
 	<span class="rd-mhead__txt">
-		<a class="rd-mhead__name" href="<?php echo htmlspecialchars($mhUrl, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($mhName, ENT_QUOTES, 'UTF-8'); ?></a>
+		<a class="rd-mhead__name" href="<?php echo htmlspecialchars($mhUrl, ENT_QUOTES, 'UTF-8'); ?>"<?php echo $mhName !== '' ? ' aria-label="' . htmlspecialchars('Профиль мастера: ' . $mhName, ENT_QUOTES, 'UTF-8') . '"' : ''; ?>><?php echo htmlspecialchars($mhName, ENT_QUOTES, 'UTF-8'); ?></a>
 		<?php if ($mhSpecs !== '') : ?><span class="rd-mhead__specs"><?php echo htmlspecialchars($mhSpecs, ENT_QUOTES, 'UTF-8'); ?></span><?php endif; ?>
 	</span>
 </div>

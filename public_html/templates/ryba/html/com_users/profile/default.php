@@ -443,7 +443,7 @@ if ($isOwn) {
 						}
 						if (!empty($lkTab['external'])) :
 					?>
-					<li class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTab['href']); ?>" style="min-height: 18px;"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><span></span></a></li>
+					<li class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTab['href']); ?>"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><span></span></a></li>
 					<?php else : ?>
 					<?php
 						$lkTabHref = '#';
@@ -451,7 +451,7 @@ if ($isOwn) {
 							$lkTabHref = $lkZapisiUrl;
 						}
 					?>
-					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTabHref); ?>" style="min-height: 18px;"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;">0</span><?php endif; ?><span></span></a></li>
+					<li data-index="<?php echo $this->escape($lkTab['index']); ?>" data-link="<?php echo $this->escape($lkTab['link']); ?>" class="<?php echo $lkTabClass; ?>" style="width: <?php echo $lkTabWidth; ?>;"><a class="z-link" href="<?php echo $this->escape($lkTabHref); ?>"><?php if (!empty($lkTab['icon'])) : ?><i class="<?php echo $this->escape($lkTab['icon']); ?>" aria-hidden="true"></i><?php endif; ?><?php echo $this->escape($lkTab['label']); ?><?php if ($lkTab['link'] === $lkNotifyTabLink) : ?><span class="lk-notify-badge" id="lk-notify-badge" style="display:none;" aria-hidden="true">0</span><?php endif; ?><span></span></a></li>
 					<?php
 						endif;
 					endforeach;
@@ -771,7 +771,7 @@ if ($isOwn) {
     display: block;
   }
 }
-.lk-notify-badge { position: absolute; top: -4px; right: -2px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; font-size: 11px; text-align: center; background: #c00; color: #fff; border-radius: 8px; }
+.lk-notify-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; min-width: 20px; height: 20px; line-height: 1; padding: 0 5px; font-size: 12px; font-weight: 700; text-align: center; background: #c00; color: #fff; border-radius: 10px; vertical-align: middle; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
    name matches reviews → about: 30px bottom + 40px top. */
@@ -1867,9 +1867,13 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 		if (badgeEl) {
 			if (n > 0) {
 				badgeEl.textContent = n > 99 ? '99+' : String(n);
-				badgeEl.style.display = 'inline-block';
+				badgeEl.style.display = 'inline-flex';
+				badgeEl.removeAttribute('aria-hidden');
+				badgeEl.setAttribute('aria-label', 'Непрочитанных уведомлений: ' + (n > 99 ? 'более 99' : String(n)));
 			} else {
 				badgeEl.style.display = 'none';
+				badgeEl.setAttribute('aria-hidden', 'true');
+				badgeEl.removeAttribute('aria-label');
 			}
 		}
 		if (readAllBtn) {

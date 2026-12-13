@@ -182,7 +182,7 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
 						<div class="stock-offer__note"><?php echo htmlspecialchars($stock['comment']); ?></div>
 						<?php endif; ?>
 						<?php include JPATH_ROOT . '/templates/ryba/html/service-recommendation.php'; ?>
-						<a class="btn__time-zapis stock-offer__book" href="<?php echo $profileUrl; ?>">Записаться</a>
+						<a class="btn__time-zapis stock-offer__book" href="<?php echo $profileUrl; ?>" aria-label="<?php echo htmlspecialchars('Записаться: ' . (string) $item->name, ENT_QUOTES, 'UTF-8'); ?>">Записаться</a>
 					</li>
 					<?php endforeach; ?>
 				</ul>
