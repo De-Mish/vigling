@@ -23,7 +23,7 @@
   --rd-r-input: 14px;
   --rd-r-pill: 999px;
   --rd-sh: 0 8px 24px rgba(23, 21, 15, .07), 0 1px 2px rgba(23, 21, 15, .05);
-  --rd-sh-btn: 0 6px 14px rgba(233, 183, 42, .38);
+  --rd-sh-btn: none;
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --vg-gold: #F9CE54;
   --vg-gold-hover: #FBDB84;
@@ -123,6 +123,28 @@ html body .quick-auth-form button[type="submit"] {
 
 html body a.btn__time-zapis,
 html body .btn__time-zapis {
+  box-shadow: none !important;
+}
+
+html body :is(
+  .btn__time-zapis,
+  .calc__btn .btn-next,
+  .btn-next,
+  .btn-fin,
+  #prof,
+  .submit__search,
+  .btn.validate,
+  .quick-auth-form button[type="submit"],
+  .pwa-install-actions .btn,
+  .rd-filter-btn,
+  #zapis .calendar__master-item label.btn-select,
+  #zapis .screen1 .calendar__master-item .btns-m .btn-select,
+  #zapis-reschedule #reschedule-calendar .btns-m .btn-select,
+  .master__services--fullbleed .btn_add-master.plus,
+  .jsn-p .btn,
+  .btnrpl,
+  .btndel
+) {
   box-shadow: none !important;
 }
 
@@ -345,7 +367,7 @@ html body :is(h1, h2, h3, h4, h5) {
     --vm-bh: 48px;
     --vm-bg1: var(--rd-accent);
     --vm-fg1: var(--rd-ink);
-    --vm-bs: var(--rd-sh-btn);
+    --vm-bs: none;
     --vm-bpress: translateY(1px);
     --vm-rf: 14px;
     --vm-rc: 20px;
@@ -2452,11 +2474,11 @@ html body #easyprofile.view_profile .jsn-p-role {
     display: flex;
     justify-content: space-around;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, .96);
+    background: #ffffff;
     border-top: 1px solid var(--rd-line);
     box-shadow: 0 -8px 24px rgba(23, 21, 15, .06);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   html body .rd-tabbar .rd-tabbar__item {
     flex: 1 1 0;
