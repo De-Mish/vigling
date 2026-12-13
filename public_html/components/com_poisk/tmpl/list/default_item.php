@@ -190,7 +190,7 @@ $servicePriceLabel = $servicePrice > 0 ? number_format($servicePrice, 0, '.', ' 
 			<?php endif; ?>
 		</div>
 		<div class="category__item-content-right">
-			<a class="btn__time-zapis" href="<?php echo $profileUrl; ?>">Записаться</a>
+			<a class="btn__time-zapis" href="<?php echo $profileUrl; ?>" aria-label="<?php echo htmlspecialchars('Записаться: ' . (string) $item->name, ENT_QUOTES, 'UTF-8'); ?>">Записаться</a>
 		</div>
 	</div>
 </div>

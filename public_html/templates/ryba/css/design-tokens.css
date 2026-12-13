@@ -41,6 +41,12 @@
 }
 
 /* Primary pill buttons: one gold, one fully-round radius. */
+button.btn-next {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
 .btn__time-zapis,
 .calc__btn .btn-next,
 .del__btn .btn-del,

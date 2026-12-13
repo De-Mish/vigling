@@ -1000,7 +1000,7 @@ if (empty($isLkEmbed)) {
 			<span class="rd-online<?php echo $profileOnline ? ' is-on' : ''; ?>"><?php echo $profileOnline ? 'Онлайн' : 'Не в сети'; ?></span>
 			<?php endif; ?>
 			<?php if ((int) $currentUser->id !== $profileOwnerId) : ?>
-			<a id="bookmarkme" class="<?php echo $isFavorite ? 'active' : ''; ?>" href="#" data-id="<?php echo $profileOwnerId; ?>" title="Добавить в избранное"></a>
+			<a id="bookmarkme" class="<?php echo $isFavorite ? 'active' : ''; ?>" href="#" role="button" data-id="<?php echo $profileOwnerId; ?>" title="<?php echo $isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'; ?>" aria-label="<?php echo $isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'; ?>" aria-pressed="<?php echo $isFavorite ? 'true' : 'false'; ?>"></a>
 			<?php endif; ?>
 			<div class="clearFloat"></div>
 		</div>
@@ -2327,11 +2327,11 @@ if ($bookingPaused) : ?>
 								<span class="zapis-reserved-notice__text"></span>
 								<button type="button" class="zapis-reserved-notice__close" aria-label="Закрыть">&times;</button>
 							</div>
-							<div class="error-msg" style="display:none;"></div>
+							<div class="error-msg" role="alert" aria-live="polite" hidden></div>
 							<div class="calendar__master calendar__master--manual preload" data-calendar-lazy="1"></div>
 						</div>
 						<div class="calc__btn">
-							<div class="btn-next">Далее</div>
+							<button type="button" class="btn-next">Далее</button>
 							<button type="button" class="close__btn" data-dismiss="modal">Отмена</button>
 						</div>
 					</div>
@@ -2344,10 +2344,10 @@ if ($bookingPaused) : ?>
 							</div>
 							<div class="zapis__course-lessons" id="zapis__course-lessons"></div>
 							<textarea name="note" class="zapis__data-textarea zapis__course-multi-note" placeholder="Комментарий (необязательно)"></textarea>
-							<div class="error-msg" style="display:none;"></div>
+							<div class="error-msg" role="alert" aria-live="polite" hidden></div>
 						</div>
 						<div class="calc__btn">
-							<div class="btn-next"><?php echo (int) $currentUser->id > 0 ? 'Записаться' : 'Продолжить'; ?></div>
+							<button type="button" class="btn-next"><?php echo (int) $currentUser->id > 0 ? 'Записаться' : 'Продолжить'; ?></button>
 							<button type="button" class="close__btn" data-dismiss="modal">Отмена</button>
 						</div>
 					</div>
@@ -2372,10 +2372,10 @@ if ($bookingPaused) : ?>
 									</select>
 								</label>
 								<?php endif; ?>
-								<div class="error-msg" style="display:none;"></div>
+								<div class="error-msg" role="alert" aria-live="polite" hidden></div>
 							</div>
 							<div class="calc__btn">
-								<div class="btn-next">Далее</div>
+								<button type="button" class="btn-next">Далее</button>
 								<button class="close__btn" type="button" onclick="jQuery('.screen').hide();jQuery(this).closest('.screen').prev().show();">Назад</button>
 							</div>
 						</div>
@@ -2451,10 +2451,10 @@ if ($bookingPaused) : ?>
 									<div class="clearFloat"></div>
 								</div>
 								<?php endif; ?>
-								<div class="error-msg" style="display:none;"></div>
+								<div class="error-msg" role="alert" aria-live="polite" hidden></div>
 							</div>
 							<div class="calc__btn">
-								<div class="btn-next"><?php echo (int) $currentUser->id > 0 ? 'Записаться' : 'Продолжить'; ?></div>
+								<button type="button" class="btn-next"><?php echo (int) $currentUser->id > 0 ? 'Записаться' : 'Продолжить'; ?></button>
 								<button class="close__btn" type="button" onclick="jQuery('.screen').hide();jQuery(this).closest('.screen').prev().show();">Назад</button>
 							</div>
 						</div>
@@ -2666,7 +2666,12 @@ if ($bookingPaused) : ?>
 			.then(function (data) {
 				var res = data && data.data ? data.data : data;
 				if (res && res.success) {
-					bookmarkEl.classList.toggle('active', !!res.active);
+					var active = !!res.active;
+					bookmarkEl.classList.toggle('active', active);
+					bookmarkEl.setAttribute('aria-pressed', active ? 'true' : 'false');
+					var favLabel = active ? 'Убрать из избранного' : 'Добавить в избранное';
+					bookmarkEl.setAttribute('aria-label', favLabel);
+					bookmarkEl.setAttribute('title', favLabel);
 				}
 			})
 			.catch(function () {});
@@ -2951,6 +2956,7 @@ if ($bookingPaused) : ?>
 
 		function hideErrors() {
 			bookingForm.querySelectorAll('.error-msg').forEach(function (el) {
+				el.hidden = true;
 				el.style.display = 'none';
 				el.textContent = '';
 			});
@@ -3005,6 +3011,7 @@ if ($bookingPaused) : ?>
 				return;
 			}
 			errorEl.textContent = text;
+			errorEl.hidden = false;
 			errorEl.style.display = 'block';
 		}
 

@@ -23,7 +23,7 @@ $this->getWebAssetManager()
 <head>
 	<meta charset="utf-8">
 	<title><?php echo Text::_('JOFFLINE_TITLE'); ?> - <?php echo $sitename; ?></title>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<link rel="stylesheet" href="<?php echo $base; ?>/css/style.css">
 	<link rel="stylesheet" href="<?php echo $base; ?>/css/offline.css">
 	<link rel="icon" href="<?php echo $base; ?>/favicon.png" type="image/png">

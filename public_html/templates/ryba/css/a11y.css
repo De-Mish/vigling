@@ -50,3 +50,163 @@
     scroll-behavior: auto !important;
   }
 }
+
+.vg-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+html body .copy,
+html body span.copy {
+  color: #6b6b6b !important;
+}
+
+html body button.dale[value="profile.cancel"],
+html body .cancel,
+html body a.cancel,
+html body .close__btn {
+  color: #595959 !important;
+}
+
+html body #easyprofile.view_profile-public #bookmarkme {
+  position: relative;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  width: 44px;
+  height: 44px;
+  margin-top: 18px;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+html body .header--mobile:not(.menu-open) .header-mobile__panel {
+  visibility: hidden;
+}
+
+html body .header--mobile:not(.menu-open) .header-mobile__panel a,
+html body .header--mobile:not(.menu-open) .header-mobile__panel button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html body .header-mobile__panel a:focus,
+html body .header-mobile__panel a:focus-visible,
+html body .rd-chip:focus-visible,
+html body .header-mobile__logo:focus-visible {
+  outline: 2px solid #111 !important;
+  outline-offset: 2px !important;
+}
+
+html body .radioBox {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 4px 0;
+}
+
+html body .rd-sheet-close,
+html body .rd-sheet-reset {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  box-sizing: border-box;
+}
+
+html body label.btn-select,
+html body label.btnstk-select {
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+html body .pagenav a,
+html body .pagination a {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+html body .appointments-page .appointments-daystrip__day.is-active .appointments-daystrip__dow {
+  color: #111 !important;
+}
+
+html body .stockList__item-coll.stock__coll3,
+html body .course__coll7,
+html body .zapis__step-meta {
+  color: #595959 !important;
+}
+
+html body #jsn-profile-tabs.z-tabs-nav {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  max-width: 100%;
+  padding-bottom: 4px;
+  mask-image: linear-gradient(to right, #000 92%, transparent);
+}
+
+html body #jsn-profile-tabs.z-tabs-nav > li.z-tab {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+html body .lk-notify-badge {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  vertical-align: middle;
+  min-width: 20px;
+  height: 20px;
+  line-height: 1;
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+html body #easyprofile.view_profile .view_profile-header {
+  margin-bottom: 12px;
+}
+
+html body .appointments-archive-btn {
+  margin-top: 12px !important;
+}
+
+html body #content #easyprofile.profile-edit form.jsn-form,
+html body #content #easyprofile.profile-edit .jsn-form-fieldset {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+html body #zapis .error-msg[role="alert"] {
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  min-height: 1.35em;
+}
+
+html body .rd-sheet {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 1020px) {
+  html body .rd-tabbar .rd-tabbar__item {
+    font-size: 12px;
+    line-height: 15px;
+  }
+}
