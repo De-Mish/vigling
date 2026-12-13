@@ -371,6 +371,7 @@ final class UserCoursesService
             }
             if (CourseLinkService::schemaReady($db)) {
                 $select[] = $db->quoteName('c.is_online');
+                $select[] = $db->quoteName('c.online_url');
             }
             $query = $db->getQuery(true)
                 ->select($select)
@@ -430,6 +431,7 @@ final class UserCoursesService
                 ),
                 'booking_mode' => self::normalizeBookingMode((string) ($row['booking_mode'] ?? 'free')),
                 'is_online' => !empty($row['is_online']),
+                'online_url' => trim((string) ($row['online_url'] ?? '')),
                 'booking_count' => max(0, self::toInt($row['booking_count'] ?? 0)),
                 'slot_id' => (int) ($row['slot_id'] ?? 0),
                 'slot_start_utc' => trim((string) ($row['starts_at_utc'] ?? '')),
@@ -647,7 +649,7 @@ final class UserCoursesService
             $parts[$i + 1] = [
                 'part_no' => $i + 1,
                 'duration_min' => $partDuration,
-                'capacity' => max(1, (int) ($raw['capacity'] ?? 1)),
+                'capacity' => $capacity,
                 'slot_start_utc' => $bookingMode === 'fixed' ? self::normalizeUtcDateTime((string) ($raw['slot_start_utc'] ?? '')) : '',
                 'slot_start_local' => $bookingMode === 'fixed' ? self::normalizeLocalDateTime((string) ($raw['slot_start_local'] ?? '')) : '',
                 'linked_search' => is_array($raw['linked_search'] ?? null) ? $raw['linked_search'] : [],
@@ -655,7 +657,6 @@ final class UserCoursesService
         }
         if ($parts !== []) {
             $durationMin = (int) $parts[1]['duration_min'];
-            $capacity = (int) min(array_column($parts, 'capacity'));
             $slotStartUtc = (string) $parts[1]['slot_start_utc'];
             $slotStartLocal = (string) $parts[1]['slot_start_local'];
             $concurrent = self::normalizeConcurrentParticipants($concurrent, $capacity, $bookingMode);
@@ -1007,30 +1008,35 @@ final class UserCoursesService
         }
 
         $multi = count($parts) > 1;
+        $maxPartBookings = 0;
         foreach ($parts as $partNo => $part) {
             $existingPart = $existingParts[$partNo] ?? null;
             $partBookings = (int) ($existingPart['booking_count'] ?? 0);
+            $maxPartBookings = max($maxPartBookings, $partBookings);
             if ($partBookings > 0 && $existingMode === 'fixed' && $existingPart !== null && (int) $part['duration_min'] !== (int) $existingPart['duration_min']) {
                 self::warn($multi
                     ? 'Длительность занятия ' . (int) $partNo . ' курса "' . $title . '" не изменена: на занятие уже записаны участники.'
                     : 'Длительность fixed-курса "' . $title . '" не изменена: у курса уже есть участники.');
                 $parts[$partNo]['duration_min'] = (int) $existingPart['duration_min'];
             }
-            $minCapacity = max($partBookings, $bookingCount);
-            if ($minCapacity > 0 && (int) $parts[$partNo]['capacity'] < $minCapacity) {
-                self::warn($multi
-                    ? 'Лимит мест занятия ' . (int) $partNo . ' курса "' . $title . '" не может быть меньше числа записанных участников. Сохранено значение ' . $minCapacity . '.'
-                    : 'Лимит мест курса "' . $title . '" не может быть меньше числа записанных участников. Сохранено значение ' . $minCapacity . '.');
-                $parts[$partNo]['capacity'] = $minCapacity;
-            }
             if ($requestedMode === 'fixed' && (string) $parts[$partNo]['slot_start_utc'] === '' && $existingPart !== null) {
                 $parts[$partNo]['slot_start_utc'] = (string) ($existingPart['slot_start_utc'] ?? '');
             }
         }
 
+        $minCapacity = max($bookingCount, $maxPartBookings);
+        $courseCapacity = max(1, (int) ($normalized['capacity'] ?? 1));
+        if ($minCapacity > 0 && $courseCapacity < $minCapacity) {
+            self::warn('Лимит мест курса "' . $title . '" не может быть меньше числа записанных участников. Сохранено значение ' . $minCapacity . '.');
+            $courseCapacity = $minCapacity;
+        }
+        foreach ($parts as $partNo => $part) {
+            $parts[$partNo]['capacity'] = $courseCapacity;
+        }
+        $normalized['capacity'] = $courseCapacity;
+
         if ($parts !== []) {
             $normalized['duration_min'] = (int) $parts[1]['duration_min'];
-            $normalized['capacity'] = (int) min(array_column($parts, 'capacity'));
             $normalized['slot_start_utc'] = (string) $parts[1]['slot_start_utc'];
             $normalized['slot_start_local'] = (string) $parts[1]['slot_start_local'];
         }
