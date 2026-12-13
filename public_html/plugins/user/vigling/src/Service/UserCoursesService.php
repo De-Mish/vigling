@@ -896,26 +896,6 @@ final class UserCoursesService
      */
     private static function insertNewCourse(DatabaseInterface $db, int $userId, array $normalized): void
     {
-        $coursePayload = [
-            'item' => [
-                'id' => 0,
-                'category_id' => (int) $normalized['category_id'],
-                'title' => (string) $normalized['title'],
-                'description' => (string) $normalized['description'],
-                'media_path' => (string) $normalized['media_path'],
-                'price' => (float) $normalized['price'],
-                'duration_min' => (int) $normalized['duration_min'],
-                'capacity' => (int) $normalized['capacity'],
-                'concurrent_participants' => (int) ($normalized['concurrent_participants'] ?? 1),
-                'booking_mode' => (string) $normalized['booking_mode'],
-                'is_online' => !empty($normalized['is_online']),
-                'online_url' => (string) ($normalized['online_url'] ?? ''),
-                'lessons_count' => (int) ($normalized['lessons_count'] ?? 1),
-                'parts' => self::partsForPayload((array) ($normalized['parts'] ?? [])),
-            ],
-            'payload_variant' => 'courses_payload_v2',
-        ];
-
         $parts = (array) ($normalized['parts'] ?? []);
         if ((string) $normalized['booking_mode'] === 'fixed' && count($parts) > 1) {
             self::assertFixedPartsInOrder($parts, (string) $normalized['title']);
@@ -947,7 +927,7 @@ final class UserCoursesService
             (string) $normalized['capacity'],
             $db->quote((string) $normalized['booking_mode']),
             '1',
-            $db->quote(json_encode($coursePayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)),
+            $db->quote('{}'),
         ];
         if (self::ensureConcurrentParticipantsColumn($db)) {
             array_splice($columns, 8, 0, [$db->quoteName('concurrent_participants')]);
@@ -977,12 +957,15 @@ final class UserCoursesService
         if ((string) $normalized['booking_mode'] === 'fixed') {
             if ($parts === []) {
                 self::upsertCourseSlot($db, $courseId, $userId, 0, (string) $normalized['slot_start_utc'], (int) $normalized['duration_min'], (int) $normalized['capacity'], 0, null, (string) $normalized['slot_start_local'], 1, (int) ($courseLinks[1]['search_slot_id'] ?? 0));
-                return;
-            }
-            foreach ($parts as $partNo => $part) {
-                self::upsertCourseSlot($db, $courseId, $userId, 0, (string) $part['slot_start_utc'], (int) $part['duration_min'], (int) $part['capacity'], 0, null, (string) $part['slot_start_local'], (int) $partNo, (int) ($courseLinks[$partNo]['search_slot_id'] ?? 0));
+            } else {
+                foreach ($parts as $partNo => $part) {
+                    self::upsertCourseSlot($db, $courseId, $userId, 0, (string) $part['slot_start_utc'], (int) $part['duration_min'], (int) $part['capacity'], 0, null, (string) $part['slot_start_local'], (int) $partNo, (int) ($courseLinks[$partNo]['search_slot_id'] ?? 0));
+                }
             }
         }
+
+        $normalized['lessons_count'] = max(1, count($parts));
+        self::persistCourseSourcePayload($db, $courseId, $userId, $normalized, $parts);
     }
 
     /**
@@ -1029,6 +1012,62 @@ final class UserCoursesService
         }
 
         return $out;
+    }
+
+    /**
+     * @param array<string,mixed> $normalized
+     * @param array<int, array<string,mixed>> $parts
+     * @return array<string,mixed>
+     */
+    private static function buildCourseSourcePayload(int $courseId, int $userId, array $normalized, array $parts): array
+    {
+        return [
+            'id' => $courseId,
+            'user_id' => $userId,
+            'category_id' => (int) ($normalized['category_id'] ?? 0),
+            'title' => (string) ($normalized['title'] ?? ''),
+            'description' => (string) ($normalized['description'] ?? ''),
+            'media_path' => (string) ($normalized['media_path'] ?? ''),
+            'price' => (float) ($normalized['price'] ?? 0),
+            'lessons_count' => max(1, (int) ($normalized['lessons_count'] ?? count($parts))),
+            'capacity' => (int) ($normalized['capacity'] ?? 1),
+            'booking_mode' => self::normalizeBookingMode((string) ($normalized['booking_mode'] ?? 'free')),
+            'is_online' => !empty($normalized['is_online']),
+            'online_url' => (string) ($normalized['online_url'] ?? ''),
+            'parts' => self::partsForPayload($parts),
+            'payload_variant' => 'courses_payload_v3',
+        ];
+    }
+
+    /**
+     * @param array<string,mixed> $normalized
+     * @param array<int, array<string,mixed>> $parts
+     */
+    private static function encodeCourseSourcePayload(int $courseId, int $userId, array $normalized, array $parts): string
+    {
+        return json_encode(
+            self::buildCourseSourcePayload($courseId, $userId, $normalized, $parts),
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+        );
+    }
+
+    /**
+     * @param array<string,mixed> $normalized
+     * @param array<int, array<string,mixed>> $parts
+     */
+    private static function persistCourseSourcePayload(DatabaseInterface $db, int $courseId, int $userId, array $normalized, array $parts): void
+    {
+        if ($courseId <= 0 || $userId <= 0) {
+            return;
+        }
+
+        $db->setQuery(
+            $db->getQuery(true)
+                ->update($db->quoteName('#__vigling_user_courses'))
+                ->set($db->quoteName('source_payload') . ' = ' . $db->quote(self::encodeCourseSourcePayload($courseId, $userId, $normalized, $parts)))
+                ->where($db->quoteName('id') . ' = ' . $courseId)
+                ->where($db->quoteName('user_id') . ' = ' . $userId)
+        )->execute();
     }
 
     /**
@@ -1115,25 +1154,8 @@ final class UserCoursesService
         }
         $courseLinks = CourseLinkService::normalizeLinks($db, $userId, self::linksFromParts($parts), max(1, count($parts)));
 
-        $coursePayload = [
-            'item' => [
-                'id' => $courseId,
-                'category_id' => (int) $normalized['category_id'],
-                'title' => (string) $normalized['title'],
-                'description' => (string) $normalized['description'],
-                'media_path' => (string) $normalized['media_path'],
-                'price' => (float) $normalized['price'],
-                'duration_min' => (int) $normalized['duration_min'],
-                'capacity' => (int) $normalized['capacity'],
-                'concurrent_participants' => (int) ($normalized['concurrent_participants'] ?? 1),
-                'booking_mode' => $requestedMode,
-                'is_online' => !empty($normalized['is_online']),
-                'online_url' => (string) ($normalized['online_url'] ?? ''),
-                'lessons_count' => max(1, count($parts)),
-                'parts' => self::partsForPayload($parts),
-            ],
-            'payload_variant' => 'courses_payload_v2',
-        ];
+        $normalized['lessons_count'] = max(1, count($parts));
+        $sourcePayloadJson = self::encodeCourseSourcePayload($courseId, $userId, $normalized, $parts);
 
         $query = $db->getQuery(true)
             ->update($db->quoteName('#__vigling_user_courses'))
@@ -1146,7 +1168,7 @@ final class UserCoursesService
             ->set($db->quoteName('capacity') . ' = ' . (int) $normalized['capacity'])
             ->set($db->quoteName('booking_mode') . ' = ' . $db->quote($requestedMode))
             ->set($db->quoteName('is_active') . ' = 1')
-            ->set($db->quoteName('source_payload') . ' = ' . $db->quote(json_encode($coursePayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)));
+            ->set($db->quoteName('source_payload') . ' = ' . $db->quote($sourcePayloadJson));
         if (self::ensureConcurrentParticipantsColumn($db)) {
             $query->set($db->quoteName('concurrent_participants') . ' = ' . (int) ($normalized['concurrent_participants'] ?? 1));
         }
