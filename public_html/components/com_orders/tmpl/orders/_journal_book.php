@@ -96,6 +96,7 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		overflow: auto;
 		box-sizing: border-box;
 		margin: 0;
+		transform: translateY(5px);
 		padding: 18px 16px 20px;
 		background: #fff;
 		border-radius: 16px 16px 0 0;
