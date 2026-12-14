@@ -915,6 +915,8 @@ try {
 	$profileRatingAvg = null;
 }
 
+$publicProfileShareUrl = $profileOwnerId > 0 ? rtrim(Uri::root(), '/') . '/' . $profileOwnerId : '';
+
 $isFavorite = false;
 if ((int) $currentUser->id > 0 && $profileOwnerId > 0 && (int) $currentUser->id !== $profileOwnerId) {
 	try {
@@ -940,7 +942,7 @@ if (empty($isLkEmbed)) {
 	$schemaFile = JPATH_ROOT . '/templates/ryba/helpers/schema_ld.php';
 	if (is_file($schemaFile)) {
 		require_once $schemaFile;
-		$schemaProfileUrl = rtrim(Uri::root(), '/') . '/' . $profileOwnerId;
+		$schemaProfileUrl = $publicProfileShareUrl;
 		$schemaImage = $avatarPreviewUrl;
 		if ($schemaImage !== '' && strpos($schemaImage, 'http') !== 0) {
 			$schemaImage = rtrim(Uri::root(), '/') . '/' . ltrim($schemaImage, '/');
@@ -2579,14 +2581,26 @@ if ($bookingPaused) : ?>
 			<?php endif; ?>
 			<div class="master__about-time">
 				<img src="/templates/ryba/images/timet.png" alt="">
-				<ul class="category__content-info-list">
-				<?php foreach ($workScheduleRows as $wr) : ?>
-					<li>
-						<span><?php echo $this->escape($wr[0]); ?></span>
-						<span><?php echo $this->escape($wr[1]); ?></span>
-					</li>
-				<?php endforeach; ?>
-				</ul>
+				<div class="master__about-time__body">
+					<ul class="category__content-info-list">
+					<?php foreach ($workScheduleRows as $wr) : ?>
+						<li>
+							<span><?php echo $this->escape($wr[0]); ?></span>
+							<span><?php echo $this->escape($wr[1]); ?></span>
+						</li>
+					<?php endforeach; ?>
+					</ul>
+					<?php if ($publicProfileShareUrl !== '') : ?>
+					<div class="master__about-profile-link">
+						<button
+							type="button"
+							class="btn btn-secondary master__about-profile-link__btn vg-copy-profile-link"
+							data-copy-url="<?php echo htmlspecialchars($publicProfileShareUrl, ENT_QUOTES, 'UTF-8'); ?>"
+						>Profile Link</button>
+						<span class="vg-sr-only vg-copy-profile-link__status" role="status" aria-live="polite"></span>
+					</div>
+					<?php endif; ?>
+				</div>
 				<div class="clearFloat"></div>
 			</div>
 		</div>
