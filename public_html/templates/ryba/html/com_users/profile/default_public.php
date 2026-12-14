@@ -2596,7 +2596,7 @@ if ($bookingPaused) : ?>
 							type="button"
 							class="btn btn-secondary master__about-profile-link__btn vg-copy-profile-link"
 							data-copy-url="<?php echo htmlspecialchars($publicProfileShareUrl, ENT_QUOTES, 'UTF-8'); ?>"
-						>Profile Link</button>
+						>Поделиться ссылкой на профиль</button>
 						<span class="vg-sr-only vg-copy-profile-link__status" role="status" aria-live="polite"></span>
 					</div>
 					<?php endif; ?>
