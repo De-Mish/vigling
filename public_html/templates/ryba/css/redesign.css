@@ -4,33 +4,10 @@
  * Rules: one accent (#F9CE54) for actions, Inter only, capsule = action/status, 20px cards, 14px fields.
  */
 
+/* Token values are defined in design-tokens.css; aliases below stay for legacy selectors in this file. */
 :root {
-  --rd-bg: #F7F5EF;
-  --rd-card: #FFFFFF;
-  --rd-ink: #17150F;
-  --rd-ink2: #55514A;
-  --rd-mute: #7A756A;
-  --rd-line: #ECE8DC;
-  --rd-fill: #F1EEE5;
-  --rd-accent: #F9CE54;
-  --rd-accent-d: #E9B72A;
-  --rd-accent-soft: #FFF5D1;
-  --rd-ok: #17803F;
-  --rd-ok-soft: #E4F4EA;
-  --rd-hot: #C2410C;
-  --rd-hot-soft: #FDEBDD;
-  --rd-r-card: 20px;
-  --rd-r-input: 14px;
-  --rd-r-pill: 999px;
-  --rd-sh: 0 8px 24px rgba(23, 21, 15, .07), 0 1px 2px rgba(23, 21, 15, .05);
   --rd-sh-btn: none;
-  --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --vg-gold: #F9CE54;
   --vg-gold-hover: #FBDB84;
-  --vg-ink: #17150F;
-  --vg-radius-card: 20px;
-  --vg-radius-control: 14px;
-  --vg-shadow: var(--rd-sh);
 }
 
 /* ---------- base ---------- */
@@ -38,8 +15,8 @@ html body {
   background: var(--rd-bg);
   color: var(--rd-ink);
   font-family: var(--rd-font);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 

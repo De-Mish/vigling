@@ -1,11 +1,32 @@
 :root {
-  --vg-gold: #f7cc53;
-  --vg-gold-hover: #f9e09b;
-  --vg-ink: #111111;
-  --vg-radius-pill: 999px;
-  --vg-radius-card: 12px;
-  --vg-radius-control: 8px;
-  --vg-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  /* Warm marketplace system (cream + honey gold); rd-* is canonical, vg-* aliases for legacy rules. */
+  --rd-bg: #F7F5EF;
+  --rd-card: #FFFFFF;
+  --rd-ink: #17150F;
+  --rd-ink2: #55514A;
+  --rd-mute: #7A756A;
+  --rd-line: #ECE8DC;
+  --rd-fill: #F1EEE5;
+  --rd-accent: #F9CE54;
+  --rd-accent-d: #E9B72A;
+  --rd-accent-soft: #FFF5D1;
+  --rd-ok: #17803F;
+  --rd-ok-soft: #E4F4EA;
+  --rd-hot: #C2410C;
+  --rd-hot-soft: #FDEBDD;
+  --rd-r-card: 20px;
+  --rd-r-input: 14px;
+  --rd-r-pill: 999px;
+  --rd-sh: 0 8px 24px rgba(23, 21, 15, 0.07), 0 1px 2px rgba(23, 21, 15, 0.05);
+  --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --vg-gold: var(--rd-accent);
+  --vg-gold-hover: #FBDB84;
+  --vg-ink: var(--rd-ink);
+  --vg-radius-pill: var(--rd-r-pill);
+  --vg-radius-card: var(--rd-r-card);
+  --vg-radius-control: var(--rd-r-input);
+  --vg-shadow: var(--rd-sh);
   --vg-gutter: 16px;
 
   --vg-space-1: 4px;
@@ -25,8 +46,8 @@
   --vg-line-micro: 16px;
 
   --vg-text-secondary: #595959;
-  --vg-border-subtle: rgba(17, 17, 17, 0.12);
-  --vg-gold-pressed: #e8b92f;
+  --vg-border-subtle: rgba(23, 21, 15, 0.12);
+  --vg-gold-pressed: var(--rd-accent-d);
 
   --vg-info: #1d4ed8;
   --vg-info-bg: #eff4ff;
