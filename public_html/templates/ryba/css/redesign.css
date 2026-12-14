@@ -1940,13 +1940,43 @@ html body .master__about-time {
 html body .master__about-time > .clearFloat {
   display: none;
 }
+html body .master__about-time__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 320px;
+}
 html body .master__about-time .category__content-info-list {
   float: none;
-  flex: 1 1 auto;
-  max-width: 320px;
+  flex: none;
+  max-width: none;
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+html body .master__about-profile-link {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+html body .master__about-profile-link__btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--rd-r-pill, 999px);
+  border: 1px solid var(--rd-line, #ECE8DC);
+  background: var(--rd-card, #fff);
+  color: var(--rd-ink, #17150F);
+  box-shadow: none;
+  cursor: pointer;
+}
+html body .master__about-profile-link__btn:hover {
+  background: var(--rd-fill, #F1EEE5);
+}
+html body .master__about-profile-link__btn:focus-visible {
+  outline: none;
+  box-shadow: var(--vg-focus-ring, 0 0 0 2px #fff, 0 0 0 4px #17150F);
 }
 html body .master__about-time .category__content-info-list li {
   display: flex;
