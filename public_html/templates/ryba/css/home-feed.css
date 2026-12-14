@@ -9,7 +9,7 @@
 		padding: 12px 0 !important;
 		margin-left: -10px !important;
 		margin-right: -10px !important;
-		border-bottom: 1px solid #f0f0f0 !important;
+		border-bottom: 1px solid var(--rd-line, #ECE8DC) !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
 		align-items: flex-start !important;
@@ -61,17 +61,21 @@
 		margin-top: 0 !important;
 		margin-right: 0 !important;
 		margin-left: 0 !important;
-		display: inline-block !important;
-		padding: 4px 12px !important;
-		height: 30px !important;
-		line-height: 22px !important;
-		font-size: 12px !important;
-		border-radius: 15px !important;
-		background-color: #f9ce54 !important;
-		color: #000 !important;
+		display: inline-flex !important;
+		align-items: center;
+		justify-content: center;
+		padding: 0 16px !important;
+		min-height: 44px !important;
+		height: auto !important;
+		line-height: 1.2 !important;
+		font-size: 14px !important;
+		border-radius: 22px !important;
+		background-color: var(--rd-accent, #F9CE54) !important;
+		color: var(--rd-ink, #17150F) !important;
 		text-align: center !important;
-		font-weight: 500 !important;
-		min-width: 80px !important;
+		font-weight: 600 !important;
+		min-width: 104px !important;
+		box-shadow: none !important;
 	}
 	.search-catalog .category__content-info-list {
 		margin-top: 4px !important;

@@ -1,10 +1,7 @@
 /* Shared UI templates. Loaded after every other stylesheet.
 
-   1. «Записаться» on list cards: one design and one placement for specialists,
-      promotions, courses, model search, favourites and the home feed. The
-      promotions card (/poisk-aktsij) is the template:
-        up to 768px  - 85x30 pill, bottom-left corner, Inter, yellow gradient;
-        769px and up - 85x37 oval, bottom-right corner.
+   1. «Записаться» on list cards: token-driven pill; 44px touch height on mobile
+      (see redesign.css). Desktop keeps compact absolute placement.
       The class name is repeated to out-rank the per-catalog inline <style>
       blocks and the mobile redesign rules, which pin the button with
       !important in several different ways.
@@ -27,25 +24,25 @@
     box-sizing: border-box !important;
     float: none !important;
     align-self: flex-start !important;
-    width: 85px !important;
-    min-width: 85px !important;
-    max-width: 85px !important;
-    height: 30px !important;
-    min-height: 30px !important;
+    width: auto !important;
+    min-width: 104px !important;
+    max-width: none !important;
+    height: 44px !important;
+    min-height: 44px !important;
     margin: 0 !important;
-    padding: 4px 0 !important;
+    padding: 0 16px !important;
     transform: none !important;
-    font-family: "Inter", system-ui, sans-serif !important;
-    font-size: 12px !important;
-    font-weight: 500 !important;
-    line-height: 22px !important;
+    font-family: var(--rd-font, "Inter", system-ui, sans-serif) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 44px !important;
     letter-spacing: 0 !important;
     text-align: center !important;
     white-space: nowrap !important;
-    color: #000 !important;
-    border-radius: 15px !important;
-    background-color: #f9ce54 !important;
-    background-image: linear-gradient(#ffdb6e, #f2b72a) !important;
+    color: var(--rd-ink, #17150F) !important;
+    border-radius: 22px !important;
+    background-color: var(--rd-accent, #F9CE54) !important;
+    background-image: none !important;
     box-shadow: none !important;
   }
 }
@@ -85,7 +82,7 @@
     white-space: nowrap !important;
     color: #111 !important;
     border-radius: calc((13px * 1.4 + 12px) * 1.215 / 2) !important;
-    background-color: #f7cc53 !important;
+    background-color: var(--rd-accent, #F9CE54) !important;
     background-image: none !important;
     box-shadow: none !important;
   }
