@@ -3712,9 +3712,9 @@ html body #zapis .screen2 .zapis__remind-select:focus {
    ========================================================================== */
 
 html body section.master__block {
-  --blk: var(--rd-accent-d);
+  --blk: var(--rd-accent);
   --blk-ink: var(--rd-ink);
-  --blk-soft: var(--rd-accent-soft);
+  --blk-soft: var(--rd-card);
   padding: 20px 0 6px !important;
 }
 
