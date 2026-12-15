@@ -195,3 +195,31 @@ html body a:not(.btn):not(.btn__time-zapis):not(.category_cinfo-name):not(.rd-ch
 html body a:not(.btn):not(.btn__time-zapis):hover {
   color: var(--rd-ink2, #4B5563);
 }
+
+/* Site shell beyond home */
+html body.site {
+  background: var(--rd-bg, #F3F4F8);
+}
+
+html body.site #content {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+/* Secondary / outline buttons */
+html body .btn.btn-secondary,
+html body .btn.btn-default:not(.btn-primary),
+html body a.btn.btn-secondary,
+html body .login-links__item {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  color: var(--rd-ink, #17150F) !important;
+  border-radius: var(--rd-r-pill, 999px) !important;
+  box-shadow: none !important;
+}
+
+/* Filter sheet primary */
+html body #content .category .category__masters-sidebar .submit__search {
+  border-radius: var(--rd-r-pill, 999px) !important;
+  font-weight: 700 !important;
+}

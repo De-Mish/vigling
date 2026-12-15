@@ -258,3 +258,267 @@ html body.view-login #content .login .btn-primary {
   border-color: #F9CE54 !important;
   color: #17150F !important;
 }
+
+/* ==========================================================================
+   Full-site shell (all views, all breakpoints)
+   ========================================================================== */
+
+html body {
+  background: var(--rd-bg, #F3F4F8) !important;
+  color: var(--rd-ink, #17150F);
+  font-family: var(--rd-font, Inter, system-ui, sans-serif);
+}
+
+html body #content,
+html body #main {
+  background: transparent;
+}
+
+html body .login,
+html body.view-login #content .login {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  border-radius: var(--rd-r-card, 16px) !important;
+  box-shadow: var(--rd-sh) !important;
+  padding: 24px 20px !important;
+  box-sizing: border-box;
+}
+
+/* Registration + auth: filled fields (override mobile white-outline layer) */
+@media (max-width: 768px) {
+  html body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]):not(.chosen-search-input),
+  html body select,
+  html body textarea,
+  html body .form-control,
+  html body .chosen-container-single .chosen-single {
+    background: var(--rd-fill, #EBEDF3) !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--rd-r-input, 12px) !important;
+    color: var(--rd-ink, #17150F) !important;
+  }
+
+  html body input:focus,
+  html body select:focus,
+  html body textarea:focus,
+  html body .form-control:focus,
+  html body .chosen-container-active .chosen-single {
+    border-color: #F9CE54 !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px var(--rd-accent-soft, #FFF4CC) !important;
+  }
+}
+
+html body.view-registration #content .registration,
+html body.view-registration #content form.com-registration {
+  background: var(--rd-card, #fff);
+  border: 1px solid var(--rd-line, #DDE1EA);
+  border-radius: var(--rd-r-card, 16px);
+  box-shadow: var(--rd-sh);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Catalog: segment sort + chips (RightJoy pill track) */
+html body #content .category .category__head ul.sort .radioBox:has(input:checked) {
+  background: var(--rd-card, #fff) !important;
+  color: var(--rd-ink, #17150F) !important;
+  box-shadow: 0 1px 4px rgba(23, 25, 40, 0.1) !important;
+}
+
+html body #content .category .rd-chip.is-on {
+  background: var(--rd-card, #fff) !important;
+  border-color: #F9CE54 !important;
+  color: var(--rd-ink, #17150F) !important;
+  box-shadow: 0 0 0 1px #F9CE54 inset !important;
+}
+
+/* Drop blank pager rows on list pages */
+html body #content .category .category__masters > .category__item:not(:has(.category_cinfo-name)) {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+}
+
+@media (max-width: 768px) {
+  html body #content .category.jsn_list .category__item {
+    margin: 0 0 12px !important;
+    padding: 12px !important;
+    background: var(--rd-card, #fff) !important;
+    border: 1px solid var(--rd-line, #DDE1EA) !important;
+    border-radius: var(--rd-r-card, 16px) !important;
+    box-shadow: var(--rd-sh) !important;
+  }
+
+  html body #content .category.jsn_list .category__item:not(:has(.category_cinfo-name)) {
+    display: none !important;
+  }
+}
+
+/* List / map */
+html body #content .vg-list-map {
+  border-radius: var(--rd-r-card, 16px) !important;
+  border: 1px solid var(--rd-line, #DDE1EA);
+  overflow: hidden;
+  background: var(--rd-fill, #EBEDF3) !important;
+}
+
+html body #content .vg-list-map__btn {
+  border-radius: var(--rd-r-pill, 999px) !important;
+  background: #F9CE54 !important;
+  color: #17150F !important;
+  font-family: var(--rd-font, Inter, system-ui, sans-serif) !important;
+  font-weight: 700 !important;
+  box-shadow: var(--rd-sh) !important;
+}
+
+html body #content .vg-list-map__card {
+  border-radius: var(--rd-r-input, 12px) !important;
+  border: 1px solid var(--rd-line, #DDE1EA);
+  box-shadow: var(--rd-sh) !important;
+}
+
+/* Home category grid: gold accent tile, not ink block */
+html body#home .home-search-links li:first-child a.homepage-link-btn,
+html body.home .home-search-links li:first-child a.homepage-link-btn {
+  background: var(--rd-card, #fff) !important;
+  border: 2px solid #F9CE54 !important;
+  color: var(--rd-ink, #17150F) !important;
+}
+
+/* Master profile: section rails → white cards + gold accent */
+html body section.master__block--services > .container::before,
+html body section.master__block--stock > .container::before,
+html body section.master__block--courses > .container::before,
+html body section.master__block--search > .container::before,
+html body section.master__block .accordionItem > button[type="button"],
+html body section.master__block .accordionItem > button.master__section-label-btn {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  border-left: 4px solid #F9CE54 !important;
+  color: var(--rd-ink, #17150F) !important;
+  font-weight: 700 !important;
+  box-shadow: var(--rd-sh) !important;
+}
+
+/* Booking modal */
+html body #zapis.modal,
+html body #zapis {
+  font-family: var(--rd-font, Inter, system-ui, sans-serif);
+}
+
+html body #zapis .modal-dialog {
+  margin: 12px auto !important;
+  max-width: calc(100% - 24px) !important;
+}
+
+html body #zapis .modal-content {
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  box-shadow: 0 24px 60px rgba(23, 25, 40, 0.2) !important;
+}
+
+html body #zapis .zapis__data-textarea,
+html body #zapis .calc__body input.form-control,
+html body #zapis .calc__body select,
+html body #zapis .calc__body textarea,
+html body #zapis .screen3 input:not([type="checkbox"]):not([type="radio"]),
+html body #zapis .screen3 select {
+  background: var(--rd-fill, #EBEDF3) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--rd-r-input, 12px) !important;
+  min-height: 48px !important;
+}
+
+html body #zapis .zapis__data-textarea:focus,
+html body #zapis .calc__body input.form-control:focus,
+html body #zapis .screen3 input:focus {
+  border-color: #F9CE54 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px var(--rd-accent-soft, #FFF4CC) !important;
+}
+
+html body #zapis .calc__btn .btn-next,
+html body #zapis .btn-fin {
+  background: #F9CE54 !important;
+  border-color: #F9CE54 !important;
+  color: #17150F !important;
+  box-shadow: none !important;
+}
+
+/* Push / quick-auth modals */
+html body .pwa-install-card,
+html body .vg-crit-notice .vg-crit-card,
+html body .quick-auth-modal .modal-content {
+  border-radius: var(--rd-r-card, 16px) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+}
+
+html body .pwa-install-actions .btn-primary,
+html body .vg-crit-ok {
+  border-radius: var(--rd-r-pill, 999px) !important;
+}
+
+/* LK mobile tabs (gold active → white pill on gray track, match desktop) */
+@media (max-width: 768px) {
+  html body #jsn-form .z-tabs-mobile > .z-tabs-nav,
+  html body #jsn-profile-tabs.z-tabs-mobile {
+    background: var(--rd-fill, #EBEDF3) !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+  }
+
+  html body #jsn-form .z-tabs-mobile > .z-tabs-nav > li.z-tab.z-active > a,
+  html body #jsn-profile-tabs.z-tabs-mobile > li.z-tab.z-active > a.z-link {
+    background: var(--rd-card, #fff) !important;
+    color: var(--rd-ink, #17150F) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 4px rgba(23, 25, 40, 0.08) !important;
+  }
+
+  html body #jsn-form .z-tabs-mobile > .z-tabs-nav > li.z-tab > a,
+  html body #jsn-profile-tabs.z-tabs-mobile > li.z-tab > a.z-link {
+    background: transparent !important;
+    color: var(--rd-ink2, #4B5563) !important;
+  }
+
+  html body #jsn-form .z-tabs-mobile > .z-tabs-nav > li.z-tab.z-active > a {
+    background: #F9CE54 !important;
+    color: #17150F !important;
+  }
+}
+
+/* Appointments mode switch: segmented (not full gold bar) */
+html body .appointments-modes,
+html body .appointments-views,
+html body .calendar-view-switch,
+html body .view-switch {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px !important;
+  background: var(--rd-fill, #EBEDF3) !important;
+  border-radius: 12px !important;
+  border: 0 !important;
+}
+
+html body .appointments-modes a,
+html body .appointments-views a,
+html body .calendar-view-switch a,
+html body .view-switch a {
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--rd-ink2, #4B5563) !important;
+  font-weight: 600 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .appointments-modes a.is-active,
+html body .appointments-views a.is-active,
+html body .calendar-view-switch a.is-active,
+html body .view-switch a.is-active {
+  background: var(--rd-card, #fff) !important;
+  color: var(--rd-ink, #17150F) !important;
+  box-shadow: 0 1px 4px rgba(23, 25, 40, 0.08) !important;
+}
