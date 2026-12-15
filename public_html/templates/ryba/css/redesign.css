@@ -3718,22 +3718,12 @@ html body section.master__block {
   padding: 20px 0 6px !important;
 }
 
-html body section.master__block--stock {
-  --blk: #C2410C;
-  --blk-ink: #fff;
-  --blk-soft: #FDE9DA;
-}
-
-html body section.master__block--courses {
-  --blk: #17803F;
-  --blk-ink: #fff;
-  --blk-soft: #E1F3E8;
-}
-
+html body section.master__block--stock,
+html body section.master__block--courses,
 html body section.master__block--search {
-  --blk: #5B45C9;
-  --blk-ink: #fff;
-  --blk-soft: #E9E6FA;
+  --blk: var(--rd-accent);
+  --blk-ink: var(--rd-ink);
+  --blk-soft: var(--rd-card);
 }
 
 html body section.master__block--services > .container::before {
@@ -3771,8 +3761,9 @@ html body section.master__block .master__offer-box {
 }
 
 html body section.master__block .stockList__item {
-  background: var(--blk-soft) !important;
-  border-left: 5px solid var(--blk) !important;
+  background: var(--rd-fill) !important;
+  border: 1px solid var(--rd-line) !important;
+  border-left: 3px solid var(--rd-line) !important;
   box-shadow: none !important;
 }
 
@@ -4400,10 +4391,12 @@ html body section.master__block--services .accordionItem:not(:last-child) {
 }
 
 html body section.master__block .accordionWrapper {
-  padding: 2px;
+  padding: 8px;
   box-sizing: border-box;
   border-radius: var(--rd-r-card);
-  background: var(--blk-soft);
+  background: var(--rd-card);
+  border: 1px solid var(--rd-line);
+  box-shadow: var(--rd-sh);
 }
 
 html body section.master__block--services {

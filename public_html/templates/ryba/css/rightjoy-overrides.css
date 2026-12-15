@@ -1,0 +1,260 @@
+/*
+ * RightJoy overrides — wins over inline <style> in profile templates when loaded after them.
+ */
+
+/* ----- master profile sections: one system (gold label, white content) ----- */
+html body section.master__block,
+html body section.master__block--services,
+html body section.master__block--stock,
+html body section.master__block--courses,
+html body section.master__block--search {
+  --blk: #F9CE54 !important;
+  --blk-ink: #17150F !important;
+  --blk-soft: #FFFFFF !important;
+}
+
+html body section.master__block .accordionWrapper {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  box-shadow: var(--rd-sh) !important;
+  padding: 8px !important;
+}
+
+html body section.master__block .stockList__item:not(.highlighted-service),
+html body section.master__block .priceList__item:not(.highlighted-service),
+html body section.master__block .courseList__item:not(.highlighted-service) {
+  background: var(--rd-fill, #EBEDF3) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  border-left: 3px solid var(--rd-line, #DDE1EA) !important;
+  border-radius: var(--rd-r-input, 12px) !important;
+  margin-bottom: 8px !important;
+}
+
+html body section.master__block .stockList__item.highlighted-service,
+html body section.master__block .priceList__item.highlighted-service {
+  background: var(--rd-accent-soft, #FFF4CC) !important;
+  border: 1px solid #F9CE54 !important;
+  border-left: 4px solid #F9CE54 !important;
+}
+
+html body .master__services .accordionItemHeading,
+html body .master__services .accordionItemHeading:after,
+html body section.master__block .accordionItemHeading2 {
+  font-family: var(--rd-font, Inter, system-ui, sans-serif) !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.25 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--rd-ink, #17150F) !important;
+}
+
+html body .master__services .accordionItemHeading:after {
+  background-color: #F9CE54 !important;
+  height: 3px !important;
+  border-radius: 2px !important;
+}
+
+/* ----- LK shell: avoid double-card chrome ----- */
+html body #content.view-profile,
+html body #content.view_profile {
+  background: var(--rd-bg, #F3F4F8) !important;
+}
+
+html body #easyprofile.view_profile {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body #easyprofile.view_profile .view_profile-tabs .z-container {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  border-radius: var(--rd-r-card, 16px) !important;
+  padding: 16px !important;
+  box-shadow: var(--rd-sh) !important;
+  box-sizing: border-box;
+}
+
+html body #easyprofile.view_profile .view_profile-public--embed {
+  margin-top: 16px !important;
+}
+
+/* Appointments: keep mode switch below header card */
+html body #easyprofile.view_profile .view_profile-tabs .appointments-page {
+  padding-top: 8px;
+}
+
+html body #easyprofile.view_profile .view_profile-header {
+  position: relative;
+  z-index: 1;
+}
+
+html body #easyprofile.view_profile .appointments-page .appointments-modes,
+html body #easyprofile.view_profile .appointments-page .appointments-views,
+html body #easyprofile.view_profile .appointments-page .calendar-view-switch {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px !important;
+}
+
+/* ----- profile edit forms (all breakpoints) ----- */
+html body #content #easyprofile.profile-edit form.jsn-p-fields,
+html body #content #easyprofile.profile-edit #jsn-form {
+  padding: 16px !important;
+  box-sizing: border-box;
+}
+
+html body #content #easyprofile.profile-edit .control-group {
+  margin-bottom: 16px !important;
+}
+
+html body #content #easyprofile.profile-edit .control-group > .control-label > label {
+  font-family: var(--rd-font, Inter, system-ui, sans-serif) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--rd-ink2, #4B5563) !important;
+  margin-bottom: 8px !important;
+}
+
+html body #content #easyprofile.profile-edit .controls input:not([type="checkbox"]):not([type="radio"]),
+html body #content #easyprofile.profile-edit .controls select,
+html body #content #easyprofile.profile-edit .controls textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px !important;
+  padding: 0 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: var(--rd-fill, #EBEDF3) !important;
+  color: var(--rd-ink, #17150F) !important;
+  font-family: var(--rd-font, Inter, system-ui, sans-serif) !important;
+  font-size: 16px !important;
+  box-shadow: none !important;
+}
+
+html body #content #easyprofile.profile-edit .controls textarea {
+  padding: 12px 14px !important;
+  min-height: 96px !important;
+}
+
+html body #content #easyprofile.profile-edit .controls input:focus,
+html body #content #easyprofile.profile-edit .controls select:focus,
+html body #content #easyprofile.profile-edit .controls textarea:focus {
+  outline: 0 !important;
+  border-color: #F9CE54 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px var(--rd-accent-soft, #FFF4CC) !important;
+}
+
+html body #content #easyprofile.profile-edit #jsn-form #jform_vyberite_spetsialnos > label.checkbox:has(input:checked) {
+  background: #F9CE54 !important;
+  background-image: none !important;
+  color: #17150F !important;
+  font-weight: 700 !important;
+}
+
+html body #content #easyprofile.profile-edit .input-password-toggle,
+html body #content #easyprofile.profile-edit .btn.input-password-toggle {
+  border-radius: 12px !important;
+  min-height: 48px !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  background: #fff !important;
+  font-weight: 600 !important;
+}
+
+html body #content #easyprofile.profile-edit .lk-edit-form-footer button[value="profile.cancel"],
+html body #content #easyprofile.profile-edit .lk-edit-form-footer .cancel {
+  background: #fff !important;
+  color: var(--rd-ink, #17150F) !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+html body #content #easyprofile.profile-edit .lk-edit-form-footer button[type="submit"],
+html body #content #easyprofile.profile-edit .lk-edit-form-footer .dale:not([value="profile.cancel"]) {
+  background: #F9CE54 !important;
+  border-color: #F9CE54 !important;
+  color: #17150F !important;
+}
+
+/* LK services summary cards (own profile bottom) */
+html body .view_profile-services .profile-services-card {
+  background: #fff !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--rd-sh) !important;
+}
+
+html body .view_profile-services .profile-services-card__head {
+  background: #F9CE54 !important;
+  color: #17150F !important;
+  font-weight: 700 !important;
+}
+
+html body .view_profile-services .profile-services-block--stocks .profile-services-card__head {
+  background: #F9CE54 !important;
+  color: #17150F !important;
+}
+
+/* Notifications + toggles */
+html body .lk-notify-item,
+html body .lk-notify-dropdown--flyout .lk-notify-item {
+  background: var(--rd-fill, #EBEDF3) !important;
+  border-radius: 12px !important;
+  margin-bottom: 8px !important;
+}
+
+html body .push-notify-switch input:checked + .push-notify-slider {
+  background: #F9CE54 !important;
+}
+
+/* Appointment cards: neutral chrome, gold action accents only */
+html body .appointments-cards .appointments-card--stock,
+html body .appointments-cards .appointments-card--course,
+html body .appointments-cards .appointments-card--search,
+html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--stock,
+html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--course,
+html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--search {
+  --blk: #17150F !important;
+  --blk-soft: #EBEDF3 !important;
+}
+
+html body .vg-profile-bar__book {
+  background: #F9CE54 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #17150F !important;
+}
+
+/* Booking modal auth tabs */
+html body #zapis .screen3 .auth-step-tab.active {
+  background: #F9CE54 !important;
+  border-color: #F9CE54 !important;
+  color: #17150F !important;
+  font-family: var(--rd-font, Inter, system-ui, sans-serif) !important;
+}
+
+html body #zapis .screen3 .auth-step-tab {
+  font-family: var(--rd-font, Inter, system-ui, sans-serif) !important;
+  border-color: var(--rd-line, #DDE1EA) !important;
+}
+
+/* Global login / com_users forms */
+html body.view-login #content .login .form-control,
+html body.view-login #content .login input[type="text"],
+html body.view-login #content .login input[type="password"],
+html body.view-login #content .login input[type="email"] {
+  background: var(--rd-fill, #EBEDF3) !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  min-height: 48px !important;
+}
+
+html body.view-login #content .login button[type="submit"],
+html body.view-login #content .login .btn-primary {
+  background: #F9CE54 !important;
+  border-color: #F9CE54 !important;
+  color: #17150F !important;
+}

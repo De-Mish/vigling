@@ -1161,20 +1161,20 @@ if ($bookingPaused) : ?>
 		}
 		.master__services .accordionItemHeading {
 			cursor: default !important;
-			color: #000;
-			font-family: "GothamPro-Bold";
-			font-size: 24px;
+			color: #17150F;
+			font-family: Inter, system-ui, sans-serif;
+			font-size: 18px;
 			font-weight: 700;
-			line-height: 54px;
-			text-transform: uppercase;
-			letter-spacing: .6px;
+			line-height: 1.25;
+			text-transform: none;
+			letter-spacing: -.01em;
 			margin-bottom: 8px;
 		}
 		.master__services .accordionItemHeading:after {
 			content: "" !important;
 			width: 21px;
 			height: 2px;
-			background-color: #f7cc53;
+			background-color: #F9CE54;
 			display: block !important;
 			margin-top: 0;
 			margin-left: 0;
@@ -4984,3 +4984,10 @@ if ($bookingPaused) : ?>
 	}
 })();
 </script>
+<?php
+$__vgRjOverrides = JPATH_SITE . '/templates/ryba/css/rightjoy-overrides.css';
+if (is_file($__vgRjOverrides)) :
+	$__vgRjOverridesUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-overrides.css?v=' . (string) filemtime($__vgRjOverrides);
+?>
+<link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjOverridesUrl, ENT_QUOTES, 'UTF-8'); ?>">
+<?php endif; ?>
