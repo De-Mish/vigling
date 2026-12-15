@@ -4990,4 +4990,11 @@ if (is_file($__vgRjOverrides)) :
 	$__vgRjOverridesUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-overrides.css?v=' . (string) filemtime($__vgRjOverrides);
 ?>
 <link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjOverridesUrl, ENT_QUOTES, 'UTF-8'); ?>">
+<?php
+	$__vgRjResponsive = JPATH_SITE . '/templates/ryba/css/rightjoy-responsive.css';
+	if (is_file($__vgRjResponsive)) :
+		$__vgRjResponsiveUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-responsive.css?v=' . (string) filemtime($__vgRjResponsive);
+?>
+<link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjResponsiveUrl, ENT_QUOTES, 'UTF-8'); ?>">
+<?php endif; ?>
 <?php endif; ?>
