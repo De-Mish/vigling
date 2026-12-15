@@ -1,25 +1,28 @@
 :root {
-  /* RightJoy-inspired booking marketplace (light app shell + card surfaces); actions #F9CE54. */
-  --rd-bg: #F3F4F8;
+  /* RightJoy Service Booking UI Kit (Community .fig): canvas #E5E5E5, surfaces #F1F1F1, primary #007AFF. */
+  --rd-bg: #F1F1F1;
   --rd-card: #FFFFFF;
-  --rd-surface-2: #EBEDF3;
-  --rd-ink: #17150F;
-  --rd-ink2: #4B5563;
-  --rd-mute: #6B7280;
-  --rd-line: #DDE1EA;
-  --rd-fill: #EBEDF3;
-  --rd-accent: #F9CE54;
-  --rd-accent-d: #E9B72A;
-  --rd-accent-soft: #FFF4CC;
-  --rj-action: #F9CE54;
-  --rj-action-hover: #FBDB84;
-  --rj-action-pressed: #E9B72A;
+  --rd-surface-2: #EDEDED;
+  --rd-ink: #1F1F1F;
+  --rd-ink2: #808083;
+  --rd-mute: #BFBFBF;
+  --rd-line: #EDEDED;
+  --rd-fill: #FFFFFF;
+  --rd-accent: #007AFF;
+  --rd-accent-d: #0062CC;
+  --rd-accent-soft: #E8F2FF;
+  --rj-action: #007AFF;
+  --rj-action-hover: #3395FF;
+  --rj-action-pressed: #0062CC;
+  --rj-gutter: 20px;
+  --rj-input-h: 56px;
+  --rj-btn-h: 58px;
   --rd-ok: #17803F;
   --rd-ok-soft: #E4F4EA;
   --rd-hot: #C2410C;
   --rd-hot-soft: #FDEBDD;
   --rd-r-card: 16px;
-  --rd-r-input: 12px;
+  --rd-r-input: 16px;
   --rd-r-pill: 999px;
   --rd-sh: 0 4px 16px rgba(23, 25, 40, 0.06), 0 1px 2px rgba(23, 25, 40, 0.04);
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -728,11 +728,13 @@ if ($isOwn) {
 #jsn-profile-tabs > li.z-tab > a.z-link .fa { margin-right: 4px; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--empty { display: none; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
-  flex: 1 1 auto;
+  flex: 1 1 100%;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   align-items: flex-start;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  margin-top: 12px;
 }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav #jsn-profile-tabs {
   width: 100%;
@@ -2094,6 +2096,13 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 		$__vgRjOverridesUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-overrides.css?v=' . (string) filemtime($__vgRjOverrides);
 ?>
 <link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjOverridesUrl, ENT_QUOTES, 'UTF-8'); ?>">
+<?php
+		$__vgRjResponsive = JPATH_SITE . '/templates/ryba/css/rightjoy-responsive.css';
+		if (is_file($__vgRjResponsive)) :
+			$__vgRjResponsiveUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-responsive.css?v=' . (string) filemtime($__vgRjResponsive);
+?>
+<link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjResponsiveUrl, ENT_QUOTES, 'UTF-8'); ?>">
+<?php endif; ?>
 <?php endif; ?>
 	<?php endif; ?>
 <?php endif; ?>

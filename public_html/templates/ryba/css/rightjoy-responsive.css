@@ -1,0 +1,277 @@
+/*
+ * RightJoy responsive shell — Community .fig (375×812): 20px gutters, 335px content,
+ * inputs 56px / white, primary buttons 58px / r16, desktop LK tab strip.
+ * Loaded after rightjoy-overrides.css.
+ */
+
+/* FIG content band: 20px inset (335px fields on 375 viewport) */
+html body #content {
+  padding-left: var(--rj-gutter, 20px);
+  padding-right: var(--rj-gutter, 20px);
+}
+
+@media (min-width: 1021px) {
+  html body #content.view-profile,
+  html body #content.view_profile,
+  html body.view-login #content,
+  html body.view-registration #content {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  html body #content #easyprofile,
+  html body #content .login,
+  html body #content .registration,
+  html body #content form.com-registration {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* FIG form controls (white inputs, 16px radius, 56px tall) */
+html body #content :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea,
+  .form-control,
+  .chosen-container-single .chosen-single
+) {
+  min-height: var(--rj-input-h, 56px);
+  background: var(--rd-fill, #fff) !important;
+  border: 1px solid var(--rd-line, #EDEDED) !important;
+  border-radius: var(--rd-r-input, 16px) !important;
+  color: var(--rd-ink, #1F1F1F) !important;
+}
+
+html body #content :is(input, textarea, .form-control)::placeholder {
+  color: var(--rd-mute, #BFBFBF);
+  opacity: 1;
+}
+
+html body #content :is(
+  .btn-primary,
+  button.dale:not([value="profile.cancel"]):not(.cancel),
+  .submit__search,
+  .btn.validate
+) {
+  min-height: var(--rj-btn-h, 58px);
+  border-radius: var(--rd-r-input, 16px) !important;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+html body #content a:not(.btn):not(.dale):not(.z-link) {
+  color: var(--rj-action, #007AFF);
+}
+
+/* ----- prevent horizontal bleed (8pt grid, box-sizing) ----- */
+html {
+  overflow-x: clip;
+}
+
+html body #main,
+html body #content {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
+html body #content :is(input, select, textarea, button, .btn, .form-control, .dale, img, video, iframe, table, .chosen-container) {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html body #content .control-group,
+html body #content .controls,
+html body #content .form-horizontal .control-label {
+  max-width: 100%;
+  min-width: 0;
+}
+
+html body #content img {
+  height: auto;
+}
+
+/* In-flow blocks respect viewport (Design Rules side margins via existing .container) */
+html body #content #easyprofile,
+html body #content .login,
+html body #content .registration,
+html body #content form.com-registration {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Buttons: FIG 58px primary; 44px minimum for secondary */
+html body #content :is(.btn, button.dale, .submit__search) {
+  min-height: var(--rj-btn-h, 58px);
+  padding-left: 16px;
+  padding-right: 16px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+html body #content :is(.btn, button.dale).btn-xs {
+  min-height: 36px;
+}
+
+/* Forms: full-width controls, label spacing (4–8px) */
+html body #content .control-group > .control-label > label,
+html body #content .control-label label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+html body #content .controls > :is(input, select, textarea, .form-control):not([type="checkbox"]):not([type="radio"]) {
+  width: 100%;
+}
+
+/* ==========================================================================
+   LK cabinet: desktop profile tab strip (fix clipped / shifted #jsn-profile-tabs)
+   ========================================================================== */
+
+@media (min-width: 1021px) {
+  html body #easyprofile.view_profile .view_profile-header,
+  html body #easyprofile.profile-edit .jsn-p {
+    display: flex;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    align-content: flex-start;
+    overflow: visible !important;
+    min-height: 0 !important;
+    gap: 0;
+  }
+
+  html body #easyprofile.view_profile .view_profile-header .jsn-p-top,
+  html body #easyprofile.profile-edit .jsn-p-top {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  html body #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav,
+  html body #easyprofile.view_profile .view_profile-header .jsn-p-opt:has(#jsn-profile-tabs) {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    order: 10;
+    margin: 16px 0 0 !important;
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+  }
+
+  html body #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav #jsn-profile-tabs,
+  html body #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    box-sizing: border-box !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    overflow-x: auto;
+    overflow-y: visible;
+    flex-wrap: wrap !important;
+    gap: 4px;
+    background: var(--rd-fill, #EBEDF3) !important;
+    border-radius: 12px !important;
+  }
+
+  html body #jsn-profile-tabs.z-tabs-desktop > li.z-tab {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+
+  html body #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    min-height: 44px !important;
+    height: auto !important;
+    line-height: 1.25 !important;
+    padding: 10px 14px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Edit profile: tab row under name, full width */
+  html body #easyprofile.profile-edit #jsn-form > #jsn-profile-tabs.z-tabs-desktop,
+  html body #easyprofile.profile-edit #member-profile #jsn-profile-tabs.z-tabs-desktop {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    margin: 0 0 16px !important;
+    padding: 4px !important;
+    background: var(--rd-fill, #EBEDF3) !important;
+    border-radius: 12px !important;
+    mask-image: none !important;
+    position: static !important;
+  }
+
+  html body #easyprofile.profile-edit #jsn-profile-tabs.z-tabs-desktop > li.z-tab {
+    width: auto !important;
+    max-width: 100%;
+  }
+
+  html body #easyprofile.profile-edit #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link {
+    margin: 0 !important;
+    border-radius: 10px !important;
+    border: 0 !important;
+    min-height: 44px !important;
+  }
+}
+
+/* Mobile / tablet: keep tab strip inside viewport (no negative bleed except controlled scroll) */
+@media (max-width: 1020px) {
+  html body #jsn-profile-tabs.z-tabs-nav {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    box-sizing: border-box;
+  }
+
+  html body #easyprofile.view_profile .view_profile-tabs .z-container,
+  html body #easyprofile.profile-edit #jsn-form .z-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+  }
+}
+
+/* Registration wizard */
+html body #easyprofile.registration #jsn-profile-tabs.reg-step-links {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Appointment / catalog cards: stack on narrow widths */
+@media (max-width: 480px) {
+  html body #content .category__item .category__content,
+  html body #content .category__item .category_cinfo {
+    flex-wrap: wrap !important;
+    min-width: 0;
+  }
+
+  html body #content .category__item .btn__time-zapis,
+  html body #content .category__item .submit__search {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  html body .lk-edit-form-footer {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  html body .lk-edit-form-footer .dale {
+    width: 100%;
+  }
+}
