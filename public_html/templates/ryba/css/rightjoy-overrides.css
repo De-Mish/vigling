@@ -522,3 +522,49 @@ html body .view-switch a.is-active {
   color: var(--rd-ink, #17150F) !important;
   box-shadow: 0 1px 4px rgba(23, 25, 40, 0.08) !important;
 }
+
+/* ----- secondary (cancel) buttons: white, never gold — RightJoy pairing ----- */
+html body button.dale[value="profile.cancel"],
+html body button[name="task"][value="profile.cancel"],
+html body .profile-edit button[value="profile.cancel"],
+html body .dale.cancel,
+html body button.cancel {
+  background: var(--rd-card, #fff) !important;
+  background-image: none !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  color: var(--rd-ink, #17150F) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+html body button.dale[value="profile.cancel"]:hover,
+html body button[name="task"][value="profile.cancel"]:hover,
+html body .dale.cancel:hover {
+  background: var(--rd-fill, #EBEDF3) !important;
+  border-color: var(--rd-ink2, #4B5563) !important;
+}
+
+/* ----- role chip: soft gold pill (RightJoy status tag) ----- */
+html body #easyprofile .jsn-p-role,
+html body #easyprofile.view_profile .jsn-p-role {
+  background: var(--rd-accent-soft, #FFF4CC) !important;
+  color: var(--rd-ink, #17150F) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  padding: 2px 12px !important;
+}
+
+/* ----- public profile action buttons: outline secondary ----- */
+html body #easyprofile .master__call-btn,
+html body #easyprofile a[href^="tel:"].btn,
+html body #easyprofile .vg-show-map,
+html body #easyprofile .master__map-toggle {
+  background: var(--rd-card, #fff) !important;
+  background-image: none !important;
+  border: 1px solid var(--rd-line, #DDE1EA) !important;
+  color: var(--rd-ink, #17150F) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
