@@ -1,6 +1,6 @@
 /*
  * RightJoy-style service booking marketplace (user + provider flows).
- * Loaded after redesign.css. Primary actions use #F9CE54, not kit-default blue.
+ * Loaded after redesign.css. Tokens from RightJoy Community .fig (#007AFF primary).
  */
 
 /* ----- global action color: gold ----- */
@@ -23,7 +23,7 @@ html body :is(
   background-color: var(--rj-action, #F9CE54) !important;
   background-image: none !important;
   border-color: var(--rj-action, #F9CE54) !important;
-  color: var(--rd-ink, #17150F) !important;
+  color: #FFFFFF !important;
   box-shadow: none !important;
 }
 

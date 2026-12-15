@@ -1,7 +1,69 @@
 /*
- * RightJoy responsive shell — Design Rules.md gutters, overflow, LK desktop nav.
+ * RightJoy responsive shell — Community .fig (375×812): 20px gutters, 335px content,
+ * inputs 56px / white, primary buttons 58px / r16, desktop LK tab strip.
  * Loaded after rightjoy-overrides.css.
  */
+
+/* FIG content band: 20px inset (335px fields on 375 viewport) */
+html body #content {
+  padding-left: var(--rj-gutter, 20px);
+  padding-right: var(--rj-gutter, 20px);
+}
+
+@media (min-width: 1021px) {
+  html body #content.view-profile,
+  html body #content.view_profile,
+  html body.view-login #content,
+  html body.view-registration #content {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  html body #content #easyprofile,
+  html body #content .login,
+  html body #content .registration,
+  html body #content form.com-registration {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* FIG form controls (white inputs, 16px radius, 56px tall) */
+html body #content :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea,
+  .form-control,
+  .chosen-container-single .chosen-single
+) {
+  min-height: var(--rj-input-h, 56px);
+  background: var(--rd-fill, #fff) !important;
+  border: 1px solid var(--rd-line, #EDEDED) !important;
+  border-radius: var(--rd-r-input, 16px) !important;
+  color: var(--rd-ink, #1F1F1F) !important;
+}
+
+html body #content :is(input, textarea, .form-control)::placeholder {
+  color: var(--rd-mute, #BFBFBF);
+  opacity: 1;
+}
+
+html body #content :is(
+  .btn-primary,
+  button.dale:not([value="profile.cancel"]):not(.cancel),
+  .submit__search,
+  .btn.validate
+) {
+  min-height: var(--rj-btn-h, 58px);
+  border-radius: var(--rd-r-input, 16px) !important;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+html body #content a:not(.btn):not(.dale):not(.z-link) {
+  color: var(--rj-action, #007AFF);
+}
 
 /* ----- prevent horizontal bleed (8pt grid, box-sizing) ----- */
 html {
@@ -41,9 +103,9 @@ html body #content form.com-registration {
   box-sizing: border-box;
 }
 
-/* Buttons: min touch 44px, wrap long labels */
+/* Buttons: FIG 58px primary; 44px minimum for secondary */
 html body #content :is(.btn, button.dale, .submit__search) {
-  min-height: 44px;
+  min-height: var(--rj-btn-h, 58px);
   padding-left: 16px;
   padding-right: 16px;
   white-space: normal;
