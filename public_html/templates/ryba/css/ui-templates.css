@@ -822,9 +822,9 @@ html body .master__services .stockList__item:not(.courseList__item) .btn_add-mas
   }
   html body .vg-profile-bar__book {
     flex: 1 1 auto;
-    background: linear-gradient(180deg, #ffd96b, #f7b928);
-    color: #111;
-    box-shadow: 0 2px 0 #d49a10, 0 8px 14px -6px rgba(0, 0, 0, .35);
+    background: #F9CE54;
+    color: #17150F;
+    box-shadow: none;
   }
   html body .vg-profile-bar .vg-i {
     width: 16px;
@@ -1332,9 +1332,9 @@ html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint strong
     pointer-events: none;
   }
   html body #content #easyprofile.profile-edit #jsn-form #jform_vyberite_spetsialnos > label.checkbox:has(input:checked) {
-    background: linear-gradient(180deg, #ffd96b, #f7b928);
-    color: #111;
-    font-weight: 800;
+    background: #F9CE54;
+    color: #17150F;
+    font-weight: 700;
   }
   html body #content #easyprofile.profile-edit #jsn-form #jform_vyberite_spetsialnos > label.checkbox:has(input:focus-visible) {
     outline: 2px solid #111;
