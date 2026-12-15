@@ -1,23 +1,27 @@
 :root {
-  /* Warm marketplace system (cream + honey gold); rd-* is canonical, vg-* aliases for legacy rules. */
-  --rd-bg: #F7F5EF;
+  /* RightJoy-inspired booking marketplace (light app shell + card surfaces); actions #F9CE54. */
+  --rd-bg: #F3F4F8;
   --rd-card: #FFFFFF;
+  --rd-surface-2: #EBEDF3;
   --rd-ink: #17150F;
-  --rd-ink2: #55514A;
-  --rd-mute: #7A756A;
-  --rd-line: #ECE8DC;
-  --rd-fill: #F1EEE5;
+  --rd-ink2: #4B5563;
+  --rd-mute: #6B7280;
+  --rd-line: #DDE1EA;
+  --rd-fill: #EBEDF3;
   --rd-accent: #F9CE54;
   --rd-accent-d: #E9B72A;
-  --rd-accent-soft: #FFF5D1;
+  --rd-accent-soft: #FFF4CC;
+  --rj-action: #F9CE54;
+  --rj-action-hover: #FBDB84;
+  --rj-action-pressed: #E9B72A;
   --rd-ok: #17803F;
   --rd-ok-soft: #E4F4EA;
   --rd-hot: #C2410C;
   --rd-hot-soft: #FDEBDD;
-  --rd-r-card: 20px;
-  --rd-r-input: 14px;
+  --rd-r-card: 16px;
+  --rd-r-input: 12px;
   --rd-r-pill: 999px;
-  --rd-sh: 0 8px 24px rgba(23, 21, 15, 0.07), 0 1px 2px rgba(23, 21, 15, 0.05);
+  --rd-sh: 0 4px 16px rgba(23, 25, 40, 0.06), 0 1px 2px rgba(23, 25, 40, 0.04);
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --vg-gold: var(--rd-accent);

@@ -1,7 +1,6 @@
 /*
- * Vigling redesign layer.
- * Loaded after every other stylesheet. Tokens, base typography, header, buttons, fields.
- * Rules: one accent (#F9CE54) for actions, Inter only, capsule = action/status, 20px cards, 14px fields.
+ * Vigling redesign layer (base layout). RightJoy-inspired polish: rightjoy-theme.css (loaded after).
+ * Actions: #F9CE54. Inter, card surfaces, booking flows.
  */
 
 /* Token values are defined in design-tokens.css; aliases below stay for legacy selectors in this file. */
@@ -178,7 +177,7 @@ html body #prof:hover {
 /* ---------- header: desktop ---------- */
 html body .header--desktop,
 html body .header--desktop.scrolled {
-  background: rgba(247, 245, 239, .92);
+  background: rgba(255, 255, 255, .94);
   box-shadow: none;
   border: 0;
 }
