@@ -728,13 +728,11 @@ if ($isOwn) {
 #jsn-profile-tabs > li.z-tab > a.z-link .fa { margin-right: 4px; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--empty { display: none; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
-  flex: 1 1 100%;
-  width: 100%;
+  flex: 1 1 auto;
   min-width: 0;
   max-width: 100%;
   align-items: flex-start;
-  justify-content: flex-start;
-  margin-top: 12px;
+  justify-content: flex-end;
 }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav #jsn-profile-tabs {
   width: 100%;
@@ -762,25 +760,18 @@ if ($isOwn) {
 #easyprofile.view_profile .lk-notify-flyout[hidden] {
   display: none !important;
 }
-#easyprofile.view_profile .lk-notify-flyout {
-  background: transparent;
-}
 #easyprofile.view_profile .lk-notify-dropdown--flyout {
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 2px 14px rgba(0, 0, 0, .09);
   overflow: hidden;
 }
-#easyprofile.view_profile .lk-notify-wrap--flyout .lk-notify-push-menu,
-#easyprofile.view_profile .lk-notify-dropdown--flyout {
-  background: #fff !important;
-}
 @media (max-width: 1020px), (display-mode: standalone), (display-mode: minimal-ui) {
   #easyprofile.view_profile .lk-appointments-heading-slot:not([hidden]) {
     display: block;
   }
 }
-.lk-notify-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; min-width: 20px; height: 20px; line-height: 1; padding: 0 5px; font-size: 12px; font-weight: 700; text-align: center; background: var(--rd-ink, #17150F); color: #fff; border-radius: 10px; vertical-align: middle; }
+.lk-notify-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; min-width: 20px; height: 20px; line-height: 1; padding: 0 5px; font-size: 12px; font-weight: 700; text-align: center; background: #c00; color: #fff; border-radius: 10px; vertical-align: middle; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
    name matches reviews → about: 30px bottom + 40px top. */
@@ -1106,13 +1097,13 @@ if ($isOwn) {
 .view_profile-services .profile-services-block:last-child { margin-bottom: 0; }
 .view_profile-services .profile-services-title { margin: 0 0 0.75rem; font-size: 1.1rem; font-weight: 600; color: #333; }
 .view_profile-services .profile-services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-.view_profile-services .profile-services-card { background: #fff; border-radius: 12px; border: 1px solid #DDE1EA; overflow: hidden; box-shadow: 0 4px 16px rgba(23, 25, 40, 0.06); }
-.view_profile-services .profile-services-card__head { padding: 0.6rem 0.9rem; font-weight: 700; font-size: 0.95rem; background: #F9CE54; color: #17150F; }
+.view_profile-services .profile-services-card { background: #f8f9fa; border-radius: 6px; border: 1px solid #e9ecef; overflow: hidden; }
+.view_profile-services .profile-services-card__head { padding: 0.6rem 0.9rem; font-weight: 600; font-size: 0.95rem; background: #e9ecef; color: #495057; }
 .view_profile-services .profile-services-card__list { margin: 0; padding: 0.5rem 0.9rem 0.75rem; list-style: none; font-size: 0.9rem; line-height: 1.5; color: #212529; }
 .view_profile-services .profile-services-card__list li { padding: 0.25rem 0; border-bottom: 1px solid #eee; }
 .view_profile-services .profile-services-card__list li:last-child { border-bottom: none; }
-.view_profile-services .profile-services-block--stocks .profile-services-card { border-color: #DDE1EA; }
-.view_profile-services .profile-services-block--stocks .profile-services-card__head { background: #F9CE54; color: #17150F; }
+.view_profile-services .profile-services-block--stocks .profile-services-card { border-color: #ffeaa7; }
+.view_profile-services .profile-services-block--stocks .profile-services-card__head { background: #fff3cd; color: #856404; }
 .push-notify-switch { position: relative; display: inline-block; width: 44px; height: 24px; margin: 0 10px 0 0; vertical-align: middle; flex-shrink: 0; }
 .push-notify-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
 .push-notify-slider { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #ccc; border-radius: 24px; transition: background 0.2s; cursor: pointer; }
@@ -2091,18 +2082,5 @@ window.FIREBASE_CONFIG = <?php echo json_encode([
 })();
 </script>
 <?php
-	$__vgRjOverrides = JPATH_SITE . '/templates/ryba/css/rightjoy-overrides.css';
-	if (is_file($__vgRjOverrides)) :
-		$__vgRjOverridesUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-overrides.css?v=' . (string) filemtime($__vgRjOverrides);
-?>
-<link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjOverridesUrl, ENT_QUOTES, 'UTF-8'); ?>">
-<?php
-		$__vgRjResponsive = JPATH_SITE . '/templates/ryba/css/rightjoy-responsive.css';
-		if (is_file($__vgRjResponsive)) :
-			$__vgRjResponsiveUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-responsive.css?v=' . (string) filemtime($__vgRjResponsive);
-?>
-<link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjResponsiveUrl, ENT_QUOTES, 'UTF-8'); ?>">
-<?php endif; ?>
-<?php endif; ?>
-	<?php endif; ?>
-<?php endif; ?>
+	endif;
+endif; ?>

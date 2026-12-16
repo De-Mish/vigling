@@ -6,9 +6,9 @@
   top: 12px;
   z-index: 100000;
   padding: 10px 16px;
-  background: var(--rd-ink, #17150F);
+  background: #111;
   color: #fff;
-  font-family: var(--rd-font, Inter, system-ui, sans-serif);
+  font-family: "GothamPro-Medium", sans-serif;
   font-size: 14px;
   line-height: 1.2;
   text-decoration: none;
@@ -20,7 +20,7 @@
 .skip-to-content:focus-visible {
   transform: translateY(0);
   color: #fff;
-  outline: 2px solid var(--rd-accent, #F9CE54) !important;
+  outline: 2px solid #f7cc53 !important;
   outline-offset: 2px !important;
 }
 
@@ -32,7 +32,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--rd-ink, #17150F) !important;
+  outline: 2px solid #111 !important;
   outline-offset: 2px !important;
 }
 

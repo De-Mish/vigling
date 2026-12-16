@@ -1,12 +1,36 @@
 /*
- * Vigling redesign layer (base layout). RightJoy-inspired polish: rightjoy-theme.css (loaded after).
- * Actions: #F9CE54. Inter, card surfaces, booking flows.
+ * Vigling redesign layer.
+ * Loaded after every other stylesheet. Tokens, base typography, header, buttons, fields.
+ * Rules: one accent (#F9CE54) for actions, Inter only, capsule = action/status, 20px cards, 14px fields.
  */
 
-/* Token values are defined in design-tokens.css; aliases below stay for legacy selectors in this file. */
 :root {
+  --rd-bg: #F7F5EF;
+  --rd-card: #FFFFFF;
+  --rd-ink: #17150F;
+  --rd-ink2: #55514A;
+  --rd-mute: #7A756A;
+  --rd-line: #ECE8DC;
+  --rd-fill: #F1EEE5;
+  --rd-accent: #F9CE54;
+  --rd-accent-d: #E9B72A;
+  --rd-accent-soft: #FFF5D1;
+  --rd-ok: #17803F;
+  --rd-ok-soft: #E4F4EA;
+  --rd-hot: #C2410C;
+  --rd-hot-soft: #FDEBDD;
+  --rd-r-card: 20px;
+  --rd-r-input: 14px;
+  --rd-r-pill: 999px;
+  --rd-sh: 0 8px 24px rgba(23, 21, 15, .07), 0 1px 2px rgba(23, 21, 15, .05);
   --rd-sh-btn: none;
+  --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vg-gold: #F9CE54;
   --vg-gold-hover: #FBDB84;
+  --vg-ink: #17150F;
+  --vg-radius-card: 20px;
+  --vg-radius-control: 14px;
+  --vg-shadow: var(--rd-sh);
 }
 
 /* ---------- base ---------- */
@@ -14,8 +38,8 @@ html body {
   background: var(--rd-bg);
   color: var(--rd-ink);
   font-family: var(--rd-font);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -177,7 +201,7 @@ html body #prof:hover {
 /* ---------- header: desktop ---------- */
 html body .header--desktop,
 html body .header--desktop.scrolled {
-  background: rgba(255, 255, 255, .94);
+  background: rgba(247, 245, 239, .92);
   box-shadow: none;
   border: 0;
 }
@@ -1939,43 +1963,13 @@ html body .master__about-time {
 html body .master__about-time > .clearFloat {
   display: none;
 }
-html body .master__about-time__body {
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 320px;
-}
 html body .master__about-time .category__content-info-list {
   float: none;
-  flex: none;
-  max-width: none;
-  width: 100%;
+  flex: 1 1 auto;
+  max-width: 320px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-html body .master__about-profile-link {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
-}
-html body .master__about-profile-link__btn {
-  min-height: 44px;
-  padding: 0 16px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: var(--rd-r-pill, 999px);
-  border: 1px solid var(--rd-line, #ECE8DC);
-  background: var(--rd-card, #fff);
-  color: var(--rd-ink, #17150F);
-  box-shadow: none;
-  cursor: pointer;
-}
-html body .master__about-profile-link__btn:hover {
-  background: var(--rd-fill, #F1EEE5);
-}
-html body .master__about-profile-link__btn:focus-visible {
-  outline: none;
-  box-shadow: var(--vg-focus-ring, 0 0 0 2px #fff, 0 0 0 4px #17150F);
 }
 html body .master__about-time .category__content-info-list li {
   display: flex;
@@ -3712,18 +3706,28 @@ html body #zapis .screen2 .zapis__remind-select:focus {
    ========================================================================== */
 
 html body section.master__block {
-  --blk: var(--rd-accent);
+  --blk: var(--rd-accent-d);
   --blk-ink: var(--rd-ink);
-  --blk-soft: var(--rd-card);
+  --blk-soft: var(--rd-accent-soft);
   padding: 20px 0 6px !important;
 }
 
-html body section.master__block--stock,
-html body section.master__block--courses,
+html body section.master__block--stock {
+  --blk: #C2410C;
+  --blk-ink: #fff;
+  --blk-soft: #FDE9DA;
+}
+
+html body section.master__block--courses {
+  --blk: #17803F;
+  --blk-ink: #fff;
+  --blk-soft: #E1F3E8;
+}
+
 html body section.master__block--search {
-  --blk: var(--rd-accent);
-  --blk-ink: var(--rd-ink);
-  --blk-soft: var(--rd-card);
+  --blk: #5B45C9;
+  --blk-ink: #fff;
+  --blk-soft: #E9E6FA;
 }
 
 html body section.master__block--services > .container::before {
@@ -3761,9 +3765,8 @@ html body section.master__block .master__offer-box {
 }
 
 html body section.master__block .stockList__item {
-  background: var(--rd-fill) !important;
-  border: 1px solid var(--rd-line) !important;
-  border-left: 3px solid var(--rd-line) !important;
+  background: var(--blk-soft) !important;
+  border-left: 5px solid var(--blk) !important;
   box-shadow: none !important;
 }
 
@@ -4391,12 +4394,10 @@ html body section.master__block--services .accordionItem:not(:last-child) {
 }
 
 html body section.master__block .accordionWrapper {
-  padding: 8px;
+  padding: 2px;
   box-sizing: border-box;
   border-radius: var(--rd-r-card);
-  background: var(--rd-card);
-  border: 1px solid var(--rd-line);
-  box-shadow: var(--rd-sh);
+  background: var(--blk-soft);
 }
 
 html body section.master__block--services {

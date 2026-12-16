@@ -1,7 +1,10 @@
 /* Shared UI templates. Loaded after every other stylesheet.
 
-   1. «Записаться» on list cards: token-driven pill; 44px touch height on mobile
-      (see redesign.css). Desktop keeps compact absolute placement.
+   1. «Записаться» on list cards: one design and one placement for specialists,
+      promotions, courses, model search, favourites and the home feed. The
+      promotions card (/poisk-aktsij) is the template:
+        up to 768px  - 85x30 pill, bottom-left corner, Inter, yellow gradient;
+        769px and up - 85x37 oval, bottom-right corner.
       The class name is repeated to out-rank the per-catalog inline <style>
       blocks and the mobile redesign rules, which pin the button with
       !important in several different ways.
@@ -24,25 +27,25 @@
     box-sizing: border-box !important;
     float: none !important;
     align-self: flex-start !important;
-    width: auto !important;
-    min-width: 104px !important;
-    max-width: none !important;
-    height: 44px !important;
-    min-height: 44px !important;
+    width: 85px !important;
+    min-width: 85px !important;
+    max-width: 85px !important;
+    height: 30px !important;
+    min-height: 30px !important;
     margin: 0 !important;
-    padding: 0 16px !important;
+    padding: 4px 0 !important;
     transform: none !important;
-    font-family: var(--rd-font, "Inter", system-ui, sans-serif) !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    line-height: 44px !important;
+    font-family: "Inter", system-ui, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 22px !important;
     letter-spacing: 0 !important;
     text-align: center !important;
     white-space: nowrap !important;
-    color: var(--rd-ink, #17150F) !important;
-    border-radius: 22px !important;
-    background-color: var(--rd-accent, #F9CE54) !important;
-    background-image: none !important;
+    color: #000 !important;
+    border-radius: 15px !important;
+    background-color: #f9ce54 !important;
+    background-image: linear-gradient(#ffdb6e, #f2b72a) !important;
     box-shadow: none !important;
   }
 }
@@ -82,7 +85,7 @@
     white-space: nowrap !important;
     color: #111 !important;
     border-radius: calc((13px * 1.4 + 12px) * 1.215 / 2) !important;
-    background-color: var(--rd-accent, #F9CE54) !important;
+    background-color: #f7cc53 !important;
     background-image: none !important;
     box-shadow: none !important;
   }
@@ -822,9 +825,9 @@ html body .master__services .stockList__item:not(.courseList__item) .btn_add-mas
   }
   html body .vg-profile-bar__book {
     flex: 1 1 auto;
-    background: #F9CE54;
-    color: #17150F;
-    box-shadow: none;
+    background: linear-gradient(180deg, #ffd96b, #f7b928);
+    color: #111;
+    box-shadow: 0 2px 0 #d49a10, 0 8px 14px -6px rgba(0, 0, 0, .35);
   }
   html body .vg-profile-bar .vg-i {
     width: 16px;
@@ -1332,9 +1335,9 @@ html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint strong
     pointer-events: none;
   }
   html body #content #easyprofile.profile-edit #jsn-form #jform_vyberite_spetsialnos > label.checkbox:has(input:checked) {
-    background: #F9CE54;
-    color: #17150F;
-    font-weight: 700;
+    background: linear-gradient(180deg, #ffd96b, #f7b928);
+    color: #111;
+    font-weight: 800;
   }
   html body #content #easyprofile.profile-edit #jsn-form #jform_vyberite_spetsialnos > label.checkbox:has(input:focus-visible) {
     outline: 2px solid #111;

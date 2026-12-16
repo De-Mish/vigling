@@ -1,39 +1,11 @@
 :root {
-  /* RightJoy Service Booking UI Kit (Community .fig): canvas #E5E5E5, surfaces #F1F1F1, primary #007AFF. */
-  --rd-bg: #F1F1F1;
-  --rd-card: #FFFFFF;
-  --rd-surface-2: #EDEDED;
-  --rd-ink: #1F1F1F;
-  --rd-ink2: #808083;
-  --rd-mute: #BFBFBF;
-  --rd-line: #EDEDED;
-  --rd-fill: #FFFFFF;
-  --rd-accent: #007AFF;
-  --rd-accent-d: #0062CC;
-  --rd-accent-soft: #E8F2FF;
-  --rj-action: #007AFF;
-  --rj-action-hover: #3395FF;
-  --rj-action-pressed: #0062CC;
-  --rj-gutter: 20px;
-  --rj-input-h: 56px;
-  --rj-btn-h: 58px;
-  --rd-ok: #17803F;
-  --rd-ok-soft: #E4F4EA;
-  --rd-hot: #C2410C;
-  --rd-hot-soft: #FDEBDD;
-  --rd-r-card: 16px;
-  --rd-r-input: 16px;
-  --rd-r-pill: 999px;
-  --rd-sh: 0 4px 16px rgba(23, 25, 40, 0.06), 0 1px 2px rgba(23, 25, 40, 0.04);
-  --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --vg-gold: var(--rd-accent);
-  --vg-gold-hover: #FBDB84;
-  --vg-ink: var(--rd-ink);
-  --vg-radius-pill: var(--rd-r-pill);
-  --vg-radius-card: var(--rd-r-card);
-  --vg-radius-control: var(--rd-r-input);
-  --vg-shadow: var(--rd-sh);
+  --vg-gold: #f7cc53;
+  --vg-gold-hover: #f9e09b;
+  --vg-ink: #111111;
+  --vg-radius-pill: 999px;
+  --vg-radius-card: 12px;
+  --vg-radius-control: 8px;
+  --vg-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
   --vg-gutter: 16px;
 
   --vg-space-1: 4px;
@@ -53,8 +25,8 @@
   --vg-line-micro: 16px;
 
   --vg-text-secondary: #595959;
-  --vg-border-subtle: rgba(23, 21, 15, 0.12);
-  --vg-gold-pressed: var(--rd-accent-d);
+  --vg-border-subtle: rgba(17, 17, 17, 0.12);
+  --vg-gold-pressed: #e8b92f;
 
   --vg-info: #1d4ed8;
   --vg-info-bg: #eff4ff;

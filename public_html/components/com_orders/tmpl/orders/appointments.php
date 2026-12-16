@@ -185,13 +185,6 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	html.journal-book-modal-open {
 		overflow: hidden;
 	}
-	html.journal-book-modal-open #easyprofile.view_profile .view_profile-header {
-		visibility: hidden;
-		pointer-events: none;
-	}
-	.appointments-page .journal-book-root--modal + .appointments-daystrip {
-		margin-top: 2px;
-	}
 	.appointments-page .journal-book-modal__panel .journal-submit-wrap {
 		margin-left: 0;
 		width: 100%;
@@ -620,23 +613,6 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page .appointments-daystrip__day.is-active .appointments-daystrip__dow {
 		color: #111;
 	}
-	.appointments-page .appointments-daystrip__more {
-		flex: 0 0 72px;
-		width: 72px;
-		min-height: 64px;
-		scroll-snap-align: center;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		border: 1px solid #e2e2e2;
-		border-radius: 12px;
-		background: #fff;
-		color: #111;
-		font-size: 14px;
-		font-weight: 600;
-		text-decoration: none;
-		line-height: 1.15;
-	}
 	.appointments-page .appointments-more {
 		margin: 16px 0 0;
 		text-align: center;
@@ -867,29 +843,13 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		$stripEnd = !empty($src->dayStripEnd) && $src->dayStripEnd instanceof \DateTimeImmutable
 			? $src->dayStripEnd
 			: $todayLocal->modify('+45 days');
-		$stripDayCount = 7;
-		$stripLimit = $stripStart->modify('+' . ($stripDayCount - 1) . ' days');
-		if ($selectedDay < $stripStart) {
-			$stripStart = $selectedDay;
-			$stripLimit = $stripStart->modify('+' . ($stripDayCount - 1) . ' days');
-		} elseif ($selectedDay > $stripLimit) {
-			$stripStart = $selectedDay->modify('-' . ($stripDayCount - 1) . ' days');
-			$stripLimit = $selectedDay;
-		}
-		$stripShowMore = $stripEnd > $stripLimit;
-		$stripMoreUrl = $stripShowMore
-			? \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl([
-				'zapisi' => 'day',
-				'day' => $stripLimit->modify('+1 day')->format('Y-m-d'),
-			])
-			: '';
 		$selectedKey = $selectedDay->format('Y-m-d');
 		if (!class_exists(\Viglin\Component\Orders\Site\Helper\AppointmentsHelper::class, false)) {
 			require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 		}
 		?>
 		<div class="appointments-daystrip" id="appointments-daystrip">
-			<?php for ($stripDay = $stripStart; $stripDay <= $stripLimit; $stripDay = $stripDay->modify('+1 day')) :
+			<?php for ($stripDay = $stripStart; $stripDay <= $stripEnd; $stripDay = $stripDay->modify('+1 day')) :
 				$stripKey = $stripDay->format('Y-m-d');
 				$stripClass = 'appointments-daystrip__day';
 				if ($stripKey === $todayLocal->format('Y-m-d')) {
@@ -905,9 +865,6 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 				<span class="appointments-daystrip__date"><?php echo $this->escape($stripDay->format('d.m')); ?></span>
 			</a>
 			<?php endfor; ?>
-			<?php if ($stripShowMore && $stripMoreUrl !== '') : ?>
-			<a class="appointments-daystrip__more" href="<?php echo $this->escape($stripMoreUrl); ?>">Еще</a>
-			<?php endif; ?>
 		</div>
 		<?php
 		$displayRows = viglingAppointmentsBuildDisplayRows($items, $viewerId);
