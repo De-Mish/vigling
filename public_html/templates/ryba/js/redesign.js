@@ -161,71 +161,11 @@
 		}
 	}
 
-	function copyTextToClipboard(text, onSuccess, onError) {
-		if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-			navigator.clipboard.writeText(text).then(onSuccess).catch(onError);
-			return;
-		}
-		var area = document.createElement('textarea');
-		area.value = text;
-		area.setAttribute('readonly', '');
-		area.style.position = 'fixed';
-		area.style.left = '-9999px';
-		document.body.appendChild(area);
-		area.select();
-		try {
-			if (document.execCommand('copy')) {
-				onSuccess();
-			} else {
-				onError();
-			}
-		} catch (err) {
-			onError();
-		}
-		document.body.removeChild(area);
-	}
-
-	function initProfileLinkCopy() {
-		document.querySelectorAll('.vg-copy-profile-link').forEach(function (btn) {
-			if (btn.dataset.vgCopyBound === '1') {
-				return;
-			}
-			btn.dataset.vgCopyBound = '1';
-			btn.addEventListener('click', function () {
-				var url = btn.getAttribute('data-copy-url') || '';
-				if (url === '') {
-					return;
-				}
-				var status = btn.parentElement
-					? btn.parentElement.querySelector('.vg-copy-profile-link__status')
-					: null;
-				var announce = function (message) {
-					if (status) {
-						status.textContent = message;
-					}
-				};
-				copyTextToClipboard(
-					url,
-					function () {
-						announce('Ссылка на профиль скопирована');
-						window.setTimeout(function () {
-							announce('');
-						}, 2500);
-					},
-					function () {
-						announce('Не удалось скопировать ссылку');
-					}
-				);
-			});
-		});
-	}
-
 	function init() {
 		markSpecialistsNav();
 		initFilterSheet();
 		initStickyFilter();
 		formatTimes();
-		initProfileLinkCopy();
 	}
 
 	if (document.readyState === 'loading') {

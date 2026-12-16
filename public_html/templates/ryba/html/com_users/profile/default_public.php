@@ -915,8 +915,6 @@ try {
 	$profileRatingAvg = null;
 }
 
-$publicProfileShareUrl = $profileOwnerId > 0 ? rtrim(Uri::root(), '/') . '/' . $profileOwnerId : '';
-
 $isFavorite = false;
 if ((int) $currentUser->id > 0 && $profileOwnerId > 0 && (int) $currentUser->id !== $profileOwnerId) {
 	try {
@@ -942,7 +940,7 @@ if (empty($isLkEmbed)) {
 	$schemaFile = JPATH_ROOT . '/templates/ryba/helpers/schema_ld.php';
 	if (is_file($schemaFile)) {
 		require_once $schemaFile;
-		$schemaProfileUrl = $publicProfileShareUrl;
+		$schemaProfileUrl = rtrim(Uri::root(), '/') . '/' . $profileOwnerId;
 		$schemaImage = $avatarPreviewUrl;
 		if ($schemaImage !== '' && strpos($schemaImage, 'http') !== 0) {
 			$schemaImage = rtrim(Uri::root(), '/') . '/' . ltrim($schemaImage, '/');
@@ -1161,20 +1159,20 @@ if ($bookingPaused) : ?>
 		}
 		.master__services .accordionItemHeading {
 			cursor: default !important;
-			color: #17150F;
-			font-family: Inter, system-ui, sans-serif;
-			font-size: 18px;
+			color: #000;
+			font-family: "GothamPro-Bold";
+			font-size: 24px;
 			font-weight: 700;
-			line-height: 1.25;
-			text-transform: none;
-			letter-spacing: -.01em;
+			line-height: 54px;
+			text-transform: uppercase;
+			letter-spacing: .6px;
 			margin-bottom: 8px;
 		}
 		.master__services .accordionItemHeading:after {
 			content: "" !important;
 			width: 21px;
 			height: 2px;
-			background-color: #F9CE54;
+			background-color: #f7cc53;
 			display: block !important;
 			margin-top: 0;
 			margin-left: 0;
@@ -2581,26 +2579,14 @@ if ($bookingPaused) : ?>
 			<?php endif; ?>
 			<div class="master__about-time">
 				<img src="/templates/ryba/images/timet.png" alt="">
-				<div class="master__about-time__body">
-					<ul class="category__content-info-list">
-					<?php foreach ($workScheduleRows as $wr) : ?>
-						<li>
-							<span><?php echo $this->escape($wr[0]); ?></span>
-							<span><?php echo $this->escape($wr[1]); ?></span>
-						</li>
-					<?php endforeach; ?>
-					</ul>
-					<?php if ($publicProfileShareUrl !== '') : ?>
-					<div class="master__about-profile-link">
-						<button
-							type="button"
-							class="btn btn-secondary master__about-profile-link__btn vg-copy-profile-link"
-							data-copy-url="<?php echo htmlspecialchars($publicProfileShareUrl, ENT_QUOTES, 'UTF-8'); ?>"
-						>Поделиться ссылкой на профиль</button>
-						<span class="vg-sr-only vg-copy-profile-link__status" role="status" aria-live="polite"></span>
-					</div>
-					<?php endif; ?>
-				</div>
+				<ul class="category__content-info-list">
+				<?php foreach ($workScheduleRows as $wr) : ?>
+					<li>
+						<span><?php echo $this->escape($wr[0]); ?></span>
+						<span><?php echo $this->escape($wr[1]); ?></span>
+					</li>
+				<?php endforeach; ?>
+				</ul>
 				<div class="clearFloat"></div>
 			</div>
 		</div>
@@ -4984,17 +4970,3 @@ if ($bookingPaused) : ?>
 	}
 })();
 </script>
-<?php
-$__vgRjOverrides = JPATH_SITE . '/templates/ryba/css/rightjoy-overrides.css';
-if (is_file($__vgRjOverrides)) :
-	$__vgRjOverridesUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-overrides.css?v=' . (string) filemtime($__vgRjOverrides);
-?>
-<link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjOverridesUrl, ENT_QUOTES, 'UTF-8'); ?>">
-<?php
-	$__vgRjResponsive = JPATH_SITE . '/templates/ryba/css/rightjoy-responsive.css';
-	if (is_file($__vgRjResponsive)) :
-		$__vgRjResponsiveUrl = rtrim(Uri::root(), '/') . '/templates/ryba/css/rightjoy-responsive.css?v=' . (string) filemtime($__vgRjResponsive);
-?>
-<link rel="stylesheet" href="<?php echo htmlspecialchars($__vgRjResponsiveUrl, ENT_QUOTES, 'UTF-8'); ?>">
-<?php endif; ?>
-<?php endif; ?>
