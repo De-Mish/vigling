@@ -2,8 +2,8 @@
 
 ## Brand (current template)
 
-- **Primary action:** gold `#f7cc53` (tokens: `--vg-gold`, pill buttons)
-- **Ink:** `#111111`; cards white; radius ~12px; light shadow
+- **Primary action:** RightJoy blue `#007AFF` (legacy token `--vg-gold`); accent yellow `#FBCE50` (`--vg-yellow`)
+- **Ink:** `#1F1F1F`; body **Poppins**, headings **Archivo Black**; cards 16px radius; kit shadow
 - **User-facing language:** Russian only in UI strings
 
 See live values in `public_html/templates/ryba/css/design-tokens.css`.

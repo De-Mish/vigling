@@ -1172,7 +1172,7 @@ if ($bookingPaused) : ?>
 			content: "" !important;
 			width: 21px;
 			height: 2px;
-			background-color: #f7cc53;
+			background-color: var(--vg-gold);
 			display: block !important;
 			margin-top: 0;
 			margin-left: 0;
@@ -1193,7 +1193,7 @@ if ($bookingPaused) : ?>
 			content: "" !important;
 			width: 21px !important;
 			height: 2px !important;
-			background-color: #f7cc53 !important;
+			background-color: var(--vg-gold) !important;
 			display: block !important;
 			margin-top: 0 !important;
 			margin-left: 0 !important;
@@ -1433,8 +1433,8 @@ if ($bookingPaused) : ?>
 			border-color: #e8e8e8 !important;
 		}
 		#zapis .screen1 .calendar__master-item .btns-m input:checked + .btn-select {
-			background-color: #f7cc53 !important;
-			border-color: #f7cc53 !important;
+			background-color: var(--vg-gold) !important;
+			border-color: var(--vg-gold) !important;
 			box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3) !important;
 		}
 		#zapis.modal {

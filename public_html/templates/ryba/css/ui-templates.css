@@ -383,7 +383,7 @@ html body .category__item .card-disc {
   padding: 3px 7px;
   border-radius: 8px;
   background: #111;
-  color: #f7cc53;
+  color: var(--vg-gold);
   font-size: 12px;
   line-height: 14px;
   font-weight: 800;
@@ -690,7 +690,7 @@ html body .master__services .stock__badges .card-disc {
   padding: 3px 7px;
   border-radius: 8px;
   background: #111;
-  color: #f7cc53;
+  color: var(--vg-gold);
   font-size: 12px;
   line-height: 14px;
   font-weight: 800;
@@ -1204,7 +1204,7 @@ html body #content .view_profile-tabs .stocks-subnav__btn {
   text-align: center;
 }
 html body #content .view_profile-tabs .stocks-subnav__btn.is-active {
-  background: #f7cc53;
+  background: var(--vg-gold);
   color: #111;
 }
 
@@ -1430,7 +1430,7 @@ html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint strong
   }
   html body #content #easyprofile.profile-edit .schedule-day-list .schedule-day-row.is-active {
     background: #fff7da;
-    box-shadow: 0 0 0 1.5px #f7cc53 inset;
+    box-shadow: 0 0 0 1.5px var(--vg-gold) inset;
   }
   html body #content #easyprofile.profile-edit .schedule-day-label {
     font-size: 16px;
@@ -2076,7 +2076,7 @@ html body #content #easyprofile.registration #jform_searches_servis .stock_key {
   padding: 0 18px;
   border: 0;
   border-radius: 999px;
-  background: var(--vg-gold, #f7cc53);
+  background: var(--vg-gold, var(--vg-gold));
   color: var(--vg-ink, #111);
   font-size: 14px;
   font-weight: 700;
