@@ -38,6 +38,36 @@
   --vg-error-bg: #fef2f2;
 
   --vg-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--vg-ink);
+
+  /* Semantic aliases (redesign / list-map / home-feed); canonical values are --vg-* */
+  --rd-accent: var(--vg-gold);
+  --rd-accent-d: var(--vg-gold-pressed);
+  --rd-accent-soft: #fdf3cf;
+  --rd-ink: var(--vg-ink);
+  --rd-ink2: #444444;
+  --rd-mute: var(--vg-text-secondary);
+  --rd-bg: #f9f8f6;
+  --rd-card: #ffffff;
+  --rd-line: #e6e4df;
+  --rd-fill: #f3f1ec;
+  --rd-ok: var(--vg-success);
+  --rd-ok-soft: var(--vg-success-bg);
+  --rd-hot: #c2410c;
+  --rd-hot-soft: #fdeadd;
+  --rd-r-card: var(--vg-radius-card);
+  --rd-r-input: var(--vg-radius-control);
+  --rd-r-pill: var(--vg-radius-pill);
+  --rd-sh: var(--vg-shadow);
+  --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  overflow-x: clip;
+}
+
+html body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Primary pill buttons: one gold, one fully-round radius. */
@@ -613,4 +643,10 @@ a[href*="privacy-policy"]::after {
   bottom: -12px;
   left: 0;
   right: 0;
+}
+
+.chosen-container-active.chosen-with-drop .chosen-single,
+.chosen-container-active .chosen-single {
+  border-color: var(--vg-ink) !important;
+  box-shadow: var(--vg-focus-ring) !important;
 }
