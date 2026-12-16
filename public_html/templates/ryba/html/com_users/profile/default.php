@@ -728,11 +728,13 @@ if ($isOwn) {
 #jsn-profile-tabs > li.z-tab > a.z-link .fa { margin-right: 4px; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--empty { display: none; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
-  flex: 1 1 auto;
+  flex: 1 1 100%;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   align-items: flex-start;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  margin-top: 12px;
 }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav #jsn-profile-tabs {
   width: 100%;
