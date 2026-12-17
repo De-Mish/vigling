@@ -750,7 +750,7 @@ dd #jform_about {
 }
 
 #jform_is_master>label>input:checked+span {
-  background-color: #f7cc53
+  background-color: var(--vg-gold)
 }
 
 /* reg - Service */
@@ -861,7 +861,7 @@ dd #jform_about {
 
 #jform_stocks_servis>label .service__item input {
   width: 50px;
-  border-bottom: 1px solid #f7cc53;
+  border-bottom: 1px solid var(--vg-gold);
   font-weight: bold;
   text-align: center
 }
@@ -966,7 +966,7 @@ dd #jform_about {
 
 #jform_vyberite_usl>label .service__item input {
   width: 50px;
-  border-bottom: 1px solid #f7cc53;
+  border-bottom: 1px solid var(--vg-gold);
   font-weight: bold;
   text-align: center
 }
@@ -1039,7 +1039,7 @@ dd #jform_about {
 .flex_wrap .service__item select {
   width: 100%;
   margin-bottom: 1rem;
-  border: 1px solid #f7cc53
+  border: 1px solid var(--vg-gold)
 }
 
 .flex_wrap .service__item .chosen-container-single {
@@ -2038,9 +2038,9 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 
 #zapis-reschedule label.btn-select.is-picked,
 #zapis-reschedule button.btn-select.is-picked {
-  background-color: #f7cc53 !important;
+  background-color: var(--vg-gold) !important;
   color: #111 !important;
-  border-color: #f7cc53 !important;
+  border-color: var(--vg-gold) !important;
   box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3) !important;
   opacity: 1 !important;
 }
@@ -2563,7 +2563,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 
 #content.view-profile .jsn-p .jsn-p-fields dl dd,
 #content.view_profile .jsn-p .jsn-p-fields dl dd {
-  border-bottom: 1px solid #f7cc53
+  border-bottom: 1px solid var(--vg-gold)
 }
 
 #easyprofile #jsn-form .z-container .z-content fieldset {
@@ -2598,7 +2598,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
   padding: 10px 12px 10px 0;
   font-weight: normal;
   color: #000;
-  border-bottom: 1px solid #f7cc53;
+  border-bottom: 1px solid var(--vg-gold);
   box-sizing: border-box;
   white-space: nowrap;
 }
@@ -2606,7 +2606,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 #easyprofile #jsn-form .z-container .z-content .dl-horizontal dd {
   margin: 0 0 0 230px;
   padding: 10px 0;
-  border-bottom: 1px solid #f7cc53;
+  border-bottom: 1px solid var(--vg-gold);
   color: #000;
   box-sizing: border-box;
 }
@@ -2678,7 +2678,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 
 #content.view-profile #jsn-form.flat>ul.z-tabs-nav>li.z-active>a,
 #content.view_profile #jsn-form.flat>ul.z-tabs-nav>li.z-active>a {
-  background: #f7cc53 !important;
+  background: var(--vg-gold) !important;
   color: #343a40 !important;
   border: 2px solid #343a40 !important;
 }
@@ -2774,7 +2774,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
 #content.view_profile #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link {
   color: #343a40 !important;
-  background-color: #f7cc53 !important;
+  background-color: var(--vg-gold) !important;
   border: 2px solid #343a40 !important;
 }
 
@@ -2782,7 +2782,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover {
   opacity: 0.88;
   color: #343a40 !important;
-  background-color: #f7cc53 !important;
+  background-color: var(--vg-gold) !important;
   border: 2px solid #343a40 !important;
 }
 
@@ -2938,7 +2938,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
     margin: 0;
     width: 100%;
     padding: 0 0 10px;
-    border-bottom: 1px solid #f7cc53;
+    border-bottom: 1px solid var(--vg-gold);
   }
 
   #easyprofile.view_profile #jsn-form .z-container .z-content .dl-horizontal dd a {
@@ -2950,7 +2950,7 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 #content.view-profile .jsn-p .btn,
 #content.view_profile .jsn-p .btn {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   color: #000;
   border-radius: 50px;
   border: 0
@@ -2996,7 +2996,7 @@ div[role="tooltip"][id^="tip-"] {
   Step-tab frames: authoritative rules live in the registration template
   <style> block (page HTML, after tabs.min.css / style.css). Keep these
   as a fallback if that template is not yet deployed.
-  Plugin zeros border on `a` and paints it #f7cc53 — same as the frame —
+  Plugin zeros border on `a` and paints it var(--vg-gold) — same as the frame —
   so the frame is drawn on li::after and the fill is white, not gold.
 */
 #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-tab,
@@ -3018,7 +3018,7 @@ div[role="tooltip"][id^="tip-"] {
   right: 0;
   bottom: 0;
   left: 0;
-  border: 2px solid #f7cc53;
+  border: 2px solid var(--vg-gold);
   border-radius: 20px;
   box-sizing: border-box;
   pointer-events: none;
@@ -3152,7 +3152,7 @@ div[role="tooltip"][id^="tip-"] {
   padding: 0 6px;
   border-width: 0 0 1px 0 !important;
   border-style: solid;
-  border-color: #f7cc53;
+  border-color: var(--vg-gold);
   background: transparent;
   box-sizing: border-box;
   padding-right: 42px;
@@ -5746,8 +5746,8 @@ body#home .home-search-links a.homepage-link-btn:focus {
 		border-color: #e8e8e8 !important;
 	}
 	#zapis-reschedule #reschedule-calendar .btns-m input:checked + .btn-select {
-		background-color: #f7cc53 !important;
-		border-color: #f7cc53 !important;
+		background-color: var(--vg-gold) !important;
+		border-color: var(--vg-gold) !important;
 		box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3) !important;
 	}
 	#zapis-reschedule .modal-dialog {
@@ -5885,7 +5885,7 @@ body#home .home-search-links a.homepage-link-btn:focus {
 	line-height: 1;
 }
 #easyprofile.profile-edit .lk-notify-subnav__btn.is-active {
-	background: #f7cc53;
+	background: var(--vg-gold);
 	color: #343a40;
 	border-color: #343a40;
 }

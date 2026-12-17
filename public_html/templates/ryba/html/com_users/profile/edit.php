@@ -1949,7 +1949,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	width: 100%;
 	box-sizing: border-box;
 	border: 0;
-	border-bottom: 1px solid #f7cc53;
+	border-bottom: 1px solid var(--vg-gold);
 	border-radius: 0;
 	background: transparent;
 	color: #111;
@@ -1958,7 +1958,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit .vg-admin-request .controls textarea {
 	min-height: 140px;
 	resize: vertical;
-	border: 1px solid #f7cc53;
+	border: 1px solid var(--vg-gold);
 	border-radius: 12px;
 	padding: 12px 14px;
 	background: #fff;
@@ -2028,7 +2028,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	padding: 12px 18px;
 	max-width: 480px;
 	border-radius: 21px;
-	background: #f7cc53;
+	background: var(--vg-gold);
 	color: #111;
 	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 	font-family: "GothamPro-Bold", Arial, sans-serif;
@@ -2134,7 +2134,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 }
 .profile-edit .schedule-day-row.is-active {
 	background: #fff;
-	border-color: #f7cc53;
+	border-color: var(--vg-gold);
 }
 .profile-edit .schedule-day-label {
 	display: block;
@@ -2215,7 +2215,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
 .profile-edit #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover,
 .profile-edit #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:focus {
-	background-color: #f7cc53 !important;
+	background-color: var(--vg-gold) !important;
 	color: #343a40 !important;
 	border: 2px solid #343a40 !important;
 }
@@ -2755,7 +2755,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 }
 .profile-edit .fixed-slot-time-btn.is-selected {
     background: #f3d378;
-    border-color: #f7cc53;
+    border-color: var(--vg-gold);
     box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3);
 }
 .profile-edit #jform_courses_servis .service__item .course_desc textarea {

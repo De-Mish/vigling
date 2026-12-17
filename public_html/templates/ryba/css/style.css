@@ -395,7 +395,7 @@ input {
   line-height: normal;
   border: 0;
   border-radius: 0;
-  border-bottom: 1px solid #f7cc53
+  border-bottom: 1px solid var(--vg-gold)
 }
 
 button,
@@ -514,7 +514,7 @@ textarea {
 
 .thumbnail.select,
 .thumbnail:hover {
-  background: #f7cc53
+  background: var(--vg-gold)
 }
 
 .serviceList button {
@@ -545,7 +545,7 @@ h2:after {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -610,7 +610,7 @@ h2:after {
   font-size: 14px;
   font-weight: 400;
   line-height: 18px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   border-bottom: 1px solid #ebebeb;
   -webkit-border-radius: 5px 5px 0 0;
   -moz-border-radius: 5px 5px 0 0;
@@ -866,7 +866,7 @@ legend+.control-group {
   height: 30px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 21px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   font-family: "GothamPro-Bold";
   color: #000;
   line-height: 30px;
@@ -915,7 +915,7 @@ legend+.control-group {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -927,7 +927,7 @@ legend+.control-group {
   height: 42px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 21px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   font-family: "GothamPro-Bold";
   color: #000;
   font-size: 14px;
@@ -947,16 +947,16 @@ legend+.control-group {
 }
 
 .chzn-container-multi .chzn-choices {
-  border: 1px solid #f7cc53
+  border: 1px solid var(--vg-gold)
 }
 
 .chzn-container-actuve .chzn-choices {
-  border: 1px solid #f7cc53
+  border: 1px solid var(--vg-gold)
 }
 
 #jsn-form.flat.contained>ul>li a,
 #jsn-form.flat.clean>ul>li a {
-  background: #f7cc53 !important
+  background: var(--vg-gold) !important
 }
 
 #jsn-form.flat>ul.z-tabs-nav>li.z-active>a {
@@ -965,7 +965,7 @@ legend+.control-group {
 }
 
 .jsn-p .jsn-p-fields dl dd {
-  border-bottom: 1px solid #f7cc53
+  border-bottom: 1px solid var(--vg-gold)
 }
 
 .jsn-p dt {
@@ -974,7 +974,7 @@ legend+.control-group {
 
 .jsn-p .btn {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   text-align: center;
   outline: 0;
   border: 0;
@@ -989,7 +989,7 @@ legend+.control-group {
   height: 34px;
   line-height: 34px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   text-align: center;
   outline: 0;
   border: 0;
@@ -1004,7 +1004,7 @@ legend+.control-group {
   height: 34px;
   line-height: 34px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   text-align: center;
   outline: 0;
   border: 0;
@@ -1073,7 +1073,7 @@ legend+.control-group {
 .field__file-button {
   width: 130px;
   height: 60px;
-  background: #f7cc53;
+  background: var(--vg-gold);
   color: #000;
   font-size: 1.125rem;
   font-weight: 700;
@@ -1204,7 +1204,7 @@ p.err_file {
   height: 39px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 19px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   color: #000;
   font-family: "GothamPro-Bold";
@@ -1280,7 +1280,7 @@ p.err_file {
   top: 50%;
   height: 2px;
   width: 13px;
-  background: #f7cc53;
+  background: var(--vg-gold);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   -webkit-transition-property: -webkit-transform;
@@ -1684,7 +1684,7 @@ li {
   width: 142px;
   height: 42px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   text-align: center;
   display: block;
   outline: 0;
@@ -1798,7 +1798,7 @@ li {
   content: "";
   width: 21px;
   height: 3px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 10px;
   margin-bottom: 10px
@@ -1864,7 +1864,7 @@ li {
   height: 42px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 21px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   font-family: "GothamPro-Bold";
   color: #000;
   font-size: 14px;
@@ -2010,7 +2010,7 @@ li {
   height: 39px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 19px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   color: #000;
   font-family: "GothamPro-Bold";
@@ -2102,7 +2102,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   height: 42px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 21px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   font-family: "GothamPro-Bold";
   color: #000;
   font-size: 14px;
@@ -2316,7 +2316,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .tagspopular li a:hover {
-  color: #f7cc53
+  color: var(--vg-gold)
 }
 
 .tagspopular li a {
@@ -2387,7 +2387,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 #content .nav>li>a:hover,
 #content .nav>li>a:focus {
   text-decoration: none;
-  background-color: #f7cc53
+  background-color: var(--vg-gold)
 }
 
 .form-horizontal .control-group {
@@ -2451,7 +2451,7 @@ input.invalid {
   height: 42px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 21px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   font-family: "GothamPro-Bold";
   color: #000;
   font-size: 14px;
@@ -2477,7 +2477,7 @@ input.invalid {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -2659,7 +2659,7 @@ input.invalid {
   right: -20px;
   top: 5px;
   font-size: 18px;
-  color: #f7cc53
+  color: var(--vg-gold)
 }
 
 .radioBox .checkmark:after {
@@ -2935,7 +2935,7 @@ input.invalid {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 15px
 }
@@ -3081,7 +3081,7 @@ input.invalid {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -3124,7 +3124,7 @@ input.invalid {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -3323,7 +3323,7 @@ input[type=text] {
   height: 42px;
   box-shadow: 0 3px 10px #000;
   border-radius: 21px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   font-family: "GothamPro-Bold";
   color: #000;
   font-size: 14px;
@@ -3428,7 +3428,7 @@ input[type=text] {
 
 #bookmarkme.active {
   background-image: url(../images/uzor.png);
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   opacity: 1;
   -webkit-mask-image: url(../images/uzor.png);
   -webkit-mask-repeat: no-repeat;
@@ -3812,7 +3812,7 @@ input[type=text] {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -3918,7 +3918,7 @@ input[type=text] {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -4901,7 +4901,7 @@ input[type=text] {
   height: 46px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   border-radius: 22px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   color: #000;
   font-family: "GothamPro-Medium";
   font-size: 14px;
@@ -5039,7 +5039,7 @@ input[type=text] {
   width: 142px;
   height: 42px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   text-align: center;
   outline: 0;
   color: #000;
@@ -5190,7 +5190,7 @@ input[type=text] {
   content: "";
   width: 21px;
   height: 2px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 0
 }
@@ -7236,7 +7236,7 @@ input[type=text] {
   content: "";
   width: 17px;
   height: 3px;
-  background-color: #f7cc53;
+  background-color: var(--vg-gold);
   display: block;
   margin-top: 10px;
   margin-bottom: 10px
@@ -7290,7 +7290,7 @@ input[type=text] {
     }
     .calendar__master-item .btns-m input:checked + .btn-select {
         background-color: #f3d378 !important;
-        border-color: #f7cc53 !important;
+        border-color: var(--vg-gold) !important;
         box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3) !important;
     }
     #zapis .calendar__master-item .btns-m .btn-select[style*="display: none"],
@@ -7371,7 +7371,7 @@ input[type=text] {
     }
     .calendar__master-item .btns-m input:checked + .btn-select {
         background-color: #f3d378 !important;
-        border-color: #f7cc53 !important;
+        border-color: var(--vg-gold) !important;
         box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3) !important;
     }
     #zapis .calendar__master-item .btns-m .btn-select[style*="display: none"],
@@ -7441,8 +7441,8 @@ input[type=text] {
 }
 #zapis .calendar__master-item .btns-m input:checked + .btn-select,
 #zapis-reschedule .calendar__master-item .btns-m input:checked + .btn-select {
-    background-color: #f7cc53 !important;
-    border-color: #f7cc53 !important;
+    background-color: var(--vg-gold) !important;
+    border-color: var(--vg-gold) !important;
     box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3) !important;
 }
 
@@ -7467,7 +7467,7 @@ input[type=text] {
     display: block !important;
     width: 33.33% !important;
     height: 2px !important;
-    background-color: #f7cc53 !important;
+    background-color: var(--vg-gold) !important;
     margin: 6px auto 0 !important;
 }
 

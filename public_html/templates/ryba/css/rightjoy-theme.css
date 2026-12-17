@@ -1,0 +1,91 @@
+/*
+ * RightJoy kit — global polish on top of design-tokens + redesign.
+ * Mobile-first surfaces, kit shadow on cards, secondary controls.
+ */
+
+html body :is(#content, #home-feed) .category .category__item {
+  border-radius: var(--vg-radius-card);
+  box-shadow: var(--vg-shadow);
+  border: 0 !important;
+  background: var(--rd-card);
+}
+
+html body :is(#content, #home-feed) .category .category__item .category__item-img {
+  border-radius: var(--vg-radius-card) var(--vg-radius-card) 0 0;
+}
+
+html body .rd-filter-btn,
+html body .rd-chip.is-active,
+html body .home-feed__city-select:focus {
+  border-color: var(--rd-accent);
+}
+
+html body .btn-secondary,
+html body .vg-btn-secondary,
+html body a.homepage-link-btn:not(.is-active) {
+  background: var(--vg-grey-primary);
+  border-color: var(--vg-grey-primary);
+  color: var(--vg-on-primary);
+}
+
+html body#home .home-hero {
+  background: linear-gradient(165deg, var(--vg-ink) 0%, #3a3a3a 55%, var(--vg-grey-primary) 100%);
+}
+
+html body#home .home-hero__title {
+  font-family: var(--vg-font-heading);
+  font-weight: 400;
+  color: #fff;
+}
+
+html body#home .home-hero__lead {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html body#home .home-hero__go {
+  color: var(--rd-on-accent);
+}
+
+html body .header-mobile__bar {
+  background: var(--rd-card);
+  box-shadow: 0 1px 0 var(--rd-line);
+}
+
+html body .form-control:focus,
+html body select:focus,
+html body textarea:focus {
+  border-color: var(--rd-accent) !important;
+  box-shadow: 0 0 0 3px var(--rd-accent-soft) !important;
+}
+
+html body .chosen-container-active.chosen-with-drop .chosen-single,
+html body .chosen-container-active .chosen-single {
+  border-color: var(--rd-accent) !important;
+}
+
+html body :is(.modal-content, .pwa-install-card, .quick-auth-modal__dialog) {
+  border-radius: var(--vg-radius-card);
+  box-shadow: var(--vg-shadow);
+  border: 0;
+}
+
+/* Legacy style.css primary controls: blue fill + light label */
+html body :is(
+  .btnrpl,
+  .btndel,
+  .jsn-p .btn,
+  .search-sbmt,
+  .readmore,
+  .dale,
+  .dale_2,
+  .otmenit__btn,
+  #prof,
+  .info__box a,
+  .registration a.next-button,
+  .registration a.prev-button,
+  .cont .pager.pagenav a,
+  .field__file-button,
+  .serviceMaster__btn button:first-child
+) {
+  color: var(--vg-on-primary) !important;
+}
