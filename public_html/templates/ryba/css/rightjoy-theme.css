@@ -1,7 +1,60 @@
 /*
  * RightJoy kit — global polish on top of design-tokens + redesign.
- * Mobile-first surfaces, kit shadow on cards, secondary controls.
+ * Primary #007AFF, shell #F1F1F1, white card surfaces.
  */
+
+html body :is(
+  .btn-primary,
+  .btn-info.btn,
+  .btn-success,
+  .btn-warning.btn,
+  button.dale:not([value="profile.cancel"]):not(.cancel),
+  .submit__search,
+  .btn.validate,
+  .pwa-install-actions .btn,
+  .vg-empty__cta,
+  .vg-crit-ok
+) {
+  background-color: var(--rj-action, var(--vg-blue)) !important;
+  background-image: none !important;
+  border-color: var(--rj-action, var(--vg-blue)) !important;
+  color: var(--rd-on-accent, #fff) !important;
+  box-shadow: none !important;
+}
+
+html body :is(
+  .btn-primary:hover,
+  .btn-success:hover,
+  button.dale:hover:not([value="profile.cancel"])
+) {
+  background-color: var(--rj-action-hover, var(--vg-blue-hover)) !important;
+  border-color: var(--rj-action-hover, var(--vg-blue-hover)) !important;
+  color: var(--rd-on-accent, #fff) !important;
+}
+
+html body :is(
+  .btn-primary:active,
+  .btn-success:active,
+  button.dale:active:not([value="profile.cancel"])
+) {
+  background-color: var(--rj-action-pressed, var(--vg-blue-pressed)) !important;
+  border-color: var(--rj-action-pressed, var(--vg-blue-pressed)) !important;
+}
+
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_current,
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current,
+.xdsoft_datetimepicker .xdsoft_label > .xdsoft_month,
+.xdsoft_datetimepicker .xdsoft_calendar td:hover,
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div:hover {
+  background: var(--rj-action, var(--vg-blue)) !important;
+  color: var(--rd-on-accent, #fff) !important;
+  box-shadow: none !important;
+}
+
+.chosen-container .chosen-results li.highlighted {
+  background: var(--rj-action, var(--vg-blue)) !important;
+  color: var(--rd-on-accent, #fff) !important;
+}
 
 html body :is(#content, #home-feed) .category .category__item {
   border-radius: var(--vg-radius-card);
@@ -26,6 +79,87 @@ html body a.homepage-link-btn:not(.is-active) {
   background: var(--vg-grey-primary);
   border-color: var(--vg-grey-primary);
   color: var(--vg-on-primary);
+}
+
+html body .header--desktop,
+html body .header--desktop.scrolled,
+html body .header-mobile,
+html body .header-mobile__panel {
+  background: var(--rd-card, #fff) !important;
+  border-bottom: 1px solid var(--rd-line, #e0e0e0) !important;
+  box-shadow: none !important;
+}
+
+html body .header--desktop .header__menu .mod-menu > li.current > a,
+html body .header--desktop .header__menu .nav > li.current > a {
+  background: var(--rd-fill, #f1f1f1) !important;
+  color: var(--rd-ink, #1f1f1f) !important;
+  border-radius: var(--vg-radius-pill, 16px) !important;
+}
+
+html body :is(#content, #home-feed) .category .category__item,
+html body .category.jsn_list .category__item,
+html body .category.jsn_stockList .category__item:not(.search-catalog__item) {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #e0e0e0) !important;
+  border-radius: var(--rd-r-card, 16px) !important;
+  box-shadow: var(--rd-sh) !important;
+  margin-bottom: 12px !important;
+}
+
+html body .category__masters-sidebar,
+html body .filter,
+html body .category__head {
+  background: var(--rd-card, #fff);
+  border: 1px solid var(--rd-line, #e0e0e0);
+  border-radius: var(--rd-r-card, 16px);
+  box-shadow: var(--rd-sh);
+}
+
+html body .form-control,
+html body select.form-control,
+html body textarea.form-control,
+html body .chosen-container-single .chosen-single {
+  background: var(--rd-fill, #f1f1f1) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--rd-r-input, 12px) !important;
+  box-shadow: none !important;
+  color: var(--rd-ink, #1f1f1f) !important;
+}
+
+html body .form-control:focus,
+html body select.form-control:focus,
+html body textarea.form-control:focus,
+html body .chosen-container-active .chosen-single {
+  border-color: var(--rd-accent, #007aff) !important;
+  box-shadow: 0 0 0 3px var(--rd-accent-soft, #e8f3ff) !important;
+  background: var(--rd-card, #fff) !important;
+}
+
+html body #jsn-profile-tabs.z-tabs-desktop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px !important;
+  background: var(--rd-fill, #f1f1f1) !important;
+  border-radius: 12px !important;
+  border: 0 !important;
+}
+
+html body #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link {
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--rd-ink2, #3d3d3d) !important;
+  font-weight: 600 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
+html body #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link:hover {
+  background: var(--rd-card, #fff) !important;
+  color: var(--rd-ink, #1f1f1f) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
 }
 
 html body#home .home-hero {
@@ -69,7 +203,6 @@ html body :is(.modal-content, .pwa-install-card, .quick-auth-modal__dialog) {
   border: 0;
 }
 
-/* Legacy style.css primary controls: blue fill + light label */
 html body :is(
   .btnrpl,
   .btndel,
@@ -88,4 +221,55 @@ html body :is(
   .serviceMaster__btn button:first-child
 ) {
   color: var(--vg-on-primary) !important;
+}
+
+html body #zapis .modal-content {
+  background: var(--rd-card, #fff);
+  border-radius: 20px !important;
+}
+
+html body #zapis .calendar__master-item input:checked + label.btn-select,
+html body #zapis .days__btns input:checked + label {
+  background: var(--rj-action, var(--vg-blue)) !important;
+  border-color: var(--rj-action, var(--vg-blue)) !important;
+  color: var(--rd-on-accent, #fff) !important;
+}
+
+html body#home,
+html body.home,
+html body.site {
+  background: var(--rj-shell, var(--rd-bg, #f1f1f1));
+}
+
+html body .home-feed__tile,
+html body .home-search-links a.homepage-link-btn {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #e0e0e0) !important;
+  border-radius: var(--rd-r-card, 16px) !important;
+  box-shadow: var(--rd-sh) !important;
+}
+
+html body a:not(.btn):not(.btn__time-zapis):not(.category_cinfo-name):not(.rd-chip):not(.rd-tabbar__item) {
+  color: var(--rd-accent, #007aff);
+}
+
+html body.site #content {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+html body .btn.btn-secondary,
+html body .btn.btn-default:not(.btn-primary),
+html body a.btn.btn-secondary,
+html body .login-links__item {
+  background: var(--rd-card, #fff) !important;
+  border: 1px solid var(--rd-line, #e0e0e0) !important;
+  color: var(--rd-ink, #1f1f1f) !important;
+  border-radius: var(--vg-radius-pill, 16px) !important;
+  box-shadow: none !important;
+}
+
+html body #content .category .category__masters-sidebar .submit__search {
+  border-radius: var(--vg-radius-pill, 16px) !important;
+  font-weight: 700 !important;
 }

@@ -1,0 +1,71 @@
+/*
+ * RightJoy FIG layout — 375px kit insets and control sizing (all sections).
+ */
+
+@media (max-width: 768px) {
+  html body.site #content > .container,
+  html body.site #content .category > .container,
+  html body.site #content .registration > .container,
+  html body.view-login #content .login,
+  html body.view-registration #content .registration,
+  html body #easyprofile.view_profile .view_profile-tabs .z-container {
+    padding-left: var(--rj-inset, 20px) !important;
+    padding-right: var(--rj-inset, 20px) !important;
+    box-sizing: border-box;
+  }
+
+  html body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]):not(.chosen-search-input),
+  html body select,
+  html body textarea,
+  html body .form-control,
+  html body .chosen-container-single .chosen-single {
+    min-height: var(--rj-input-h, 56px) !important;
+    border-radius: var(--vg-radius-pill, 16px) !important;
+    background: var(--rd-card, #fff) !important;
+  }
+
+  html body :is(
+    .btn-primary,
+    .btn__time-zapis,
+    .calc__btn .btn-next,
+    .btn-fin,
+    #prof,
+    button.dale:not([value="profile.cancel"]):not(.cancel),
+    .submit__search,
+    .btn.validate,
+    .view-login #content .login button[type="submit"],
+    #zapis .calc__btn .btn-next
+  ) {
+    min-height: var(--rj-button-h, 58px) !important;
+    border-radius: var(--vg-radius-pill, 16px) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html body .rd-tabbar {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  html body .header-mobile__bar {
+    padding-left: var(--rj-inset, 20px);
+    padding-right: var(--rj-inset, 20px);
+  }
+}
+
+@media (min-width: 769px) {
+  html body #jsn-profile-tabs.z-tabs-desktop {
+    margin-bottom: 16px;
+  }
+
+  html body #easyprofile.view_profile .view_profile-tabs .z-container {
+    padding: 24px !important;
+  }
+
+  html body :is(.btn-primary, .btn__time-zapis, .submit__search) {
+    min-height: 48px;
+    border-radius: var(--vg-radius-pill, 16px);
+  }
+}
