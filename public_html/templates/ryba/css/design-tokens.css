@@ -39,7 +39,14 @@
 
   --vg-text-secondary: var(--vg-grey-primary);
   --vg-border-subtle: rgba(31, 31, 31, 0.1);
-  --vg-gold-pressed: #e8b92f;
+
+  --rj-shell: var(--vg-grey-tertiary);
+  --rj-inset: 20px;
+  --rj-input-h: 56px;
+  --rj-button-h: 58px;
+  --rj-action: var(--vg-blue);
+  --rj-action-hover: var(--vg-blue-hover);
+  --rj-action-pressed: var(--vg-blue-pressed);
 
   --vg-info: var(--vg-blue);
   --vg-info-bg: #e8f3ff;
