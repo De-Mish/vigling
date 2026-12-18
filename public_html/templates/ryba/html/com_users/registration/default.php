@@ -611,7 +611,7 @@ $durationJson = json_encode($durationOptions);
 /*
   Registration step tabs.
   Previous CSS in style-ext.css did not show a frame: tabs.min.css zeros
-  border/radius on `a`, and style.css paints `a` with the same var(--vg-gold) fill.
+  border/radius on `a`, and style.css paints `a` with the same #f7cc53 fill.
   This block is in the page HTML (after those files) and draws a ::after
   frame on li.z-tab that the plugin never targets. Fill is white so the
   gold border matches #jform_o_sebe / .input_placeholder (radius 20px).
@@ -636,7 +636,7 @@ $durationJson = json_encode($durationOptions);
     right: 0;
     bottom: 0;
     left: 0;
-    border: 2px solid var(--vg-gold);
+    border: 2px solid #f7cc53;
     border-radius: 20px;
     box-sizing: border-box;
     pointer-events: none;
@@ -699,7 +699,7 @@ $durationJson = json_encode($durationOptions);
 }
 #easyprofile.registration .schedule-day-row.is-active {
     background: #fff;
-    border-color: var(--vg-gold);
+    border-color: #f7cc53;
 }
 #easyprofile.registration .schedule-day-label {
     display: block;
@@ -1036,7 +1036,7 @@ $durationJson = json_encode($durationOptions);
 }
 #easyprofile.registration .fixed-slot-time-btn.is-selected {
     background: #f3d378;
-    border-color: var(--vg-gold);
+    border-color: #f7cc53;
     box-shadow: 0 0 0 2px rgba(247, 204, 83, 0.3);
 }
 #easyprofile.registration #jform_courses_servis .service__item .course_desc textarea,

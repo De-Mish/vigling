@@ -1,7 +1,7 @@
 /*
  * Vigling redesign layer.
  * Loaded after ui-templates. Tokens live in design-tokens.css (--vg-*, --rd-*).
- * RightJoy visual layer: blue primary, Poppins body, Archivo Black headings.
+ * One flat gold accent, Inter, 16px body, 12px cards per vigling-design skill.
  */
 
 :root {
@@ -20,10 +20,10 @@ html body {
 
 html body h1,
 html body .h1 {
-  font-family: var(--vg-font-heading);
+  font-family: var(--rd-font);
   font-size: 28px;
   line-height: 1.15;
-  font-weight: 400;
+  font-weight: 800;
   letter-spacing: -.02em;
   text-transform: none;
   color: var(--rd-ink);
@@ -31,10 +31,10 @@ html body .h1 {
 
 html body h2,
 html body .h2 {
-  font-family: var(--vg-font-heading);
+  font-family: var(--rd-font);
   font-size: 20px;
   line-height: 1.2;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -.01em;
   text-transform: none;
   color: var(--rd-ink);
@@ -84,7 +84,7 @@ html body .reg-type-page #member-registration .com-users-registration__submit .c
   text-transform: none;
   background: var(--rd-accent);
   border: 0;
-  color: var(--rd-on-accent);
+  color: var(--rd-ink);
   border-radius: var(--rd-r-pill) !important;
   box-shadow: none;
 }
@@ -447,7 +447,7 @@ html body .rd-b {
 }
 
 html body .rd-b--ink { background: var(--rd-ink); color: #fff; }
-html body .rd-b--acc { background: var(--rd-accent); color: var(--rd-on-accent); }
+html body .rd-b--acc { background: var(--rd-accent); color: var(--rd-ink); }
 html body .rd-b--glass { background: rgba(255, 255, 255, .94); color: var(--rd-ink); }
 
 html body :is(#content, #home-feed) .category .category__item .category__item-content {
@@ -829,7 +829,7 @@ html body#home .home-hero__go {
   border: 0;
   border-radius: 50%;
   background: var(--rd-accent);
-  color: var(--rd-on-accent);
+  color: var(--rd-ink);
   cursor: pointer;
 }
 
@@ -3681,28 +3681,28 @@ html body #zapis .screen2 .zapis__remind-select:focus {
    ========================================================================== */
 
 html body section.master__block {
-  --blk: var(--vg-blue);
-  --blk-ink: var(--vg-on-primary);
+  --blk: var(--rd-accent-d);
+  --blk-ink: var(--rd-ink);
   --blk-soft: var(--rd-accent-soft);
   padding: 20px 0 6px !important;
 }
 
 html body section.master__block--stock {
-  --blk: var(--vg-yellow);
-  --blk-ink: var(--vg-ink);
-  --blk-soft: #fff6d6;
+  --blk: #C2410C;
+  --blk-ink: #fff;
+  --blk-soft: #FDE9DA;
 }
 
 html body section.master__block--courses {
-  --blk: var(--vg-ink);
-  --blk-ink: var(--vg-on-primary);
-  --blk-soft: var(--vg-grey-tertiary);
+  --blk: #17803F;
+  --blk-ink: #fff;
+  --blk-soft: #E1F3E8;
 }
 
 html body section.master__block--search {
-  --blk: var(--vg-grey-primary);
-  --blk-ink: var(--vg-on-primary);
-  --blk-soft: var(--vg-grey-tertiary);
+  --blk: #5B45C9;
+  --blk-ink: #fff;
+  --blk-soft: #E9E6FA;
 }
 
 html body section.master__block--services > .container::before {
@@ -4701,8 +4701,7 @@ html body #content .view_profile-tabs .service__item--readonly > .price {
 /* Appointment cards: tinted per block like the master profile (services / promotions / courses / model search). */
 html body .appointments-cards .appointments-card,
 html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card {
-  --blk: var(--vg-blue);
-  --blk-soft: var(--rd-accent-soft);
+  --blk: var(--rd-accent-d, #E9B72A);
   --blk-soft: var(--rd-accent-soft, #FFF5D1);
   padding: 14px 16px 16px !important;
   border: 0 !important;
@@ -4751,11 +4750,11 @@ html body .appointments-cards .appointments-card__row--actions,
 html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card__row--actions { margin-top: 12px !important; }
 
 html body .appointments-cards .appointments-card--stock,
-html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--stock { --blk: var(--vg-yellow); --blk-soft: #fff6d6; }
+html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--stock { --blk: #C2410C; --blk-soft: #FDE9DA; }
 html body .appointments-cards .appointments-card--course,
-html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--course { --blk: var(--vg-ink); --blk-soft: var(--vg-grey-tertiary); }
+html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--course { --blk: #17803F; --blk-soft: #E1F3E8; }
 html body .appointments-cards .appointments-card--search,
-html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--search { --blk: var(--vg-grey-primary); --blk-soft: var(--vg-grey-tertiary); }
+html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card--search { --blk: #5B45C9; --blk-soft: #E9E6FA; }
 
 /* Touch devices: the card booking button and the area below it reach 44px. */
 @media (max-width: 1020px) {

@@ -1,24 +1,11 @@
 :root {
-  /* RightJoy kit primitives (--vg-gold keeps legacy name = primary blue). */
-  --vg-blue: #007aff;
-  --vg-blue-hover: #3395ff;
-  --vg-blue-pressed: #0062cc;
-  --vg-yellow: #fbce50;
-  --vg-grey-primary: #808083;
-  --vg-grey-secondary: #bfbfbf;
-  --vg-grey-tertiary: #f1f1f1;
-  --vg-on-primary: #ffffff;
-  --vg-font-heading: "Archivo Black", system-ui, -apple-system, sans-serif;
-  --vg-font-body: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --vg-gold: var(--vg-blue);
-  --vg-gold-hover: var(--vg-blue-hover);
-  --vg-gold-pressed: var(--vg-blue-pressed);
-  --vg-ink: #1f1f1f;
-  --vg-radius-pill: 16px;
-  --vg-radius-card: 16px;
-  --vg-radius-control: 12px;
-  --vg-shadow: 0 16px 24px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.04);
+  --vg-gold: #f7cc53;
+  --vg-gold-hover: #f9e09b;
+  --vg-ink: #111111;
+  --vg-radius-pill: 999px;
+  --vg-radius-card: 12px;
+  --vg-radius-control: 8px;
+  --vg-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
   --vg-gutter: 16px;
 
   --vg-space-1: 4px;
@@ -37,49 +24,41 @@
   --vg-text-micro: 12px;
   --vg-line-micro: 16px;
 
-  --vg-text-secondary: var(--vg-grey-primary);
-  --vg-border-subtle: rgba(31, 31, 31, 0.1);
+  --vg-text-secondary: #595959;
+  --vg-border-subtle: rgba(17, 17, 17, 0.12);
+  --vg-gold-pressed: #e8b92f;
 
-  --rj-shell: var(--vg-grey-tertiary);
-  --rj-inset: 20px;
-  --rj-input-h: 56px;
-  --rj-button-h: 58px;
-  --rj-action: var(--vg-blue);
-  --rj-action-hover: var(--vg-blue-hover);
-  --rj-action-pressed: var(--vg-blue-pressed);
-
-  --vg-info: var(--vg-blue);
-  --vg-info-bg: #e8f3ff;
+  --vg-info: #1d4ed8;
+  --vg-info-bg: #eff4ff;
   --vg-success: #15803d;
   --vg-success-bg: #effaf3;
-  --vg-warning: #8a6d00;
-  --vg-warning-bg: #fff6d6;
+  --vg-warning: #a16207;
+  --vg-warning-bg: #fff8e6;
   --vg-error: #b91c1c;
   --vg-error-bg: #fef2f2;
 
-  --vg-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--vg-blue);
+  --vg-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--vg-ink);
 
   /* Semantic aliases (redesign / list-map / home-feed); canonical values are --vg-* */
   --rd-accent: var(--vg-gold);
   --rd-accent-d: var(--vg-gold-pressed);
-  --rd-accent-soft: #e8f3ff;
-  --rd-on-accent: var(--vg-on-primary);
+  --rd-accent-soft: #fdf3cf;
   --rd-ink: var(--vg-ink);
-  --rd-ink2: #3d3d3d;
+  --rd-ink2: #444444;
   --rd-mute: var(--vg-text-secondary);
-  --rd-bg: var(--vg-grey-tertiary);
+  --rd-bg: #f9f8f6;
   --rd-card: #ffffff;
-  --rd-line: #e0e0e0;
-  --rd-fill: var(--vg-grey-tertiary);
+  --rd-line: #e6e4df;
+  --rd-fill: #f3f1ec;
   --rd-ok: var(--vg-success);
   --rd-ok-soft: var(--vg-success-bg);
-  --rd-hot: #e6a800;
-  --rd-hot-soft: #fff6d6;
+  --rd-hot: #c2410c;
+  --rd-hot-soft: #fdeadd;
   --rd-r-card: var(--vg-radius-card);
   --rd-r-input: var(--vg-radius-control);
   --rd-r-pill: var(--vg-radius-pill);
   --rd-sh: var(--vg-shadow);
-  --rd-font: var(--vg-font-body);
+  --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -109,7 +88,7 @@ button.btn-next {
 .reg-type-page #member-registration .com-users-registration__submit .controls .btn.validate {
   background-color: var(--vg-gold);
   border-color: var(--vg-gold);
-  color: var(--vg-on-primary);
+  color: var(--vg-ink);
   border-radius: var(--vg-radius-pill) !important;
   box-shadow: none;
 }
@@ -122,7 +101,7 @@ button.btn-next {
 .reg-type-page #member-registration .btn.validate:hover {
   background-color: var(--vg-gold-hover);
   border-color: var(--vg-gold-hover);
-  color: var(--vg-on-primary);
+  color: var(--vg-ink);
 }
 
 /* Outline pills (home search, desktop nav chrome). */
@@ -139,7 +118,7 @@ body#home .home-search-links a.homepage-link-btn,
 .header--desktop .header__menu .nav > li > a[aria-current="page"] {
   background-color: var(--vg-gold);
   border-color: var(--vg-gold);
-  color: var(--vg-on-primary);
+  color: var(--vg-ink);
 }
 
 /* Booking slot chips and day toggles: same gold, pill radius. */
@@ -159,7 +138,6 @@ body#home .home-search-links a.homepage-link-btn,
 .fixed-slot-time-btn.is-selected {
   background-color: var(--vg-gold);
   border-color: var(--vg-gold);
-  color: var(--vg-on-primary);
 }
 
 .serviceList button,
@@ -486,7 +464,7 @@ html body .btn__time-zapis {
   height: 64px;
   margin-bottom: var(--vg-space-2);
   border-radius: var(--vg-radius-pill);
-  background: var(--rd-accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007AFF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / 32px 32px no-repeat;
+  background: #fdf3cf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / 32px 32px no-repeat;
 }
 
 .vg-empty__title {
@@ -514,7 +492,7 @@ html body .btn__time-zapis {
   padding: 0 var(--vg-space-5);
   border-radius: var(--vg-radius-pill);
   background-color: var(--vg-gold);
-  color: var(--vg-on-primary);
+  color: var(--vg-ink);
   font-size: var(--vg-text-small);
   font-weight: 600;
   text-decoration: none;
@@ -522,7 +500,7 @@ html body .btn__time-zapis {
 
 .vg-empty__cta:hover {
   background-color: var(--vg-gold-hover);
-  color: var(--vg-on-primary);
+  color: var(--vg-ink);
 }
 
 .vg-empty__cta:active {
@@ -602,7 +580,7 @@ html body .appointments-page .appointments-modes a.is-active {
   background-color: var(--vg-gold) !important;
   background-image: none !important;
   border: 0 !important;
-  color: var(--vg-on-primary) !important;
+  color: var(--vg-ink) !important;
   box-shadow: var(--vg-shadow);
   font-weight: 600 !important;
 }
