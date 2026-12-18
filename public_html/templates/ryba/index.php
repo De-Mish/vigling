@@ -1891,7 +1891,5 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 	})();
 	</script>
 	<?php endif; ?>
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/rightjoy-overrides.css'); ?>">
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/rightjoy-responsive.css'); ?>">
 </body>
 </html>
