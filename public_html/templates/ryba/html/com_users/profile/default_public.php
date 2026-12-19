@@ -2577,6 +2577,9 @@ if ($bookingPaused) : ?>
 				<?php echo $this->escape($addrExtraDisplay); ?>
 			</div>
 			<?php endif; ?>
+			<div class="master__about-copy">
+				<button type="button" class="btn__time-zapis master__about-copy-link" id="master-profile-copy-link" data-copy-done="Ссылка скопирована">Скопировать ссылку профиля</button>
+			</div>
 			<div class="master__about-time">
 				<img src="/templates/ryba/images/timet.png" alt="">
 				<ul class="category__content-info-list">
@@ -2606,6 +2609,46 @@ if ($bookingPaused) : ?>
 		<div class="container bot-tex"></div>
 	</div>
 </section>
+
+<script>
+(function () {
+	var btn = document.getElementById('master-profile-copy-link');
+	if (!btn) {
+		return;
+	}
+	var defaultLabel = btn.textContent;
+	var doneLabel = btn.getAttribute('data-copy-done') || 'Ссылка скопирована';
+	function copyUrl() {
+		var url = window.location.href;
+		if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+			return navigator.clipboard.writeText(url);
+		}
+		return new Promise(function (resolve, reject) {
+			var ta = document.createElement('textarea');
+			ta.value = url;
+			ta.setAttribute('readonly', '');
+			ta.style.position = 'fixed';
+			ta.style.left = '-9999px';
+			document.body.appendChild(ta);
+			ta.select();
+			try {
+				document.execCommand('copy') ? resolve() : reject();
+			} catch (e) {
+				reject(e);
+			}
+			document.body.removeChild(ta);
+		});
+	}
+	btn.addEventListener('click', function () {
+		copyUrl().then(function () {
+			btn.textContent = doneLabel;
+			window.setTimeout(function () {
+				btn.textContent = defaultLabel;
+			}, 2000);
+		}).catch(function () {});
+	});
+})();
+</script>
 
 <?php if ($isGuestViewer) : ?>
 <script>

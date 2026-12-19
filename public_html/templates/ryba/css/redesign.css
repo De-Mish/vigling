@@ -3976,6 +3976,20 @@ html body .master__about-call a.master__about-call-link:focus-visible {
   outline: none;
 }
 
+html body .master__about-copy {
+  margin: 0 0 16px;
+}
+
+html body .master__about-copy .master__about-copy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  cursor: pointer;
+}
+
 @media (max-width: 820px) {
   html body #zapis .screen1 .calendar__master-item .btns-m .btn-select {
     display: flex !important;
