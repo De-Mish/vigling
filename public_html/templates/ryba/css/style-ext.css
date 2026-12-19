@@ -1335,7 +1335,9 @@ dd #jform_about {
 }
 
 #easyprofile .lk-fav-item .category__item.lk-fav-card {
-  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
   margin-bottom: 0;
 }
 
@@ -1374,19 +1376,14 @@ dd #jform_about {
   min-width: 0;
 }
 
-#easyprofile .lk-fav-item > .lk-fav-comment-wrap {
+#easyprofile .lk-fav-card > .lk-fav-comment-wrap {
   flex: 0 0 auto;
-  order: 2;
   width: 100%;
   clear: both;
   margin: 0;
   padding: 6px 16px 12px;
   border-top: 1px solid #ebebeb;
   box-sizing: border-box;
-}
-
-#easyprofile .lk-fav-item > .lk-fav-card {
-  order: 1;
 }
 
 #easyprofile .lk-fav-comment-label {
