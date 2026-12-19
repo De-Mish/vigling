@@ -1328,6 +1328,10 @@ dd #jform_about {
   clear: both;
   overflow: hidden;
   margin-bottom: 18px;
+  box-sizing: border-box;
+  border: 2px solid #f7cc53;
+  border-radius: 12px;
+  background: #fff;
 }
 
 #easyprofile .lk-fav-item .category__item.lk-fav-card {
