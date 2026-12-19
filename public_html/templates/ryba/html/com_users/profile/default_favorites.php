@@ -163,10 +163,7 @@ $defaultImg = '/templates/ryba/images/master.png';
 							$profileUrl = rtrim(Uri::root(true), '/') . '/' . $itemId;
 							?>
 						<div class="lk-fav-item">
-							<div class="category__item" data-address="<?php echo htmlspecialchars($addr, ENT_QUOTES, 'UTF-8'); ?>">
-								<div class="category__item-img" style="<?php echo $imgStyle ?: "--rd-img: url('/images/service4.png'); background-image: url('/images/service4.png');"; ?>">
-									<div class="category__item-master" style="<?php echo $masterAvatarStyle; ?>"></div>
-								</div>
+							<div class="category__item lk-fav-card" data-address="<?php echo htmlspecialchars($addr, ENT_QUOTES, 'UTF-8'); ?>">
 								<div class="category__item-content">
 									<div class="category__item-content-left">
 										<div class="category__content-info">
@@ -191,17 +188,17 @@ $defaultImg = '/templates/ryba/images/master.png';
 										<a class="btn__time-zapis" href="<?php echo htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8'); ?>">Записаться</a>
 									</div>
 								</div>
-							</div>
-							<div class="lk-fav-comment-wrap">
-								<label class="lk-fav-comment-label" for="lk-fav-comment-<?php echo $itemId; ?>">Комментарий</label>
-								<textarea
-									id="lk-fav-comment-<?php echo $itemId; ?>"
-									class="lk-fav-comment"
-									maxlength="<?php echo (int) $favCommentMax; ?>"
-									rows="1"
-									data-id="<?php echo $itemId; ?>"
-									placeholder="Кратко, зачем этот профиль в избранном"
-								><?php echo htmlspecialchars($favComment, ENT_QUOTES, 'UTF-8'); ?></textarea>
+								<div class="lk-fav-comment-wrap">
+									<label class="lk-fav-comment-label" for="lk-fav-comment-<?php echo $itemId; ?>">Комментарий</label>
+									<textarea
+										id="lk-fav-comment-<?php echo $itemId; ?>"
+										class="lk-fav-comment"
+										maxlength="<?php echo (int) $favCommentMax; ?>"
+										rows="1"
+										data-id="<?php echo $itemId; ?>"
+										placeholder="Кратко, зачем этот профиль в избранном"
+									><?php echo htmlspecialchars($favComment, ENT_QUOTES, 'UTF-8'); ?></textarea>
+								</div>
 							</div>
 						</div>
 						<?php endforeach; ?>
