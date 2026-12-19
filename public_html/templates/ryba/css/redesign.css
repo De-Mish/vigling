@@ -3739,10 +3739,14 @@ html body section.master__block .master__offer-box {
   background: transparent !important;
 }
 
-html body section.master__block .stockList__item {
+html body section.master__block .stockList__item:not(.courseList__item) {
   background: var(--blk-soft) !important;
   border-left: 5px solid var(--blk) !important;
   box-shadow: none !important;
+}
+
+html body section.master__block .stockList__item.courseList__item {
+  border-left: 0 !important;
 }
 
 html body section.master__block .priceList__item {
@@ -4074,7 +4078,6 @@ html body section.master__block--stock .stockCategory {
   margin: 0 0 16px;
   padding: 14px 16px 16px;
   background: var(--blk-soft);
-  border-left: 5px solid var(--blk);
   border-radius: var(--rd-r-card);
 }
 

@@ -1565,15 +1565,12 @@ if ($bookingPaused) : ?>
 			grid-template-columns: minmax(140px, 180px) minmax(0, 1fr) auto;
 			gap: 8px 18px;
 			align-items: start;
-			margin: 0 0 18px !important;
-			padding: 18px !important;
+			margin: 0 !important;
+			padding: 16px !important;
 			border-radius: 18px;
 			background: #fff;
 			box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
 			box-sizing: border-box;
-		}
-		.master__services .courseList__item:last-child {
-			margin-bottom: 0 !important;
 		}
 		.master__services .courseList__item .stockList__item-coll {
 			float: none !important;
@@ -1640,7 +1637,7 @@ if ($bookingPaused) : ?>
 			.master__services .courseList__item {
 				grid-template-columns: 1fr;
 				gap: 10px;
-				margin-bottom: 18px !important;
+				margin: 0 !important;
 				padding: 14px !important;
 			}
 			.master__services .courseList__item .course__coll0 {
