@@ -1328,15 +1328,23 @@ dd #jform_about {
   margin-bottom: 18px;
 }
 
-#easyprofile .lk-fav-item .category__item {
+#easyprofile .lk-fav-item .category__item.lk-fav-card {
+  display: flex;
+  flex-direction: column;
   margin-bottom: 0;
 }
 
-#easyprofile .lk-fav-comment-wrap {
-  clear: both;
-  padding: 10px 0 0;
-  /* Same used width as the card (.category.jsn_list .category__item uses margin-left: -4px). */
-  margin-left: -4px;
+#easyprofile .lk-favorites-list .category__item-img {
+  display: none !important;
+}
+
+#easyprofile .lk-fav-item .lk-fav-comment-wrap {
+  flex: 0 0 auto;
+  width: 100%;
+  clear: none;
+  margin: 0;
+  padding: 12px 16px 16px;
+  border-top: 1px solid #e8e8e8;
   box-sizing: border-box;
 }
 

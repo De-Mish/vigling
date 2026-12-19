@@ -1855,9 +1855,15 @@ html body #easyprofile .lk-favorites-list .lk-fav-comment-wrap {
   margin-right: 0;
   width: 100%;
 }
+html body #easyprofile .lk-favorites-list .lk-fav-card > .category__item-content {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 @media (min-width: 769px) {
   html body #easyprofile .lk-favorites-list .lk-fav-item .category__item-content {
-    width: calc(100% - 231px);
+    width: 100%;
+    max-width: 100%;
   }
   html body #easyprofile .lk-favorites-list .lk-fav-item .category__item-content-left {
     width: calc(100% - 175px);
