@@ -166,7 +166,9 @@ $defaultImg = '/templates/ryba/images/master.png';
 							<div class="category__item lk-fav-card" data-address="<?php echo htmlspecialchars($addr, ENT_QUOTES, 'UTF-8'); ?>">
 								<div class="category__item-content">
 									<div class="category__item-content-left">
-										<div class="category__content-info">
+										<div class="category__content-info lk-fav-info">
+											<a class="lk-fav-ava" href="<?php echo htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8'); ?>" tabindex="-1" aria-hidden="true" style="<?php echo $masterAvatarStyle; ?>"></a>
+											<div class="lk-fav-info__main">
 											<a class="category_cinfo-name" href="<?php echo htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($itemName, ENT_QUOTES, 'UTF-8'); ?></a>
 											<?php $listExtraFields = $fields; include JPATH_ROOT . '/templates/ryba/html/list-item-specialties.php'; ?>
 											<?php if ($about !== '') : ?>
@@ -182,6 +184,7 @@ $defaultImg = '/templates/ryba/images/master.png';
 											$listExtraFields = $fields;
 											include JPATH_ROOT . '/templates/ryba/html/list-item-extra-attrs.php';
 											?>
+											</div>
 										</div>
 									</div>
 									<div class="category__item-content-right">
