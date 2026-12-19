@@ -181,10 +181,11 @@ html body .btn.btn.btn-xs.btn-danger:active {
 /* Master profile: promotions / courses / model search cards.
    Full width, "+" button in the lower right corner of the card. */
 html body .master__services .stockList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 14px;
   margin-right: 0;
-}
-html body .master__services .stockList__item.stockList__item.courseList__item {
-  padding-bottom: 62px !important;
 }
 html body .master__services .courseList__item .btn_add-master.plus-course.plus-course {
   grid-column: auto;
@@ -199,7 +200,7 @@ html body .master__services .courseList__item .btn_add-master.plus-course.plus-c
   margin: 0 !important;
 }
 html body .master__services .stockList__item:not(.courseList__item) {
-  padding-bottom: 52px;
+  padding-bottom: 57px;
 }
 html body .master__services .stockList__item:not(.courseList__item) .btn_add-master.plus-stock {
   top: auto;
@@ -649,8 +650,8 @@ html body .master__services .stockList__item:not(.courseList__item) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  margin: 12px 0;
-  padding: 16px 16px 60px;
+  margin: 0;
+  padding: 16px 16px 57px;
   border-radius: 16px;
   border: 0;
   background: #fff7da;
@@ -1868,8 +1869,8 @@ html body .master__services .stockList__item.stockList__item.courseList__item {
   display: flex !important;
   flex-wrap: wrap;
   align-items: baseline;
-  margin: 12px 0 !important;
-  padding: 16px 16px 62px !important;
+  margin: 0 !important;
+  padding: 16px 16px 57px !important;
   border-radius: 16px;
   background: #fff7da;
   box-shadow: none;
