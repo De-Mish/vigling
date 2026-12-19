@@ -592,10 +592,10 @@ html body .appointments-page .appointments-modes a.is-active {
 .service-rec-toggle::after {
   content: "";
   position: absolute;
-  top: -6px;
-  bottom: -6px;
-  left: -6px;
-  right: -6px;
+  top: -3px;
+  bottom: -3px;
+  left: -3px;
+  right: -3px;
 }
 
 .control-group:has(> .controls > input[type="checkbox"]#remember) {

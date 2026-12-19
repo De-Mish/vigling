@@ -4058,7 +4058,6 @@ html body section.master__block--services .accordionItem {
   margin: 0 0 16px;
   padding: 14px 16px 16px;
   background: var(--rd-accent-soft);
-  border-left: 5px solid #F9CE54;
   border-radius: var(--rd-r-card);
 }
 
