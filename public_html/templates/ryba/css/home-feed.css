@@ -308,3 +308,29 @@ body#home #home-feed .category__item .category__content-info > .card-price,
 body#home #home-feed .category__item .category__content-info > .card-head {
   order: 4 !important;
 }
+
+/* Address before promotion/service title; list cards use order:-1 globally in redesign.css */
+body#home #home-feed .category__item-content-left > .category__content-info {
+  order: 1 !important;
+}
+
+body#home #home-feed .category__item-content-left > .category__content-info-list {
+  order: 2 !important;
+}
+
+/* Home feed only: no master avatars on cards */
+body#home #home-feed .rd-mhead__ava,
+body#home #home-feed .category__item-master {
+  display: none !important;
+}
+
+body#home #home-feed .category__item .rd-mhead {
+  gap: 0;
+}
+
+body#home #home-feed .category__item:has(.category__item-master) .category_cinfo-name,
+body#home #home-feed .category__item:has(.category__item-master) .category_cinfo-address {
+  margin-left: 0 !important;
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}

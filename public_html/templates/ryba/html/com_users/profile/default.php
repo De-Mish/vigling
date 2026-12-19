@@ -773,7 +773,7 @@ if ($isOwn) {
     display: block;
   }
 }
-.lk-notify-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; min-width: 20px; height: 20px; line-height: 1; padding: 0 5px; font-size: 12px; font-weight: 700; text-align: center; background: #c00; color: #fff; border-radius: 10px; vertical-align: middle; }
+.lk-notify-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; min-width: 20px; height: 20px; line-height: 1; padding: 0 5px; font-size: 12px; font-weight: 700; text-align: center; background: #b7b7b7; color: #fff; border-radius: 10px; vertical-align: middle; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
    name matches reviews → about: 30px bottom + 40px top. */
