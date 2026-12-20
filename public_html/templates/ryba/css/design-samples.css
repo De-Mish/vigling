@@ -832,3 +832,86 @@ html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn_defau
 html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn_login input[placeholder]::placeholder {
   color: transparent !important;
 }
+
+/* LK Записи (#jsn_zapisi): tokens only — keep existing card grid / feedback markup */
+html body.vg-ds-lk #easyprofile #jsn_zapisi {
+  background: #fff;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-toolbar {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 6px solid var(--vg-ds-section-rule);
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-toolbar h1,
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-day-heading .page-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-modes {
+  background: #efefef;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-modes a {
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-modes a.is-active {
+  background: var(--vg-gold);
+  color: var(--vg-ink);
+  box-shadow: none;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-archive-btn {
+  border-radius: 10px;
+  min-height: 40px;
+  border: 1px solid var(--vg-ds-border);
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-archive-btn.is-active {
+  background: var(--vg-ds-accent-soft);
+  border-color: var(--vg-ds-accent-active-border);
+  color: var(--vg-ink);
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-cards {
+  gap: 12px;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .appointments-cards .appointments-card {
+  border: 1px solid var(--vg-ds-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: none;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .order-feedback {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vg-ds-section-rule);
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .order-feedback-form textarea,
+html body.vg-ds-lk #easyprofile #jsn_zapisi .order-feedback-inline select {
+  border: 1px solid var(--vg-ds-border);
+  border-radius: 12px;
+}
+
+html body.vg-ds-lk #easyprofile #jsn_zapisi .order-feedback-form .btn-primary,
+html body.vg-ds-lk #easyprofile #jsn_zapisi .order-feedback-form button[type="submit"].btn {
+  min-height: var(--vg-auth-action-h);
+  border: 0;
+  border-radius: var(--vg-auth-action-r);
+  background: var(--vg-gold);
+  color: var(--vg-ink);
+  font-weight: 600;
+}
