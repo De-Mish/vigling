@@ -1329,9 +1329,9 @@ dd #jform_about {
   overflow: hidden;
   margin-bottom: 18px;
   box-sizing: border-box;
-  border: 2px solid #f7cc53;
+  border: 0;
   border-radius: 12px;
-  background: #fff;
+  background: transparent;
 }
 
 #easyprofile .lk-fav-item .category__item.lk-fav-card {
@@ -1339,6 +1339,8 @@ dd #jform_about {
   flex-direction: column;
   flex: 1 1 auto;
   margin-bottom: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 11px rgba(0, 0, 0, 0.09);
 }
 
 #easyprofile .lk-favorites-list .category_cinfo-spec {
@@ -2816,20 +2818,23 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
   line-height: 32px !important;
 }
 
-#easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
-#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
-#content.view_profile #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link {
-  color: #343a40 !important;
-  background-color: #f7cc53 !important;
-  border: 2px solid #343a40 !important;
-}
+@media only screen and (min-width: 1021px) {
+  #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
+  #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
+  #content.view_profile #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link {
+    color: #fff !important;
+    background-color: var(--rd-ink, #111) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
 
-#easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover,
-#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover {
-  opacity: 0.88;
-  color: #343a40 !important;
-  background-color: #f7cc53 !important;
-  border: 2px solid #343a40 !important;
+  #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover,
+  #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover {
+    opacity: 1;
+    color: #fff !important;
+    background-color: var(--rd-ink, #111) !important;
+    border: 0 !important;
+  }
 }
 
 #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link > span:empty {
