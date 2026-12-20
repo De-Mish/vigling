@@ -2575,7 +2575,7 @@ if ($bookingPaused) : ?>
 			</div>
 			<?php endif; ?>
 			<div class="master__about-copy">
-				<button type="button" class="btn__time-zapis master__about-copy-link" id="master-profile-copy-link" data-copy-done="Ссылка скопирована">Скопировать ссылку профиля</button>
+				<button type="button" class="btn__time-zapis master__about-copy-link" id="master-profile-copy-link" data-copy-done="Ссылка скопирована"><i class="vg-i vg-i--link" aria-hidden="true"></i>Скопировать ссылку профиля</button>
 			</div>
 			<div class="master__about-time">
 				<img src="/templates/ryba/images/timet.png" alt="">

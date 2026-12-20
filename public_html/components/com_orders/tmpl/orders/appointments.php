@@ -567,13 +567,24 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		grid-template-columns: none;
 	}
 	.com_orders.orders-list--clients .orders-table .orders-row--course-details td::before { display: none; }
+	.appointments-page .appointments-daystrip-row {
+		display: flex;
+		align-items: stretch;
+		gap: 8px;
+		margin: 0 0 18px;
+	}
 	.appointments-page .appointments-daystrip {
 		display: flex;
+		flex: 1 1 auto;
+		min-width: 0;
 		gap: 8px;
 		overflow-x: auto;
-		margin: 0 0 18px;
+		overflow-y: hidden;
 		padding: 2px 2px 10px;
 		scroll-snap-type: x proximity;
+		-webkit-overflow-scrolling: touch;
+		touch-action: pan-x;
+		overscroll-behavior-x: contain;
 	}
 	.appointments-page .appointments-daystrip__day {
 		flex: 0 0 72px;
@@ -871,6 +882,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 			require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 		}
 		?>
+		<div class="appointments-daystrip-row">
 		<div class="appointments-daystrip" id="appointments-daystrip" data-daystrip-batch="7">
 			<?php
 			$stripDayIndex = 0;
@@ -896,7 +908,8 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 				++$stripDayIndex;
 			endfor;
 			?>
-			<button type="button" class="appointments-daystrip__more" id="appointments-daystrip-more" aria-label="Показать ещё дни">Ещё</button>
+		</div>
+		<button type="button" class="appointments-daystrip__more" id="appointments-daystrip-more" aria-label="Показать ещё дни">Ещё</button>
 		</div>
 		<?php
 		$displayRows = viglingAppointmentsBuildDisplayRows($items, $viewerId);
@@ -950,7 +963,8 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 					return;
 				}
 				var atEnd = strip.scrollWidth - strip.scrollLeft - strip.clientWidth <= 8;
-				if (atEnd) {
+				var noScroll = strip.scrollWidth <= strip.clientWidth + 1;
+				if (atEnd || noScroll) {
 					moreBtn.classList.add('is-visible');
 				} else {
 					moreBtn.classList.remove('is-visible');

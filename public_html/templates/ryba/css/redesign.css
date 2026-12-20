@@ -3987,30 +3987,39 @@ html body .master__about-copy {
   margin: 0 0 16px;
 }
 
-html body .master__about-copy .master__about-copy-link {
+html body .master__about-copy .master__about-copy-link,
+html body .master__about-copy button.master__about-copy-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  height: 44px;
-  min-height: 44px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 22px;
-  background: #fff;
-  color: #111;
-  font-family: "GothamPro-Bold", Arial, sans-serif;
+  gap: 8px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--rd-line);
+  border-radius: var(--rd-r-pill);
+  background: var(--rd-card);
+  color: var(--rd-ink);
   font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-  line-height: 44px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: none;
   cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+html body .master__about-copy .master__about-copy-link .vg-i,
+html body .master__about-copy button.master__about-copy-link .vg-i {
+  width: 16px;
+  height: 16px;
+  color: var(--rd-accent-d);
 }
 
 html body .master__about-copy .master__about-copy-link:hover,
-html body .master__about-copy .master__about-copy-link:focus {
-  background: #fff;
-  color: #111;
+html body .master__about-copy .master__about-copy-link:focus-visible,
+html body .master__about-copy button.master__about-copy-link:hover,
+html body .master__about-copy button.master__about-copy-link:focus-visible {
+  border-color: var(--rd-ink);
+  background: var(--rd-accent-soft);
   outline: none;
 }
 
