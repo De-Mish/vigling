@@ -399,3 +399,373 @@ html body#home:has(.home-welcome) .home-welcome__btn--secondary:hover {
     padding: var(--vg-space-6) var(--vg-space-5);
   }
 }
+
+/* =====================================================================
+   Field cells (Registration / Username+password samples)
+   ===================================================================== */
+
+html body:has(.vg-auth-shell) .control-group,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .control-group {
+  margin-bottom: var(--vg-auth-field-gap) !important;
+}
+
+html body:has(.vg-auth-shell) .control-label label,
+html body:has(.vg-auth-shell) label[for^="jform_"],
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .control-label label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: var(--vg-text-body);
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--vg-ds-field-label) !important;
+}
+
+html body:has(.vg-auth-shell) input.form-control,
+html body:has(.vg-auth-shell) input[type="text"],
+html body:has(.vg-auth-shell) input[type="email"],
+html body:has(.vg-auth-shell) input[type="tel"],
+html body:has(.vg-auth-shell) input[type="password"],
+html body:has(.vg-auth-shell--registration) #easyprofile.registration input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html body:has(.vg-auth-shell--registration) #easyprofile.registration select,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: var(--vg-ds-chip-h) !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--vg-ds-border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: var(--vg-ds-field-text) !important;
+  line-height: var(--vg-ds-field-line) !important;
+  font-weight: 700 !important;
+  color: var(--vg-ds-ink) !important;
+}
+
+html body:has(.vg-auth-shell) input.form-control:focus,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration input:focus,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration select:focus,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration textarea:focus {
+  border-bottom-color: var(--vg-ink) !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+html body:has(.vg-auth-shell) input::placeholder,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration input::placeholder {
+  color: var(--vg-ds-ink-muted);
+  font-size: var(--vg-text-body);
+  font-weight: 500;
+}
+
+html body:has(.vg-auth-shell) .input-group {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body:has(.vg-auth-shell) .input-password-toggle {
+  background: transparent !important;
+  border: 0 !important;
+  min-height: var(--vg-ds-chip-h);
+  color: var(--vg-ds-ink-muted) !important;
+}
+
+/* Welcome (full-bleed guest hero) */
+html body#home.vg-home-guest {
+  background: var(--vg-ds-page-bg);
+}
+
+html body#home:has(.home-welcome) .home-welcome {
+  margin-left: calc(-1 * var(--vg-gutter));
+  margin-right: calc(-1 * var(--vg-gutter));
+  border-radius: 0;
+  padding-bottom: clamp(40px, 12vh, 100px);
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, transparent 55%),
+    linear-gradient(165deg, var(--vg-auth-hero-bg) 0%, #1a1a1a 72%);
+}
+
+@media (min-width: 768px) {
+  html body#home:has(.home-welcome) .home-welcome {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: var(--vg-radius-card);
+  }
+}
+
+/* =====================================================================
+   List of masters (List sample)
+   ===================================================================== */
+
+html body.vg-ds-list {
+  background: var(--vg-ds-page-bg) !important;
+}
+
+html body.vg-ds-list #content.content__single {
+  background: transparent !important;
+}
+
+html body.vg-ds-list .category.jsn_list {
+  background: var(--vg-ds-surface);
+  max-width: 1000px;
+  margin: 0 auto;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.03);
+}
+
+html body.vg-ds-list .category.jsn_list .category__head {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: var(--vg-space-4) var(--vg-space-4) var(--vg-space-3);
+  border-bottom: 6px solid var(--vg-ds-section-rule);
+}
+
+html body.vg-ds-list .category.jsn_list .category__head h2 {
+  float: none;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: var(--vg-ds-ink);
+}
+
+html body.vg-ds-list .category.jsn_list .cat_head-res {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--vg-ds-ink-muted);
+}
+
+html body.vg-ds-list .category__masters-sidebar input.filed__master,
+html body.vg-ds-list .category__masters-sidebar select.filed__master,
+html body.vg-ds-list .category__masters-sidebar .chosen-container-single .chosen-single {
+  min-height: var(--vg-ds-chip-h) !important;
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  font-size: 14px !important;
+  color: var(--vg-ds-ink) !important;
+  box-shadow: none !important;
+}
+
+html body.vg-ds-list .category .category__item {
+  border-bottom: 1px solid var(--vg-ds-section-rule) !important;
+}
+
+html body.vg-ds-list .category .category_cinfo-name {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+}
+
+html body.vg-ds-list .category .category_cinfo-spec,
+html body.vg-ds-list .category .category_cinfo-address {
+  font-size: 13px !important;
+  line-height: 20px !important;
+  color: var(--vg-ds-ink-muted) !important;
+}
+
+html body.vg-ds-list .category .card-price,
+html body.vg-ds-list .category .category__item-content-right strong {
+  color: var(--vg-ds-success) !important;
+  font-weight: 600 !important;
+}
+
+/* =====================================================================
+   Entry / post (com_content article)
+   ===================================================================== */
+
+html body.vg-ds-article #content .cont {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+html body.vg-ds-article .item-page {
+  padding: var(--vg-space-5) var(--vg-gutter);
+  background: var(--rd-card);
+  border-radius: var(--vg-radius-card);
+  box-shadow: var(--rd-sh);
+  color: var(--vg-ds-ink);
+}
+
+html body.vg-ds-article .item-page .page-header h1,
+html body.vg-ds-article .item-page h1.item-title,
+html body.vg-ds-article .item-page h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+html body.vg-ds-article .item-page .article-info,
+html body.vg-ds-article .item-page p {
+  font-size: var(--vg-text-body);
+  line-height: var(--vg-line-body);
+  color: var(--rd-ink2);
+}
+
+/* =====================================================================
+   Checkout / booking (#zapis — Placing an order sample)
+   ===================================================================== */
+
+#zapis.modal,
+#zapis-reschedule.modal {
+  --vg-ds-checkout-accent: var(--vg-gold);
+}
+
+#zapis .modal-content,
+#zapis-reschedule .modal-content {
+  border: 0;
+  border-radius: var(--vg-auth-sheet-radius) var(--vg-auth-sheet-radius) 0 0;
+  background: var(--vg-ds-surface);
+  color: var(--vg-ds-ink);
+}
+
+#zapis .modal-header,
+#zapis-reschedule .modal-header {
+  min-height: 78px;
+  padding: 0 var(--vg-space-5);
+  border-bottom: 6px solid var(--vg-ds-border) !important;
+  align-items: center;
+}
+
+#zapis .modal-header .modal-title,
+#zapis-reschedule .modal-header .modal-title {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+#zapis .calc__body h2,
+#zapis .screen1 h2,
+#zapis .screen2 h2 {
+  font-size: var(--vg-text-body);
+  font-weight: 600;
+}
+
+#zapis .calendar__master-item,
+#zapis-reschedule .calendar__master-item {
+  border-radius: var(--vg-auth-action-r);
+}
+
+#zapis .calendar__master-item .btns-m .btn-select,
+#zapis-reschedule #reschedule-calendar .btn-select,
+#zapis-reschedule #reschedule-calendar button.btn-select {
+  min-height: var(--vg-ds-date-h) !important;
+  border-radius: var(--vg-auth-action-r) !important;
+  border: 1px solid var(--vg-ds-border) !important;
+  font-weight: 600;
+}
+
+#zapis .calendar__master-item .btns-m input:checked + .btn-select,
+#zapis .screen1 .calendar__master-item .btns-m .btn-select.active,
+#zapis-reschedule #reschedule-calendar .btn-select.active {
+  border-color: var(--vg-ds-accent-active-border) !important;
+  background: var(--vg-ds-accent-soft) !important;
+  color: var(--vg-ink) !important;
+  box-shadow: 0 6px 12px -7px rgba(247, 204, 83, 0.55) !important;
+}
+
+#zapis .calendar__master-item .btns-m label.btn-select.reserved,
+#zapis .screen1 .calendar__master-item .btns-m .btn-select.reserved {
+  background: var(--vg-ds-border) !important;
+  color: var(--vg-ds-ink-muted) !important;
+}
+
+#zapis .calc__btn,
+#zapis .calc__body .btn-next,
+#zapis .calc__body button.dale,
+#zapis-reschedule .calc__btn .btn-next {
+  min-height: var(--vg-auth-action-h) !important;
+  width: 100%;
+  border-radius: var(--vg-auth-action-r) !important;
+  font-size: var(--vg-text-body) !important;
+  font-weight: 600 !important;
+  background: var(--vg-gold) !important;
+  color: var(--vg-ink) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#zapis .calc__footer,
+#zapis .modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--vg-ds-surface);
+  box-shadow: var(--vg-ds-checkout-footer-sh);
+  border-top: 0;
+  padding: 13px var(--vg-space-5) max(14px, env(safe-area-inset-bottom));
+}
+
+#zapis .screen3 .js-auth-tab input[type="text"],
+#zapis .screen3 .js-auth-tab input[type="tel"],
+#zapis .screen3 .js-auth-tab input[type="email"],
+#zapis .screen3 .js-auth-tab input[type="password"] {
+  min-height: var(--vg-ds-chip-h);
+  border: 0;
+  border-bottom: 1px solid var(--vg-ds-border);
+  border-radius: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Registration wizard inside auth shell */
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-profile-tabs.reg-step-links {
+  gap: 8px !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-form > .z-container {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+#zapis .zapis__data-result,
+#zapis .zapis__course-multi-price,
+#zapis .zapis__data-price-wrap strong {
+  color: var(--vg-ds-success) !important;
+  font-weight: 600;
+}
+
+#zapis .auth-step-switch ul {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 var(--vg-space-4);
+  padding: 0;
+  list-style: none;
+}
+
+#zapis .auth-step-tab {
+  min-height: var(--vg-ds-chip-h);
+  padding: 0 var(--vg-space-4);
+  border: 1px solid var(--vg-ds-border);
+  border-radius: var(--vg-ds-chip-r);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vg-ds-ink);
+}
+
+#zapis .auth-step-tab.active {
+  border-color: var(--vg-ds-accent-active-border);
+  background: var(--vg-ds-accent-soft);
+  color: var(--vg-ink);
+}
+
+#zapis .zapis__data-textarea {
+  width: 100%;
+  margin-top: var(--vg-space-3);
+  padding: var(--vg-space-3);
+  border: 1px solid var(--vg-ds-border);
+  border-radius: var(--vg-ds-chip-r);
+  font-size: var(--vg-text-body);
+  background: #fff;
+}

@@ -72,6 +72,24 @@
   --vg-auth-sheet-pad-y: 60px;
   --vg-auth-sheet-pad-x: 20px;
   --vg-auth-max-w: 520px;
+
+  /* design-samples: list, checkout, fields (accent = gold) */
+  --vg-ds-page-bg: #f7f7f7;
+  --vg-ds-surface: #fdfdfd;
+  --vg-ds-ink: #242424;
+  --vg-ds-ink-muted: #656565;
+  --vg-ds-section-rule: #f0f0f0;
+  --vg-ds-border: #eeeeee;
+  --vg-ds-field-label: var(--vg-auth-label);
+  --vg-ds-field-text: 20px;
+  --vg-ds-field-line: 26px;
+  --vg-ds-success: var(--vg-success);
+  --vg-ds-chip-h: 44px;
+  --vg-ds-chip-r: 16px;
+  --vg-ds-date-h: 76px;
+  --vg-ds-checkout-footer-sh: 0 -12px 36px rgba(0, 0, 0, 0.03);
+  --vg-ds-accent-soft: var(--rd-accent-soft);
+  --vg-ds-accent-active-border: var(--vg-gold-pressed);
 }
 
 html {
