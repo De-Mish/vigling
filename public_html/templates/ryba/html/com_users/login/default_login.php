@@ -26,29 +26,11 @@ $loginDescription = (string) $this->params->get('login_description', '');
 $hasLoginDescription = ((int) $this->params->get('logindescription_show') === 1) && trim($loginDescription) !== '';
 $hasLoginImage = trim((string) $this->params->get('login_image', '')) !== '';
 $hasTfa = property_exists($this, 'tfa') && !empty($this->tfa);
-$vgAuthHomeUrl = Route::_('/');
-$vgAuthRegUrl = Route::_('index.php?option=com_users&view=registration');
 
 ?>
-<div class="vg-auth-shell vg-auth-shell--login" data-vg-design="login">
-	<div class="vg-auth-shell__decor" aria-hidden="true"></div>
-	<header class="vg-auth-shell__top">
-		<a class="vg-auth-shell__brand" href="<?php echo $vgAuthHomeUrl; ?>">
-			<span class="vg-auth-shell__logo-mark" aria-hidden="true">
-				<svg viewBox="0 0 32 32" width="26" height="26" focusable="false" aria-hidden="true"><path fill="currentColor" d="M16 3L3 9v14l13 6 13-6V9L16 3zm0 3.2 9.4 4.3v8.6L16 23.4l-9.4-4.3v-8.6L16 6.2z"/></svg>
-			</span>
-			<span class="vg-auth-shell__logo-name">Vigling</span>
-		</a>
-	</header>
-	<div class="vg-auth-shell__main">
-		<div class="vg-auth-shell__sheet">
-			<div class="vg-auth-shell__intro">
-				<h1 class="vg-auth-shell__title">С возвращением</h1>
-				<p class="vg-auth-shell__lead">Войдите, чтобы записываться к мастерам и управлять своими записями. Нет аккаунта? <a href="<?php echo $vgAuthRegUrl; ?>">Регистрация</a></p>
-			</div>
 <div class="login<?php echo $this->pageclass_sfx; ?>">
 	<?php if ($this->params->get('show_page_heading')) : ?>
-	<div class="container header-bot vg-auth-shell__page-heading">
+	<div class="container header-bot">
 		<h1><?php echo $this->escape($this->params->get('page_heading')); ?></h1>
 		<div class="clearFloat"></div>
     </div>	
@@ -66,6 +48,8 @@ $vgAuthRegUrl = Route::_('index.php?option=com_users&view=registration');
 			</div>
 		<?php endif; ?>
 	<form action="<?php echo Route::_('index.php?option=com_users&task=user.login'); ?>" method="post" class="form-validate form-horizontal well">
+		<h2 class="rd-auth__title">С возвращением</h2>
+		<p class="rd-auth__lead">Войдите, чтобы записываться к мастерам и управлять своими записями.</p>
 		<fieldset>
 			<?php echo $this->form->renderFieldset('credentials'); ?>
 				<?php if ($hasTfa) : ?>
@@ -150,9 +134,6 @@ $vgAuthRegUrl = Route::_('index.php?option=com_users&view=registration');
 			</li>
 		<?php endif; ?>
 	</ul>
-</div>
-		</div>
-	</div>
 </div>
 <script>
 (function () {
