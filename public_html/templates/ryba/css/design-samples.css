@@ -1,0 +1,345 @@
+/* Figma design-samples (vigling reimplementation). Load after redesign.css so these win.
+   Selectors use :has(.vg-auth-shell) so chrome/layout apply even if body.vg-auth-page is missing. */
+
+html body:has(.vg-auth-shell) .header--desktop,
+html body:has(.vg-auth-shell) .header--mobile,
+html body:has(.vg-auth-shell) .footer,
+html body:has(.vg-auth-shell) .rd-tabbar,
+html body:has(.vg-auth-shell) #content .sbar,
+html body:has(.vg-auth-shell) #content .mod-breadcrumbs,
+html body:has(.vg-auth-shell) #content .breadcrumbs {
+  display: none !important;
+}
+
+html body:has(.vg-auth-shell) #content.content__single {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body:has(.vg-auth-shell) #content .container,
+html body:has(.vg-auth-shell) #content .cont_wo_sidebar,
+html body:has(.vg-auth-shell) #content .cont {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body:has(.vg-auth-shell) .vg-auth-shell__page-heading {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.vg-auth-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100dvh, 640px);
+  color: var(--vg-auth-ink);
+  isolation: isolate;
+}
+
+.vg-auth-shell__decor {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, var(--vg-auth-hero-bg) 0%, var(--vg-auth-hero-bg) 174px, transparent 175px),
+    var(--rd-bg);
+}
+
+.vg-auth-shell__decor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--vg-auth-hero-overlay);
+  pointer-events: none;
+}
+
+.vg-auth-shell__top {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--vg-auth-max-w);
+  margin: 0 auto;
+  padding: 78px var(--vg-auth-sheet-pad-x) 30px;
+}
+
+.vg-auth-shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 26px;
+}
+
+.vg-auth-shell__brand:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.vg-auth-shell__logo-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--vg-gold-pressed);
+}
+
+.vg-auth-shell__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.vg-auth-shell__sheet {
+  flex: 1 1 auto;
+  margin-top: 0;
+  padding: var(--vg-auth-sheet-pad-y) var(--vg-auth-sheet-pad-x) 48px;
+  border-radius: var(--vg-auth-sheet-radius) var(--vg-auth-sheet-radius) 0 0;
+  background: var(--rd-card);
+  box-sizing: border-box;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.vg-auth-shell__intro {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.vg-auth-shell__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--rd-ink);
+}
+
+.vg-auth-shell__lead {
+  margin: 8px 0 0;
+  font-size: var(--vg-text-body);
+  line-height: var(--vg-line-body);
+  color: var(--rd-mute);
+}
+
+.vg-auth-shell__lead a {
+  color: var(--rd-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration {
+  max-width: 480px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #member-registration {
+  max-width: 100% !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .reg-role-switch,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #registration-type-switch {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 24px !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .reg-role-switch .reg-role-btn,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #registration-type-switch .reg-role-btn {
+  min-height: var(--vg-auth-action-h) !important;
+  height: auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: var(--vg-auth-action-r) !important;
+  font-size: var(--vg-text-body) !important;
+  font-weight: 600 !important;
+  line-height: 22px !important;
+  cursor: pointer;
+  background: var(--vg-gold) !important;
+  color: var(--vg-ink) !important;
+  box-shadow: none !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .reg-role-switch .reg-role-btn:hover,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #registration-type-switch .reg-role-btn:hover {
+  background: var(--vg-gold-hover) !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .reg-role-switch .reg-role-btn:nth-child(n + 2),
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #registration-type-switch .reg-role-btn:nth-child(n + 2) {
+  background: var(--rd-card) !important;
+  color: var(--rd-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--rd-line) !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .reg-role-switch .reg-role-btn:nth-child(n + 2):hover,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #registration-type-switch .reg-role-btn:nth-child(n + 2):hover {
+  background: var(--rd-fill) !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #member-registration.well,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #member-registration {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .jsn_registration_controls .btn-next,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration .calc__btn .dale {
+  min-height: var(--vg-auth-action-h) !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  border-radius: var(--vg-auth-action-r) !important;
+  font-size: var(--vg-text-body) !important;
+  font-weight: 600 !important;
+}
+
+/* Guest home welcome (Welcome sample) */
+html body#home:has(.home-welcome) .home-hero {
+  padding-top: 16px !important;
+}
+
+html body#home:has(.home-welcome) .home-welcome {
+  margin: 0 0 var(--vg-space-5);
+  padding: var(--vg-space-5) var(--vg-space-4);
+  border-radius: var(--vg-radius-card);
+  color: #fff;
+  background: linear-gradient(165deg, var(--vg-auth-hero-bg) 0%, #1a1a1a 72%);
+  box-shadow: var(--rd-sh);
+}
+
+html body#home:has(.home-welcome) .home-welcome__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+html body#home:has(.home-welcome) .home-welcome__logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+}
+
+html body#home:has(.home-welcome) .home-welcome__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html body#home:has(.home-welcome) .home-welcome__sitename {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 26px;
+}
+
+html body#home:has(.home-welcome) .home-hero__title {
+  max-width: 324px;
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+html body#home:has(.home-welcome) .home-hero__lead {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+html body#home:has(.home-welcome) .home-welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(32px, 7vh, 60px);
+}
+
+html body#home:has(.home-welcome) .home-welcome__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--vg-auth-action-h);
+  min-width: 148px;
+  padding: 0 20px;
+  border-radius: var(--vg-auth-action-r);
+  font-size: var(--vg-text-body);
+  font-weight: 600;
+  line-height: 22px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+html body#home:has(.home-welcome) .home-welcome__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+html body#home:has(.home-welcome) .home-welcome__btn--primary {
+  background: var(--vg-gold);
+  color: var(--vg-ink);
+}
+
+html body#home:has(.home-welcome) .home-welcome__btn--primary:hover {
+  background: var(--vg-gold-hover);
+}
+
+html body#home:has(.home-welcome) .home-welcome__btn--secondary {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+html body#home:has(.home-welcome) .home-welcome__btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@media (min-width: 768px) {
+  html body:has(.vg-auth-shell) .vg-auth-shell__sheet {
+    width: 100%;
+    max-width: var(--vg-auth-max-w);
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: var(--vg-auth-sheet-radius);
+    margin-bottom: 48px;
+  }
+
+  html body#home:has(.home-welcome) .home-hero__title {
+    max-width: none;
+  }
+
+  html body#home:has(.home-welcome) .home-welcome {
+    padding: var(--vg-space-6) var(--vg-space-5);
+  }
+}

@@ -53,6 +53,9 @@ if ($option === 'com_users' && $view === 'profile') {
 $vgIdentity = $app->getIdentity();
 $vgHomeGuest = $isHome && (!$vgIdentity || (int) $vgIdentity->guest === 1);
 $vgAuthPage = ($option === 'com_users' && in_array($view, ['registration', 'login'], true));
+if (!$vgAuthPage && $menu && is_string($menu->link)) {
+	$vgAuthPage = str_contains($menu->link, 'view=registration') || str_contains($menu->link, 'view=login');
+}
 $isPwaInstallPage = (int) $input->getInt('pwa_install', 0) === 1;
 $requestPath = trim((string) Uri::getInstance()->getPath(), '/');
 $requestUriPath = trim((string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: ''), '/');
@@ -178,6 +181,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 <?php endif; ?>
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/ui-templates.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/redesign.css'); ?>">
+	<link rel="stylesheet" href="<?php echo $rybaAsset('css/design-samples.css'); ?>">
 	<style>
 		.header-mobile__logo img {
 			border-radius: 10px !important;
