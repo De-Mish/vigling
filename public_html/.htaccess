@@ -61,7 +61,9 @@ RewriteRule ^([0-9]+)$ /index.php?option=com_users&view=profile&user_id=$1 [END,
 
 	# Application install guide page alias
 	RewriteRule ^priloshenie/?$ index.php?option=com_content&view=featured&app_install_guide=1 [QSA,L]
-	RewriteRule ^kontakty/?$ index.php?option=com_content&view=featured&contacts_page=1 [QSA,L]
+	RewriteRule ^component/content/?$ /component [R=301,L]
+	RewriteRule ^component/?$ index.php?option=com_content&view=featured&contacts_page=1 [QSA,L]
+	RewriteRule ^kontakty/?$ /component [R=301,L]
 	RewriteRule ^privacy-policy/?$ index.php?option=com_content&view=featured&privacy_page=1 [QSA,L]
 
 	# RewriteBase /

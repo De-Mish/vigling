@@ -144,7 +144,7 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
             UserProfileExtraFieldsHelper::setPhonePublicIfAbsent($userId);
         }
         $this->restoreOrphanedAvatar($userId);
-        $this->validateVkProfileWebsite($userId);
+        $this->validateProfileWebsite($userId);
 
         $jform = $this->getPostedJform();
         $this->saveNotifyChoicesFromPost($userId);
@@ -744,7 +744,7 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
         }
     }
 
-    private function validateVkProfileWebsite(int $userId): void
+    private function validateProfileWebsite(int $userId): void
     {
         $profile = isset($_POST['jform']['profile']) && \is_array($_POST['jform']['profile'])
             ? $_POST['jform']['profile']
@@ -756,7 +756,8 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
         if ($val === '') {
             return;
         }
-        if (preg_match('#^https?://(www\.|m\.)?vk\.com/.+#i', $val)) {
+        if (filter_var($val, \FILTER_VALIDATE_URL) !== false
+            && preg_match('#^https?://#i', $val)) {
             return;
         }
 
@@ -770,12 +771,12 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
             )->execute();
 
             Factory::getApplication()->enqueueMessage(
-                'Вконтакте: ссылка должна начинаться с https://vk.com/',
+                'Сайт или соцсеть: укажите корректную ссылку (http:// или https://).',
                 'warning'
             );
         } catch (\Throwable $e) {
             Log::add(
-                'Vigling VK website validation failed for user_id=' . $userId . ': ' . $e->getMessage(),
+                'Vigling profile website validation failed for user_id=' . $userId . ': ' . $e->getMessage(),
                 Log::ERROR,
                 'plg_user_vigling'
             );

@@ -5605,6 +5605,8 @@ body#home .home-search-links a.homepage-link-btn:focus {
   .header-mobile__nav a[href="/lk"],
   .header-mobile__nav a[href="/lk/"],
   .header-mobile__nav a[href*="contacts_page=1"],
+  .header-mobile__nav a[href="/component"],
+  .header-mobile__nav a[href$="/component"],
   .header--desktop .header__menu a[href="/poisk-spetsialistov"],
   .header--desktop .header__menu a[href$="/poisk-spetsialistov"],
   .header--desktop .header__menu a[href="/poisk-aktsij"],
@@ -5619,7 +5621,9 @@ body#home .home-search-links a.homepage-link-btn:focus {
   .header--desktop .header__menu a[href*="pwa_install=1"],
   .header--desktop .header__menu a[href="/lk"],
   .header--desktop .header__menu a[href="/lk/"],
-  .header--desktop .header__menu a[href*="contacts_page=1"] {
+  .header--desktop .header__menu a[href*="contacts_page=1"],
+  .header--desktop .header__menu a[href="/component"],
+  .header--desktop .header__menu a[href$="/component"] {
     display: inline-flex !important;
     align-items: center;
     gap: 10px;
@@ -5638,7 +5642,9 @@ body#home .home-search-links a.homepage-link-btn:focus {
   .header-mobile__nav a[href*="pwa_install=1"],
   .header-mobile__nav a[href="/lk"],
   .header-mobile__nav a[href="/lk/"],
-  .header-mobile__nav a[href*="contacts_page=1"] {
+  .header-mobile__nav a[href*="contacts_page=1"],
+  .header-mobile__nav a[href="/component"],
+  .header-mobile__nav a[href$="/component"] {
     display: flex !important;
     width: 100%;
     box-sizing: border-box;
@@ -5672,7 +5678,11 @@ body#home .home-search-links a.homepage-link-btn:focus {
   .header--desktop .header__menu a[href="/lk"]::before,
   .header--desktop .header__menu a[href="/lk/"]::before,
   .header-mobile__nav a[href*="contacts_page=1"]::before,
-  .header--desktop .header__menu a[href*="contacts_page=1"]::before {
+  .header-mobile__nav a[href="/component"]::before,
+  .header-mobile__nav a[href$="/component"]::before,
+  .header--desktop .header__menu a[href*="contacts_page=1"]::before,
+  .header--desktop .header__menu a[href="/component"]::before,
+  .header--desktop .header__menu a[href$="/component"]::before {
     content: "";
     width: 28px;
     height: 28px;
@@ -5722,7 +5732,11 @@ body#home .home-search-links a.homepage-link-btn:focus {
     background-image: url("/templates/ryba/images/profile.png");
   }
   .header-mobile__nav a[href*="contacts_page=1"]::before,
-  .header--desktop .header__menu a[href*="contacts_page=1"]::before {
+  .header-mobile__nav a[href="/component"]::before,
+  .header-mobile__nav a[href$="/component"]::before,
+  .header--desktop .header__menu a[href*="contacts_page=1"]::before,
+  .header--desktop .header__menu a[href="/component"]::before,
+  .header--desktop .header__menu a[href$="/component"]::before {
     background-image: url("/templates/ryba/images/cotakt.png");
   }
   .header-mobile__nav .mod-menu__sub a[href*="pwa_install=1"]::before,

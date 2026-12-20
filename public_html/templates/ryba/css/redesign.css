@@ -620,7 +620,7 @@ html body :is(#content, #home-feed) .category .category__item .card-price {
 }
 
 html body :is(#content, #home-feed) .category .category__item .card-price-old {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--rd-mute);
 }
