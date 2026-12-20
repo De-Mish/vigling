@@ -74,8 +74,9 @@
   --vg-auth-max-w: 520px;
 
   /* design-samples: list, checkout, fields (accent = gold) */
-  --vg-ds-page-bg: #f7f7f7;
-  --vg-ds-surface: #fdfdfd;
+  /* Design samples: white canvas (not warm --rd-bg grey) */
+  --vg-ds-page-bg: #ffffff;
+  --vg-ds-surface: #ffffff;
   --vg-ds-ink: #242424;
   --vg-ds-ink-muted: #656565;
   --vg-ds-section-rule: #f0f0f0;

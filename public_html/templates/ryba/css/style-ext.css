@@ -3039,16 +3039,13 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #mem
 }
 
 /*
-  Step-tab frames: authoritative rules live in the registration template
-  <style> block (page HTML, after tabs.min.css / style.css). Keep these
-  as a fallback if that template is not yet deployed.
-  Plugin zeros border on `a` and paints it #f7cc53 — same as the frame —
-  so the frame is drawn on li::after and the fill is white, not gold.
+  Step-tab frames: fallback for legacy registration without vg-auth-shell.
+  Auth-shell registration uses design-samples.css chip tabs instead.
 */
-#easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-tab,
-#easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-first,
-#easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-last,
-#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab {
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-tab,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-first,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-last,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab {
   position: relative !important;
   box-sizing: border-box !important;
   overflow: visible !important;
@@ -3057,7 +3054,7 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #mem
   background: transparent !important;
 }
 
-#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab::after {
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab::after {
   content: "";
   position: absolute;
   top: 0;
@@ -3071,8 +3068,8 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #mem
   z-index: 2;
 }
 
-#easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link,
-#easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.z-link.reg-step-link {
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.z-link.reg-step-link {
   position: relative;
   z-index: 1;
   height: 32px;
@@ -3096,18 +3093,18 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #mem
   outline: none;
 }
 
-#easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link:hover,
-#easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link:focus,
-#easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.z-link.reg-step-link:hover,
-#easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.z-link.reg-step-link:focus {
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link:hover,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link:focus,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.z-link.reg-step-link:hover,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.z-link.reg-step-link:focus {
   background: #fff8e1 !important;
   background-color: #fff8e1 !important;
   color: #333 !important;
   text-decoration: none !important;
 }
 
-#easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab.z-active > a.z-link.reg-step-link,
-#easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab.z-active > a.z-link.reg-step-link {
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab.z-active > a.z-link.reg-step-link,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab.z-active > a.z-link.reg-step-link {
   background: #bb9a3c !important;
   background-color: #bb9a3c !important;
   color: #000 !important;

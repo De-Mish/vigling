@@ -52,6 +52,7 @@
   }
 
   html body{background:var(--rd-bg) !important;font-family:var(--vm-f) !important;font-size:16px;line-height:1.5;letter-spacing:0 !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html body.vg-auth-page,html body.vg-ds-list,html body.vg-ds-article,html body#home.vg-home-guest{background:#fff !important}
   html body *:not(i):not(.fa):not([class*="fa-"]):not(.jsn-icon):not(.glyphicon):not(.slick-arrow){font-family:var(--vm-f) !important;letter-spacing:0 !important}
   html body h1,html body h2,html body h3,html body .page-title{font-weight:700 !important;line-height:1.2 !important;text-wrap:balance;overflow-wrap:break-word;letter-spacing:.01em !important}
   html body p,html body li,html body .alert,html body .master__about p{text-wrap:pretty;overflow-wrap:break-word;line-height:1.5}
@@ -77,13 +78,13 @@
   html body .jsn-p-opt .lk-notify-wrap > .btn{width:100% !important}
   html body .jsn-p-opt > a.btn:last-child{grid-column:1 / -1}
 
-  /* ---------- Fields (white, outlined) ---------- */
-  html body input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not(.chosen-search-input),
-  html body select,html body textarea,html body .form-control,html body .chosen-container-single .chosen-single{
+  /* ---------- Fields (white, outlined); auth shell uses underline fields in design-samples.css ---------- */
+  html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not(.chosen-search-input),
+  html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) select,html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) textarea,html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) .form-control,html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) .chosen-container-single .chosen-single{
     font-size:16px !important;min-height:48px !important;padding:0 14px !important;box-sizing:border-box;
     color:#111 !important;background-color:#fff !important;border:1px solid #CFCFCF !important;border-radius:var(--vm-rf) !important;box-shadow:none !important;line-height:1.3}
-  html body textarea{padding:12px 14px !important;min-height:96px !important}
-  html body input:focus,html body select:focus,html body textarea:focus{border-color:#111 !important;box-shadow:0 0 0 3px rgba(245,197,66,.55) !important;outline:0 !important}
+  html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) textarea{padding:12px 14px !important;min-height:96px !important}
+  html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) input:focus,html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) select:focus,html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) textarea:focus{border-color:#111 !important;box-shadow:0 0 0 3px rgba(245,197,66,.55) !important;outline:0 !important}
   html body ::placeholder{color:#767676 !important;opacity:1}
   html body .filter .form-group,html body .filter > div{margin-bottom:10px}
   html body input[type=checkbox],html body input[type=radio]{accent-color:#111}
@@ -196,9 +197,9 @@
     background:var(--rd-fill) !important;color:var(--vg-ink) !important;border:1px solid var(--rd-line) !important;border-left:4px solid var(--vg-gold) !important;
     border-radius:var(--vg-radius-control) !important;padding:12px 16px !important;font-size:15px;line-height:1.45;box-shadow:none !important}
 
-  /* Password field with the "show password" button: one joined control */
-  html body .input-group:has(> .input-password-toggle){display:flex;align-items:stretch;flex-wrap:nowrap}
-  html body .input-group:has(> .input-password-toggle) > input.form-control{flex:1 1 auto;width:1% !important;min-width:0 !important;border-radius:var(--vm-rf) 0 0 var(--vm-rf) !important}
-  html body .input-group:has(> .input-password-toggle) > .btn.btn.btn-secondary.input-password-toggle{flex:0 0 auto;border-radius:0 var(--vm-rf) var(--vm-rf) 0 !important;box-shadow:none !important;margin:0 0 0 -1px !important;border:1px solid #CFCFCF !important;font-weight:500 !important;font-size:14px !important;min-height:48px !important;color:#111 !important;background:#fff !important}
+  /* Password field with the "show password" button: one joined control (not on auth shell) */
+  html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) .input-group:has(> .input-password-toggle){display:flex;align-items:stretch;flex-wrap:nowrap}
+  html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) .input-group:has(> .input-password-toggle) > input.form-control{flex:1 1 auto;width:1% !important;min-width:0 !important;border-radius:var(--vm-rf) 0 0 var(--vm-rf) !important}
+  html body:not(.vg-auth-page):not(:has(.vg-auth-shell)) .input-group:has(> .input-password-toggle) > .btn.btn.btn-secondary.input-password-toggle{flex:0 0 auto;border-radius:0 var(--vm-rf) var(--vm-rf) 0 !important;box-shadow:none !important;margin:0 0 0 -1px !important;border:1px solid #CFCFCF !important;font-weight:500 !important;font-size:14px !important;min-height:48px !important;color:#111 !important;background:#fff !important}
 
 }

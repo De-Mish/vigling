@@ -472,11 +472,6 @@ html body:has(.vg-auth-shell) .input-password-toggle {
   color: var(--vg-ds-ink-muted) !important;
 }
 
-/* Welcome (full-bleed guest hero) */
-html body#home.vg-home-guest {
-  background: var(--vg-ds-page-bg);
-}
-
 html body#home:has(.home-welcome) .home-welcome {
   margin-left: calc(-1 * var(--vg-gutter));
   margin-right: calc(-1 * var(--vg-gutter));
@@ -499,19 +494,15 @@ html body#home:has(.home-welcome) .home-welcome {
    List of masters (List sample)
    ===================================================================== */
 
-html body.vg-ds-list {
-  background: var(--vg-ds-page-bg) !important;
-}
-
 html body.vg-ds-list #content.content__single {
-  background: transparent !important;
+  background: #fff !important;
 }
 
 html body.vg-ds-list .category.jsn_list {
-  background: var(--vg-ds-surface);
+  background: #fff;
   max-width: 1000px;
   margin: 0 auto;
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.03);
+  box-shadow: none;
 }
 
 html body.vg-ds-list .category.jsn_list .category__head {
@@ -770,41 +761,7 @@ html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-form 
   background: #fff;
 }
 
-/* Beat mobile-redesign bordered inputs on auth + booking auth step */
 @media (max-width: 768px) {
-  html body:has(.vg-auth-shell) select,
-  html body:has(.vg-auth-shell) textarea,
-  html body:has(.vg-auth-shell) .form-control,
-  html body:has(.vg-auth-shell) input[type="text"],
-  html body:has(.vg-auth-shell) input[type="email"],
-  html body:has(.vg-auth-shell) input[type="tel"],
-  html body:has(.vg-auth-shell) input[type="password"],
-  html body:has(.vg-auth-shell) input[type="url"] {
-    border: 0 !important;
-    border-bottom: 1px solid var(--vg-ds-border) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    min-height: var(--vg-ds-chip-h) !important;
-    font-size: var(--vg-ds-field-text) !important;
-    line-height: var(--vg-ds-field-line) !important;
-    font-weight: 700 !important;
-    color: var(--vg-ds-ink) !important;
-  }
-
-  html body:has(.vg-auth-shell) .input-group:has(> .input-password-toggle) > input.form-control {
-    border-radius: 0 !important;
-  }
-
-  html body:has(.vg-auth-shell) .input-group:has(> .input-password-toggle) > .btn.input-password-toggle,
-  html body:has(.vg-auth-shell) .input-group:has(> .input-password-toggle) > .input-password-toggle {
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    min-height: var(--vg-ds-chip-h) !important;
-  }
-
   #zapis .screen3 .js-auth-tab input[type="text"],
   #zapis .screen3 .js-auth-tab input[type="tel"],
   #zapis .screen3 .js-auth-tab input[type="email"],
@@ -816,17 +773,7 @@ html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-form 
     min-height: var(--vg-ds-chip-h) !important;
     font-size: 18px !important;
     font-weight: 700 !important;
-  }
-
-  html body.vg-ds-list {
-    background: var(--vg-ds-page-bg) !important;
-  }
-
-  #zapis .calendar__master-item .btns-m .btn-select,
-  #zapis-reschedule #reschedule-calendar .btn-select {
-    border-radius: var(--vg-ds-chip-r) !important;
-    min-height: var(--vg-ds-chip-h) !important;
-    font-size: 13px !important;
+    box-shadow: none !important;
   }
 }
 
