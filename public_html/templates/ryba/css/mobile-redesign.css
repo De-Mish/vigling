@@ -52,7 +52,7 @@
   }
 
   html body{background:var(--rd-bg) !important;font-family:var(--vm-f) !important;font-size:16px;line-height:1.5;letter-spacing:0 !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  html body.vg-auth-page,html body.vg-ds-list,html body.vg-ds-article,html body.vg-ds-bookings,html body#home.vg-home-guest{background:#fff !important}
+  html body.vg-auth-page,html body.vg-ds-list,html body.vg-ds-article,html body.vg-ds-lk,html body#home.vg-home-guest{background:#fff !important}
   html body *:not(i):not(.fa):not([class*="fa-"]):not(.jsn-icon):not(.glyphicon):not(.slick-arrow){font-family:var(--vm-f) !important;letter-spacing:0 !important}
   html body h1,html body h2,html body h3,html body .page-title{font-weight:700 !important;line-height:1.2 !important;text-wrap:balance;overflow-wrap:break-word;letter-spacing:.01em !important}
   html body p,html body li,html body .alert,html body .master__about p{text-wrap:pretty;overflow-wrap:break-word;line-height:1.5}
