@@ -43,10 +43,9 @@ $dayArchiveUrl = (string) ($src->dayArchiveUrl ?? '');
 $monthNames = [1 => 'Январь', 2 => 'Февраль', 3 => 'Март', 4 => 'Апрель', 5 => 'Май', 6 => 'Июнь', 7 => 'Июль', 8 => 'Август', 9 => 'Сентябрь', 10 => 'Октябрь', 11 => 'Ноябрь', 12 => 'Декабрь'];
 $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 => 'Сб', 7 => 'Вс'];
 ?>
-<?php $vgDsBookingsPage = Factory::getApplication()->getInput()->getCmd('option') === 'com_users'; ?>
-<div class="com_orders orders-list orders-list--clients appointments-page<?php echo $vgDsBookingsPage ? ' vg-ds-bookings-page' : ''; ?>" data-mode="<?php echo $this->escape($mode); ?>"<?php echo $entriesArchive ? ' data-archive="1"' : ''; ?> aria-label="Записи">
+<div class="com_orders orders-list orders-list--clients appointments-page" data-mode="<?php echo $this->escape($mode); ?>"<?php echo $entriesArchive ? ' data-archive="1"' : ''; ?> aria-label="Записи">
 	<style>
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-toolbar {
+	.appointments-page .appointments-toolbar {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px 16px;
@@ -54,14 +53,14 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		justify-content: space-between;
 		margin: 0 0 18px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-toolbar h1 { margin: 0; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-heading {
+	.appointments-page .appointments-toolbar h1 { margin: 0; }
+	.appointments-page .appointments-day-heading {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 12px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-archive-btn {
+	.appointments-page .appointments-archive-btn {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -76,27 +75,27 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		line-height: 1.2;
 		text-decoration: none;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-archive-btn.is-active {
+	.appointments-page .appointments-archive-btn.is-active {
 		background: #f9ce54;
 		border-color: #f9ce54;
 		color: #111;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-lead { margin: 6px 0 0; color: #707070; font-size: 13px; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-jump-btn {
+	.appointments-page .appointments-lead { margin: 6px 0 0; color: #707070; font-size: 13px; }
+	.appointments-page .appointments-jump-btn {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
 		margin: 0;
 		text-decoration: none;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-modes {
+	.appointments-page .appointments-modes {
 		display: inline-flex;
 		gap: 4px;
 		padding: 4px;
 		background: #f3f3f3;
 		border-radius: 999px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-modes a {
+	.appointments-page .appointments-modes a {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -107,24 +106,24 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		text-decoration: none;
 		font-weight: 600;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-modes a.is-active {
+	.appointments-page .appointments-modes a.is-active {
 		background: var(--vg-gold, #f7cc53);
 		color: var(--vg-ink, #111);
 		box-shadow: var(--vg-shadow, 0 3px 10px rgba(0, 0, 0, 0.08));
 		font-weight: 600;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-sr-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-person { display: block; line-height: 1.35; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-people { display: flex; flex-direction: column; gap: 2px; }
-	.appointments-page:not(.vg-ds-bookings-page) .journal-card {
+	.appointments-page .appointments-sr-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+	.appointments-page .appointments-person { display: block; line-height: 1.35; }
+	.appointments-page .appointments-people { display: flex; flex-direction: column; gap: 2px; }
+	.appointments-page .journal-card {
 		margin-top: 18px;
 		background: #fff;
 		border: 1px solid #e2e2e2;
 		border-radius: 14px;
 		padding: 18px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .journal-card h2 { margin-top: 0; font-size: 20px; }
-	.appointments-page:not(.vg-ds-bookings-page) .journal-controls {
+	.appointments-page .journal-card h2 { margin-top: 0; font-size: 20px; }
+	.appointments-page .journal-controls {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px;
@@ -133,15 +132,15 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		width: 100%;
 		box-sizing: border-box;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) #journal-form {
+	.appointments-page #journal-form {
 		width: 100%;
 		box-sizing: border-box;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .journal-field { flex: 1 1 100%; width: 100%; max-width: 100%; }
-	.appointments-page:not(.vg-ds-bookings-page) .journal-field label { display: block; font-weight: 600; margin-bottom: 6px; line-height: 1.2; }
-	.appointments-page:not(.vg-ds-bookings-page) .journal-field input,
-	.appointments-page:not(.vg-ds-bookings-page) .journal-field textarea,
-	.appointments-page:not(.vg-ds-bookings-page) #journal-comment {
+	.appointments-page .journal-field { flex: 1 1 100%; width: 100%; max-width: 100%; }
+	.appointments-page .journal-field label { display: block; font-weight: 600; margin-bottom: 6px; line-height: 1.2; }
+	.appointments-page .journal-field input,
+	.appointments-page .journal-field textarea,
+	.appointments-page #journal-comment {
 		width: 100%;
 		max-width: 100%;
 		box-sizing: border-box;
@@ -149,8 +148,8 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		border-radius: 10px;
 		padding: 11px 12px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .journal-field textarea { min-height: 84px; resize: vertical; }
-	.appointments-page:not(.vg-ds-bookings-page) .journal-selected {
+	.appointments-page .journal-field textarea { min-height: 84px; resize: vertical; }
+	.appointments-page .journal-selected {
 		flex: 1 1 220px;
 		min-height: 44px;
 		padding: 11px 12px;
@@ -159,22 +158,22 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		background: #fafafa;
 		color: #444;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .journal-submit-wrap { margin-left: auto; }
-	.appointments-page:not(.vg-ds-bookings-page) .journal-submit,
-	.appointments-page:not(.vg-ds-bookings-page) #journal-submit,
-	.appointments-page:not(.vg-ds-bookings-page) #journal-submit.btn-primary {
+	.appointments-page .journal-submit-wrap { margin-left: auto; }
+	.appointments-page .journal-submit,
+	.appointments-page #journal-submit,
+	.appointments-page #journal-submit.btn-primary {
 		background: #f9ce54 !important;
 		background-color: #f9ce54 !important;
 		color: #3b3636 !important;
 		border-color: #f9ce54 !important;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) #journal-calendar { width: 100% !important; max-width: none; margin: 0 !important; }
-	.appointments-page:not(.vg-ds-bookings-page) #journal-calendar.preload { visibility: visible; }
-	.appointments-page:not(.vg-ds-bookings-page) .error-msg { display: none; margin-top: 12px; color: #a94442; }
-	.appointments-page:not(.vg-ds-bookings-page) .journal-book-launcher #journal-submit,
-	.appointments-page:not(.vg-ds-bookings-page) .journal-book-launcher #journal-submit:hover,
-	.appointments-page:not(.vg-ds-bookings-page) .journal-book-launcher #journal-submit:focus,
-	.appointments-page:not(.vg-ds-bookings-page) .journal-book-launcher #journal-submit:active {
+	.appointments-page #journal-calendar { width: 100% !important; max-width: none; margin: 0 !important; }
+	.appointments-page #journal-calendar.preload { visibility: visible; }
+	.appointments-page .error-msg { display: none; margin-top: 12px; color: #a94442; }
+	.appointments-page .journal-book-launcher #journal-submit,
+	.appointments-page .journal-book-launcher #journal-submit:hover,
+	.appointments-page .journal-book-launcher #journal-submit:focus,
+	.appointments-page .journal-book-launcher #journal-submit:active {
 		min-height: 44px;
 		padding: 0 20px;
 		border-radius: 999px;
@@ -186,37 +185,37 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	html.journal-book-modal-open {
 		overflow: hidden;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .journal-book-modal__panel .journal-submit-wrap {
+	.appointments-page .journal-book-modal__panel .journal-submit-wrap {
 		margin-left: 0;
 		width: 100%;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .journal-book-modal__panel .journal-submit--confirm {
+	.appointments-page .journal-book-modal__panel .journal-submit--confirm {
 		width: 100%;
 		min-height: 44px;
 		border-radius: 999px;
 		font-weight: 600;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-month-wrap {
+	.appointments-page .appointments-month-wrap {
 		width: 55%;
 		max-width: 100%;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-month-head {
+	.appointments-page .appointments-month-head {
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: 12px;
 		margin: 0 0 12px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-month-title-block {
+	.appointments-page .appointments-month-title-block {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 8px;
 		min-width: 0;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-month-title { margin: 0; font-size: 20px; font-weight: 700; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-month-nav { display: flex; gap: 8px; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-month-nav a {
+	.appointments-page .appointments-month-title { margin: 0; font-size: 20px; font-weight: 700; }
+	.appointments-page .appointments-month-nav { display: flex; gap: 8px; }
+	.appointments-page .appointments-month-nav a {
 		min-width: 40px;
 		height: 36px;
 		border: 1px solid #bbb;
@@ -230,7 +229,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		text-decoration: none;
 		color: #111;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal {
+	.appointments-page .appointments-cal {
 		display: grid;
 		grid-template-columns: repeat(7, minmax(0, 1fr));
 		border: 1px solid #ececec;
@@ -238,7 +237,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		overflow: hidden;
 		background: #fff;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__dow {
+	.appointments-page .appointments-cal__dow {
 		padding: 10px 6px;
 		text-align: center;
 		font-size: 12px;
@@ -246,7 +245,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		background: #fafafa;
 		border-bottom: 1px solid #ececec;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__day {
+	.appointments-page .appointments-cal__day {
 		min-height: 86px;
 		padding: 8px 8px 10px;
 		border-right: 1px solid #f0f0f0;
@@ -257,9 +256,9 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		color: inherit;
 		width: 100%;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__day:nth-child(7n) { border-right: 0; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__num { display: block; font-size: 16px; font-weight: 600; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__count {
+	.appointments-page .appointments-cal__day:nth-child(7n) { border-right: 0; }
+	.appointments-page .appointments-cal__num { display: block; font-size: 16px; font-weight: 600; }
+	.appointments-page .appointments-cal__count {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -271,13 +270,13 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		line-height: 1.15;
 		container-type: inline-size;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__count-num {
+	.appointments-page .appointments-cal__count-num {
 		display: block;
 		font-size: 12px;
 		line-height: 1.2;
 		white-space: nowrap;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__count-word {
+	.appointments-page .appointments-cal__count-word {
 		display: block;
 		max-width: 100%;
 		font-size: 12px;
@@ -285,20 +284,20 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		line-height: 1.15;
 		white-space: nowrap;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__day.is-today { background: #fff8df; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__day.is-past,
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__day.is-other { color: #9a9a9a; background: #f7f7f7; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__day.is-other { color: #b0b0b0; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-panel { display: none; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-panel.is-open { display: block; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-backdrop {
+	.appointments-page .appointments-cal__day.is-today { background: #fff8df; }
+	.appointments-page .appointments-cal__day.is-past,
+	.appointments-page .appointments-cal__day.is-other { color: #9a9a9a; background: #f7f7f7; }
+	.appointments-page .appointments-cal__day.is-other { color: #b0b0b0; }
+	.appointments-page .appointments-day-panel { display: none; }
+	.appointments-page .appointments-day-panel.is-open { display: block; }
+	.appointments-page .appointments-day-backdrop {
 		display: none;
 		position: fixed;
 		inset: 0;
 		z-index: 1020;
 		background: rgba(17, 17, 17, .45);
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-overlay {
+	.appointments-page .appointments-day-overlay {
 		display: none;
 		position: fixed;
 		top: 50%;
@@ -312,9 +311,9 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		box-shadow: 0 10px 40px rgba(0,0,0,.22);
 		overflow: auto;
 	}
-	.appointments-page:not(.vg-ds-bookings-page).is-day-open .appointments-day-backdrop,
-	.appointments-page:not(.vg-ds-bookings-page).is-day-open .appointments-day-overlay { display: block; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-overlay__close {
+	.appointments-page.is-day-open .appointments-day-backdrop,
+	.appointments-page.is-day-open .appointments-day-overlay { display: block; }
+	.appointments-page .appointments-day-overlay__close {
 		position: sticky;
 		top: 8px;
 		float: right;
@@ -329,11 +328,11 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		line-height: 1;
 		cursor: pointer;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-overlay__title {
+	.appointments-page .appointments-day-overlay__title {
 		margin: 20px 56px 16px 20px;
 		font-size: 22px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-day-overlay__body { padding: 0 20px 20px; }
+	.appointments-page .appointments-day-overlay__body { padding: 0 20px 20px; }
 	.com_orders .orders-table .orders-row--past { background-color: #e9ecef; color: #6c757d; }
 	.com_orders .orders-table .orders-row--past a { color: #495057; }
 	.com_orders .orders-table .orders-actions .btn { margin-right: 6px; margin-bottom: 4px; }
@@ -372,12 +371,12 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.com_orders .order-feedback-inline { margin: 0 0 8px; }
 	.com_orders .order-review-card { margin-top: 8px; font-size: 13px; color: #555; }
 	.com_orders .order-review-card__head { font-weight: 600; color: #333; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-cards {
+	.appointments-page .appointments-cards {
 		display: flex;
 		flex-direction: column;
 		gap: 14px;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card {
+	.appointments-page .appointments-card {
 		display: flex;
 		flex-direction: column;
 		flex-wrap: nowrap;
@@ -389,13 +388,13 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 		box-sizing: border-box;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card > * {
+	.appointments-page .appointments-card > * {
 		width: 100%;
 		max-width: 100%;
 		flex: 0 0 auto;
 		float: none;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__people {
+	.appointments-page .appointments-card__people {
 		display: grid;
 		grid-template-columns: 110px minmax(0, 1fr);
 		grid-auto-flow: row;
@@ -405,13 +404,13 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		padding: 6px 0;
 		line-height: 1.25;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card.orders-row--past {
+	.appointments-page .appointments-card.orders-row--past {
 		background-color: #e9ecef;
 		color: #6c757d;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card.orders-row--past a { color: #495057; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card.orders-row--course-summary { background: #fffdf3; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row {
+	.appointments-page .appointments-card.orders-row--past a { color: #495057; }
+	.appointments-page .appointments-card.orders-row--course-summary { background: #fffdf3; }
+	.appointments-page .appointments-card__row {
 		display: grid;
 		grid-template-columns: 110px minmax(0, 1fr);
 		align-items: start;
@@ -419,33 +418,33 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		padding: 6px 0;
 		line-height: 1.25;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__label {
+	.appointments-page .appointments-card__label {
 		font-weight: 600;
 		color: #666;
 		white-space: normal;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__value {
+	.appointments-page .appointments-card__value {
 		display: block;
 		min-width: 0;
 		overflow-wrap: anywhere;
 		word-break: break-word;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row--people { padding-top: 2px; padding-bottom: 2px; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row--feedback { padding-top: 8px; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row--actions {
+	.appointments-page .appointments-card__row--people { padding-top: 2px; padding-bottom: 2px; }
+	.appointments-page .appointments-card__row--feedback { padding-top: 8px; }
+	.appointments-page .appointments-card__row--actions {
 		margin-top: 8px;
 		padding-top: 10px;
 		border-top: 1px solid #ececec;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row--actions .orders-actions .btn,
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row--actions .orders-actions .reschedule-open {
+	.appointments-page .appointments-card__row--actions .orders-actions .btn,
+	.appointments-page .appointments-card__row--actions .orders-actions .reschedule-open {
 		min-width: 114px;
 		margin: 0 8px 8px 0;
 		text-align: center;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row--actions .form-inline { display: inline-block; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card .order-feedback,
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card .order-feedback-form {
+	.appointments-page .appointments-card__row--actions .form-inline { display: inline-block; }
+	.appointments-page .appointments-card .order-feedback,
+	.appointments-page .appointments-card .order-feedback-form {
 		display: block;
 		float: none;
 		width: 100%;
@@ -453,24 +452,24 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		columns: 1;
 		column-count: 1;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card .order-feedback-form textarea {
+	.appointments-page .appointments-card .order-feedback-form textarea {
 		max-width: 100%;
 	}
 	@media (min-width: 769px) {
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-lead { display: none; }
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card {
+		.appointments-page .appointments-lead { display: none; }
+		.appointments-page .appointments-card {
 			display: flex !important;
 			flex-direction: column !important;
 			flex-wrap: nowrap !important;
 		}
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card > * {
+		.appointments-page .appointments-card > * {
 			width: 100% !important;
 			max-width: 100% !important;
 			flex: 0 0 auto !important;
 			float: none !important;
 		}
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card__people,
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card__row {
+		.appointments-page .appointments-card__people,
+		.appointments-page .appointments-card__row {
 			display: grid !important;
 			grid-template-columns: 110px minmax(0, 1fr) !important;
 			grid-auto-flow: row !important;
@@ -478,24 +477,24 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 			width: 100% !important;
 			max-width: 100% !important;
 		}
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card__label,
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card__value,
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-people,
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-person {
+		.appointments-page .appointments-card__label,
+		.appointments-page .appointments-card__value,
+		.appointments-page .appointments-people,
+		.appointments-page .appointments-person {
 			display: block !important;
 			float: none !important;
 			width: auto !important;
 			max-width: 100% !important;
 		}
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-people {
+		.appointments-page .appointments-people {
 			display: flex !important;
 			flex-direction: column !important;
 			flex-wrap: nowrap !important;
 			gap: 2px !important;
 		}
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-person { width: 100% !important; }
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card .order-feedback,
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-card .order-feedback-form {
+		.appointments-page .appointments-person { width: 100% !important; }
+		.appointments-page .appointments-card .order-feedback,
+		.appointments-page .appointments-card .order-feedback-form {
 			display: block !important;
 			float: none !important;
 			width: 100% !important;
@@ -504,16 +503,16 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 			column-count: 1 !important;
 		}
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__participants { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #ececec; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-card__participants.is-open { display: block; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-participants { display: grid; gap: 12px; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-participant { border: 1px solid #ece4b6; border-radius: 10px; padding: 12px; background: #fff; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-participant-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-participant-name { font-weight: 600; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-participant-time { color: #555; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-meta { font-size: 13px; color: #666; margin-top: 4px; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-toggle[aria-expanded="true"] .course-toggle-open { display: none; }
-	.appointments-page:not(.vg-ds-bookings-page) .course-toggle[aria-expanded="false"] .course-toggle-close { display: none; }
+	.appointments-page .appointments-card__participants { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #ececec; }
+	.appointments-page .appointments-card__participants.is-open { display: block; }
+	.appointments-page .course-participants { display: grid; gap: 12px; }
+	.appointments-page .course-participant { border: 1px solid #ece4b6; border-radius: 10px; padding: 12px; background: #fff; }
+	.appointments-page .course-participant-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+	.appointments-page .course-participant-name { font-weight: 600; }
+	.appointments-page .course-participant-time { color: #555; }
+	.appointments-page .course-meta { font-size: 13px; color: #666; margin-top: 4px; }
+	.appointments-page .course-toggle[aria-expanded="true"] .course-toggle-open { display: none; }
+	.appointments-page .course-toggle[aria-expanded="false"] .course-toggle-close { display: none; }
 	@keyframes appointmentsSpin { to { transform: rotate(360deg); } }
 	.com_orders.orders-list--clients .orders-table { display: block; border: 0; background: transparent; }
 	.com_orders.orders-list--clients .orders-table thead { display: none; }
@@ -568,7 +567,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		grid-template-columns: none;
 	}
 	.com_orders.orders-list--clients .orders-table .orders-row--course-details td::before { display: none; }
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-daystrip {
+	.appointments-page .appointments-daystrip {
 		display: flex;
 		gap: 8px;
 		overflow-x: auto;
@@ -576,7 +575,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		padding: 2px 2px 10px;
 		scroll-snap-type: x proximity;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-daystrip__day {
+	.appointments-page .appointments-daystrip__day {
 		flex: 0 0 72px;
 		width: 72px;
 		min-height: 64px;
@@ -593,32 +592,32 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		text-decoration: none;
 		line-height: 1.15;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-daystrip__dow {
+	.appointments-page .appointments-daystrip__dow {
 		color: #8a8a8a;
 		font-size: 12px;
 		font-weight: 600;
 		letter-spacing: .3px;
 		text-transform: uppercase;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-daystrip__date {
+	.appointments-page .appointments-daystrip__date {
 		font-size: 14px;
 		font-weight: 600;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-daystrip__day.is-today {
+	.appointments-page .appointments-daystrip__day.is-today {
 		border-color: #f9ce54;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-daystrip__day.is-active {
+	.appointments-page .appointments-daystrip__day.is-active {
 		background: #f9ce54;
 		border-color: #f9ce54;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-daystrip__day.is-active .appointments-daystrip__dow {
+	.appointments-page .appointments-daystrip__day.is-active .appointments-daystrip__dow {
 		color: #111;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-more {
+	.appointments-page .appointments-more {
 		margin: 16px 0 0;
 		text-align: center;
 	}
-	.appointments-page:not(.vg-ds-bookings-page) .appointments-more__btn {
+	.appointments-page .appointments-more__btn {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -632,12 +631,12 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		text-decoration: none;
 	}
 	@media (max-width: 768px) {
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-month-wrap { width: 100%; }
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-modes { width: 100%; }
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-modes a { flex: 1 1 0; min-width: 0; }
-		.appointments-page:not(.vg-ds-bookings-page) .appointments-cal__day { min-height: 64px; padding: 6px; }
-		.appointments-page:not(.vg-ds-bookings-page)[data-archive="1"] .appointments-card__row--feedback { grid-template-columns: minmax(0, 1fr); }
-		.appointments-page:not(.vg-ds-bookings-page)[data-archive="1"] .appointments-card__row--feedback > .appointments-card__label { display: none; }
+		.appointments-page .appointments-month-wrap { width: 100%; }
+		.appointments-page .appointments-modes { width: 100%; }
+		.appointments-page .appointments-modes a { flex: 1 1 0; min-width: 0; }
+		.appointments-page .appointments-cal__day { min-height: 64px; padding: 6px; }
+		.appointments-page[data-archive="1"] .appointments-card__row--feedback { grid-template-columns: minmax(0, 1fr); }
+		.appointments-page[data-archive="1"] .appointments-card__row--feedback > .appointments-card__label { display: none; }
 	}
 	</style>
 
@@ -883,22 +882,5 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 			}
 		})();
 		</script>
-	<?php endif; ?>
-	<?php if ($vgDsBookingsPage) : ?>
-	<script>
-	(function () {
-		document.querySelectorAll('.vg-ds-rating__stars').forEach(function (wrap) {
-			var out = wrap.closest('.vg-ds-rating__row') && wrap.closest('.vg-ds-rating__row').querySelector('[data-vg-rating-out]');
-			var sync = function () {
-				var checked = wrap.querySelector('input[type="radio"]:checked');
-				if (out && checked) {
-					out.textContent = (parseInt(checked.value, 10) || 0).toFixed(1);
-				}
-			};
-			wrap.addEventListener('change', sync);
-			sync();
-		});
-	})();
-	</script>
 	<?php endif; ?>
 </div>
