@@ -144,6 +144,7 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
             UserProfileExtraFieldsHelper::setPhonePublicIfAbsent($userId);
         }
         $this->restoreOrphanedAvatar($userId);
+        $this->saveProfileWebsiteToLinkField($userId);
         $this->validateProfileWebsite($userId);
 
         $jform = $this->getPostedJform();
@@ -744,6 +745,75 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
         }
     }
 
+    private function isValidProfileWebsite(string $val): bool
+    {
+        if ($val === '') {
+            return true;
+        }
+        if (!preg_match('#^https?://#i', $val) || mb_strlen($val) > 500) {
+            return false;
+        }
+        if (filter_var($val, \FILTER_VALIDATE_URL) !== false) {
+            return true;
+        }
+
+        return (bool) preg_match('#^https?://[^\s<>"{}|\\\\^`[\]]+$#iu', $val);
+    }
+
+    private function saveProfileWebsiteToLinkField(int $userId): void
+    {
+        $profile = isset($_POST['jform']['profile']) && \is_array($_POST['jform']['profile'])
+            ? $_POST['jform']['profile']
+            : [];
+        if (!\array_key_exists('website', $profile)) {
+            return;
+        }
+        $val = trim((string) ($profile['website'] ?? ''));
+        if (mb_strlen($val) > 500) {
+            $val = mb_substr($val, 0, 500);
+        }
+        if ($val !== '' && !$this->isValidProfileWebsite($val)) {
+            return;
+        }
+
+        try {
+            $db = Factory::getContainer()->get(DatabaseInterface::class);
+            $db->setQuery(
+                $db->getQuery(true)
+                    ->select($db->quoteName('id'))
+                    ->from($db->quoteName('#__fields'))
+                    ->where($db->quoteName('context') . ' = ' . $db->quote('com_users.user'))
+                    ->where($db->quoteName('name') . ' = ' . $db->quote('link'))
+            );
+            $fieldId = (int) $db->loadResult();
+            if ($fieldId <= 0) {
+                return;
+            }
+
+            $db->setQuery(
+                $db->getQuery(true)
+                    ->delete($db->quoteName('#__fields_values'))
+                    ->where($db->quoteName('field_id') . ' = ' . $fieldId)
+                    ->where($db->quoteName('item_id') . ' = ' . $userId)
+            )->execute();
+
+            if ($val !== '') {
+                $db->setQuery(
+                    $db->getQuery(true)
+                        ->insert($db->quoteName('#__fields_values'))
+                        ->columns([$db->quoteName('field_id'), $db->quoteName('item_id'), $db->quoteName('value')])
+                        ->values($fieldId . ', ' . $userId . ', ' . $db->quote($val))
+                )->execute();
+            }
+        } catch (\Throwable $e) {
+            Log::add(
+                'Vigling profile website link field save failed for user_id=' . $userId . ': ' . $e->getMessage(),
+                Log::ERROR,
+                'plg_user_vigling'
+            );
+        }
+    }
+
     private function validateProfileWebsite(int $userId): void
     {
         $profile = isset($_POST['jform']['profile']) && \is_array($_POST['jform']['profile'])
@@ -756,8 +826,7 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
         if ($val === '') {
             return;
         }
-        if (filter_var($val, \FILTER_VALIDATE_URL) !== false
-            && preg_match('#^https?://#i', $val)) {
+        if ($this->isValidProfileWebsite($val)) {
             return;
         }
 
@@ -1068,6 +1137,11 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
             if (!\array_key_exists($cfName, $comFields) || $comFields[$cfName] === false || $comFields[$cfName] === null || $comFields[$cfName] === '') {
                 $comFields[$cfName] = $value;
             }
+        }
+
+        if (\array_key_exists('website', $profile)) {
+            $website = \is_scalar($profile['website']) ? trim((string) $profile['website']) : '';
+            $comFields['link'] = $website;
         }
 
         foreach (self::FRONTEND_MANAGED_COM_FIELDS as $name) {

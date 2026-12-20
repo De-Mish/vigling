@@ -10,7 +10,7 @@
 
 /* ---------- base ---------- */
 html body {
-  background: var(--rd-bg);
+  background: #fff;
   color: var(--rd-ink);
   font-family: var(--rd-font);
   font-size: var(--vg-text-body);
