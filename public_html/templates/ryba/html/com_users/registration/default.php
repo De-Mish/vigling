@@ -1461,6 +1461,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!form.length) {
         return;
     }
+    form.find('#jsn_default input[placeholder], #jsn_login input[placeholder]').each(function () {
+        var $inp = $(this);
+        var ph = $inp.attr('placeholder');
+        if (!ph) {
+            return;
+        }
+        var $c = $inp.closest('.controls');
+        if ($c.length && !$c.attr('data-vg-label')) {
+            $c.attr('data-vg-label', ph);
+        }
+    });
     if (window.ViglingImageUpload) {
         window.ViglingImageUpload.bind(form[0]);
     }
