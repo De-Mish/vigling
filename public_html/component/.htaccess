@@ -1,0 +1,4 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* /index.php?contacts_page=1&Itemid=171 [L,QSA]
+</IfModule>
