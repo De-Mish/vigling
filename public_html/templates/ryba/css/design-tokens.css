@@ -59,6 +59,19 @@
   --rd-r-pill: var(--vg-radius-pill);
   --rd-sh: var(--vg-shadow);
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Figma design-samples: auth shell + welcome (gold replaces sample blue) */
+  --vg-auth-ink: #1f1f1f;
+  --vg-auth-label: #bfbfbf;
+  --vg-auth-hero-bg: #3d3d3d;
+  --vg-auth-hero-overlay: rgba(0, 0, 0, 0.55);
+  --vg-auth-sheet-radius: 32px;
+  --vg-auth-action-h: 58px;
+  --vg-auth-action-r: 16px;
+  --vg-auth-field-gap: 30px;
+  --vg-auth-sheet-pad-y: 60px;
+  --vg-auth-sheet-pad-x: 20px;
+  --vg-auth-max-w: 520px;
 }
 
 html {
