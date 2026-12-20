@@ -65,7 +65,7 @@ const OFFLINE_PAGE_PREFIXES = [
   '/poisk-aktsij',
   '/modeli',
   '/kurs',
-  '/kontakty',
+  '/component',
   '/privacy-policy',
 ];
 
