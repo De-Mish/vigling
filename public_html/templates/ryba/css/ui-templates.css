@@ -882,19 +882,37 @@ html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #js
   white-space: nowrap;
   box-shadow: none !important;
 }
-html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
-html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
-html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
-html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
-html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
-html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover {
-  display: inline-flex !important;
-  border: 0 !important;
-  background: var(--vg-gold) !important;
-  background-image: none !important;
-  color: var(--vg-ink) !important;
-  font-weight: 600 !important;
-  box-shadow: var(--vg-shadow);
+@media (min-width: 1021px) {
+  html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+  html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+  html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+  html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
+  html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
+  html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover {
+    display: inline-flex !important;
+    border: 0 !important;
+    background: var(--rd-ink, #111) !important;
+    background-image: none !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+  }
+}
+@media (max-width: 1020px) {
+  html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+  html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+  html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link.z-link,
+  html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
+  html body #content #easyprofile #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover,
+  html body #content #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop > li.z-tab.z-tab.z-active > a.z-link.z-link.z-link.z-link.z-link.z-link.z-link:hover {
+    display: inline-flex !important;
+    border: 0 !important;
+    background: var(--vg-gold) !important;
+    background-image: none !important;
+    color: var(--vg-ink) !important;
+    font-weight: 600 !important;
+    box-shadow: var(--vg-shadow);
+  }
 }
 @media (max-width: 1020px) {
 html body #content #jsn-form #jsn-profile-tabs.z-tabs-desktop.z-tabs-desktop,

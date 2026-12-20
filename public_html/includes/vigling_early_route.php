@@ -11,10 +11,6 @@ $viglingReqPath = strtolower($viglingReqPath);
 if ($viglingReqPath === 'component' || $viglingReqPath === 'kontakty') {
 	$_GET['contacts_page'] = '1';
 	$_REQUEST['contacts_page'] = '1';
-	$_GET['option'] = $_GET['option'] ?? 'com_content';
-	$_REQUEST['option'] = $_REQUEST['option'] ?? $_GET['option'];
-	$_GET['view'] = $_GET['view'] ?? 'featured';
-	$_REQUEST['view'] = $_REQUEST['view'] ?? $_GET['view'];
 	if (empty($_GET['Itemid'])) {
 		$_GET['Itemid'] = '171';
 		$_REQUEST['Itemid'] = '171';
