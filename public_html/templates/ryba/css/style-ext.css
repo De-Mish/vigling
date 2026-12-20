@@ -3042,6 +3042,7 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #mem
   Step-tab frames: fallback for legacy registration without vg-auth-shell.
   Auth-shell registration uses design-samples.css chip tabs instead.
 */
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links,
 html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-tab,
 html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-first,
 html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-last,
@@ -3052,6 +3053,7 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration ul#j
   border: 0 none !important;
   border-radius: 20px !important;
   background: transparent !important;
+  background-color: transparent !important;
 }
 
 html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab::after {
@@ -3069,20 +3071,22 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration ul#j
 }
 
 html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav > li.z-tab > a.z-link.reg-step-link,
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab > a.z-link.reg-step-link,
 html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.z-link.reg-step-link {
-  position: relative;
+  position: relative !important;
   z-index: 1;
-  height: 32px;
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 12px;
-  font-size: 14px;
-  line-height: 1.1;
-  white-space: nowrap;
+  height: 32px !important;
+  min-height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 12px !important;
+  font-size: 14px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
   box-sizing: border-box !important;
-  overflow: visible;
+  overflow: visible !important;
   border: 0 none !important;
   border-radius: 20px !important;
   background: #fff !important;
@@ -3090,7 +3094,7 @@ html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn
   color: #333 !important;
   text-decoration: none !important;
   box-shadow: none !important;
-  outline: none;
+  outline: none !important;
 }
 
 html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav.z-tabs-desktop.reg-step-links > li.z-tab > a.z-link.reg-step-link:hover,
