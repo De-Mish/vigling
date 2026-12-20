@@ -47,5 +47,9 @@ if (
     die();
 }
 
+if (is_file(__DIR__ . '/includes/vigling_early_route.php')) {
+	require_once __DIR__ . '/includes/vigling_early_route.php';
+}
+
 // Run the application - All executable code should be triggered through this file
 require_once __DIR__ . '/includes/app.php';
