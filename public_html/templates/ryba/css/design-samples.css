@@ -1,6 +1,15 @@
-/* Figma design-samples (vigling reimplementation). Load after redesign.css so these win.
-   Selectors use :has(.vg-auth-shell) so chrome/layout apply even if body.vg-auth-page is missing. */
+/* Figma design-samples — loaded last (before scripts) in index.php.
+   Pair with PHP: auth pages omit header/footer/tabbar when $vgAuthPage. */
 
+html body.vg-auth-page {
+  min-height: 100dvh;
+  background: var(--vg-auth-hero-bg);
+}
+
+html body.vg-auth-page .header--desktop,
+html body.vg-auth-page .header--mobile,
+html body.vg-auth-page .footer,
+html body.vg-auth-page .rd-tabbar,
 html body:has(.vg-auth-shell) .header--desktop,
 html body:has(.vg-auth-shell) .header--mobile,
 html body:has(.vg-auth-shell) .footer,
@@ -220,9 +229,56 @@ html body:has(.vg-auth-shell--registration) #easyprofile.registration .calc__btn
   font-weight: 600 !important;
 }
 
+/* Login (Username and password sample shell) */
+html body:has(.vg-auth-shell--login) .login > form.well,
+html body.vg-auth-page.view-login .login > form.well {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html body:has(.vg-auth-shell--login) .login .controls .dale,
+html body.vg-auth-page.view-login .login .controls .dale {
+  min-height: var(--vg-auth-action-h) !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  border-radius: var(--vg-auth-action-r) !important;
+  font-size: var(--vg-text-body) !important;
+  font-weight: 600 !important;
+}
+
+html body:has(.vg-auth-shell--login) .login-links,
+html body.vg-auth-page.view-login .login-links {
+  max-width: 100% !important;
+  margin: 24px 0 0 !important;
+  padding: 0 !important;
+}
+
+html body:has(.vg-auth-shell--login) .login-links > li > a,
+html body.vg-auth-page.view-login .login-links > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--vg-auth-action-h);
+  border-radius: var(--vg-auth-action-r);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html body:has(.vg-auth-shell--login) .login-links > li:last-child > a,
+html body.vg-auth-page.view-login .login-links > li:last-child > a {
+  background: var(--vg-gold);
+  color: var(--vg-ink);
+}
+
 /* Guest home welcome (Welcome sample) */
+html body#home.vg-home-guest .home-hero,
 html body#home:has(.home-welcome) .home-hero {
-  padding-top: 16px !important;
+  padding-top: calc(56px + var(--vg-space-4)) !important;
 }
 
 html body#home:has(.home-welcome) .home-welcome {
