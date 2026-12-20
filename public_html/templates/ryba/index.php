@@ -631,7 +631,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 		</div>
 	</footer>
 	<?php endif; ?>
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/design-samples.css'); ?>">
 	<jdoc:include type="modules" name="debug" style="none" />
 	<jdoc:include type="scripts" />
 	<?php
@@ -1919,5 +1918,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 	})();
 	</script>
 	<?php endif; ?>
+	<link rel="stylesheet" href="<?php echo $rybaAsset('css/design-samples.css'); ?>">
 </body>
 </html>

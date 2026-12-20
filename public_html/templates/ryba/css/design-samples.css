@@ -472,11 +472,6 @@ html body:has(.vg-auth-shell) .input-password-toggle {
   color: var(--vg-ds-ink-muted) !important;
 }
 
-/* Welcome (full-bleed guest hero) */
-html body#home.vg-home-guest {
-  background: var(--vg-ds-page-bg);
-}
-
 html body#home:has(.home-welcome) .home-welcome {
   margin-left: calc(-1 * var(--vg-gutter));
   margin-right: calc(-1 * var(--vg-gutter));
@@ -499,19 +494,15 @@ html body#home:has(.home-welcome) .home-welcome {
    List of masters (List sample)
    ===================================================================== */
 
-html body.vg-ds-list {
-  background: var(--vg-ds-page-bg) !important;
-}
-
 html body.vg-ds-list #content.content__single {
-  background: transparent !important;
+  background: #fff !important;
 }
 
 html body.vg-ds-list .category.jsn_list {
-  background: var(--vg-ds-surface);
+  background: #fff;
   max-width: 1000px;
   margin: 0 auto;
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.03);
+  box-shadow: none;
 }
 
 html body.vg-ds-list .category.jsn_list .category__head {
@@ -768,4 +759,76 @@ html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-form 
   border-radius: var(--vg-ds-chip-r);
   font-size: var(--vg-text-body);
   background: #fff;
+}
+
+@media (max-width: 768px) {
+  #zapis .screen3 .js-auth-tab input[type="text"],
+  #zapis .screen3 .js-auth-tab input[type="tel"],
+  #zapis .screen3 .js-auth-tab input[type="email"],
+  #zapis .screen3 .js-auth-tab input[type="password"] {
+    border: 0 !important;
+    border-bottom: 1px solid var(--vg-ds-border) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    min-height: var(--vg-ds-chip-h) !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Registration wizard tabs — sample chips (not gold pill frames) inside auth shell */
+html body:has(.vg-auth-shell--registration) #easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab::after {
+  display: none !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-profile-tabs.reg-step-links {
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  gap: 8px !important;
+  padding-bottom: 4px !important;
+  scrollbar-width: none;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-profile-tabs.reg-step-links::-webkit-scrollbar {
+  display: none;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-profile-tabs.reg-step-links > li.z-tab {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab > a.reg-step-link {
+  min-height: 36px !important;
+  height: auto !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--vg-ds-border) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--vg-ds-ink) !important;
+  font-weight: 600 !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn-profile-tabs.reg-step-links .z-tab.z-active > a.reg-step-link {
+  background: var(--vg-ds-accent-soft) !important;
+  border-color: var(--vg-ds-accent-active-border) !important;
+  color: var(--vg-ink) !important;
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn_default .controls:has(> input[placeholder])::before,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn_login .controls:has(> input[placeholder])::before {
+  content: attr(data-vg-label);
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--vg-text-body);
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--vg-ds-field-label);
+}
+
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn_default input[placeholder]::placeholder,
+html body:has(.vg-auth-shell--registration) #easyprofile.registration #jsn_login input[placeholder]::placeholder {
+  color: transparent !important;
 }
