@@ -251,28 +251,10 @@ $days = [
 $specialtiesJson = json_encode($specialties, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $servicesJson = json_encode($servicesByCategory, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $durationJson = json_encode($durationOptions);
-$vgAuthLoginUrl = Route::_('index.php?option=com_users&view=login');
-$vgAuthHomeUrl = Route::_('/');
 ?>
-<div class="vg-auth-shell vg-auth-shell--registration" data-vg-design="registration">
-	<div class="vg-auth-shell__decor" aria-hidden="true"></div>
-	<header class="vg-auth-shell__top">
-		<a class="vg-auth-shell__brand" href="<?php echo $vgAuthHomeUrl; ?>">
-			<span class="vg-auth-shell__logo-mark" aria-hidden="true">
-				<svg viewBox="0 0 32 32" width="26" height="26" focusable="false" aria-hidden="true"><path fill="currentColor" d="M16 3L3 9v14l13 6 13-6V9L16 3zm0 3.2 9.4 4.3v8.6L16 23.4l-9.4-4.3v-8.6L16 6.2z"/></svg>
-			</span>
-			<span class="vg-auth-shell__logo-name">Vigling</span>
-		</a>
-	</header>
-	<div class="vg-auth-shell__main">
-		<div class="vg-auth-shell__sheet">
-			<div class="vg-auth-shell__intro">
-				<h1 class="vg-auth-shell__title">Создать аккаунт</h1>
-				<p class="vg-auth-shell__lead">Клиент или мастер — выберите роль и заполните профиль. Уже есть аккаунт? <a href="<?php echo $vgAuthLoginUrl; ?>">Войти</a></p>
-			</div>
 <div id="easyprofile" class="test registration legacy-registration<?php echo $this->pageclass_sfx; ?>">
     <?php if ($this->params->get('show_page_heading')) : ?>
-    <div class="container header-bot vg-auth-shell__page-heading">
+    <div class="container header-bot">
         <h1><?php echo $this->escape($this->params->get('page_heading')); ?></h1>
         <div class="clearFloat"></div>
     </div>
@@ -624,12 +606,78 @@ $vgAuthHomeUrl = Route::_('/');
         <?php echo HTMLHelper::_('form.token'); ?>
     </form>
 </div>
-		</div>
-	</div>
-</div>
 
 <style>
-/* Wizard step tabs: legacy → style-ext.css; vg-auth-shell → design-samples.css */
+/*
+  Registration step tabs.
+  Previous CSS in style-ext.css did not show a frame: tabs.min.css zeros
+  border/radius on `a`, and style.css paints `a` with the same #f7cc53 fill.
+  This block is in the page HTML (after those files) and draws a ::after
+  frame on li.z-tab that the plugin never targets. Fill is white so the
+  gold border matches #jform_o_sebe / .input_placeholder (radius 20px).
+*/
+#easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links,
+#easyprofile.registration #jsn-form.flat > ul#jsn-profile-tabs.reg-step-links > li.z-tab,
+#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab {
+    position: relative !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    border: 0 none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab {
+    border-radius: 20px !important;
+}
+#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: 2px solid #f7cc53;
+    border-radius: 20px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 2;
+}
+#easyprofile.registration #jsn-form.flat.horizontal.clean > ul#jsn-profile-tabs.z-tabs-nav > li.z-tab > a.z-link.reg-step-link,
+#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab > a.z-link.reg-step-link {
+    position: relative !important;
+    z-index: 1;
+    height: 32px !important;
+    min-height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    border: 0 none !important;
+    border-radius: 20px !important;
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #333 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab > a.z-link.reg-step-link:hover,
+#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab > a.z-link.reg-step-link:focus {
+    background: #fff8e1 !important;
+    background-color: #fff8e1 !important;
+    color: #333 !important;
+    text-decoration: none !important;
+}
+#easyprofile.registration ul#jsn-profile-tabs.reg-step-links > li.z-tab.z-active > a.z-link.reg-step-link {
+    background: #bb9a3c !important;
+    background-color: #bb9a3c !important;
+    color: #000 !important;
+}
 #easyprofile.registration .schedule-day-list {
     display: flex;
     flex-direction: column;
@@ -1392,17 +1440,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!form.length) {
         return;
     }
-    form.find('#jsn_default input[placeholder], #jsn_login input[placeholder]').each(function () {
-        var $inp = $(this);
-        var ph = $inp.attr('placeholder');
-        if (!ph) {
-            return;
-        }
-        var $c = $inp.closest('.controls');
-        if ($c.length && !$c.attr('data-vg-label')) {
-            $c.attr('data-vg-label', ph);
-        }
-    });
     if (window.ViglingImageUpload) {
         window.ViglingImageUpload.bind(form[0]);
     }
