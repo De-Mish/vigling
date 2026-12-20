@@ -251,10 +251,28 @@ $days = [
 $specialtiesJson = json_encode($specialties, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $servicesJson = json_encode($servicesByCategory, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $durationJson = json_encode($durationOptions);
+$vgAuthLoginUrl = Route::_('index.php?option=com_users&view=login');
+$vgAuthHomeUrl = Route::_('/');
 ?>
+<div class="vg-auth-shell vg-auth-shell--registration" data-vg-design="registration">
+	<div class="vg-auth-shell__decor" aria-hidden="true"></div>
+	<header class="vg-auth-shell__top">
+		<a class="vg-auth-shell__brand" href="<?php echo $vgAuthHomeUrl; ?>">
+			<span class="vg-auth-shell__logo-mark" aria-hidden="true">
+				<svg viewBox="0 0 32 32" width="26" height="26" focusable="false" aria-hidden="true"><path fill="currentColor" d="M16 3L3 9v14l13 6 13-6V9L16 3zm0 3.2 9.4 4.3v8.6L16 23.4l-9.4-4.3v-8.6L16 6.2z"/></svg>
+			</span>
+			<span class="vg-auth-shell__logo-name">Vigling</span>
+		</a>
+	</header>
+	<div class="vg-auth-shell__main">
+		<div class="vg-auth-shell__sheet">
+			<div class="vg-auth-shell__intro">
+				<h1 class="vg-auth-shell__title">Создать аккаунт</h1>
+				<p class="vg-auth-shell__lead">Клиент или мастер — выберите роль и заполните профиль. Уже есть аккаунт? <a href="<?php echo $vgAuthLoginUrl; ?>">Войти</a></p>
+			</div>
 <div id="easyprofile" class="test registration legacy-registration<?php echo $this->pageclass_sfx; ?>">
     <?php if ($this->params->get('show_page_heading')) : ?>
-    <div class="container header-bot">
+    <div class="container header-bot vg-auth-shell__page-heading">
         <h1><?php echo $this->escape($this->params->get('page_heading')); ?></h1>
         <div class="clearFloat"></div>
     </div>
@@ -605,6 +623,9 @@ $durationJson = json_encode($durationOptions);
         <input type="hidden" name="task" value="registration.register" />
         <?php echo HTMLHelper::_('form.token'); ?>
     </form>
+</div>
+		</div>
+	</div>
 </div>
 
 <style>
