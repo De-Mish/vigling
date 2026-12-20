@@ -181,7 +181,17 @@ $grIso = static function (string $utc): string {
 					$blockComment = '';
 				}
 			?>
-			<div class="<?php echo $rowClass; ?>" data-time-utc="<?php echo $timeIso ? $this->escape($timeIso) : ''; ?>">
+			<div class="<?php echo $rowClass; ?>" data-time-utc="<?php echo $timeIso ? $this->escape($timeIso) : ''; ?>" data-booking-id="<?php echo (int) ($item->id ?? 0); ?>">
+				<?php if ($onProfile && !$isBlock) :
+					$vgStatusClass = $isPast ? ($completed ? 'vg-ds-status--completed' : 'vg-ds-status--past') : 'vg-ds-status--active';
+					$vgStatusLabel = $isPast ? ($completed ? 'Завершено' : 'Прошла') : 'Предстоящая';
+					$vgPrice = isset($item->service_price) ? (int) $item->service_price : (isset($item->price) ? (int) $item->price : 0);
+				?>
+				<div class="vg-ds-booking-card__head">
+					<span class="vg-ds-booking-card__id">#<?php echo (int) ($item->id ?? 0); ?></span>
+					<span class="vg-ds-status <?php echo $vgStatusClass; ?>"><?php echo $this->escape($vgStatusLabel); ?></span>
+				</div>
+				<?php endif; ?>
 				<?php if ($isBlock) : ?>
 				<div class="appointments-card__row appointments-card__row--who">
 					<div class="appointments-card__label">Клиент /<br>Мастер</div>
@@ -202,6 +212,9 @@ $grIso = static function (string $utc): string {
 				<div class="appointments-card__row appointments-card__row--service">
 					<div class="appointments-card__label">Услуга</div>
 					<div class="appointments-card__value">
+						<?php if ($onProfile && !$isBlock && !empty($vgPrice)) : ?>
+							<span class="vg-ds-booking-card__price"><?php echo number_format($vgPrice, 0, '.', ' '); ?> ₽</span>
+						<?php endif; ?>
 						<?php echo htmlspecialchars($serviceLabel); ?>
 						<?php if (trim((string) ($item->course_online_url ?? '')) !== '') : ?>
 							<div class="course-online-link"><a href="<?php echo htmlspecialchars((string) $item->course_online_url, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">Открыть онлайн-курс</a></div>
