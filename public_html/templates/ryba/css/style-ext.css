@@ -3012,13 +3012,13 @@ div[role="tooltip"][id^="tip-"] {
   display: none;
 }
 
-/* Registration polish (legacy layout, scoped) */
-#easyprofile.registration {
+/* Registration polish (legacy layout; not auth-shell redesign) */
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration {
   max-width: 1160px;
   margin: 0 auto;
 }
 
-#easyprofile.registration #member-registration {
+html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #member-registration {
   max-width: 1080px;
 }
 
@@ -3563,7 +3563,7 @@ div[role="tooltip"][id^="tip-"] {
     text-align: left;
   }
 
-  #easyprofile.registration #registration-type-switch {
+  html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #registration-type-switch {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -3572,7 +3572,7 @@ div[role="tooltip"][id^="tip-"] {
     max-width: 280px;
   }
 
-  #easyprofile.registration #registration-type-switch .reg-role-btn {
+  html body:not(:has(.vg-auth-shell--registration)) #easyprofile.registration #registration-type-switch .reg-role-btn {
     width: 100%;
     margin: 0 !important;
   }
