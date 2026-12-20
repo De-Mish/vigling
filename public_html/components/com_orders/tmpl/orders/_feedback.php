@@ -34,58 +34,74 @@ $ownComment = $role === 'master'
 $otherComment = $role === 'master'
 	? trim((string) ($item->client_after_comment ?? ''))
 	: trim((string) ($item->master_after_comment ?? ''));
-$ownCommentLabel = $role === 'master' ? 'Ваш комментарий' : 'Ваш комментарий';
+$ownCommentLabel = 'Ваш комментарий';
 $otherCommentLabel = $role === 'master' ? 'Комментарий клиента' : 'Комментарий мастера';
 $ownReviewLabel = $role === 'master' ? 'Ваш отзыв о клиенте' : 'Ваш отзыв о мастере';
 $otherReviewLabel = $role === 'master' ? 'Отзыв клиента' : 'Отзыв мастера';
 $reviewAction = Route::_('index.php?option=com_orders&task=orders.review');
 $commentAction = Route::_('index.php?option=com_orders&task=orders.commentAfter');
-$ownRating = $ownReview ? (int) $ownReview->rating : 5;
+$ownRating = $ownReview ? (int) $ownReview->rating : 0;
+$defaultRating = $ownRating > 0 ? $ownRating : 5;
 $ownText = $ownReview ? trim((string) ($ownReview->review_text ?? '')) : '';
 $ownAnonymous = $ownReview ? (int) ($ownReview->is_anonymous ?? 0) === 1 : false;
+$feedbackId = (int) ($item->id ?? 0) . '-' . htmlspecialchars($role, ENT_QUOTES, 'UTF-8');
 ?>
 <?php if ($isPast) : ?>
-<div class="order-feedback">
-	<?php if ($otherComment !== '') : ?>
-		<div class="order-comment order-after-comment"><?php echo htmlspecialchars($otherCommentLabel . ': ' . $otherComment); ?></div>
-	<?php endif; ?>
-	<form method="post" action="<?php echo $commentAction; ?>" class="order-feedback-form">
-		<input type="hidden" name="<?php echo $token; ?>" value="1">
-		<input type="hidden" name="id" value="<?php echo (int) $item->id; ?>">
-		<input type="hidden" name="return" value="<?php echo $returnEncoded; ?>">
-		<label class="order-feedback-label" for="after-comment-<?php echo (int) $item->id; ?>-<?php echo htmlspecialchars($role); ?>"><?php echo htmlspecialchars($ownCommentLabel); ?></label>
-		<textarea id="after-comment-<?php echo (int) $item->id; ?>-<?php echo htmlspecialchars($role); ?>" name="after_comment" rows="2" maxlength="500" placeholder="Комментарий к прошедшей записи"><?php echo htmlspecialchars($ownComment); ?></textarea>
-		<button type="submit" class="btn btn-xs btn-default">Сохранить комментарий</button>
-	</form>
-
+<div class="order-feedback vg-ds-order-feedback">
 	<?php if ($otherReview) : ?>
-		<div class="order-review-card">
+	<section class="vg-ds-order-feedback__section" aria-label="<?php echo htmlspecialchars($otherReviewLabel); ?>">
+		<div class="order-review-card vg-ds-review-readonly">
 			<div class="order-review-card__head"><?php echo htmlspecialchars($otherReviewLabel); ?>: <?php echo htmlspecialchars(ReviewHelper::displayName($otherReview)); ?></div>
-			<div class="order-review-card__rating">Оценка: <?php echo number_format((int) $otherReview->rating, 1, '.', ''); ?></div>
+			<div class="order-review-card__rating vg-ds-review-readonly__stars" data-rating="<?php echo (int) $otherReview->rating; ?>" aria-label="Оценка <?php echo (int) $otherReview->rating; ?> из 5"></div>
 			<?php if (trim((string) ($otherReview->review_text ?? '')) !== '') : ?>
 				<div class="order-review-card__text"><?php echo htmlspecialchars((string) $otherReview->review_text); ?></div>
 			<?php endif; ?>
 		</div>
+	</section>
 	<?php endif; ?>
 
-	<form method="post" action="<?php echo $reviewAction; ?>" class="order-feedback-form">
-		<input type="hidden" name="<?php echo $token; ?>" value="1">
-		<input type="hidden" name="id" value="<?php echo (int) $item->id; ?>">
-		<input type="hidden" name="return" value="<?php echo $returnEncoded; ?>">
-		<div class="order-feedback-label"><?php echo htmlspecialchars($ownReviewLabel); ?></div>
-		<label class="order-feedback-inline">Оценка
-			<select name="rating">
-				<?php for ($r = 5; $r >= 1; $r--) : ?>
-					<option value="<?php echo $r; ?>"<?php echo $ownRating === $r ? ' selected' : ''; ?>><?php echo $r; ?></option>
-				<?php endfor; ?>
-			</select>
-		</label>
-		<textarea name="review_text" rows="2" maxlength="1000" placeholder="Текст отзыва"><?php echo htmlspecialchars($ownText); ?></textarea>
-		<label class="order-feedback-inline">
-			<input type="checkbox" name="anonymous" value="1"<?php echo $ownAnonymous ? ' checked' : ''; ?>>
-			Анонимный отзыв
-		</label>
-		<button type="submit" class="z-link review-zlink" style="min-height: 18px;"><?php echo $ownReview ? 'Обновить отзыв' : 'Оставить отзыв'; ?><span></span></button>
-	</form>
+	<section class="vg-ds-order-feedback__section">
+		<form method="post" action="<?php echo $commentAction; ?>" class="order-feedback-form vg-ds-order-feedback__comment">
+			<input type="hidden" name="<?php echo $token; ?>" value="1">
+			<input type="hidden" name="id" value="<?php echo (int) $item->id; ?>">
+			<input type="hidden" name="return" value="<?php echo $returnEncoded; ?>">
+			<h3 class="vg-ds-order-feedback__title"><?php echo htmlspecialchars($ownCommentLabel); ?></h3>
+			<?php if ($otherComment !== '') : ?>
+				<p class="vg-ds-order-feedback__muted"><?php echo htmlspecialchars($otherCommentLabel . ': ' . $otherComment); ?></p>
+			<?php endif; ?>
+			<textarea id="after-comment-<?php echo $feedbackId; ?>" name="after_comment" rows="3" maxlength="500" class="vg-ds-order-feedback__textarea" placeholder="Комментарий к прошедшей записи"><?php echo htmlspecialchars($ownComment); ?></textarea>
+			<button type="submit" class="btn vg-ds-order-feedback__btn-secondary">Сохранить комментарий</button>
+		</form>
+	</section>
+
+	<section class="vg-ds-order-feedback__section vg-ds-order-feedback__section--review">
+		<form method="post" action="<?php echo $reviewAction; ?>" class="order-feedback-form vg-ds-order-feedback__review">
+			<input type="hidden" name="<?php echo $token; ?>" value="1">
+			<input type="hidden" name="id" value="<?php echo (int) $item->id; ?>">
+			<input type="hidden" name="return" value="<?php echo $returnEncoded; ?>">
+			<h3 class="vg-ds-order-feedback__title"><?php echo htmlspecialchars($ownReviewLabel); ?></h3>
+			<fieldset class="vg-ds-rating">
+				<legend class="vg-ds-rating__legend">Оценка</legend>
+				<div class="vg-ds-rating__row">
+					<div class="vg-ds-rating__stars">
+						<?php for ($r = 1; $r <= 5; $r++) : ?>
+						<label class="vg-ds-rating__star">
+							<input type="radio" name="rating" value="<?php echo $r; ?>"<?php echo $defaultRating === $r ? ' checked' : ''; ?> required>
+							<span aria-hidden="true">★</span>
+						</label>
+						<?php endfor; ?>
+					</div>
+					<output class="vg-ds-rating__value" data-vg-rating-out><?php echo number_format($defaultRating, 1, '.', ''); ?></output>
+				</div>
+			</fieldset>
+			<label class="vg-ds-order-feedback__label" for="review-text-<?php echo $feedbackId; ?>">Текст отзыва</label>
+			<textarea id="review-text-<?php echo $feedbackId; ?>" name="review_text" rows="3" maxlength="1000" class="vg-ds-order-feedback__textarea" placeholder="Расскажите о визите"><?php echo htmlspecialchars($ownText); ?></textarea>
+			<label class="vg-ds-order-feedback__checkbox">
+				<input type="checkbox" name="anonymous" value="1"<?php echo $ownAnonymous ? ' checked' : ''; ?>>
+				Анонимный отзыв
+			</label>
+			<button type="submit" class="btn vg-ds-order-feedback__btn-primary"><?php echo $ownReview ? 'Обновить отзыв' : 'Оставить отзыв'; ?></button>
+		</form>
+	</section>
 </div>
 <?php endif; ?>
