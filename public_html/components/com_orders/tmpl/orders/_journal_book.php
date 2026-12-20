@@ -64,6 +64,9 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		color: #555;
 		box-shadow: none;
 	}
+	.journal-book-root--modal {
+		margin-bottom: 18px;
+	}
 	.journal-book-root--modal .journal-book-launcher {
 		margin-top: 18px;
 		display: flex;

@@ -5172,6 +5172,12 @@ body#home .home-search-links a.homepage-link-btn:focus {
 }
 
 /* System notices: keep markup, refresh the chrome. */
+#system-message,
+#system-message-container,
+#system-message-container #system-message {
+  background: #fff !important;
+}
+
 #system-message-container #system-message > .alert,
 #system-message-container > .alert {
   position: relative;

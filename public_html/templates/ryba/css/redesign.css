@@ -175,8 +175,9 @@ html body #prof:hover {
 
 /* ---------- header: desktop ---------- */
 html body .header--desktop,
-html body .header--desktop.scrolled {
-  background: rgba(247, 245, 239, .92);
+html body .header--desktop.scrolled,
+html body .header.header--desktop.single-header.no_shadow {
+  background: #fff;
   box-shadow: none;
   border: 0;
 }

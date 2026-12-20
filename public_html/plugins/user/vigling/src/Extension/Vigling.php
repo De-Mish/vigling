@@ -144,8 +144,8 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
             UserProfileExtraFieldsHelper::setPhonePublicIfAbsent($userId);
         }
         $this->restoreOrphanedAvatar($userId);
+        $this->saveProfileWebsiteFromPost($userId);
         $this->saveProfileWebsiteToLinkField($userId);
-        $this->validateProfileWebsite($userId);
 
         $jform = $this->getPostedJform();
         $this->saveNotifyChoicesFromPost($userId);
@@ -760,6 +760,80 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
         return (bool) preg_match('#^https?://[^\s<>"{}|\\\\^`[\]]+$#iu', $val);
     }
 
+    private function saveProfileWebsiteFromPost(int $userId): void
+    {
+        $profile = isset($_POST['jform']['profile']) && \is_array($_POST['jform']['profile'])
+            ? $_POST['jform']['profile']
+            : [];
+        if (!\array_key_exists('website', $profile)) {
+            return;
+        }
+        $val = trim((string) ($profile['website'] ?? ''));
+        if (mb_strlen($val) > 500) {
+            $val = mb_substr($val, 0, 500);
+        }
+        if ($val !== '' && !$this->isValidProfileWebsite($val)) {
+            try {
+                Factory::getApplication()->enqueueMessage(
+                    'Сайт или соцсеть: укажите корректную ссылку (http:// или https://).',
+                    'warning'
+                );
+            } catch (\Throwable $ignored) {
+            }
+
+            return;
+        }
+
+        try {
+            $db = Factory::getContainer()->get(DatabaseInterface::class);
+            $db->setQuery(
+                $db->getQuery(true)
+                    ->delete($db->quoteName('#__user_profiles'))
+                    ->where($db->quoteName('user_id') . ' = ' . $userId)
+                    ->where($db->quoteName('profile_key') . ' = ' . $db->quote('profile.website'))
+            )->execute();
+
+            if ($val === '') {
+                return;
+            }
+
+            $order = 1;
+            $db->setQuery(
+                $db->getQuery(true)
+                    ->select('MAX(' . $db->quoteName('ordering') . ')')
+                    ->from($db->quoteName('#__user_profiles'))
+                    ->where($db->quoteName('user_id') . ' = ' . $userId)
+            );
+            $maxOrder = (int) $db->loadResult();
+            if ($maxOrder > 0) {
+                $order = $maxOrder + 1;
+            }
+
+            $db->setQuery(
+                $db->getQuery(true)
+                    ->insert($db->quoteName('#__user_profiles'))
+                    ->columns([
+                        $db->quoteName('user_id'),
+                        $db->quoteName('profile_key'),
+                        $db->quoteName('profile_value'),
+                        $db->quoteName('ordering'),
+                    ])
+                    ->values(
+                        $userId . ', '
+                        . $db->quote('profile.website') . ', '
+                        . $db->quote(json_encode($val)) . ', '
+                        . $order
+                    )
+            )->execute();
+        } catch (\Throwable $e) {
+            Log::add(
+                'Vigling profile website save failed for user_id=' . $userId . ': ' . $e->getMessage(),
+                Log::ERROR,
+                'plg_user_vigling'
+            );
+        }
+    }
+
     private function saveProfileWebsiteToLinkField(int $userId): void
     {
         $profile = isset($_POST['jform']['profile']) && \is_array($_POST['jform']['profile'])
@@ -808,44 +882,6 @@ final class Vigling extends CMSPlugin implements SubscriberInterface
         } catch (\Throwable $e) {
             Log::add(
                 'Vigling profile website link field save failed for user_id=' . $userId . ': ' . $e->getMessage(),
-                Log::ERROR,
-                'plg_user_vigling'
-            );
-        }
-    }
-
-    private function validateProfileWebsite(int $userId): void
-    {
-        $profile = isset($_POST['jform']['profile']) && \is_array($_POST['jform']['profile'])
-            ? $_POST['jform']['profile']
-            : [];
-        if (!\array_key_exists('website', $profile)) {
-            return;
-        }
-        $val = trim((string) ($profile['website'] ?? ''));
-        if ($val === '') {
-            return;
-        }
-        if ($this->isValidProfileWebsite($val)) {
-            return;
-        }
-
-        try {
-            $db = Factory::getContainer()->get(DatabaseInterface::class);
-            $db->setQuery(
-                $db->getQuery(true)
-                    ->delete($db->quoteName('#__user_profiles'))
-                    ->where($db->quoteName('user_id') . ' = ' . $userId)
-                    ->where($db->quoteName('profile_key') . ' = ' . $db->quote('profile.website'))
-            )->execute();
-
-            Factory::getApplication()->enqueueMessage(
-                'Сайт или соцсеть: укажите корректную ссылку (http:// или https://).',
-                'warning'
-            );
-        } catch (\Throwable $e) {
-            Log::add(
-                'Vigling profile website validation failed for user_id=' . $userId . ': ' . $e->getMessage(),
                 Log::ERROR,
                 'plg_user_vigling'
             );

@@ -61,15 +61,9 @@ RewriteRule ^([0-9]+)$ /index.php?option=com_users&view=profile&user_id=$1 [END,
 
 	# Application install guide page alias
 	RewriteRule ^priloshenie/?$ index.php?option=com_content&view=featured&app_install_guide=1 [QSA,L]
-	RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
-	RewriteCond %{QUERY_STRING} (^|&)contacts_page=1(&|$) [NC]
-	RewriteCond %{QUERY_STRING} (^|&)view=featured(&|$) [NC]
-	RewriteRule ^index\.php$ https://vigling.ru/component [R=301,L]
 	RewriteCond %{THE_REQUEST} \s/+component/content[\s?] [NC]
-	RewriteRule ^component/content/?$ https://vigling.ru/component [R=301,L]
-	RewriteRule ^component/?$ index.php?option=com_content&view=featured&contacts_page=1 [L]
-	RewriteCond %{THE_REQUEST} \s/+kontakty[\s?] [NC]
-	RewriteRule ^kontakty/?$ https://vigling.ru/component [R=301,L]
+	RewriteRule ^component/content/?$ /component [R=301,L]
+	RewriteRule ^(?:component|kontakty)/?$ index.php?option=com_content&view=featured&contacts_page=1&Itemid=171 [L,QSA]
 	RewriteRule ^privacy-policy/?$ index.php?option=com_content&view=featured&privacy_page=1 [QSA,L]
 
 	# RewriteBase /

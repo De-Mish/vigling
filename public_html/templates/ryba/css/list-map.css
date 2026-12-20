@@ -147,7 +147,8 @@ span.vg-list-map__card-name {
   padding: 0 28px;
   border: 0;
   border-radius: var(--vg-radius-pill);
-  background: var(--vg-gold);
+  background: #fff;
+  border: 1px solid var(--rd-line, #e6e4df);
   color: var(--vg-ink);
   font-family: var(--rd-font);
   font-size: 14px;
