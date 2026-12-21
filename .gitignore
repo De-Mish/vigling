@@ -21,12 +21,20 @@ firebase-credentials.json
 
 # Изображения (ВСЕ, кроме icons)
 *.jpg
+!design-reference/materio-bootstrap/upstream/**
 *.jpeg
+!design-reference/materio-bootstrap/upstream/**
 *.png
+!design-reference/materio-bootstrap/upstream/
+!design-reference/materio-bootstrap/upstream/**
 *.gif
+!design-reference/materio-bootstrap/upstream/**
 *.svg
+!design-reference/materio-bootstrap/upstream/**
 *.webp
+!design-reference/materio-bootstrap/upstream/**
 *.ico
+!design-reference/materio-bootstrap/upstream/**
 *.bmp
 *.tiff
 *.tif
@@ -36,6 +44,9 @@ firebase-credentials.json
 # ВОЗВРАЩАЕМ ИКОНКИ (исключение из правила выше)
 !public_html/icons/
 !public_html/icons/**
+
+# Materio design reference (full upstream kit; not deployed to public_html)
+design-reference/materio-bootstrap/upstream/node_modules/
 
 # Видео
 *.mp4
