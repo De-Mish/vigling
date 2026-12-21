@@ -10,7 +10,7 @@
 
 /* ---------- base ---------- */
 html body {
-  background: #fff;
+  background: var(--rd-bg);
   color: var(--rd-ink);
   font-family: var(--rd-font);
   font-size: var(--vg-text-body);
@@ -177,9 +177,10 @@ html body #prof:hover {
 html body .header--desktop,
 html body .header--desktop.scrolled,
 html body .header.header--desktop.single-header.no_shadow {
-  background: #fff;
-  box-shadow: none;
+  background: var(--vg-paper);
+  box-shadow: var(--vg-shadow-materio);
   border: 0;
+  border-bottom: 1px solid var(--vg-card-border);
 }
 
 html body .header--desktop .header__menu {
@@ -194,7 +195,7 @@ html body .header--desktop .header__menu .nav > li > a {
   letter-spacing: 0;
   height: 40px;
   padding: 0 18px;
-  background: transparent;
+  background: var(--rd-fill);
   border: 0;
   box-shadow: none;
   color: var(--rd-ink2);
@@ -232,9 +233,10 @@ html body .header--desktop .header__logo-img {
   html body .header--mobile,
   html body .header--mobile.scrolled,
   html body .header--mobile.menu-open {
-    background: #fff;
-    box-shadow: none;
+    background: var(--vg-paper);
+    box-shadow: var(--vg-shadow-materio);
     border: 0;
+    border-bottom: 1px solid var(--vg-card-border);
   }
 
   html body .header-mobile__bar {
@@ -367,7 +369,7 @@ html body :is(#content, #home-feed) .category .category__item {
   margin: 0 0 16px !important;
   padding: 0 !important;
   background: var(--rd-card) !important;
-  border: 0 !important;
+  border: 1px solid var(--vg-card-border) !important;
   border-radius: var(--rd-r-card) !important;
   box-shadow: var(--rd-sh) !important;
   overflow: visible !important;

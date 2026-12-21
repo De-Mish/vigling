@@ -62,7 +62,7 @@
   --rd-r-card: var(--vg-radius-card);
   --rd-r-input: var(--vg-radius-control);
   --rd-r-pill: var(--vg-radius-pill);
-  --rd-sh: var(--vg-shadow);
+  --rd-sh: var(--vg-shadow-materio);
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
