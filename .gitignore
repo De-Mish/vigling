@@ -21,20 +21,12 @@ firebase-credentials.json
 
 # Изображения (ВСЕ, кроме icons)
 *.jpg
-!design-reference/materio-bootstrap/upstream/**
 *.jpeg
-!design-reference/materio-bootstrap/upstream/**
 *.png
-!design-reference/materio-bootstrap/upstream/
-!design-reference/materio-bootstrap/upstream/**
 *.gif
-!design-reference/materio-bootstrap/upstream/**
 *.svg
-!design-reference/materio-bootstrap/upstream/**
 *.webp
-!design-reference/materio-bootstrap/upstream/**
 *.ico
-!design-reference/materio-bootstrap/upstream/**
 *.bmp
 *.tiff
 *.tif

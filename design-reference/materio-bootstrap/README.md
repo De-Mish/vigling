@@ -4,15 +4,18 @@
 **License:** MIT (see `LICENSE` in this folder and `upstream/LICENSE`).  
 **Use on vigling:** reference only — patterns are ported into `public_html/templates/ryba/css/` (nothing here is served from production).
 
-## Layout
+## What is vendored (design rules only)
 
-| Path | Contents |
+| Path | Purpose |
 | --- | --- |
-| `upstream/` | Full upstream template snapshot (HTML, SCSS, JS, assets). No `node_modules`. |
-| `LICENSE` | MIT notice retained for derivatives |
-| This file | Vigling-specific notes |
+| `upstream/scss/` | SCSS variables, Bootstrap extended components, layout/menu — primary reference |
+| `upstream/assets/vendor/css/`, `upstream/assets/css/` | Compiled CSS shipped with the template |
+| `upstream/fonts/` | Font assets referenced by the kit (if present) |
+| `upstream/package.json` | Upstream version pin |
 
-Pinned upstream version is recorded in `upstream/package.json` (currently 3.x).
+**Not included:** demo **images** (`assets/img/` omitted intentionally). Demo HTML may reference missing images; use SCSS/CSS for visual rules.
+
+No `node_modules/` in git.
 
 ## What we ported into the live site
 
@@ -25,15 +28,17 @@ Pinned upstream version is recorded in `upstream/package.json` (currently 3.x).
 - Do not load Google Fonts or third-party demo scripts from Materio pages on vigling.ru
 - Do not run `npm install` / Gulp on production hosting
 
-## Optional local preview of the reference kit
+## Optional local rebuild (full upstream demo)
+
+Clone ThemeSelection’s repo or run in `upstream/` after `npm install` if you need images and live demos:
 
 ```bash
 cd design-reference/materio-bootstrap/upstream
-npm install   # or yarn
+npm install
 npm run serve
 ```
 
-Open the URL printed by BrowserSync. Keep `node_modules/` local only (git-ignored).
+That pulls/builds assets locally; keep `node_modules/` out of vigling git.
 
 ## Attribution
 

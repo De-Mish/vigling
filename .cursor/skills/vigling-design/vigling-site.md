@@ -17,7 +17,7 @@ See live values in `public_html/templates/ryba/css/design-tokens.css`.
 5. `mobile-redesign.css`
 6. `ui-templates.css`, `home-feed.css`, `a11y.css`, etc.
 
-Design reference kit (not deployed): `design-reference/materio-bootstrap/` (full upstream snapshot in `upstream/`).
+Design reference kit (not deployed): `design-reference/materio-bootstrap/upstream/` — SCSS/CSS only; no demo images.
 
 Profile views may inject large inline `<style>` blocks — new global overrides may need tail `<link>` tags in `html/com_users/profile/*.php` **only when** head cascade is insufficient (prefer fixing token layer first).
 
