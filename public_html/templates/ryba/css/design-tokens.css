@@ -6,6 +6,11 @@
   --vg-radius-card: 12px;
   --vg-radius-control: 8px;
   --vg-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  /* Materio-inspired neutrals (reference: design-reference/materio-bootstrap/) */
+  --vg-paper: #ffffff;
+  --vg-body-bg: #f4f5fa;
+  --vg-card-border: rgba(46, 38, 61, 0.08);
+  --vg-shadow-materio: 0 2px 8px rgba(46, 38, 61, 0.08);
   --vg-gutter: 16px;
 
   --vg-space-1: 4px;
@@ -46,10 +51,10 @@
   --rd-ink: var(--vg-ink);
   --rd-ink2: #444444;
   --rd-mute: var(--vg-text-secondary);
-  --rd-bg: #ffffff;
-  --rd-card: #ffffff;
-  --rd-line: #e6e4df;
-  --rd-fill: #f3f1ec;
+  --rd-bg: var(--vg-body-bg);
+  --rd-card: var(--vg-paper);
+  --rd-line: #d5d4d8;
+  --rd-fill: #ececed;
   --rd-ok: var(--vg-success);
   --rd-ok-soft: var(--vg-success-bg);
   --rd-hot: #c2410c;
@@ -57,7 +62,7 @@
   --rd-r-card: var(--vg-radius-card);
   --rd-r-input: var(--vg-radius-control);
   --rd-r-pill: var(--vg-radius-pill);
-  --rd-sh: var(--vg-shadow);
+  --rd-sh: var(--vg-shadow-materio);
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 

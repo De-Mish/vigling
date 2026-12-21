@@ -37,6 +37,9 @@ firebase-credentials.json
 !public_html/icons/
 !public_html/icons/**
 
+# Materio design reference (full upstream kit; not deployed to public_html)
+design-reference/materio-bootstrap/upstream/node_modules/
+
 # Видео
 *.mp4
 *.avi
