@@ -4,11 +4,6 @@
  * No html body.vg-theme-materio wrappers, no !important overrides of existing rules.
  */
 
-/* White-canvas pages keep the page background white (e.g. single master profile). */
-html body.vg-white-canvas {
-  background-color: var(--vg-paper);
-}
-
 /* Content / home-feed areas are always transparent — their own cards carry the surface. */
 html body #content,
 html body #home-feed {
