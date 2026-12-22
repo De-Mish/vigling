@@ -318,11 +318,88 @@ html body .quick-auth-form input:focus {
 html body .footer {
   background: transparent;
   color: var(--rd-mute);
+  padding: 12px 0 10px;
+  box-shadow: none;
+  border-top: 1px solid var(--rd-line);
+}
+
+html body .footer > .container {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: var(--vg-gutter, 16px);
+  padding-right: var(--vg-gutter, 16px);
+}
+
+html body .footer > .container:first-child {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html body .footer > .container:first-child .clearFloat {
+  display: none;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+html body .footer .footer__menu {
+  float: none;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 2px 20px;
+  max-height: calc(2 * 1.25rem);
+  line-height: 1.25;
+  overflow: hidden;
+}
+
+html body .footer .footer__menu li {
+  display: inline-block;
+  margin: 0;
+}
+
+html body .footer .footer__menu li a {
+  line-height: 1.25;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+html body .footer .copy {
+  margin-top: 6px;
+  line-height: 1.25;
 }
 
 html body .footer a {
   color: var(--rd-ink2);
   font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  html body .footer {
+    padding-top: 12px !important;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html body .footer .footer__menu {
+    display: flex !important;
+    float: none !important;
+    text-align: left;
+    margin-bottom: 0 !important;
+  }
+
+  html body .footer .footer__menu li {
+    display: inline-block !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  html body .footer .footer__menu li a {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
 }
 
 html body :is(h1, h2, h3, h4, h5) {
