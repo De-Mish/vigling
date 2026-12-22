@@ -5,7 +5,7 @@
   --vg-radius-pill: 999px;
   --vg-radius-card: 12px;
   --vg-radius-control: 8px;
-  --vg-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  --vg-shadow: none;
   --vg-gutter: 16px;
 
   --vg-space-1: 4px;
@@ -25,7 +25,7 @@
   --vg-line-micro: 16px;
 
   --vg-text-secondary: #595959;
-  --vg-border-subtle: rgba(17, 17, 17, 0.12);
+  --vg-border-subtle: rgba(17, 17, 17, 0.08);
   --vg-gold-pressed: #e8b92f;
 
   --vg-info: #1d4ed8;
@@ -46,10 +46,11 @@
   --rd-ink: var(--vg-ink);
   --rd-ink2: #444444;
   --rd-mute: var(--vg-text-secondary);
-  --rd-bg: #ffffff;
-  --rd-card: #ffffff;
-  --rd-line: #e6e4df;
-  --rd-fill: #f3f1ec;
+  --rd-bg: #F5F5F5;
+  --rd-card: #FFFFFF;
+  --rd-line: rgba(17, 17, 17, 0.08);
+  --rd-border: rgba(17, 17, 17, 0.08);
+  --rd-fill: #EEEEEE;
   --rd-ok: var(--vg-success);
   --rd-ok-soft: var(--vg-success-bg);
   --rd-hot: #c2410c;
@@ -57,7 +58,8 @@
   --rd-r-card: var(--vg-radius-card);
   --rd-r-input: var(--vg-radius-control);
   --rd-r-pill: var(--vg-radius-pill);
-  --rd-sh: var(--vg-shadow);
+  --rd-sh: none;
+  --rd-shadow-sm: none;
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -68,6 +70,14 @@ html {
 html body {
   overflow-x: clip;
   max-width: 100%;
+}
+
+html body .modal-content,
+html body .pwa-install-card,
+html body .review__master-body-item {
+  background: var(--rd-card);
+  border: 1px solid var(--rd-line);
+  box-shadow: none;
 }
 
 /* Primary pill buttons: one gold, one fully-round radius. */
@@ -581,7 +591,7 @@ html body .appointments-page .appointments-modes a.is-active {
   background-image: none !important;
   border: 0 !important;
   color: var(--vg-ink) !important;
-  box-shadow: var(--vg-shadow);
+  box-shadow: none;
   font-weight: 600 !important;
 }
 

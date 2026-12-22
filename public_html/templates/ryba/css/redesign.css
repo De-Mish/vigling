@@ -6,16 +6,22 @@
 
 :root {
   --rd-sh-btn: none;
+  --rd-shadow-sm: none;
 }
 
 /* ---------- base ---------- */
 html body {
-  background: #fff;
+  background: var(--rd-bg);
   color: var(--rd-ink);
   font-family: var(--rd-font);
   font-size: var(--vg-text-body);
   line-height: var(--vg-line-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Gray canvas on homepage, four list sections, and LK (see index.php vg-white-canvas). */
+html body.vg-white-canvas :is(#content, #content.content__single, #home-feed, #easyprofile, .category, .list-page, main, .wrapper) {
+  background: var(--rd-bg);
 }
 
 html body h1,
@@ -264,7 +270,8 @@ html body .header--desktop .header__logo-img {
     gap: 4px;
     background: var(--rd-card);
     border-radius: 50%;
-    box-shadow: var(--rd-sh);
+    box-shadow: none;
+    border: 1px solid var(--rd-line);
   }
 
   html body .header-mobile__toggle-bar {
@@ -367,9 +374,9 @@ html body :is(#content, #home-feed) .category .category__item {
   margin: 0 0 16px !important;
   padding: 0 !important;
   background: var(--rd-card) !important;
-  border: 0 !important;
+  border: 1px solid var(--rd-line) !important;
   border-radius: var(--rd-r-card) !important;
-  box-shadow: var(--rd-sh) !important;
+  box-shadow: none !important;
   overflow: visible !important;
 }
 
@@ -416,7 +423,7 @@ html body :is(#content, #home-feed) .category .category__item .category__item-ma
   background-color: var(--rd-card);
   background-size: cover;
   background-position: center;
-  box-shadow: 0 2px 8px rgba(23, 21, 15, .18) !important;
+  box-shadow: none !important;
   z-index: 2;
   grid-area: auto;
 }
@@ -1312,7 +1319,8 @@ html body #content .vg-list-map {
     overscroll-behavior: contain;
     background: var(--rd-card);
     border-radius: 24px 24px 0 0;
-    box-shadow: 0 -12px 40px rgba(23, 21, 15, .18);
+    box-shadow: none;
+    border-top: 1px solid var(--rd-line);
     transform: translateY(105%);
     visibility: hidden;
     transition: transform .25s ease, visibility 0s linear .25s;
@@ -1761,8 +1769,8 @@ html body #zapis .zapis__course-lesson-card {
   padding: 14px;
   border: 1px solid var(--rd-border);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--rd-shadow-sm, 0 2px 8px rgba(17, 17, 17, 0.06));
+  background: var(--rd-card);
+  box-shadow: none;
 }
 html body #zapis .zapis__course-lesson-title {
   margin: 0 0 8px;
@@ -1967,9 +1975,10 @@ html body section.master__about > .container {
    ========================================================================== */
 
 html body #zapis .modal-content {
-  border: 0;
+  border: 1px solid var(--rd-line);
   border-radius: 24px;
-  box-shadow: 0 24px 60px rgba(23, 21, 15, .25);
+  background: var(--rd-card);
+  box-shadow: none;
 }
 html body #zapis .calc__body h2 {
   font-size: 22px;
@@ -2286,8 +2295,9 @@ html body #easyprofile.view_profile .view_profile-header {
   margin: 0 0 16px !important;
   padding: 20px !important;
   background: var(--rd-card) !important;
+  border: 1px solid var(--rd-line);
   border-radius: var(--rd-r-card);
-  box-shadow: var(--rd-sh);
+  box-shadow: none;
 }
 html body #easyprofile.view_profile .jsn-p-title h3 {
   font-size: 28px;
@@ -2320,7 +2330,8 @@ html body #easyprofile.view_profile .rd-lk-tile {
   min-width: 0;
   padding: 14px 16px;
   border-radius: 16px;
-  background: var(--rd-fill);
+  background: var(--rd-card);
+  border: 1px solid var(--rd-line);
   color: var(--rd-ink) !important;
   text-decoration: none !important;
 }
@@ -2874,9 +2885,10 @@ html body #zapis .screen4 .btn-fin {
    ========================================================================== */
 
 html body #zapis-reschedule .modal-content {
-  border: 0;
+  border: 1px solid var(--rd-line);
   border-radius: 24px;
-  box-shadow: 0 24px 60px rgba(23, 21, 15, .25);
+  background: var(--rd-card);
+  box-shadow: none;
 }
 html body #zapis-reschedule .modal-header {
   border-bottom: 0;
@@ -4747,12 +4759,11 @@ html body #content .view_profile-tabs .service__item--readonly > .price {
 html body .appointments-cards .appointments-card,
 html body #easyprofile #jsn_zapisi .appointments-page .appointments-cards .appointments-card {
   --blk: var(--rd-accent-d, #E9B72A);
-  --blk-soft: var(--rd-accent-soft, #FFF5D1);
   padding: 14px 16px 16px !important;
-  border: 0 !important;
+  border: 1px solid var(--rd-line) !important;
   border-left: 5px solid var(--blk) !important;
   border-radius: var(--rd-r-card, 20px) !important;
-  background: var(--blk-soft) !important;
+  background: var(--rd-card) !important;
   box-shadow: none !important;
 }
 html body .appointments-cards .appointments-card + .appointments-card,

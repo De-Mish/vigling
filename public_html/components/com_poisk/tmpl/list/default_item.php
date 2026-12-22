@@ -165,7 +165,7 @@ $servicePriceLabel = $servicePrice > 0 ? number_format($servicePrice, 0, '.', ' 
 			
 			<?php if (!empty($stocks)) : ?>
 			<div class="category__content-info-list category__content-info-list--stocks" style="margin-left: -95px; padding-left: 0; clear: both; padding-top: 12px;">
-				<button style="color:green; font-weight:bold; background-color:#fff; border-radius:5px; margin-bottom:10px; border:1px solid green; padding:4px 12px;">Акции</button>
+				<button style="color:green; font-weight:bold; background-color:var(--rd-card); border-radius:5px; margin-bottom:10px; border:1px solid green; padding:4px 12px;">Акции</button>
 				<ul style="line-height: 1.6; padding-left: 0; margin-left: 0;">
 					<?php foreach ($stocks as $stock) : 
 						$serviceName = $getFullServiceName($item->id, $stock['cat_id'], $stock['tag_id']);
