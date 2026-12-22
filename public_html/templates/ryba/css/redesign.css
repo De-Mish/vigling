@@ -1315,7 +1315,8 @@ html body #content .vg-list-map {
     overscroll-behavior: contain;
     background: var(--rd-card);
     border-radius: 24px 24px 0 0;
-    box-shadow: 0 -12px 40px rgba(23, 21, 15, .18);
+    box-shadow: none;
+    border-top: 1px solid var(--rd-line);
     transform: translateY(105%);
     visibility: hidden;
     transition: transform .25s ease, visibility 0s linear .25s;
@@ -1972,7 +1973,7 @@ html body section.master__about > .container {
 html body #zapis .modal-content {
   border: 0;
   border-radius: 24px;
-  box-shadow: 0 24px 60px rgba(23, 21, 15, .25);
+  box-shadow: 0 4px 20px rgba(23, 21, 15, 0.08);
 }
 html body #zapis .calc__body h2 {
   font-size: 22px;
@@ -2879,7 +2880,7 @@ html body #zapis .screen4 .btn-fin {
 html body #zapis-reschedule .modal-content {
   border: 0;
   border-radius: 24px;
-  box-shadow: 0 24px 60px rgba(23, 21, 15, .25);
+  box-shadow: 0 4px 20px rgba(23, 21, 15, 0.08);
 }
 html body #zapis-reschedule .modal-header {
   border-bottom: 0;
