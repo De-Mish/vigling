@@ -50,17 +50,17 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		width: 100%;
 		margin: 0;
 		padding: 6px 2px;
-		border: 1px solid var(--rd-line);
+		border: 1px solid #e0e0e0;
 		border-radius: 6px;
-		background: var(--rd-card);
+		background: #fff;
 		color: #111;
 		font-size: 12px;
 		line-height: 1.4;
 		cursor: pointer;
 	}
 	#journal-calendar .btn-select.is-picked {
-		background: var(--rd-fill);
-		border-color: var(--rd-line);
+		background: #e4e4e4;
+		border-color: #d0d0d0;
 		color: #555;
 		box-shadow: none;
 	}
@@ -100,10 +100,9 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		box-sizing: border-box;
 		margin: 0;
 		padding: 18px 16px 20px;
-		background: var(--rd-card);
-		border: 1px solid var(--rd-line);
+		background: #fff;
 		border-radius: 16px 16px 0 0;
-		box-shadow: var(--rd-sh);
+		box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.18);
 	}
 	.journal-book-modal__close {
 		position: absolute;
@@ -116,7 +115,7 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		padding: 0;
 		border: 0;
 		border-radius: 50%;
-		background: var(--rd-fill);
+		background: #eef0f3;
 		color: #111;
 		font-size: 22px;
 		line-height: 36px;

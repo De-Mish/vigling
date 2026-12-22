@@ -66,9 +66,9 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		justify-content: center;
 		min-height: 32px;
 		padding: 4px 14px;
-		border: 1px solid var(--rd-line);
+		border: 1px solid #d8d8d8;
 		border-radius: 999px;
-		background: var(--rd-card);
+		background: #fff;
 		color: #222;
 		font-size: 13px;
 		font-weight: 600;
@@ -92,7 +92,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		display: inline-flex;
 		gap: 4px;
 		padding: 4px;
-		background: var(--rd-fill);
+		background: #f3f3f3;
 		border-radius: 999px;
 	}
 	.appointments-page .appointments-modes a {
@@ -109,7 +109,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page .appointments-modes a.is-active {
 		background: var(--vg-gold, #f7cc53);
 		color: var(--vg-ink, #111);
-		box-shadow: var(--rd-sh);
+		box-shadow: var(--vg-shadow, 0 3px 10px rgba(0, 0, 0, 0.08));
 		font-weight: 600;
 	}
 	.appointments-page .appointments-sr-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -117,8 +117,8 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page .appointments-people { display: flex; flex-direction: column; gap: 2px; }
 	.appointments-page .journal-card {
 		margin-top: 18px;
-		background: var(--rd-card);
-		border: 1px solid var(--rd-line);
+		background: #fff;
+		border: 1px solid #e2e2e2;
 		border-radius: 14px;
 		padding: 18px;
 	}
@@ -155,7 +155,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		padding: 11px 12px;
 		border: 1px dashed #d3d3d3;
 		border-radius: 10px;
-		background: var(--rd-fill);
+		background: #fafafa;
 		color: #444;
 	}
 	.appointments-page .journal-submit-wrap { margin-left: auto; }
@@ -218,9 +218,9 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page .appointments-month-nav a {
 		min-width: 40px;
 		height: 36px;
-		border: 1px solid var(--rd-line);
+		border: 1px solid #bbb;
 		border-radius: 8px;
-		background: var(--rd-card);
+		background: #fff;
 		font-size: 22px;
 		line-height: 1;
 		display: inline-flex;
@@ -232,25 +232,25 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page .appointments-cal {
 		display: grid;
 		grid-template-columns: repeat(7, minmax(0, 1fr));
-		border: 1px solid var(--rd-line);
+		border: 1px solid #ececec;
 		border-radius: 12px;
 		overflow: hidden;
-		background: var(--rd-card);
+		background: #fff;
 	}
 	.appointments-page .appointments-cal__dow {
 		padding: 10px 6px;
 		text-align: center;
 		font-size: 12px;
 		color: #888;
-		background: var(--rd-fill);
-		border-bottom: 1px solid var(--rd-line);
+		background: #fafafa;
+		border-bottom: 1px solid #ececec;
 	}
 	.appointments-page .appointments-cal__day {
 		min-height: 86px;
 		padding: 8px 8px 10px;
-		border-right: 1px solid var(--rd-line);
-		border-bottom: 1px solid var(--rd-line);
-		background: var(--rd-card);
+		border-right: 1px solid #f0f0f0;
+		border-bottom: 1px solid #f0f0f0;
+		background: #fff;
 		text-align: left;
 		cursor: pointer;
 		color: inherit;
@@ -286,7 +286,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	}
 	.appointments-page .appointments-cal__day.is-today { background: #fff8df; }
 	.appointments-page .appointments-cal__day.is-past,
-	.appointments-page .appointments-cal__day.is-other { color: #9a9a9a; background: var(--rd-bg); }
+	.appointments-page .appointments-cal__day.is-other { color: #9a9a9a; background: #f7f7f7; }
 	.appointments-page .appointments-cal__day.is-other { color: #b0b0b0; }
 	.appointments-page .appointments-day-panel { display: none; }
 	.appointments-page .appointments-day-panel.is-open { display: block; }
@@ -306,10 +306,9 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		z-index: 1030;
 		width: min(1180px, calc(100% - 24px));
 		max-height: calc(100vh - 24px);
-		background: var(--rd-card);
-		border: 1px solid var(--rd-line);
+		background: #fff;
 		border-radius: 12px;
-		box-shadow: var(--rd-sh);
+		box-shadow: 0 10px 40px rgba(0,0,0,.22);
 		overflow: auto;
 	}
 	.appointments-page.is-day-open .appointments-day-backdrop,
@@ -324,7 +323,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		margin: 8px 8px 0 0;
 		border: 0;
 		border-radius: 50%;
-		background: var(--rd-fill);
+		background: #f3f3f3;
 		font-size: 26px;
 		line-height: 1;
 		cursor: pointer;
@@ -342,7 +341,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.com_orders .orders-table .orders-row--course-details.is-open { display: table-row; }
 	.com_orders .orders-table .course-meta { font-size: 13px; color: #666; margin-top: 4px; }
 	.com_orders .orders-table .course-participants { display: grid; gap: 12px; }
-	.com_orders .orders-table .course-participant { border: 1px solid #ece4b6; border-radius: 10px; padding: 12px; background: var(--rd-card); }
+	.com_orders .orders-table .course-participant { border: 1px solid #ece4b6; border-radius: 10px; padding: 12px; background: #fff; }
 	.com_orders .orders-table .course-participant-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
 	.com_orders .orders-table .course-participant-name { font-weight: 600; }
 	.com_orders .orders-table .course-participant-time { color: #555; }
@@ -382,11 +381,11 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		flex-direction: column;
 		flex-wrap: nowrap;
 		width: 100%;
-		border: 1px solid var(--rd-line);
+		border: 1px solid #d9d9d9;
 		border-radius: 12px;
 		padding: 12px;
-		background: var(--rd-card);
-		box-shadow: var(--rd-sh);
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 		box-sizing: border-box;
 	}
 	.appointments-page .appointments-card > * {
@@ -507,7 +506,7 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page .appointments-card__participants { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #ececec; }
 	.appointments-page .appointments-card__participants.is-open { display: block; }
 	.appointments-page .course-participants { display: grid; gap: 12px; }
-	.appointments-page .course-participant { border: 1px solid #ece4b6; border-radius: 10px; padding: 12px; background: var(--rd-card); }
+	.appointments-page .course-participant { border: 1px solid #ece4b6; border-radius: 10px; padding: 12px; background: #fff; }
 	.appointments-page .course-participant-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
 	.appointments-page .course-participant-name { font-weight: 600; }
 	.appointments-page .course-participant-time { color: #555; }
@@ -520,12 +519,12 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.com_orders.orders-list--clients .orders-table tbody { display: block; }
 	.com_orders.orders-list--clients .orders-table .orders-row {
 		display: block;
-		border: 1px solid var(--rd-line);
+		border: 1px solid #d9d9d9;
 		border-radius: 12px;
 		margin-bottom: 14px;
 		padding: 12px;
-		background: var(--rd-card);
-		box-shadow: var(--rd-sh);
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 	}
 	.com_orders.orders-list--clients .orders-table .orders-row td {
 		display: grid;
@@ -597,9 +596,9 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		align-items: center;
 		justify-content: center;
 		gap: 4px;
-		border: 1px solid var(--rd-line);
+		border: 1px solid #e2e2e2;
 		border-radius: 12px;
-		background: var(--rd-card);
+		background: #fff;
 		color: #111;
 		text-decoration: none;
 		line-height: 1.15;
