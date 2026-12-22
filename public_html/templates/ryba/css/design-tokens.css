@@ -1,12 +1,13 @@
 :root {
-  /* Warm marketplace system (cream + honey gold); rd-* is canonical, vg-* aliases for legacy rules. */
-  --rd-bg: #F7F5EF;
+  /* Sitewide canvas: gray page (#F5F5F5), white blocks (#FFFFFF), minimal elevation. */
+  --rd-bg: #F5F5F5;
   --rd-card: #FFFFFF;
   --rd-ink: #17150F;
   --rd-ink2: #55514A;
   --rd-mute: #7A756A;
-  --rd-line: #ECE8DC;
-  --rd-fill: #F1EEE5;
+  --rd-line: rgba(23, 21, 15, 0.08);
+  --rd-border: rgba(23, 21, 15, 0.08);
+  --rd-fill: #EEEEEE;
   --rd-accent: #F9CE54;
   --rd-accent-d: #E9B72A;
   --rd-accent-soft: #FFF5D1;
@@ -17,7 +18,8 @@
   --rd-r-card: 20px;
   --rd-r-input: 14px;
   --rd-r-pill: 999px;
-  --rd-sh: 0 8px 24px rgba(23, 21, 15, 0.07), 0 1px 2px rgba(23, 21, 15, 0.05);
+  --rd-sh: none;
+  --rd-shadow-sm: none;
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --vg-gold: var(--rd-accent);
@@ -46,7 +48,7 @@
   --vg-line-micro: 16px;
 
   --vg-text-secondary: #595959;
-  --vg-border-subtle: rgba(23, 21, 15, 0.12);
+  --vg-border-subtle: rgba(23, 21, 15, 0.08);
   --vg-gold-pressed: var(--rd-accent-d);
 
   --vg-info: #1d4ed8;
@@ -59,6 +61,14 @@
   --vg-error-bg: #fef2f2;
 
   --vg-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--vg-ink);
+}
+
+html body .modal-content,
+html body .pwa-install-card,
+html body .review__master-body-item {
+  background: var(--rd-card);
+  border: 1px solid var(--rd-line);
+  box-shadow: none;
 }
 
 /* Primary pill buttons: one gold, one fully-round radius. */
@@ -572,7 +582,7 @@ html body .appointments-page .appointments-modes a.is-active {
   background-image: none !important;
   border: 0 !important;
   color: var(--vg-ink) !important;
-  box-shadow: var(--vg-shadow);
+  box-shadow: none;
   font-weight: 600 !important;
 }
 

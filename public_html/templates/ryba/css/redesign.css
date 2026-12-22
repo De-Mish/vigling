@@ -7,6 +7,7 @@
 /* Token values are defined in design-tokens.css; aliases below stay for legacy selectors in this file. */
 :root {
   --rd-sh-btn: none;
+  --rd-shadow-sm: none;
   --vg-gold-hover: #FBDB84;
 }
 
@@ -265,7 +266,8 @@ html body .header--desktop .header__logo-img {
     gap: 4px;
     background: var(--rd-card);
     border-radius: 50%;
-    box-shadow: var(--rd-sh);
+    box-shadow: none;
+    border: 1px solid var(--rd-line);
   }
 
   html body .header-mobile__toggle-bar {
@@ -368,9 +370,9 @@ html body :is(#content, #home-feed) .category .category__item {
   margin: 0 0 16px !important;
   padding: 0 !important;
   background: var(--rd-card) !important;
-  border: 0 !important;
+  border: 1px solid var(--rd-line) !important;
   border-radius: var(--rd-r-card) !important;
-  box-shadow: var(--rd-sh) !important;
+  box-shadow: none !important;
   overflow: visible !important;
 }
 
@@ -417,7 +419,7 @@ html body :is(#content, #home-feed) .category .category__item .category__item-ma
   background-color: var(--rd-card);
   background-size: cover;
   background-position: center;
-  box-shadow: 0 2px 8px rgba(23, 21, 15, .18) !important;
+  box-shadow: none !important;
   z-index: 2;
   grid-area: auto;
 }
@@ -1762,8 +1764,8 @@ html body #zapis .zapis__course-lesson-card {
   padding: 14px;
   border: 1px solid var(--rd-border);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--rd-shadow-sm, 0 2px 8px rgba(17, 17, 17, 0.06));
+  background: var(--rd-card);
+  box-shadow: none;
 }
 html body #zapis .zapis__course-lesson-title {
   margin: 0 0 8px;

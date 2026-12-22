@@ -1,4 +1,4 @@
-/* Mobile / PWA layout and typography. Visual tokens match design-tokens.css + redesign.css (flat gold, cream bg). */
+/* Mobile / PWA layout and typography. Visual tokens match design-tokens.css + redesign.css (gray canvas, white blocks). */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -43,14 +43,14 @@
     --vm-bs:none;
     --vm-bg2:var(--rd-card, #fff);
     --vm-fg2:var(--rd-ink, #17150F);
-    --vm-bb2:1px solid var(--rd-line, #ECE8DC);
+    --vm-bb2:1px solid var(--rd-line, rgba(23, 21, 15, 0.08));
     --vm-bs2:none;
     --vm-bpress:none;
     --vm-rf:var(--rd-r-input, 14px);
     --vm-rc:var(--rd-r-input, 14px);
   }
 
-  html body{background:var(--rd-bg, #F7F5EF) !important;font-family:var(--vm-f) !important;font-size:16px;line-height:1.5;letter-spacing:0 !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html body{background:var(--rd-bg, #F5F5F5) !important;font-family:var(--vm-f) !important;font-size:16px;line-height:1.5;letter-spacing:0 !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   html body *:not(i):not(.fa):not([class*="fa-"]):not(.jsn-icon):not(.glyphicon):not(.slick-arrow){font-family:var(--vm-f) !important;letter-spacing:0 !important}
   html body h1,html body h2,html body h3,html body .page-title{font-weight:700 !important;line-height:1.2 !important;text-wrap:balance;overflow-wrap:break-word;letter-spacing:.01em !important}
   html body p,html body li,html body .alert,html body .master__about p{text-wrap:pretty;overflow-wrap:break-word;line-height:1.5}
