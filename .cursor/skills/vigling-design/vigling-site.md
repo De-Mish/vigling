@@ -13,10 +13,9 @@ See live values in `public_html/templates/ryba/css/design-tokens.css`.
 1. `design-tokens.css`
 2. `style.css` / `style-ext.css`
 3. `redesign.css`
-4. `materio-vigling.css` (component-level Materio tokens; edit source CSS first, avoid duplicate rules)
-5. `vg-materio-shell.css` (layout: sidebar, navbar, hides legacy header chrome)
-6. `mobile-redesign.css` (last — mobile-only; must not override shell page background)
-7. `ui-templates.css`, `home-feed.css`, `a11y.css`, etc.
+4. `materio-vigling.css` (Materio-inspired sitewide additions; edit source CSS first, avoid duplicate rules)
+5. `mobile-redesign.css`
+6. `ui-templates.css`, `home-feed.css`, `a11y.css`, etc.
 
 Design reference kit (not deployed): `design-reference/materio-bootstrap/upstream/` — SCSS/CSS only; no demo images.
 
