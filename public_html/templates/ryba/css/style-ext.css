@@ -1341,9 +1341,9 @@ dd #jform_about {
   margin-bottom: 0;
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--vg-card-border);
+  border: 1px solid #e0ddd6;
   border-radius: 12px;
-  box-shadow: var(--vg-shadow-materio);
+  box-shadow: none;
   background: linear-gradient(165deg, #ffffff 0%, #f3f1ec 100%);
 }
 
@@ -2741,9 +2741,9 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 
 #content.view-profile #jsn-form.flat>ul.z-tabs-nav>li.z-active>a,
 #content.view_profile #jsn-form.flat>ul.z-tabs-nav>li.z-active>a {
-  background: var(--rd-ink) !important;
-  color: #fff !important;
-  border: 0 !important;
+  background: #f7cc53 !important;
+  color: #343a40 !important;
+  border: 2px solid #343a40 !important;
 }
 
 #easyprofile #jsn-profile-tabs.z-tabs-desktop {
