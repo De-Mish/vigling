@@ -73,19 +73,6 @@ $listPathAliases = ['poisk-spetsialistov', 'poisk-aktsij', 'kurs', 'modeli'];
 $hasListPathAlias = (bool) array_intersect($listPathAliases, $pathAliases);
 $vgWhiteCanvas = $isHome || $isLkProfile || $isListSection || $hasListPathAlias
 	|| $isPwaInstallPage || $isContactsPage;
-require_once __DIR__ . '/helpers/ryba_primary_nav.php';
-$vgCabinetUrl = rtrim(Uri::root(true), '/') . '/login';
-$vgCabinetLabel = 'Войти';
-$vgLayoutUser = $app->getIdentity();
-if ($vgLayoutUser && !$vgLayoutUser->guest) {
-	$vgCabinetLabel = 'Кабинет';
-	try {
-		require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
-		$vgCabinetUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl();
-	} catch (\Throwable $e) {
-		$vgCabinetUrl = Route::_('index.php?option=com_users&view=profile');
-	}
-}
 $isPrivacyPolicyPage = ((int) $input->getInt('privacy_page', 0) === 1)
 	|| in_array('privacy-policy', $pathAliases, true);
 $isUserAgreementPage = ((int) $input->getInt('agreement_page', 0) === 1)
@@ -171,7 +158,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 	<script src="<?php echo $rybaAsset('js/scripts.js'); ?>"></script>
 	<script src="<?php echo $rybaAsset('js/custom.js'); ?>"></script>
 	<script src="<?php echo $rybaAsset('js/redesign.js'); ?>" defer></script>
-	<script src="<?php echo $rybaAsset('js/vg-materio-layout.js'); ?>" defer></script>
 	<script src="https://code.jquery.com/jquery-migrate-1.4.1.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
@@ -192,53 +178,28 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/phone-mask.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/a11y.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/design-tokens.css'); ?>">
+	<link rel="stylesheet" href="<?php echo $rybaAsset('css/mobile-redesign.css'); ?>">
 <?php if ($page === 'home') : ?>
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/home-feed.css'); ?>">
 <?php endif; ?>
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/ui-templates.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/redesign.css'); ?>">
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/mobile-redesign.css'); ?>">
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/vg-materio-shell.css'); ?>">
+	<style>
+		.header-mobile__logo img {
+			border-radius: 10px !important;
+			background: transparent !important;
+			object-fit: cover;
+		}
+	</style>
 	<jdoc:include type="styles" />
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/materio-vigling.css'); ?>" data-vg-theme="materio-final">
 	<?php if ($isHome) :
 		require_once __DIR__ . '/helpers/schema_ld.php';
 		vigling_print_website_json_ld((string) $app->get('sitename'));
 	endif; ?>
 </head>
-<body id="<?php echo $page; ?>" class="d-flex flex-column site vg-materio-layout layout-menu-fixed layout-content-navbar <?php echo $option . ' view-' . $view . ($layout ? ' layout-' . $layout : '') . ($task ? ' task-' . $task : '') . ($itemid ? ' itemid-' . $itemid : '') . ($pageclass ? ' ' . $pageclass : '') . ($vgWhiteCanvas ? ' vg-white-canvas' : ''); ?>">
+<body id="<?php echo $page; ?>" class="d-flex flex-column site <?php echo $option . ' view-' . $view . ($layout ? ' layout-' . $layout : '') . ($task ? ' task-' . $task : '') . ($itemid ? ' itemid-' . $itemid : '') . ($pageclass ? ' ' . $pageclass : '') . ($vgWhiteCanvas ? ' vg-white-canvas' : ''); ?>">
 	<div id="vg-splash" aria-hidden="true"><svg class="vg-splash__tile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" aria-hidden="true"><defs><linearGradient id="vgsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FDE547"/><stop offset="1" stop-color="#FD9704"/></linearGradient></defs><rect width="512" height="512" fill="url(#vgsg)"/><path fill="#000" fill-rule="evenodd" d="M122.2 66L109.8 73 98.8 80.8 82.2 97.2 71.2 112.5 61 133.5 57 148 55.5 158.5 54.8 170.5 55.2 184 57 194.8 61 209 67 223.5 152.2 395.2 162.2 411.2 174.2 424.8 191.5 438.2 204 445.5 218.5 451.5 232.8 455.5 253.5 457.5 270.2 456.8 290 452.5 305 446.8 323 436.5 337.2 425.5 345.8 416.2 353.8 405 448.8 215.2 454.2 197 455.8 187.2 456.5 169.5 454 147.5 450.8 135.2 446.8 125.5 440.2 113.2 432.2 101.8 423.8 92.2 411.5 81 400.2 73 387.2 66 366.2 59 353.5 57 330 56.8 313.5 59 302.5 62 286.8 69 277 75 267 82.5 256.5 92.5 242.2 79.8 228.2 70.2 213 63 197 58.2 180.2 56 156.8 56.5 142 59ZM154.8 133.2L170.5 129.8 180.5 130.5 186.8 132 193 135 202.2 142.5 212 157.5 255.5 245.8 256.5 245.2 302 153.5 308.8 143.5 316.2 136.8 323.5 132.8 333.5 130.2 340.8 129.8 353.5 132 362 136 368 140.8 374 147 378.8 155.5 381 162 381.8 172.8 380 185.2 376 195 292 362.2 284.2 372.8 274.2 380 265.5 383 256 384 240.2 382 230.8 377 221.8 368 216.8 360 130.8 185.8 129 176 129.2 167.2 130.8 159.5 134.5 151.5 140.2 144 148 137Z"/></svg><div class="vg-splash__name">VIGLING</div></div>
 	<a class="skip-to-content" href="#main">Перейти к содержимому</a>
-	<div class="layout-wrapper layout-content-navbar">
-	<div class="layout-container">
-	<aside id="layout-menu" class="layout-menu menu-vertical menu" aria-label="Основное меню">
-		<div class="app-brand">
-			<a href="<?php echo Uri::root(); ?>" class="app-brand-link">
-				<img class="app-brand-logo" src="<?php echo htmlspecialchars($vgLogoUrl, ENT_QUOTES, 'UTF-8'); ?>" width="32" height="32" alt="">
-				<span class="app-brand-text"><?php echo $sitename; ?></span>
-			</a>
-			<button type="button" class="layout-menu-toggle layout-menu-toggle-desktop" data-layout-menu-toggle aria-label="Свернуть меню">
-				<span aria-hidden="true">☰</span>
-			</button>
-		</div>
-		<?php if ($this->countModules('topmenu')) : ?>
-			<jdoc:include type="modules" name="topmenu" style="none" />
-		<?php else :
-			ryba_render_primary_nav('vertical');
-		endif; ?>
-	</aside>
-	<div class="layout-page">
-	<nav class="layout-navbar" aria-label="Верхняя панель">
-		<button type="button" class="layout-menu-toggle layout-menu-toggle-mobile" id="layout-menu-toggle" data-layout-menu-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="layout-menu">
-			<span aria-hidden="true">☰</span>
-		</button>
-		<a class="layout-navbar-brand" href="<?php echo Uri::root(); ?>"><?php echo $sitename; ?></a>
-		<div class="layout-navbar-end">
-			<a class="layout-navbar-cabinet" href="<?php echo htmlspecialchars($vgCabinetUrl, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($vgCabinetLabel, ENT_QUOTES, 'UTF-8'); ?></a>
-		</div>
-	</nav>
-	<div class="content-wrapper">
-	<div class="layout-overlay" id="layout-overlay" aria-hidden="true"></div>
 	<header class="header header--desktop<?php echo $page !== 'home' ? ' single-header no_shadow' : ''; ?>">
 		<div class="container d-flex">
 			<div class="header__menu">
@@ -279,6 +240,96 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 			</div>
 		</div>
 	</header>
+	<style>
+		@media (min-width: 769px) {
+			.header--desktop .container.d-flex {
+				align-items: center;
+				gap: 12px;
+			}
+			.header--desktop .header__menu {
+				margin: 0;
+				margin-left: 8px;
+				flex: 1 1 auto;
+				min-width: 0;
+			}
+			.header--desktop .header__menu .mod-menu,
+			.header--desktop .header__menu .nav {
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				justify-content: flex-start;
+				gap: 6px;
+				margin: 0;
+				padding: 0;
+			}
+			.header--desktop .header__menu .mod-menu > li,
+			.header--desktop .header__menu .nav > li {
+				display: block;
+				flex: 0 1 auto;
+				margin: 0;
+				position: relative;
+			}
+			.header--desktop .header__menu .mod-menu > li > a,
+			.header--desktop .header__menu .nav > li > a {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				box-sizing: border-box;
+				width: auto;
+				min-width: 0;
+				height: 42px;
+				padding: 0 12px;
+				margin: 0;
+				background: transparent;
+				border: 1px solid #f9ce54;
+				border-radius: 25px;
+				box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+				color: #000;
+				font-family: "GothamPro-Bold", sans-serif;
+				font-size: 13px;
+				font-weight: 500;
+				letter-spacing: 1.08px;
+				line-height: 1.2;
+				text-align: center;
+				text-decoration: none;
+				white-space: nowrap;
+				cursor: pointer;
+			}
+			.header--desktop .header__menu .mod-menu > li > a:hover,
+			.header--desktop .header__menu .mod-menu > li > a:focus,
+			.header--desktop .header__menu .nav > li > a:hover,
+			.header--desktop .header__menu .nav > li > a:focus {
+				background: transparent;
+				color: #000;
+				text-decoration: none;
+			}
+			.header--desktop .header__menu .mod-menu > li.current > a,
+			.header--desktop .header__menu .nav > li.current > a,
+			.header--desktop .header__menu .mod-menu > li > a[aria-current="page"],
+			.header--desktop .header__menu .nav > li > a[aria-current="page"] {
+				background-color: #f9ce54;
+				border: 0;
+				color: #000;
+				box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+			}
+			.header--desktop .header__menu .mod-menu > li.current > a:hover,
+			.header--desktop .header__menu .mod-menu > li.current > a:focus,
+			.header--desktop .header__menu .nav > li.current > a:hover,
+			.header--desktop .header__menu .nav > li.current > a:focus,
+			.header--desktop .header__menu .mod-menu > li > a[aria-current="page"]:hover,
+			.header--desktop .header__menu .mod-menu > li > a[aria-current="page"]:focus,
+			.header--desktop .header__menu .nav > li > a[aria-current="page"]:hover,
+			.header--desktop .header__menu .nav > li > a[aria-current="page"]:focus {
+				background-color: #f9ce54;
+				color: #000;
+				text-decoration: none;
+			}
+			body#home .home-search-links,
+			body#home .home-search-links a.homepage-link-btn {
+				display: none;
+			}
+		}
+	</style>
 	<header class="header header--mobile" id="header-mobile" aria-hidden="false">
 		<div class="header-mobile__bar">
 			<a class="header-mobile__logo" href="<?php echo Uri::root(); ?>">
@@ -558,10 +609,6 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 			<span class="copy">@ Все права защищены. 2019-<?php echo date('Y'); ?></span>
 		</div>
 	</footer>
-	</div><!-- .content-wrapper -->
-	</div><!-- .layout-page -->
-	</div><!-- .layout-container -->
-	</div><!-- .layout-wrapper -->
 	<jdoc:include type="modules" name="debug" style="none" />
 	<jdoc:include type="scripts" />
 	<?php

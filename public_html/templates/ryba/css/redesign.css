@@ -10,7 +10,7 @@
 
 /* ---------- base ---------- */
 html body {
-  background: var(--rd-bg);
+  background: #fff;
   color: var(--rd-ink);
   font-family: var(--rd-font);
   font-size: var(--vg-text-body);
@@ -85,8 +85,8 @@ html body .reg-type-page #member-registration .com-users-registration__submit .c
   background: var(--rd-accent);
   border: 0;
   color: var(--rd-ink);
-  border-radius: var(--rd-r-input);
-  box-shadow: 0 2px 4px rgba(46, 38, 61, 0.16);
+  border-radius: var(--rd-r-pill) !important;
+  box-shadow: none;
 }
 
 html body .quick-auth-modal .quick-auth-form .btn__time-zapis,
@@ -96,7 +96,22 @@ html body .quick-auth-form button[type="submit"] {
   max-width: 100% !important;
 }
 
+html body a.btn__time-zapis,
+html body .btn__time-zapis {
+  box-shadow: none !important;
+}
+
 html body :is(
+  .btn__time-zapis,
+  .calc__btn .btn-next,
+  .btn-next,
+  .btn-fin,
+  #prof,
+  .submit__search,
+  .btn.validate,
+  .quick-auth-form button[type="submit"],
+  .pwa-install-actions .btn,
+  .rd-filter-btn,
   #zapis .calendar__master-item label.btn-select,
   #zapis .screen1 .calendar__master-item .btns-m .btn-select,
   #zapis-reschedule #reschedule-calendar .btns-m .btn-select,
@@ -105,7 +120,7 @@ html body :is(
   .btnrpl,
   .btndel
 ) {
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
 html body .cancel,
@@ -158,6 +173,124 @@ html body #prof:hover {
   color: var(--rd-ink);
 }
 
+/* ---------- header: desktop ---------- */
+html body .header--desktop,
+html body .header--desktop.scrolled,
+html body .header.header--desktop.single-header.no_shadow {
+  background: #fff;
+  box-shadow: none;
+  border: 0;
+}
+
+html body .header--desktop .header__menu {
+  background: transparent;
+}
+
+html body .header--desktop .header__menu .mod-menu > li > a,
+html body .header--desktop .header__menu .nav > li > a {
+  font-family: var(--rd-font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  height: 40px;
+  padding: 0 18px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--rd-ink2);
+  border-radius: var(--rd-r-pill) !important;
+}
+
+html body .header--desktop .header__menu .mod-menu > li > a:hover,
+html body .header--desktop .header__menu .nav > li > a:hover {
+  background: var(--rd-fill);
+  color: var(--rd-ink);
+}
+
+html body .header--desktop .header__menu .mod-menu > li.current > a,
+html body .header--desktop .header__menu .nav > li.current > a,
+html body .header--desktop .header__menu .mod-menu > li > a[aria-current="page"],
+html body .header--desktop .header__menu .nav > li > a[aria-current="page"] {
+  background: var(--rd-ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+html body .header--desktop .header__logo a {
+  font-family: var(--rd-font);
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--rd-ink);
+}
+
+html body .header--desktop .header__logo-img {
+  border-radius: 14px;
+}
+
+/* ---------- header: mobile / PWA ---------- */
+@media only screen and (max-width: 1020px) {
+  html body .header--mobile,
+  html body .header--mobile.scrolled,
+  html body .header--mobile.menu-open {
+    background: #fff;
+    box-shadow: none;
+    border: 0;
+  }
+
+  html body .header-mobile__bar {
+    min-height: 60px;
+    padding: 10px 16px;
+  }
+
+  html body .header-mobile__logo {
+    gap: 10px;
+    font-family: var(--rd-font);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: var(--rd-ink);
+  }
+
+  html body .header-mobile__logo img {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px !important;
+  }
+
+  html body .header-mobile__toggle {
+    width: 40px;
+    height: 40px;
+    padding: 0 11px;
+    gap: 4px;
+    background: var(--rd-card);
+    border-radius: 50%;
+    box-shadow: var(--rd-sh);
+  }
+
+  html body .header-mobile__toggle-bar {
+    width: 18px;
+    height: 2px;
+    background: var(--rd-ink);
+  }
+
+  html body .header-mobile__panel,
+  html body .header-mobile__panel-body,
+  html body .header-mobile__nav {
+    background: #fff;
+  }
+
+  html body .header-mobile__panel-head {
+    background: #fff;
+  }
+
+  html body #header-mobile-panel .header-mobile__nav li.current > a,
+  html body #header-mobile-panel .header-mobile__nav a[aria-current="page"] {
+    background: var(--rd-accent);
+    color: var(--rd-ink);
+    border-radius: var(--rd-r-pill);
+  }
+}
+
 /* ---------- fields ---------- */
 html body .form-control,
 html body select.form-control,
@@ -176,8 +309,8 @@ html body .quick-auth-form input[type="tel"] {
 
 html body .form-control:focus,
 html body .quick-auth-form input:focus {
-  border-color: var(--rd-ink);
-  box-shadow: 0 0 0 2px rgba(46, 38, 61, 0.12);
+  border-color: var(--rd-accent-d);
+  box-shadow: 0 0 0 3px rgba(249, 206, 84, .35);
   outline: 0;
 }
 
@@ -204,6 +337,19 @@ html body :is(h1, h2, h3, h4, h5) {
   }
 }
 
+/* mobile-redesign.css action tokens: flat accent capsule with the soft shadow */
+@media (max-width: 768px) {
+  :root {
+    --vm-bh: 48px;
+    --vm-bg1: var(--rd-accent);
+    --vm-fg1: var(--rd-ink);
+    --vm-bs: none;
+    --vm-bpress: translateY(1px);
+    --vm-rf: 14px;
+    --vm-rc: 20px;
+  }
+}
+
 /* =====================================================================
    Stage 2. Card family: masters, promotions, courses, model search.
    Photo hero on top, badges on the photo, master avatar on the photo edge,
@@ -221,7 +367,7 @@ html body :is(#content, #home-feed) .category .category__item {
   margin: 0 0 16px !important;
   padding: 0 !important;
   background: var(--rd-card) !important;
-  border: 1px solid var(--vg-card-border) !important;
+  border: 0 !important;
   border-radius: var(--rd-r-card) !important;
   box-shadow: var(--rd-sh) !important;
   overflow: visible !important;
@@ -2285,6 +2431,78 @@ html body #easyprofile.view_profile .rd-lk-tiles {
 }
 html body #easyprofile.view_profile .jsn-p-role {
   background: var(--rd-accent-soft) !important;
+}
+
+/* ==========================================================================
+   Stage 6: bottom tab bar (mobile and installed app; the burger stays)
+   ========================================================================== */
+
+.rd-tabbar {
+  display: none;
+}
+@media (max-width: 1020px) {
+  html body .rd-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 1px solid var(--rd-line);
+    box-shadow: 0 -8px 24px rgba(23, 21, 15, .06);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html body .rd-tabbar .rd-tabbar__item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 2px;
+    border-radius: 14px;
+    color: var(--rd-mute) !important;
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+  html body .rd-tabbar .rd-tabbar__item svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  html body .rd-tabbar .rd-tabbar__item span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html body .rd-tabbar .rd-tabbar__item.is-active {
+    color: var(--rd-ink) !important;
+  }
+  html body .rd-tabbar .rd-tabbar__item.is-active svg {
+    stroke: var(--rd-ink);
+    fill: var(--rd-accent);
+  }
+  html body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  html body.rd-filter-open .rd-tabbar,
+  html body.modal-open .rd-tabbar {
+    display: none;
+  }
+  html body .vg-profile-bar {
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
 }
 
 /* ==========================================================================
