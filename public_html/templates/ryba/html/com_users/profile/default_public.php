@@ -1565,15 +1565,12 @@ if ($bookingPaused) : ?>
 			grid-template-columns: minmax(140px, 180px) minmax(0, 1fr) auto;
 			gap: 8px 18px;
 			align-items: start;
-			margin: 0 0 18px !important;
-			padding: 18px !important;
+			margin: 0 !important;
+			padding: 16px !important;
 			border-radius: 18px;
 			background: #fff;
 			box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
 			box-sizing: border-box;
-		}
-		.master__services .courseList__item:last-child {
-			margin-bottom: 0 !important;
 		}
 		.master__services .courseList__item .stockList__item-coll {
 			float: none !important;
@@ -1640,7 +1637,7 @@ if ($bookingPaused) : ?>
 			.master__services .courseList__item {
 				grid-template-columns: 1fr;
 				gap: 10px;
-				margin-bottom: 18px !important;
+				margin: 0 !important;
 				padding: 14px !important;
 			}
 			.master__services .courseList__item .course__coll0 {
@@ -2577,6 +2574,9 @@ if ($bookingPaused) : ?>
 				<?php echo $this->escape($addrExtraDisplay); ?>
 			</div>
 			<?php endif; ?>
+			<div class="master__about-copy">
+				<button type="button" class="btn__time-zapis master__about-copy-link" id="master-profile-copy-link" data-copy-done="Ссылка скопирована"><i class="vg-i vg-i--link" aria-hidden="true"></i>Скопировать ссылку профиля</button>
+			</div>
 			<div class="master__about-time">
 				<img src="/templates/ryba/images/timet.png" alt="">
 				<ul class="category__content-info-list">
@@ -2606,6 +2606,46 @@ if ($bookingPaused) : ?>
 		<div class="container bot-tex"></div>
 	</div>
 </section>
+
+<script>
+(function () {
+	var btn = document.getElementById('master-profile-copy-link');
+	if (!btn) {
+		return;
+	}
+	var defaultLabel = btn.textContent;
+	var doneLabel = btn.getAttribute('data-copy-done') || 'Ссылка скопирована';
+	function copyUrl() {
+		var url = window.location.href;
+		if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+			return navigator.clipboard.writeText(url);
+		}
+		return new Promise(function (resolve, reject) {
+			var ta = document.createElement('textarea');
+			ta.value = url;
+			ta.setAttribute('readonly', '');
+			ta.style.position = 'fixed';
+			ta.style.left = '-9999px';
+			document.body.appendChild(ta);
+			ta.select();
+			try {
+				document.execCommand('copy') ? resolve() : reject();
+			} catch (e) {
+				reject(e);
+			}
+			document.body.removeChild(ta);
+		});
+	}
+	btn.addEventListener('click', function () {
+		copyUrl().then(function () {
+			btn.textContent = doneLabel;
+			window.setTimeout(function () {
+				btn.textContent = defaultLabel;
+			}, 2000);
+		}).catch(function () {});
+	});
+})();
+</script>
 
 <?php if ($isGuestViewer) : ?>
 <script>

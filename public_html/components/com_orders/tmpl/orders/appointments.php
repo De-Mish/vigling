@@ -185,13 +185,6 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	html.journal-book-modal-open {
 		overflow: hidden;
 	}
-	html.journal-book-modal-open #easyprofile.view_profile .view_profile-header {
-		visibility: hidden;
-		pointer-events: none;
-	}
-	.appointments-page .journal-book-root--modal + .appointments-daystrip {
-		margin-top: 2px;
-	}
 	.appointments-page .journal-book-modal__panel .journal-submit-wrap {
 		margin-left: 0;
 		width: 100%;
@@ -574,13 +567,24 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		grid-template-columns: none;
 	}
 	.com_orders.orders-list--clients .orders-table .orders-row--course-details td::before { display: none; }
+	.appointments-page .appointments-daystrip-row {
+		display: flex;
+		align-items: stretch;
+		gap: 8px;
+		margin: 0 0 18px;
+	}
 	.appointments-page .appointments-daystrip {
 		display: flex;
+		flex: 1 1 auto;
+		min-width: 0;
 		gap: 8px;
 		overflow-x: auto;
-		margin: 0 0 18px;
+		overflow-y: hidden;
 		padding: 2px 2px 10px;
 		scroll-snap-type: x proximity;
+		-webkit-overflow-scrolling: touch;
+		touch-action: pan-x;
+		overscroll-behavior-x: contain;
 	}
 	.appointments-page .appointments-daystrip__day {
 		flex: 0 0 72px;
@@ -620,22 +624,28 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 	.appointments-page .appointments-daystrip__day.is-active .appointments-daystrip__dow {
 		color: #111;
 	}
+	.appointments-page .appointments-daystrip__day.is-daystrip-hidden {
+		display: none;
+	}
 	.appointments-page .appointments-daystrip__more {
-		flex: 0 0 72px;
-		width: 72px;
-		min-height: 64px;
-		scroll-snap-align: center;
-		display: inline-flex;
+		flex: 0 0 auto;
+		display: none;
 		align-items: center;
 		justify-content: center;
-		border: 1px solid #e2e2e2;
+		min-height: 64px;
+		padding: 0 18px;
+		border: 1px solid #d8d8d8;
 		border-radius: 12px;
-		background: #fff;
+		background: #e6e6e6;
 		color: #111;
 		font-size: 14px;
 		font-weight: 600;
-		text-decoration: none;
-		line-height: 1.15;
+		line-height: 1.2;
+		cursor: pointer;
+		scroll-snap-align: end;
+	}
+	.appointments-page .appointments-daystrip__more.is-visible {
+		display: inline-flex;
 	}
 	.appointments-page .appointments-more {
 		margin: 16px 0 0;
@@ -867,31 +877,21 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		$stripEnd = !empty($src->dayStripEnd) && $src->dayStripEnd instanceof \DateTimeImmutable
 			? $src->dayStripEnd
 			: $todayLocal->modify('+45 days');
-		$stripDayCount = 7;
-		$stripLimit = $stripStart->modify('+' . ($stripDayCount - 1) . ' days');
-		if ($selectedDay < $stripStart) {
-			$stripStart = $selectedDay;
-			$stripLimit = $stripStart->modify('+' . ($stripDayCount - 1) . ' days');
-		} elseif ($selectedDay > $stripLimit) {
-			$stripStart = $selectedDay->modify('-' . ($stripDayCount - 1) . ' days');
-			$stripLimit = $selectedDay;
-		}
-		$stripShowMore = $stripEnd > $stripLimit;
-		$stripMoreUrl = $stripShowMore
-			? \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl([
-				'zapisi' => 'day',
-				'day' => $stripLimit->modify('+1 day')->format('Y-m-d'),
-			])
-			: '';
 		$selectedKey = $selectedDay->format('Y-m-d');
 		if (!class_exists(\Viglin\Component\Orders\Site\Helper\AppointmentsHelper::class, false)) {
 			require_once JPATH_SITE . '/components/com_orders/src/Helper/AppointmentsHelper.php';
 		}
 		?>
-		<div class="appointments-daystrip" id="appointments-daystrip">
-			<?php for ($stripDay = $stripStart; $stripDay <= $stripLimit; $stripDay = $stripDay->modify('+1 day')) :
+		<div class="appointments-daystrip-row">
+		<div class="appointments-daystrip" id="appointments-daystrip" data-daystrip-batch="7">
+			<?php
+			$stripDayIndex = 0;
+			for ($stripDay = $stripStart; $stripDay <= $stripEnd; $stripDay = $stripDay->modify('+1 day')) :
 				$stripKey = $stripDay->format('Y-m-d');
 				$stripClass = 'appointments-daystrip__day';
+				if ($stripDayIndex >= 7) {
+					$stripClass .= ' is-daystrip-hidden';
+				}
 				if ($stripKey === $todayLocal->format('Y-m-d')) {
 					$stripClass .= ' is-today';
 				}
@@ -900,14 +900,16 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 				}
 				$stripUrl = \Viglin\Component\Orders\Site\Helper\AppointmentsHelper::profileUrl(['zapisi' => 'day', 'day' => $stripKey]);
 			?>
-			<a class="<?php echo $stripClass; ?>" href="<?php echo $this->escape($stripUrl); ?>"<?php echo $stripKey === $selectedKey ? ' aria-current="date"' : ''; ?>>
+			<a class="<?php echo $stripClass; ?>" href="<?php echo $this->escape($stripUrl); ?>" data-daystrip-index="<?php echo (int) $stripDayIndex; ?>"<?php echo $stripKey === $selectedKey ? ' aria-current="date"' : ''; ?>>
 				<span class="appointments-daystrip__dow"><?php echo $this->escape($dowShort[(int) $stripDay->format('N')] ?? ''); ?></span>
 				<span class="appointments-daystrip__date"><?php echo $this->escape($stripDay->format('d.m')); ?></span>
 			</a>
-			<?php endfor; ?>
-			<?php if ($stripShowMore && $stripMoreUrl !== '') : ?>
-			<a class="appointments-daystrip__more" href="<?php echo $this->escape($stripMoreUrl); ?>">Еще</a>
-			<?php endif; ?>
+			<?php
+				++$stripDayIndex;
+			endfor;
+			?>
+		</div>
+		<button type="button" class="appointments-daystrip__more" id="appointments-daystrip-more" aria-label="Показать ещё дни">Ещё</button>
 		</div>
 		<?php
 		$displayRows = viglingAppointmentsBuildDisplayRows($items, $viewerId);
@@ -919,10 +921,89 @@ $dowShort = [1 => 'Пн', 2 => 'Вт', 3 => 'Ср', 4 => 'Чт', 5 => 'Пт', 6 
 		?>
 		<script>
 		(function () {
-			var active = document.querySelector('#appointments-daystrip .appointments-daystrip__day.is-active');
+			var strip = document.getElementById('appointments-daystrip');
+			var moreBtn = document.getElementById('appointments-daystrip-more');
+			if (!strip) {
+				return;
+			}
+			var batch = parseInt(strip.getAttribute('data-daystrip-batch') || '7', 10);
+			if (!batch || batch < 1) {
+				batch = 7;
+			}
+			var days = Array.prototype.slice.call(strip.querySelectorAll('.appointments-daystrip__day'));
+			var visibleMax = -1;
+
+			function hiddenCount() {
+				return days.filter(function (day) {
+					return day.classList.contains('is-daystrip-hidden');
+				}).length;
+			}
+
+			function ensureSelectedVisible() {
+				var active = strip.querySelector('.appointments-daystrip__day.is-active');
+				if (!active || !active.classList.contains('is-daystrip-hidden')) {
+					return;
+				}
+				var idx = parseInt(active.getAttribute('data-daystrip-index') || '0', 10);
+				days.forEach(function (day) {
+					var dayIdx = parseInt(day.getAttribute('data-daystrip-index') || '0', 10);
+					if (dayIdx <= idx) {
+						day.classList.remove('is-daystrip-hidden');
+					}
+				});
+				visibleMax = idx;
+			}
+
+			function updateMoreButton() {
+				if (!moreBtn) {
+					return;
+				}
+				if (hiddenCount() === 0) {
+					moreBtn.classList.remove('is-visible');
+					return;
+				}
+				var atEnd = strip.scrollWidth - strip.scrollLeft - strip.clientWidth <= 8;
+				var noScroll = strip.scrollWidth <= strip.clientWidth + 1;
+				if (atEnd || noScroll) {
+					moreBtn.classList.add('is-visible');
+				} else {
+					moreBtn.classList.remove('is-visible');
+				}
+			}
+
+			function revealNextBatch() {
+				var start = visibleMax + 1;
+				var end = start + batch - 1;
+				days.forEach(function (day) {
+					var dayIdx = parseInt(day.getAttribute('data-daystrip-index') || '0', 10);
+					if (dayIdx >= start && dayIdx <= end) {
+						day.classList.remove('is-daystrip-hidden');
+					}
+				});
+				visibleMax = end;
+				moreBtn.classList.remove('is-visible');
+				window.requestAnimationFrame(updateMoreButton);
+			}
+
+			ensureSelectedVisible();
+			days.forEach(function (day) {
+				var dayIdx = parseInt(day.getAttribute('data-daystrip-index') || '0', 10);
+				if (!day.classList.contains('is-daystrip-hidden') && dayIdx > visibleMax) {
+					visibleMax = dayIdx;
+				}
+			});
+
+			var active = strip.querySelector('.appointments-daystrip__day.is-active');
 			if (active && active.scrollIntoView) {
 				active.scrollIntoView({inline: 'center', block: 'nearest'});
 			}
+
+			strip.addEventListener('scroll', updateMoreButton, {passive: true});
+			window.addEventListener('resize', updateMoreButton);
+			if (moreBtn) {
+				moreBtn.addEventListener('click', revealNextBatch);
+			}
+			updateMoreButton();
 		})();
 		</script>
 	<?php endif; ?>

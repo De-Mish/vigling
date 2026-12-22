@@ -728,11 +728,13 @@ if ($isOwn) {
 #jsn-profile-tabs > li.z-tab > a.z-link .fa { margin-right: 4px; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--empty { display: none; }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav {
-  flex: 1 1 auto;
+  flex: 1 1 100%;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   align-items: flex-start;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  margin-top: 12px;
 }
 #easyprofile.view_profile .view_profile-header .jsn-p-opt--lk-nav #jsn-profile-tabs {
   width: 100%;
@@ -760,25 +762,18 @@ if ($isOwn) {
 #easyprofile.view_profile .lk-notify-flyout[hidden] {
   display: none !important;
 }
-#easyprofile.view_profile .lk-notify-flyout {
-  background: transparent;
-}
 #easyprofile.view_profile .lk-notify-dropdown--flyout {
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 2px 14px rgba(0, 0, 0, .09);
   overflow: hidden;
 }
-#easyprofile.view_profile .lk-notify-wrap--flyout .lk-notify-push-menu,
-#easyprofile.view_profile .lk-notify-dropdown--flyout {
-  background: #fff !important;
-}
 @media (max-width: 1020px), (display-mode: standalone), (display-mode: minimal-ui) {
   #easyprofile.view_profile .lk-appointments-heading-slot:not([hidden]) {
     display: block;
   }
 }
-.lk-notify-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; min-width: 20px; height: 20px; line-height: 1; padding: 0 5px; font-size: 12px; font-weight: 700; text-align: center; background: var(--rd-ink, #17150F); color: #fff; border-radius: 10px; vertical-align: middle; }
+.lk-notify-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; min-width: 20px; height: 20px; line-height: 1; padding: 0 5px; font-size: 12px; font-weight: 700; text-align: center; background: #b7b7b7; color: #fff; border-radius: 10px; vertical-align: middle; }
 .lk-notify-item-read { color: #777; }
 /* Gap between the last profile field ("Аккаунт подтвержден") and the public
    name matches reviews → about: 30px bottom + 40px top. */

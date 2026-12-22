@@ -1243,7 +1243,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 									<div class="control-group form-row social-links-group">
 										<div class="control-group social-link-row">
 											<img src="/templates/ryba/icons/social_icons/vk.svg" alt="Vk" class="social-link-icon">
-											<div class="controls"><input type="url" name="jform[profile][website]" id="jform_link" value="<?php echo $this->escape($websiteValue); ?>" placeholder="https://vk.com/ваш_id" pattern="^https?://(www\.|m\.)?vk\.com/.+" title="Ссылка должна начинаться с https://vk.com/"></div>
+											<div class="controls"><input type="url" name="jform[profile][website]" id="jform_link" value="<?php echo $this->escape($websiteValue); ?>" placeholder="https://example.com" title="Укажите полную ссылку (http:// или https://)"></div>
 										</div>
 										<div class="control-group social-link-row">
 											<img src="/templates/ryba/icons/social_icons/telegram.svg" alt="Telegram" class="social-link-icon">

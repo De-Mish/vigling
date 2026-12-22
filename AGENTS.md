@@ -83,6 +83,7 @@ Security and data protection matter a lot to the owner. For every change:
 
 ## 5. Design and UX
 
+- **Agent guidelines:** `.cursor/skills/vigling-design/` (`SKILL.md` and companion files). Repo-root `Design Rules.md` links there.
 - Brand look: gold `#f7cc53` primary buttons (pill shape), ink `#111`, rounded 12px cards, light shadows. Tokens live in `templates/ryba/css/design-tokens.css`; extend them instead of adding one-off colours.
 - Mobile first: most users arrive from phones, many through the installed PWA. Check every UI change at phone width.
 - The profile cabinet colour-codes the four sections (services, promotions, courses, model search); appointment cards use matching tints (`appointments-card--service/--course/--search`).

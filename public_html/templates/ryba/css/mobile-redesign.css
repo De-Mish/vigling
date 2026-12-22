@@ -1,4 +1,4 @@
-/* Mobile / PWA layout and typography. Visual tokens match design-tokens.css + redesign.css (gray canvas, white blocks). */
+/* Mobile / PWA layout and typography. Gray canvas (#F5F5F5), white blocks. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -36,31 +36,32 @@
   :root{
     --vm-f:var(--rd-font, 'Inter', system-ui, sans-serif);
     --vm-bh:48px;
-    --vm-br:var(--rd-r-pill, 999px);
+    --vm-br:var(--vg-radius-pill);
     --vm-bw:700;
-    --vm-bg1:var(--rd-accent, #F9CE54);
-    --vm-fg1:var(--rd-ink, #17150F);
+    --vm-bg1:var(--vg-gold);
+    --vm-fg1:var(--vg-ink);
     --vm-bs:none;
     --vm-bg2:var(--rd-card, #fff);
-    --vm-fg2:var(--rd-ink, #17150F);
-    --vm-bb2:1px solid var(--rd-line, rgba(23, 21, 15, 0.08));
+    --vm-fg2:var(--vg-ink);
+    --vm-bb2:1px solid var(--rd-line);
     --vm-bs2:none;
     --vm-bpress:none;
-    --vm-rf:var(--rd-r-input, 14px);
-    --vm-rc:var(--rd-r-input, 14px);
+    --vm-rf:var(--vg-radius-control);
+    --vm-rc:var(--vg-radius-card);
   }
 
   html body{background:var(--rd-bg, #F5F5F5) !important;font-family:var(--vm-f) !important;font-size:16px;line-height:1.5;letter-spacing:0 !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html body.vg-white-canvas,html body.vg-white-canvas #content,html body.vg-white-canvas #content.content__single,html body.vg-white-canvas #home-feed,html body.vg-white-canvas #easyprofile,html body.vg-white-canvas .category,html body.vg-white-canvas .list-page,html body.vg-white-canvas main,html body.vg-white-canvas .wrapper{background:var(--rd-bg, #F5F5F5) !important}
   html body *:not(i):not(.fa):not([class*="fa-"]):not(.jsn-icon):not(.glyphicon):not(.slick-arrow){font-family:var(--vm-f) !important;letter-spacing:0 !important}
   html body h1,html body h2,html body h3,html body .page-title{font-weight:700 !important;line-height:1.2 !important;text-wrap:balance;overflow-wrap:break-word;letter-spacing:.01em !important}
   html body p,html body li,html body .alert,html body .master__about p{text-wrap:pretty;overflow-wrap:break-word;line-height:1.5}
   html body b,html body strong{font-weight:700}
   html body label{font-weight:500}
 
-  /* Primary actions: flat accent (presentation finalized in redesign.css). */
+  /* ---------- Buttons ---------- */
   html body .btn,html body a.btn,html body button.btn,html body .btn__time-zapis,html body a.btn__time-zapis,html body .appointments-archive-btn,html body .appointments-more__btn{
     display:inline-flex !important;align-items:center;justify-content:center;gap:8px;
-    min-height:var(--vm-bh) !important;height:auto !important;padding:0 24px !important;
+    min-height:var(--vm-bh) !important;height:auto !important;padding:0 22px !important;
     font-weight:var(--vm-bw) !important;font-size:15px !important;line-height:1.2 !important;text-align:center;text-wrap:balance;text-transform:none !important;
     border-radius:var(--vm-br) !important;border:0 !important;background:var(--vm-bg1) !important;color:var(--vm-fg1) !important;box-shadow:none !important;text-decoration:none !important;box-sizing:border-box;width:auto}
   html body .btn[disabled],html body .btn.disabled{opacity:.5}
@@ -90,7 +91,7 @@
   /* ---------- Time slot chips ---------- */
   html body .calendar__master-item label.btn-select,html body .calendar__stock-item label.btnstk-select,html body .days__btns label{
     min-height:44px !important;display:flex !important;align-items:center;justify-content:center;border-radius:var(--vm-rc) !important;font-weight:600 !important;font-size:14px !important;border:1px solid #D4D4D4 !important;background:#fff !important;color:#111 !important;box-shadow:none !important}
-  html body .calendar__master-item input:checked + label.btn-select,html body .days__btns input:checked + label{background:var(--rd-accent, #F9CE54) !important;border-color:var(--rd-ink, #17150F) !important;color:var(--rd-ink, #17150F) !important}
+  html body .calendar__master-item input:checked + label.btn-select,html body .days__btns input:checked + label{background:var(--vg-gold) !important;border-color:var(--vg-ink) !important;color:var(--vg-ink) !important}
   html body #zapis .calendar__master-item .btns-m,
   html body #zapis .screen-course-multi .calendar__master--lesson .calendar__master-item .btns-m{gap:8px;display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 2px}
   html body #zapis.in .calendar__master.preload .calendar__master-item,
@@ -129,7 +130,6 @@
   html body form[action*="user.login"] button.dale,html body .quick-auth-form button[type=submit]{width:100% !important}
   html body .input-password-toggle{min-width:0 !important;padding:0 14px !important;white-space:nowrap}
 
-  /* Secondary / menu actions: rounded square on warm surface */
   html body .btn.btn.btn-xs.btn-default,
   html body .jsn-p-opt .btn.btn,
   html body .jsn-p-opt > a.btn.btn,
@@ -138,8 +138,8 @@
   html body .btn.btn.btn-secondary,
   html body.home .home-search-links a.homepage-link-btn.homepage-link-btn,
   html body#home .home-search-links a.homepage-link-btn.homepage-link-btn{
-    border-radius:var(--rd-r-input, 14px) !important;font-weight:500 !important;font-size:15px !important;background:var(--rd-card, #fff) !important;background-image:none !important;color:var(--rd-ink, #17150F) !important;
-    border:1px solid var(--rd-line, #ECE8DC) !important;min-height:48px !important;
+    border-radius:var(--vm-rf) !important;font-weight:500 !important;font-size:15px !important;background:var(--rd-card) !important;background-image:none !important;color:var(--vg-ink) !important;
+    border:1px solid var(--rd-line) !important;min-height:48px !important;
     box-shadow:none !important}
 
   html body .order-feedback .btn.btn.btn-xs.btn-default.btn-default,
@@ -149,8 +149,8 @@
   html body .btn-next.btn-next,
   html body button.dale.dale,
   html body .btn.btn.btn-success{
-    border-radius:var(--rd-r-pill, 999px) !important;font-weight:700 !important;min-height:48px !important;padding:0 24px !important;
-    background:var(--rd-accent, #F9CE54) !important;color:var(--rd-ink, #17150F) !important;border:0 !important;
+    border-radius:var(--vg-radius-pill) !important;font-weight:700 !important;min-height:48px !important;padding:0 24px !important;
+    background:var(--vg-gold) !important;color:var(--vg-ink) !important;border:0 !important;
     box-shadow:none !important}
 
   /* white pills = cancel / delete: contour, NO shadow */
@@ -193,8 +193,8 @@
 
   /* empty-state field (day / list): neutral grey with a gold stripe, 6px corners */
   html body .appointments-page .alert.alert-info{
-    background:var(--rd-fill, #F1EEE5) !important;color:var(--rd-ink, #17150F) !important;border:1px solid var(--rd-line, #ECE8DC) !important;border-left:4px solid var(--rd-accent, #F9CE54) !important;
-    border-radius:var(--rd-r-input, 14px) !important;padding:12px 16px !important;font-size:15px;line-height:1.45;box-shadow:none !important}
+    background:var(--rd-fill) !important;color:var(--vg-ink) !important;border:1px solid var(--rd-line) !important;border-left:4px solid var(--vg-gold) !important;
+    border-radius:var(--vg-radius-control) !important;padding:12px 16px !important;font-size:15px;line-height:1.45;box-shadow:none !important}
 
   /* Password field with the "show password" button: one joined control */
   html body .input-group:has(> .input-password-toggle){display:flex;align-items:stretch;flex-wrap:nowrap}

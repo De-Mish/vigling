@@ -64,6 +64,9 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		color: #555;
 		box-shadow: none;
 	}
+	.journal-book-root--modal {
+		margin-bottom: 18px;
+	}
 	.journal-book-root--modal .journal-book-launcher {
 		margin-top: 18px;
 		display: flex;
@@ -96,7 +99,6 @@ $journalBookUseModal = !empty($journalBookUseModal);
 		overflow: auto;
 		box-sizing: border-box;
 		margin: 0;
-		transform: translateY(5px);
 		padding: 18px 16px 20px;
 		background: #fff;
 		border-radius: 16px 16px 0 0;
