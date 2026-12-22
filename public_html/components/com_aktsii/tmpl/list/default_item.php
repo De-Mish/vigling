@@ -202,9 +202,11 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
 }
 .category.jsn_stockList .category__item {
     position: relative;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--rd-line);
+    box-shadow: var(--rd-sh);
     overflow: visible;
     border-radius: 20px;
+    background: var(--rd-card);
 }
 .category__item-content-left {
     padding-left: 80px;
@@ -361,10 +363,10 @@ $masterAvatarStyle = $avatarImage !== '' ? 'background-image: url(\'' . htmlspec
         box-sizing: border-box !important;
         padding: 0 16px 58px 16px !important;
         margin-bottom: 0 !important;
-        border: 1px solid #ccc !important;
+        border: 1px solid var(--rd-line) !important;
         border-radius: 20px !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
-        background: #fff !important;
+        box-shadow: var(--rd-sh) !important;
+        background: var(--rd-card) !important;
         overflow: visible !important;
         min-height: calc(16px + 295px + 58px);
     }

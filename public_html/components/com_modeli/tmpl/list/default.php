@@ -84,7 +84,7 @@ $doc->addStyleDeclaration('
 			padding: 12px 0 !important;
 			margin-left: -10px !important;
 			margin-right: -10px !important;
-			border-bottom: 1px solid #f0f0f0 !important;
+			border-bottom: 1px solid var(--rd-line) !important;
 			border-radius: 0 !important;
 			box-shadow: none !important;
 			align-items: flex-start !important;
