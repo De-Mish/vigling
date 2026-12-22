@@ -271,6 +271,20 @@ html body.vg-materio-layout #system-message-container {
   border-radius: var(--rd-r-input);
 }
 
+/* LK profile section tabs (same chrome as sidebar menu items). */
+html body.vg-materio-layout #easyprofile #jsn-profile-tabs.z-tabs-desktop .z-tab > a.z-link {
+  min-height: 40px;
+  border-radius: var(--rd-r-input);
+  font-weight: 600;
+  color: var(--rd-mute);
+  background: var(--rd-fill);
+}
+
+html body.vg-materio-layout #easyprofile #jsn-profile-tabs.z-tabs-desktop .z-tab.z-active > a.z-link {
+  background: var(--rd-ink);
+  color: #fff;
+}
+
 /* List cards: keep redesign card chrome on mobile (do not flatten to rows). */
 @media (max-width: 768px) {
   html body.vg-materio-layout :is(#content, #home-feed) .category .category__item .btn__time-zapis {

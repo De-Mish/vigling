@@ -109,29 +109,12 @@ button.btn-next {
   color: var(--vg-ink);
 }
 
-/* Outline pills (home search, desktop nav chrome). */
-body#home .home-search-links a.homepage-link-btn,
-.header--desktop .header__menu .mod-menu > li > a,
-.header--desktop .header__menu .nav > li > a {
-  border-radius: var(--vg-radius-pill) !important;
-  border-color: var(--vg-gold);
-}
-
-.header--desktop .header__menu .mod-menu > li.current > a,
-.header--desktop .header__menu .nav > li.current > a,
-.header--desktop .header__menu .mod-menu > li > a[aria-current="page"],
-.header--desktop .header__menu .nav > li > a[aria-current="page"] {
-  background-color: var(--vg-gold);
-  border-color: var(--vg-gold);
-  color: var(--vg-ink);
-}
-
-/* Booking slot chips and day toggles: same gold, pill radius. */
+/* Booking slot chips: token radius (Materio component layer sets colors). */
 .calendar__master-item label.btn-select,
 .calendar__stock-item label.btnstk-select,
 .days__btns label,
 .days__stks label {
-  border-radius: var(--vg-radius-pill) !important;
+  border-radius: var(--rd-r-input);
 }
 
 .calendar__master-item input:checked + label.btn-select,
