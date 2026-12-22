@@ -197,9 +197,16 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 <?php endif; ?>
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/ui-templates.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/redesign.css'); ?>">
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/mobile-redesign.css'); ?>">
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/vg-materio-shell.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/materio-vigling.css'); ?>">
+	<link rel="stylesheet" href="<?php echo $rybaAsset('css/vg-materio-shell.css'); ?>">
+	<link rel="stylesheet" href="<?php echo $rybaAsset('css/mobile-redesign.css'); ?>">
+	<style>
+		.header-mobile__logo img {
+			border-radius: 10px !important;
+			background: transparent !important;
+			object-fit: cover;
+		}
+	</style>
 	<jdoc:include type="styles" />
 	<?php if ($isHome) :
 		require_once __DIR__ . '/helpers/schema_ld.php';

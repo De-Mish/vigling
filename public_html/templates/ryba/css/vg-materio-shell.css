@@ -285,3 +285,19 @@ html body.vg-materio-layout.layout-menu-expanded .layout-overlay {
     padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
 }
+
+/* Materio-like cards sit on gray page (remove full-bleed white canvas). */
+html body.vg-materio-layout.vg-white-canvas,
+html body.vg-materio-layout.vg-white-canvas #content,
+html body.vg-materio-layout.vg-white-canvas #home-feed,
+html body.vg-materio-layout.vg-white-canvas .category,
+html body.vg-materio-layout.vg-white-canvas main,
+html body.vg-materio-layout.vg-white-canvas .wrapper {
+  background: transparent !important;
+}
+
+@media (max-width: 768px) {
+  html body.vg-materio-layout {
+    background: var(--rd-bg) !important;
+  }
+}

@@ -1,295 +1,128 @@
 /**
- * Materio component layer for vigling.ru — loaded last.
- * Overrides legacy style.css / Bootstrap 4 without stacking mobile-redesign !important blocks.
+ * Materio-inspired additions for vigling.ru — genuinely new rules only.
+ * Source-file conflicts have been resolved in redesign.css / style-ext.css / design-tokens.css.
+ * No html body.vg-theme-materio wrappers, no !important overrides of existing rules.
  */
 
-html body.vg-materio-layout {
-  font-family: var(--rd-font);
-  color: #433c50;
-  background: var(--rd-bg);
-  letter-spacing: 0;
-}
-
-html body.vg-materio-layout #content,
-html body.vg-materio-layout #home-feed,
-html body.vg-materio-layout .wrapper,
-html body.vg-materio-layout main {
+/* Content / home-feed areas are always transparent — their own cards carry the surface. */
+html body #content,
+html body #home-feed {
   background: transparent;
 }
 
-html body.vg-materio-layout.vg-white-canvas,
-html body.vg-materio-layout.vg-white-canvas #content,
-html body.vg-materio-layout.vg-white-canvas #home-feed,
-html body.vg-materio-layout.vg-white-canvas .category,
-html body.vg-materio-layout.vg-white-canvas main,
-html body.vg-materio-layout.vg-white-canvas .wrapper {
-  background: transparent;
+/* —— Forms: uniform border and surface ——
+   The Bootstrap default leaves form-control with a 1px grey border; this aligns with the token. */
+html body .form-control,
+html body select.form-control,
+html body textarea.form-control,
+html body input[type="text"],
+html body input[type="email"],
+html body input[type="tel"],
+html body input[type="password"],
+html body input[type="url"] {
+  border: 1px solid var(--rd-line);
+  background: var(--vg-paper);
+  color: var(--rd-ink);
+  box-shadow: none;
 }
 
-/* —— Buttons (Materio: inline-flex, token radius, lift shadow on primary) —— */
-html body.vg-materio-layout .btn,
-html body.vg-materio-layout a.btn,
-html body.vg-materio-layout button.btn,
-html body.vg-materio-layout .btn__time-zapis,
-html body.vg-materio-layout a.btn__time-zapis,
-html body.vg-materio-layout .dale,
-html body.vg-materio-layout button.dale,
-html body.vg-materio-layout .btn-next,
-html body.vg-materio-layout .btn-fin,
-html body.vg-materio-layout .btn-del,
-html body.vg-materio-layout #prof,
-html body.vg-materio-layout .appointments-archive-btn,
-html body.vg-materio-layout .appointments-more__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 38px;
-  height: auto;
-  padding: 0.5rem 1.25rem;
-  font-family: var(--rd-font);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0;
-  text-transform: none;
-  text-decoration: none;
-  border-radius: var(--rd-r-input);
-  border: 0;
-  box-sizing: border-box;
-  margin-top: 0;
-  margin-right: 0;
+html body .form-control:focus,
+html body select.form-control:focus,
+html body textarea.form-control:focus {
+  border-color: var(--rd-ink);
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+  outline: none;
 }
 
-html body.vg-materio-layout .btn__time-zapis,
-html body.vg-materio-layout a.btn__time-zapis,
-html body.vg-materio-layout .btn-next,
-html body.vg-materio-layout .btn-next.btn-next,
-html body.vg-materio-layout button.dale.dale,
-html body.vg-materio-layout .btn.btn-success,
-html body.vg-materio-layout .calc__btn .btn-next,
-html body.vg-materio-layout .btn-fin:not(.close__btn),
-html body.vg-materio-layout #prof {
-  background: var(--vg-gold);
-  color: var(--vg-ink);
-  border: 0;
-  box-shadow: 0 2px 4px rgba(46, 38, 61, 0.16);
+/* —— Primary gold buttons: subtle lift shadow —— */
+html body .btn__time-zapis,
+html body .btn-next,
+html body .quick-auth-form .btn__time-zapis {
+  box-shadow: 0 2px 4px rgba(17, 17, 17, 0.12);
   font-weight: 600;
 }
 
-html body.vg-materio-layout .btn__time-zapis:hover,
-html body.vg-materio-layout a.btn__time-zapis:hover,
-html body.vg-materio-layout .btn-next:hover,
-html body.vg-materio-layout button.dale:hover {
-  background: var(--vg-gold-hover);
-  color: var(--vg-ink);
+/* —— LK / profile cabinet: white-card container for the form wrapper —— */
+html body #easyprofile #jsn-form,
+html body #content #easyprofile.view_profile {
+  background: transparent;
 }
 
-html body.vg-materio-layout .btn.btn-secondary,
-html body.vg-materio-layout .btn.btn-default,
-html body.vg-materio-layout .btn.btn-xs.btn-default,
-html body.vg-materio-layout .btn.btn-link,
-html body.vg-materio-layout .home-search-links a.homepage-link-btn,
-html body.vg-materio-layout .close__btn,
-html body.vg-materio-layout .btn-remove-service {
-  background: var(--vg-paper);
-  color: var(--vg-ink);
-  border: 1px solid var(--rd-line);
-  box-shadow: none;
-  font-weight: 500;
-}
-
-html body.vg-materio-layout .btn.btn-danger,
-html body.vg-materio-layout .btn.btn-xs.btn-danger,
-html body.vg-materio-layout button.btn.btn-xs.btn-default[onclick*="Удалить"] {
-  background: #ffeded;
-  color: #ff4c51;
-  border: 0;
-  box-shadow: none;
-}
-
-html body.vg-materio-layout .btn[disabled],
-html body.vg-materio-layout .btn.disabled,
-html body.vg-materio-layout button[disabled].btn {
-  opacity: 0.45;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-/* —— Form controls —— */
-html body.vg-materio-layout input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]),
-html body.vg-materio-layout select,
-html body.vg-materio-layout textarea,
-html body.vg-materio-layout .form-control,
-html body.vg-materio-layout .chosen-container-single .chosen-single {
-  font-family: var(--rd-font);
-  font-size: 15px;
-  min-height: 40px;
-  padding: 0.4375rem 0.875rem;
-  color: #433c50;
-  background-color: var(--vg-paper);
-  border: 1px solid var(--rd-line);
-  border-radius: var(--rd-r-input);
-  box-shadow: none;
-  line-height: 1.5;
-}
-
-html body.vg-materio-layout textarea {
-  min-height: 96px;
-  padding: 0.75rem 0.875rem;
-}
-
-html body.vg-materio-layout input:focus,
-html body.vg-materio-layout select:focus,
-html body.vg-materio-layout textarea:focus,
-html body.vg-materio-layout .form-control:focus {
-  border-color: #8c57ff;
-  box-shadow: 0 0 0 2px rgba(140, 87, 255, 0.16);
-  outline: 0;
-}
-
-html body.vg-materio-layout ::placeholder {
-  color: #97939e;
-  opacity: 1;
-}
-
-html body.vg-materio-layout input[type="checkbox"],
-html body.vg-materio-layout input[type="radio"] {
-  accent-color: #8c57ff;
-}
-
-/* —— Time slot chips —— */
-html body.vg-materio-layout .calendar__master-item label.btn-select,
-html body.vg-materio-layout .calendar__stock-item label.btnstk-select,
-html body.vg-materio-layout .days__btns label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  font-weight: 500;
-  font-size: 14px;
-  border: 1px solid var(--rd-line);
-  border-radius: var(--rd-r-input);
-  background: var(--vg-paper);
-  color: #433c50;
-  box-shadow: none;
-}
-
-html body.vg-materio-layout .calendar__master-item input:checked + label.btn-select,
-html body.vg-materio-layout .days__btns input:checked + label {
-  background: rgba(140, 87, 255, 0.12);
-  border-color: #8c57ff;
-  color: #433c50;
-}
-
-/* —— Cards & surfaces —— */
-html body.vg-materio-layout #easyprofile .reg-form-wrap,
-html body.vg-materio-layout #easyprofile #member-profile,
-html body.vg-materio-layout .reg-type-page #member-registration {
+html body #easyprofile .reg-form-wrap,
+html body #easyprofile #member-profile,
+html body .reg-type-page #member-registration {
   background: var(--vg-paper);
   border: 1px solid var(--vg-card-border);
   border-radius: var(--rd-r-card);
   box-shadow: var(--vg-shadow-materio);
 }
 
-html body.vg-materio-layout .appointments-page .appointments-cal {
+/* —— Appointment calendar widget —— */
+html body .appointments-page .appointments-cal {
   background: var(--vg-paper);
   border: 1px solid var(--vg-card-border);
   border-radius: var(--rd-r-card);
   box-shadow: var(--vg-shadow-materio);
 }
 
-html body.vg-materio-layout .appointments-page .appointments-daystrip__day {
+/* —— Daystrip individual day chips —— */
+html body .appointments-page .appointments-daystrip__day {
   border-color: var(--rd-line);
   background: var(--vg-paper);
 }
 
-html body.vg-materio-layout .appointments-page .appointments-daystrip__day.is-active {
-  background: rgba(140, 87, 255, 0.12);
-  border-color: #8c57ff;
-  color: #433c50;
+html body .appointments-page .appointments-daystrip__day.is-active {
+  background: var(--vg-gold);
+  border-color: var(--vg-gold);
 }
 
-html body.vg-materio-layout .contacts-page .contacts-hover-tabs,
-html body.vg-materio-layout .pwa-install-card {
+/* —— Auth and static content page backgrounds —— */
+html body .com-users-login,
+html body .com-users-registration {
+  background: transparent;
+}
+
+/* —— Contacts and PWA install card —— */
+html body .contacts-page .contacts-hover-tabs,
+html body .pwa-install-card {
   background: var(--vg-paper);
   border: 1px solid var(--vg-card-border);
   border-radius: var(--rd-r-card);
   box-shadow: var(--vg-shadow-materio);
 }
 
-html body.vg-materio-layout .appointments-page .alert.alert-info {
-  background: var(--rd-fill);
-  color: #433c50;
-  border: 1px solid var(--rd-line);
-  border-left: 3px solid #8c57ff;
-  border-radius: var(--rd-r-input);
-  box-shadow: none;
-}
-
-/* —— Tables —— */
-html body.vg-materio-layout .table,
-html body.vg-materio-layout .orders-table {
+/* —— Tables (LK, orders) —— */
+html body .table,
+html body .orders-table {
   background: var(--vg-paper);
   border-radius: var(--rd-r-card);
 }
 
-html body.vg-materio-layout .table thead th {
-  background: #f2f2f3;
+html body .table thead th {
+  background: var(--rd-fill);
   border-bottom: 1px solid var(--rd-line);
   font-size: var(--vg-text-small);
   font-weight: 600;
-  color: #6d6777;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--rd-mute);
 }
 
-/* —— Modals & booking —— */
-html body.vg-materio-layout .modal-content {
+/* —— Modals —— */
+html body .modal-content {
   border: 1px solid var(--vg-card-border);
   border-radius: var(--rd-r-card);
   box-shadow: 0 8px 24px rgba(46, 38, 61, 0.16);
 }
 
-html body.vg-materio-layout #zapis .screen1,
-html body.vg-materio-layout #zapis .calendar__master-item {
+/* —— Booking wizard chrome —— */
+html body #zapis .screen1,
+html body #zapis .calendar__master-item {
   background: var(--vg-paper);
   border-radius: var(--rd-r-card);
 }
 
-html body.vg-materio-layout #zapis .cancel,
-html body.vg-materio-layout #zapis a.cancel,
-html body.vg-materio-layout #zapis .btn-cancel {
-  font-weight: 500;
-  color: #827d8b;
-  text-decoration: none;
-}
-
-html body.vg-materio-layout #system-message,
-html body.vg-materio-layout #system-message-container {
+/* —— System messages —— */
+html body #system-message,
+html body #system-message-container {
   background: var(--vg-paper);
   border-radius: var(--rd-r-input);
-}
-
-/* LK profile section tabs (same chrome as sidebar menu items). */
-html body.vg-materio-layout #easyprofile #jsn-profile-tabs.z-tabs-desktop .z-tab > a.z-link {
-  min-height: 40px;
-  border-radius: var(--rd-r-input);
-  font-weight: 600;
-  color: var(--rd-mute);
-  background: var(--rd-fill);
-}
-
-html body.vg-materio-layout #easyprofile #jsn-profile-tabs.z-tabs-desktop .z-tab.z-active > a.z-link {
-  background: var(--rd-ink);
-  color: #fff;
-}
-
-/* List cards: keep redesign card chrome on mobile (do not flatten to rows). */
-@media (max-width: 768px) {
-  html body.vg-materio-layout :is(#content, #home-feed) .category .category__item .btn__time-zapis {
-    width: 100%;
-    max-width: none;
-    min-height: 48px;
-  }
 }

@@ -2787,58 +2787,69 @@ ul.content__right-times:not(.open)>li:nth-child(n+4) {
 #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link,
 #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link,
 #easyprofile.view_profile .view_profile-header .jsn-p-opt #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   box-sizing: border-box;
   width: auto;
-  min-height: 40px;
-  padding: 0 16px;
-  margin: 0 8px 8px 0;
+  padding: 0 16px !important;
+  margin: 0 15px 15px 0 !important;
   outline: none;
-  border: 0;
-  border-radius: var(--rd-r-input, 8px);
-  font-size: 14px;
-  font-weight: 600;
-  font-family: var(--rd-font, inherit);
+  border: 2px solid transparent !important;
+  border-radius: 4px !important;
+  height: 30px;
+  min-height: 30px !important;
+  line-height: 30px !important;
+  font-size: 12.5px !important;
+  font-weight: normal;
+  font-family: inherit;
   text-align: center;
   text-decoration: none;
-  text-shadow: none;
+  text-shadow: none !important;
+  vertical-align: top;
   white-space: nowrap;
-  color: var(--rd-mute, #6d6777);
-  background-color: var(--rd-fill, #f2f2f3);
+  color: #55677d !important;
+  background-color: #dfe6ed !important;
   cursor: pointer;
   user-select: none;
   appearance: none;
   touch-action: manipulation;
-  box-shadow: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  overflow: hidden;
+  box-shadow: none !important;
 }
 
 #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link:focus-visible,
 #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link:focus-visible {
-  box-shadow: 0 0 0 2px rgba(140, 87, 255, 0.35);
+  box-shadow: 0 0 0 3px lightskyblue !important;
 }
 
 #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link:hover,
 #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link:hover {
-  background-color: #eae9ec;
-  color: var(--rd-ink, #111);
+  opacity: 0.88;
+  background-color: #dfe6ed !important;
+  color: #55677d !important;
 }
 
-#easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
-#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
-#content.view_profile #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link {
-  color: #fff;
-  background-color: var(--rd-ink, #111);
-  border: 0;
-  box-shadow: none;
+#easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link:active,
+#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link:active {
+  line-height: 32px !important;
 }
 
-#easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover,
-#easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover {
-  color: #fff;
-  background-color: var(--rd-ink, #111);
+@media only screen and (min-width: 1021px) {
+  #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
+  #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link,
+  #content.view_profile #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link {
+    color: #fff !important;
+    background-color: var(--rd-ink, #111) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover,
+  #easyprofile.view_profile #jsn-form.flat.clean.horizontal #jsn-profile-tabs.z-tabs-desktop > li.z-tab.z-active > a.z-link:hover {
+    opacity: 1;
+    color: #fff !important;
+    background-color: var(--rd-ink, #111) !important;
+    border: 0 !important;
+  }
 }
 
 #easyprofile.view_profile #jsn-form.flat.clean #jsn-profile-tabs.z-tabs-desktop > li.z-tab > a.z-link > span:empty {
