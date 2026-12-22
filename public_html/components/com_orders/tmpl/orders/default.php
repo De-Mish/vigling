@@ -68,7 +68,7 @@ $repeatAction = Route::_('index.php?option=com_orders&task=orders.repeat');
 		.com_orders .orders-table { display: block; border: 0; }
 		.com_orders .orders-table thead { display: none; }
 		.com_orders .orders-table tbody { display: block; }
-		.com_orders .orders-table .orders-row { display: block; border: 1px solid var(--rd-line); border-radius: 8px; margin-bottom: 12px; padding: 12px; background: var(--rd-card); box-shadow: var(--rd-sh); }
+		.com_orders .orders-table .orders-row { display: block; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 		.com_orders .orders-table .orders-row td { display: block; border: 0; padding: 6px 0; }
 		.com_orders .orders-table .orders-row td::before { content: attr(data-label); font-weight: bold; display: inline-block; min-width: 110px; color: #555; }
 		.com_orders .orders-table .orders-row td.orders-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; }
