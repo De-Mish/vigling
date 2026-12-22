@@ -199,8 +199,8 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/redesign.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/mobile-redesign.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/vg-materio-shell.css'); ?>">
-	<link rel="stylesheet" href="<?php echo $rybaAsset('css/materio-vigling.css'); ?>">
 	<jdoc:include type="styles" />
+	<link rel="stylesheet" href="<?php echo $rybaAsset('css/materio-vigling.css'); ?>" data-vg-theme="materio-final">
 	<?php if ($isHome) :
 		require_once __DIR__ . '/helpers/schema_ld.php';
 		vigling_print_website_json_ld((string) $app->get('sitename'));
