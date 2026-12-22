@@ -3,10 +3,6 @@
  * Overrides legacy style.css / Bootstrap 4 without stacking mobile-redesign !important blocks.
  */
 
-html:has(body.vg-materio-layout) {
-  background: var(--rd-bg);
-}
-
 html body.vg-materio-layout {
   font-family: var(--rd-font);
   color: #433c50;
@@ -14,22 +10,20 @@ html body.vg-materio-layout {
   letter-spacing: 0;
 }
 
-/* vg-white-canvas: gray page, white cards inside — never make <body> transparent. */
 html body.vg-materio-layout #content,
 html body.vg-materio-layout #home-feed,
 html body.vg-materio-layout .wrapper,
-html body.vg-materio-layout main,
+html body.vg-materio-layout main {
+  background: transparent;
+}
+
+html body.vg-materio-layout.vg-white-canvas,
 html body.vg-materio-layout.vg-white-canvas #content,
 html body.vg-materio-layout.vg-white-canvas #home-feed,
 html body.vg-materio-layout.vg-white-canvas .category,
 html body.vg-materio-layout.vg-white-canvas main,
 html body.vg-materio-layout.vg-white-canvas .wrapper {
   background: transparent;
-}
-
-html body.vg-materio-layout .layout-wrapper,
-html body.vg-materio-layout .content-wrapper {
-  background: var(--rd-bg);
 }
 
 /* —— Buttons (Materio: inline-flex, token radius, lift shadow on primary) —— */
