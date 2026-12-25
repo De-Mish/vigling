@@ -4490,20 +4490,11 @@ html body section.master__block--services .accordionItem:not(:last-child) {
   margin-bottom: 2px;
 }
 
-html body section.master__block > .container > .accordionWrapper {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
+html body section.master__block .accordionWrapper {
+  padding: 2px;
   box-sizing: border-box;
-  border-radius: 0;
-  background: transparent;
-}
-
-html body section.master__block .accordionItem.opened {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
+  border-radius: var(--rd-r-card);
+  background: var(--blk-soft);
 }
 
 html body section.master__block--services {
