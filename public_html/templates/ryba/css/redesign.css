@@ -4506,45 +4506,6 @@ html body section.master__block .accordionItem.opened {
   box-sizing: border-box;
 }
 
-/* Public/LK master profile: accordion blocks as wide as body (not the inner 1170px container). */
-html body.view-profile.vg-white-canvas .master__services--fullbleed {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  max-width: none !important;
-  width: 100% !important;
-}
-
-html body.view-profile.vg-white-canvas .master__services--fullbleed > .container {
-  max-width: none !important;
-  width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-@media (max-width: 1020px) {
-  html body.view-profile.vg-white-canvas section.master__block > .container > .accordionWrapper {
-    overflow: visible;
-  }
-
-  html body.view-profile.vg-white-canvas section.master__block > .container > .accordionWrapper > .accordionItem.opened:not(.master__offer-box__body),
-  html body.view-profile.vg-white-canvas section.master__block > .container > .accordionWrapper .master__offer-box.accordionItem.opened {
-    width: 100vw;
-    max-width: 100%;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
-    box-sizing: border-box;
-  }
-
-  html body.view-profile.vg-white-canvas section.master__block .master__offer-box__body.accordionItem.opened {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
-}
-
 html body section.master__block--services {
   padding-bottom: 0 !important;
 }
