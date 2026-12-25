@@ -6,6 +6,7 @@
 
 :root {
   --rd-sh-btn: none;
+  --vg-page-gutter: var(--vg-gutter, 16px);
 }
 
 /* ---------- base ---------- */
@@ -16,6 +17,58 @@ html body {
   font-size: var(--vg-text-body);
   line-height: var(--vg-line-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- page shell: header, main .container, profile blocks share one width ---------- */
+html body.vg-white-canvas .header--desktop .container,
+html body.vg-white-canvas #content > .container {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: var(--vg-page-gutter);
+  padding-right: var(--vg-page-gutter);
+  box-sizing: border-box;
+}
+
+html body.vg-white-canvas .header-mobile__bar {
+  padding-left: var(--vg-page-gutter);
+  padding-right: var(--vg-page-gutter);
+}
+
+html body.view-profile.vg-white-canvas .master__services--fullbleed,
+html body.view-profile.vg-white-canvas .review__master--fullbleed {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+html body.view-profile.vg-white-canvas .master__services--fullbleed > .container,
+html body.view-profile.vg-white-canvas .review__master--fullbleed > .container {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+}
+
+html body.view-profile.vg-white-canvas section.master__block > .container > .accordionWrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html body.view-profile.vg-white-canvas section.master__block .accordionItem.opened {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
 }
 
 html body h1,
@@ -239,7 +292,8 @@ html body .header--desktop .header__logo-img {
 
   html body .header-mobile__bar {
     min-height: 60px;
-    padding: 10px 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
   html body .header-mobile__logo {
