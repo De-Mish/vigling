@@ -2003,6 +2003,9 @@ html body section.master__about {
   border-radius: var(--rd-r-card) !important;
   box-shadow: var(--rd-sh) !important;
   margin-bottom: 24px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  box-sizing: border-box;
 }
 html body .master__about-time li span,
 html body .master__about-time li {
@@ -2057,11 +2060,6 @@ html body .master__about-time .category__content-info-list li span:first-child {
   font-weight: 600;
   color: var(--rd-ink2);
 }
-html body section.master__about > .container {
-  padding-top: 24px;
-  padding-bottom: 24px;
-}
-
 /* ==========================================================================
    Stage 4b: booking modal
    ========================================================================== */
