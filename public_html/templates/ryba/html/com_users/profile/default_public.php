@@ -2540,8 +2540,7 @@ if ($bookingPaused) : ?>
 	</div>
 </section>
 
-<section class="master__about">
-	<div class="container">
+<section class="master__about container">
 		<div class="master__about-left">
 			<h2>О мастере</h2>
 			<p><span><?php echo $this->escape('Обо мне: "' . $aboutText . '"'); ?></span></p><br>
@@ -2601,10 +2600,6 @@ if ($bookingPaused) : ?>
 			</div>
 		</div>
 		<div class="clearFloat"></div>
-	</div>
-	<div class="container">
-		<div class="container bot-tex"></div>
-	</div>
 </section>
 
 <script>
