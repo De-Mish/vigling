@@ -228,11 +228,17 @@ html body .header--desktop .header__logo-img {
 }
 
 /* ---------- header: mobile / PWA ---------- */
+html body header.header--mobile#header-mobile,
+html body header.header--mobile#header-mobile.scrolled,
+html body header.header--mobile#header-mobile.menu-open {
+  background: var(--vg-page-bg);
+}
+
 @media only screen and (max-width: 1020px) {
   html body .header--mobile,
   html body .header--mobile.scrolled,
   html body .header--mobile.menu-open {
-    background: #fff;
+    background: var(--vg-page-bg);
     box-shadow: none;
     border: 0;
   }
@@ -4176,8 +4182,26 @@ html body section.master__block--services .accordionItemHeading {
   background: transparent;
 }
 
-/* LK «Услуги»: opened categories framed like review cards; flat wrapper (public profiles keep fields above + Stage 23 shell) */
-html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper {
+/* LK catalog: full section width; «Услуги» cards framed like reviews; flat wrapper (public keeps Stage 23 shell) */
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__services--fullbleed {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: none !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block > .container {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+}
+
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block .accordionWrapper {
   padding: 0;
   background: transparent;
   border-radius: 0;
@@ -4186,6 +4210,8 @@ html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog
 html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper > .accordionItem.opened {
   float: none;
   box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   margin: 0 0 12px;
   padding: 18px 20px !important;
   border: 0;
@@ -4194,8 +4220,18 @@ html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog
   box-shadow: var(--rd-sh);
 }
 
-html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper > .accordionItem.opened:last-child {
-  margin-bottom: 0;
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--stock .stockCategory,
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block .master__offer-box.accordionItem.opened,
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block .master__offer-box__body.accordionItem.opened {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 12px !important;
+}
+
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper > .accordionItem.opened:last-child,
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--stock .accordionWrapper > .stockCategory:last-child {
+  margin-bottom: 0 !important;
 }
 
 html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionItemHeading {
@@ -4278,6 +4314,11 @@ html body .pagination li a.active::before {
   margin: -1em 0 0 -1em;
   border-radius: 50%;
   background: #000;
+}
+
+html body section#content.content.view-profile,
+html body section#content.content.view_profile {
+  background: var(--vg-page-bg);
 }
 
 /* Minimal user page frame: white container + thin graphite border */
