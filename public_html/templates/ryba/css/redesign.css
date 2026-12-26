@@ -228,6 +228,23 @@ html body .header--desktop .header__logo-img {
 }
 
 /* ---------- header: mobile / PWA ---------- */
+/* Home + four catalog list sections: gray document shell (html + body) */
+html:has(body.vg-page-shell) {
+  background-color: var(--vg-page-bg);
+}
+
+html body.vg-page-shell {
+  background-color: var(--vg-page-bg) !important;
+}
+
+@media (max-width: 768px) {
+  html body.vg-page-shell.vg-white-canvas,
+  html body.vg-page-shell.vg-white-canvas main,
+  html body.vg-page-shell.vg-white-canvas .wrapper {
+    background: var(--vg-page-bg) !important;
+  }
+}
+
 html body header.header--mobile#header-mobile,
 html body header.header--mobile#header-mobile.scrolled,
 html body header.header--mobile#header-mobile.menu-open {
