@@ -4176,6 +4176,32 @@ html body section.master__block--services .accordionItemHeading {
   background: transparent;
 }
 
+/* LK «Услуги»: opened categories framed like review cards; flat wrapper (public profiles keep fields above + Stage 23 shell) */
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper > .accordionItem.opened {
+  float: none;
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 18px 20px !important;
+  border: 0;
+  border-radius: var(--rd-r-card);
+  background: var(--rd-card);
+  box-shadow: var(--rd-sh);
+}
+
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper > .accordionItem.opened:last-child {
+  margin-bottom: 0;
+}
+
+html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionItemHeading {
+  margin-top: 0 !important;
+}
+
 html body section.master__block--services .priceList__item {
   border-left: 0;
 }
@@ -4524,32 +4550,6 @@ html body section.master__block .master__offer-box.accordionItem.opened {
 
 html body section.master__block--services .accordionWrapper > .accordionItem:last-child {
   margin-bottom: 0;
-}
-
-/* LK «Услуги» tab: category accordions framed like review cards */
-html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper {
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
-}
-
-html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper > .accordionItem.opened {
-  float: none;
-  box-sizing: border-box;
-  margin: 0 0 12px;
-  padding: 18px 20px;
-  border: 0;
-  border-radius: var(--rd-r-card);
-  background: var(--rd-card);
-  box-shadow: var(--rd-sh);
-}
-
-html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionWrapper > .accordionItem.opened:last-child {
-  margin-bottom: 0;
-}
-
-html body #easyprofile.view_profile .view_profile-tabs .rd-pf-layout--lk-catalog section.master__block--services .accordionItemHeading {
-  margin-top: 0 !important;
 }
 
 #zapis.in .calendar__master.preload .calendar__master-item,
