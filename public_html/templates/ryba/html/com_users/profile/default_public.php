@@ -2497,8 +2497,7 @@ if ($bookingPaused) : ?>
 	</div>
 </div>
 
-<section class="review__master review__master--fullbleed">
-	<div class="container">
+<section class="master__profile-tail review__master review__master--fullbleed container">
 		<?php if ($reviewsHtml !== '') : ?>
 			<?php echo $reviewsHtml; ?>
 		<?php else : ?>
@@ -2537,10 +2536,7 @@ if ($bookingPaused) : ?>
 				<div class="clearFloat"></div>
 			</div>
 		<?php endif; ?>
-	</div>
-</section>
-
-<section class="master__about container">
+		<div class="master__about">
 		<div class="master__about-left">
 			<h2>О мастере</h2>
 			<p><span><?php echo $this->escape('Обо мне: "' . $aboutText . '"'); ?></span></p><br>
@@ -2600,6 +2596,7 @@ if ($bookingPaused) : ?>
 			</div>
 		</div>
 		<div class="clearFloat"></div>
+		</div>
 </section>
 
 <script>
