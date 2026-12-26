@@ -46,8 +46,10 @@
   --rd-ink: var(--vg-ink);
   --rd-ink2: #444444;
   --rd-mute: var(--vg-text-secondary);
+  --vg-page-bg: #f4f5f7;
   --rd-bg: #ffffff;
   --rd-card: #ffffff;
+  --rd-page-bg: var(--vg-page-bg);
   --rd-line: #e6e4df;
   --rd-fill: #f3f1ec;
   --rd-ok: var(--vg-success);
