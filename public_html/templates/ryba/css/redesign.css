@@ -1998,7 +1998,7 @@ html body .master__services--fullbleed {
   background: transparent !important;
   box-shadow: none !important;
 }
-html body section.master__about {
+html body section.master__profile-tail {
   background: var(--rd-card) !important;
   border-radius: var(--rd-r-card) !important;
   box-shadow: var(--rd-sh) !important;
@@ -2006,6 +2006,19 @@ html body section.master__about {
   padding-top: 24px;
   padding-bottom: 24px;
   box-sizing: border-box;
+}
+
+html body section.master__profile-tail .master__about {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--rd-line);
+}
+
+html body section.master__profile-tail .review__master-body {
+  margin-bottom: 0;
 }
 html body .master__about-time li span,
 html body .master__about-time li {
@@ -5004,16 +5017,22 @@ html body .course-catalog__item .btn__time-zapis {
 html body #easyprofile.view_profile-public,
 html body #easyprofile.view_profile-public .masters__big-info,
 html body #easyprofile.view_profile-public .master__services,
-html body #easyprofile.view_profile-public .master__about,
-html body #easyprofile.view_profile-public .review__master {
+html body #easyprofile.view_profile-public .master__profile-tail {
   background: #fff !important;
   box-shadow: none !important;
 }
 html body #easyprofile.view_profile-public .masters__big-info,
 html body #easyprofile.view_profile-public .courseList__item,
-html body #easyprofile.view_profile-public .review__master {
+html body #easyprofile.view_profile-public .master__profile-tail {
   border: 1px solid #dfe3e8 !important;
   border-radius: 12px !important;
+}
+
+html body #easyprofile.view_profile-public .master__profile-tail .master__about,
+html body #easyprofile.view_profile-public .master__profile-tail.review__master {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
 }
 html body #easyprofile.view_profile-public .masters__big-info-head {
   background: #fff !important;
