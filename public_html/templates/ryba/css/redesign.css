@@ -2074,6 +2074,35 @@ html body .master__about-time .category__content-info-list li span:first-child {
   font-weight: 600;
   color: var(--rd-ink2);
 }
+
+/* Profile about block: keep inside the viewport on mobile/PWA
+   (fixed 370px float between 821-1020px, floated wrapper overflow) */
+@media (max-width: 1020px) {
+  html body section.master__profile-tail .master__about {
+    float: none;
+    width: auto;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  html body section.master__profile-tail .master__about-left {
+    float: none;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  html body section.master__profile-tail .master__about-right {
+    float: none;
+    width: auto;
+    max-width: 100%;
+    margin-top: 12px;
+  }
+}
+html body section.master__profile-tail .master__about-address,
+html body section.master__profile-tail .master__about-address-extra {
+  overflow-wrap: anywhere;
+}
+
 /* ==========================================================================
    Stage 4b: booking modal
    ========================================================================== */
