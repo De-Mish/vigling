@@ -1082,6 +1082,7 @@ html body#home .home-feed .home-feed__list {
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+  background-color: #F7F7F7;
 }
 
 html body#home .home-feed .home-feed__pagination {
