@@ -771,8 +771,8 @@ $durationJson = json_encode($durationOptions);
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 0 !important;
-    margin-top: 0 !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
     min-height: 0 !important;
 }
 #easyprofile.registration #jform_courses_servis > label .service_list {
@@ -1127,8 +1127,8 @@ $durationJson = json_encode($durationOptions);
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 0 !important;
-    margin-top: 0 !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
     min-height: 0 !important;
 }
 #easyprofile.registration #jform_searches_servis > label .service_list {

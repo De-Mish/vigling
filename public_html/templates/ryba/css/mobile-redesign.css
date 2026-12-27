@@ -178,7 +178,7 @@
   html body #easyprofile #jsn_zapisi .appointments-page .appointments-card__value.orders-actions{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:stretch}
   html body .orders-actions > form{display:block !important;margin:0 !important}
   html body .orders-actions > .btn,html body .orders-actions > form > .btn{width:100% !important;margin:0 !important}
-  html body .lk-edit-form-footer{display:grid !important;grid-template-columns:1fr 1fr;gap:12px}
+  html body .lk-edit-form-footer{display:grid !important;grid-template-columns:1fr 1fr;gap:8px}
   html body .lk-edit-form-footer > button{width:100% !important;margin:0 !important}
 
   /* unavailable but functional: foggy */

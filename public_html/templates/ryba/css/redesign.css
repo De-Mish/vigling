@@ -5073,3 +5073,77 @@ html body #easyprofile.view_profile-public button:not(.cancel):not(.close__btn),
 html body #easyprofile.view_profile-public .dale {
   box-shadow: none !important;
 }
+
+/* ==========================================================================
+   LK profile: copy-link pill, remove buttons, flex_wrap spacing, course_parts
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  html body .master__about-copy #master-profile-copy-link.master__about-copy-link,
+  html body .master__about-copy button.master__about-copy-link.btn__time-zapis {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 18px !important;
+    border: 1px solid var(--rd-line) !important;
+    border-radius: var(--rd-r-pill) !important;
+    background: var(--rd-card, #fff) !important;
+    background-image: none !important;
+    color: var(--rd-ink) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+  }
+}
+
+html body #content #easyprofile:is(.profile-edit, .registration) fieldset[id$="_servis"] > label .flex_wrap,
+html body #content #easyprofile:is(.profile-edit, .registration) fieldset#jform_vyberite_usl > label .flex_wrap {
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+html body #content #easyprofile.profile-edit .lk-edit-form-footer.jsn_profile_edit_controls {
+  gap: 8px !important;
+}
+
+html body #content #easyprofile:is(.profile-edit, .registration) .service_list .service__item .btn-remove-service {
+  display: inline-block !important;
+  align-items: initial !important;
+  justify-content: initial !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 4px 16px !important;
+  margin: 8px 0 0 !important;
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 6px !important;
+  background: #f5f5f5 !important;
+  background-image: none !important;
+  color: #333 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+html body #content #easyprofile:is(.profile-edit, .registration) .service_list .service__item .btn-remove-service:hover,
+html body #content #easyprofile:is(.profile-edit, .registration) .service_list .service__item .btn-remove-service:focus-visible {
+  background: #e8e8e8 !important;
+  border-color: #bbb !important;
+  color: #333 !important;
+}
+
+html body #content #easyprofile.profile-edit #jform_courses_servis .service__item .course_parts,
+html body #content #easyprofile.profile-edit #jform_courses_servis .service__item span.course_parts {
+  background: #fff !important;
+}
