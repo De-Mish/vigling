@@ -2423,8 +2423,8 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	display: flex !important;
 	flex-direction: column !important;
 	align-items: flex-start !important;
-	gap: 0 !important;
-	margin-top: 0 !important;
+	gap: 8px !important;
+	margin-top: 8px !important;
 	min-height: 0 !important;
 }
 .profile-edit #jform_stocks_servis > label .service_list,
@@ -2855,6 +2855,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	grid-template-columns: 1fr;
 	gap: 8px;
 	width: 100% !important;
+	background: #fff !important;
 }
 .profile-edit #jform_courses_servis .service__item .course_part {
 	display: flex !important;
@@ -3404,7 +3405,7 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 .profile-edit .lk-edit-form-footer {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 14px;
+	gap: 8px;
 	align-items: center;
 	position: static !important;
 	width: 100%;
