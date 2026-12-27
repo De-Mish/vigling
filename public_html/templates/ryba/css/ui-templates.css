@@ -37,9 +37,9 @@
     letter-spacing: 0 !important;
     text-align: center !important;
     white-space: nowrap !important;
-    color: var(--accent-primary-text) !important;
-    border-radius: var(--radius-md) !important;
-    background-color: var(--accent-primary) !important;
+    color: var(--vg-ink) !important;
+    border-radius: 22px !important;
+    background-color: var(--vg-gold) !important;
     background-image: none !important;
     box-shadow: none !important;
   }

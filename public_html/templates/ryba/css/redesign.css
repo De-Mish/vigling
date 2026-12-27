@@ -5234,9 +5234,9 @@ html body #content .category .rd-chip:hover {
 }
 
 html body #content .category .rd-chip.is-on {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary-text) !important;
+  background: var(--rd-ink);
+  border-color: var(--rd-ink);
+  color: #fff !important;
 }
 
 html body .btn__time-zapis,
@@ -5247,13 +5247,17 @@ html body #prof,
 html body .quick-auth-modal .quick-auth-form .btn__time-zapis,
 html body .quick-auth-form button[type="submit"],
 html body .pwa-install-actions .btn,
-html body .reg-type-page #member-registration .btn.validate {
-  background: var(--accent-primary) !important;
+html body .reg-type-page #member-registration .btn.validate,
+html body button.dale.validate,
+html body .btn.btn-success,
+html body .btn-next:not(.close__btn),
+html body #zapis .btn-fin {
+  background: var(--vg-gold) !important;
   background-image: none !important;
   border: 0 !important;
-  color: var(--accent-primary-text) !important;
-  border-radius: var(--radius-md) !important;
-  font-weight: 500 !important;
+  color: var(--vg-ink) !important;
+  border-radius: var(--rd-r-pill) !important;
+  font-weight: 700 !important;
   box-shadow: none !important;
 }
 
@@ -5263,9 +5267,11 @@ html body a.btn__time-zapis:hover,
 html body .calc__btn .btn-next:hover,
 html body .btn-fin:hover,
 html body #prof:hover,
-html body .quick-auth-form button[type="submit"]:hover {
-  background: var(--accent-primary-hover) !important;
-  color: var(--accent-primary-text) !important;
+html body .quick-auth-form button[type="submit"]:hover,
+html body button.dale.validate:hover,
+html body .btn.btn-success:hover {
+  background: var(--vg-gold-hover) !important;
+  color: var(--vg-ink) !important;
 }
 
 html body .master__about-call a.master__about-call-link,
