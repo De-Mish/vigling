@@ -4138,7 +4138,7 @@ html body .master__about-copy button.master__about-copy-link {
   padding: 0 18px;
   border: 1px solid var(--rd-line);
   border-radius: var(--rd-r-pill);
-  background: var(--rd-card);
+  background: #fff;
   color: var(--rd-ink);
   font-size: 14px;
   font-weight: 600;
@@ -4382,7 +4382,7 @@ html body section#content.content.view_profile {
 /* Minimal user page frame: white container + thin graphite border */
 html body.view_profile #content > .container,
 html body.view-profile #content > .container {
-  background: var(--rd-card) !important;
+  background: #F7F7F7 !important;
   border: 1px solid var(--rd-line) !important;
   border-radius: var(--vg-radius-card, var(--rd-r-card)) !important;
 }
