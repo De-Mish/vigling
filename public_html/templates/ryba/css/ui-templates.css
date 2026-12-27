@@ -37,9 +37,9 @@
     letter-spacing: 0 !important;
     text-align: center !important;
     white-space: nowrap !important;
-    color: var(--vg-ink) !important;
-    border-radius: 22px !important;
-    background-color: var(--vg-gold) !important;
+    color: var(--accent-primary-text) !important;
+    border-radius: var(--radius-md) !important;
+    background-color: var(--accent-primary) !important;
     background-image: none !important;
     box-shadow: none !important;
   }
@@ -80,7 +80,7 @@
     white-space: nowrap !important;
     color: #111 !important;
     border-radius: calc((13px * 1.4 + 12px) * 1.215 / 2) !important;
-    background-color: var(--vg-gold) !important;
+    background-color: var(--accent-primary) !important;
     background-image: none !important;
     box-shadow: none !important;
   }
@@ -1442,15 +1442,19 @@ html body #content .lk-notify-wrap .lk-notify-push-menu .push-notify-hint strong
 /* Profile editing, part 2: schedule, services, promotions, courses, model search, notifications. */
 @media (max-width: 768px) {
   html body #content #easyprofile.profile-edit .schedule-day-list .schedule-day-row {
-    padding: 12px 14px;
+    padding: 8px 12px;
     border: 0;
-    border-radius: 14px;
-    background: #f4f5f7;
+    border-bottom: 1px solid var(--border-divider);
+    border-radius: 0;
+    background: transparent;
     box-shadow: none;
   }
+  html body #content #easyprofile.profile-edit .schedule-day-list .schedule-day-row:nth-child(even) {
+    background: var(--bg-surface-subtle);
+  }
   html body #content #easyprofile.profile-edit .schedule-day-list .schedule-day-row.is-active {
-    background: #fff7da;
-    box-shadow: 0 0 0 1.5px #f7cc53 inset;
+    background: var(--bg-surface);
+    box-shadow: 0 0 0 1.5px var(--border-focus) inset;
   }
   html body #content #easyprofile.profile-edit .schedule-day-label {
     font-size: 16px;

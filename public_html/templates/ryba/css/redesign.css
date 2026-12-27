@@ -5147,3 +5147,227 @@ html body #content #easyprofile.profile-edit #jform_courses_servis .service__ite
 html body #content #easyprofile.profile-edit #jform_courses_servis .service__item span.course_parts {
   background: #fff !important;
 }
+
+/* ==========================================================================
+   Neutral light theme — legacy DOM integration (tokens in design-tokens.css)
+   ========================================================================== */
+
+html body {
+  color: var(--text-primary);
+  font-family: var(--rd-font);
+  line-height: 1.45;
+}
+
+html body:not(.vg-white-canvas) {
+  background-color: var(--bg-canvas);
+}
+
+html body .header--desktop,
+html body .header--desktop.scrolled,
+html body .header.header--desktop.single-header.no_shadow,
+html body .header-mobile__bar {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+html body .footer {
+  background-color: var(--bg-surface-subtle) !important;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+html body :is(#content, #home-feed) .category .category__item {
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+html body :is(#content, #home-feed) .category .category__item .card-price-old,
+html body :is(#content, #home-feed) .category .category__item .stock-offer__price-old {
+  color: var(--text-muted);
+}
+
+html body #content .category .category__masters-sidebar {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+html body #content .category .category__masters-sidebar .vg-list-filter-label {
+  color: var(--text-secondary);
+}
+
+html body #content .category .category__masters-sidebar .chosen-container-single .chosen-single,
+html body #content .category .category__masters-sidebar .chosen-container-multi .chosen-choices,
+html body #content .category .category__masters-sidebar input.filed__master {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-input) !important;
+}
+
+html body #content .category .category__masters-sidebar .form-check-input,
+html body #content .category .vg-filter-scrollbox .form-check-input {
+  accent-color: var(--accent-primary);
+}
+
+html body #content .category .masters-sidebar__body .filter-checkbox-scroll,
+html body #content .category .masters-sidebar__body .vg-filter-scrollbox {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 8px;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+html body #content .category .rd-chip {
+  background: var(--bg-interactive);
+  border-color: transparent;
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+}
+
+html body #content .category .rd-chip:hover {
+  background: var(--bg-interactive-hover);
+  color: var(--text-primary) !important;
+  border-color: transparent;
+}
+
+html body #content .category .rd-chip.is-on {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary-text) !important;
+}
+
+html body .btn__time-zapis,
+html body a.btn__time-zapis,
+html body .calc__btn .btn-next,
+html body .btn-fin,
+html body #prof,
+html body .quick-auth-modal .quick-auth-form .btn__time-zapis,
+html body .quick-auth-form button[type="submit"],
+html body .pwa-install-actions .btn,
+html body .reg-type-page #member-registration .btn.validate {
+  background: var(--accent-primary) !important;
+  background-image: none !important;
+  border: 0 !important;
+  color: var(--accent-primary-text) !important;
+  border-radius: var(--radius-md) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+html body .btn__time-zapis:hover,
+html body .btn__time-zapis:focus-visible,
+html body a.btn__time-zapis:hover,
+html body .calc__btn .btn-next:hover,
+html body .btn-fin:hover,
+html body #prof:hover,
+html body .quick-auth-form button[type="submit"]:hover {
+  background: var(--accent-primary-hover) !important;
+  color: var(--accent-primary-text) !important;
+}
+
+html body .master__about-call a.master__about-call-link,
+html body .master__about-copy .master__about-copy-link,
+html body .master__about-copy button.master__about-copy-link {
+  background: var(--bg-interactive) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+html body .master__about-call a.master__about-call-link:hover,
+html body .master__about-call a.master__about-call-link:focus-visible,
+html body .master__about-copy .master__about-copy-link:hover,
+html body .master__about-copy .master__about-copy-link:focus-visible,
+html body .master__about-copy button.master__about-copy-link:hover,
+html body .master__about-copy button.master__about-copy-link:focus-visible {
+  background: var(--bg-interactive-hover) !important;
+}
+
+html body .master__services--fullbleed .priceList {
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+html body .master__services--fullbleed .priceList__item {
+  border-bottom-color: var(--border-divider);
+}
+
+html body .master__services--fullbleed .priceList__item:hover {
+  background: var(--bg-interactive-hover);
+  border-radius: var(--radius-md);
+}
+
+html body .master__about p,
+html body .master__about .master__about-text {
+  color: var(--text-secondary);
+}
+
+html body .quick-auth-form input[type="text"],
+html body .quick-auth-form input[type="email"],
+html body .quick-auth-form input[type="password"],
+html body .quick-auth-form input[type="tel"] {
+  border-color: var(--border-input) !important;
+}
+
+html body .quick-auth-form input:focus {
+  border-color: var(--border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08) !important;
+}
+
+html body .modal-backdrop.show,
+html body .rd-sheet-backdrop,
+html body .quick-auth-modal::before {
+  background-color: var(--bg-overlay) !important;
+}
+
+html body .quick-auth-modal .quick-auth-form,
+html body #zapis .modal-content,
+html body #zapis-reschedule .modal-content {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-modal) !important;
+}
+
+html body .quick-auth-form .login-links,
+html body .quick-auth-form .quick-auth-tabs {
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+html body .quick-auth-form .login-links__item.is-active,
+html body .quick-auth-form .login-links__item[aria-selected="true"] {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.06);
+}
+
+html body :is(#content, #home-feed) .category .category__item .category_cinfo-chip,
+html body :is(#content, #home-feed) .category .rd-badges .rd-badge {
+  background: var(--badge-neutral-bg);
+  color: var(--badge-neutral-text);
+}
+
+html body :is(#content, #home-feed) .category .category__item .stock-discount,
+html body :is(#content, #home-feed) .category .category__item .rd-badge--hot {
+  background: var(--badge-discount-bg);
+  color: var(--badge-discount-text);
+}
+
+@media (max-width: 768px) {
+  html body .master__about-copy #master-profile-copy-link.master__about-copy-link,
+  html body .master__about-copy button.master__about-copy-link.btn__time-zapis {
+    background: var(--bg-interactive) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--radius-md) !important;
+  }
+}

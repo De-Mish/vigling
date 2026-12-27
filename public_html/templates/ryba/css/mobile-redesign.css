@@ -37,10 +37,10 @@
   :root{
     --vm-f:var(--rd-font, 'Inter', system-ui, sans-serif);
     --vm-bh:48px;
-    --vm-br:var(--vg-radius-pill);
-    --vm-bw:700;
-    --vm-bg1:var(--vg-gold);
-    --vm-fg1:var(--vg-ink);
+    --vm-br:var(--radius-md, var(--vg-radius-pill));
+    --vm-bw:500;
+    --vm-bg1:var(--accent-primary, var(--vg-gold));
+    --vm-fg1:var(--accent-primary-text, var(--vg-ink));
     --vm-bs:none;
     --vm-bg2:var(--rd-card, #fff);
     --vm-fg2:var(--vg-ink);

@@ -180,6 +180,7 @@ $this->setMetaData('viewport', 'width=device-width, initial-scale=1, viewport-fi
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/phone-mask.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/a11y.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/design-tokens.css'); ?>">
+	<link rel="stylesheet" href="<?php echo $rybaAsset('css/vg-neutral-components.css'); ?>">
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/mobile-redesign.css'); ?>">
 <?php if ($page === 'home') : ?>
 	<link rel="stylesheet" href="<?php echo $rybaAsset('css/home-feed.css'); ?>">

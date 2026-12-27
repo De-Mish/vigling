@@ -40,9 +40,9 @@
   --vg-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--vg-ink);
 
   /* Semantic aliases (redesign / list-map / home-feed); canonical values are --vg-* */
-  --rd-accent: var(--vg-gold);
-  --rd-accent-d: var(--vg-gold-pressed);
-  --rd-accent-soft: #fdf3cf;
+  --rd-accent: var(--accent-primary, var(--vg-gold));
+  --rd-accent-d: var(--accent-primary-hover, var(--vg-gold-pressed));
+  --rd-accent-soft: var(--bg-interactive, #fdf3cf);
   --rd-ink: var(--vg-ink);
   --rd-ink2: #444444;
   --rd-mute: var(--vg-text-secondary);
@@ -61,6 +61,71 @@
   --rd-r-pill: var(--vg-radius-pill);
   --rd-sh: var(--vg-shadow);
   --rd-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Neutral light theme — surfaces, borders, type, actions (see vg-neutral-components.css) */
+  --bg-canvas: #F4F4F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #FAFAFA;
+  --bg-interactive: #EFEFF1;
+  --bg-interactive-hover: #E4E4E7;
+  --bg-overlay: rgba(24, 24, 27, 0.55);
+
+  --border-subtle: #E4E4E7;
+  --border-divider: #F0F0F2;
+  --border-input: #D4D4D8;
+  --border-focus: #18181B;
+
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --text-disabled: #A1A1AA;
+  --icon-default: #71717A;
+
+  --accent-primary: #18181B;
+  --accent-primary-hover: #27272A;
+  --accent-primary-text: #FFFFFF;
+
+  --badge-neutral-bg: #EFEFF1;
+  --badge-neutral-text: #3F3F46;
+  --badge-discount-bg: #FEE2E2;
+  --badge-discount-text: #B91C1C;
+  --status-online: #16A34A;
+  --status-offline: #A1A1AA;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-modal: 0 20px 25px -5px rgba(24, 24, 27, 0.1), 0 8px 10px -6px rgba(24, 24, 27, 0.06);
+
+  /* Bridge legacy tokens to neutral theme */
+  --vg-page-bg: var(--bg-canvas);
+  --vg-ink: var(--text-primary);
+  --vg-text-secondary: var(--text-secondary);
+  --vg-border-subtle: var(--border-subtle);
+  --vg-radius-card: var(--radius-lg);
+  --vg-radius-control: var(--radius-md);
+  --vg-radius-pill: var(--radius-pill);
+  --vg-shadow: var(--shadow-card);
+  --rd-page-bg: var(--bg-canvas);
+  --rd-bg: var(--bg-surface);
+  --rd-card: var(--bg-surface);
+  --rd-line: var(--border-subtle);
+  --rd-fill: var(--bg-surface-subtle);
+  --rd-ink: var(--text-primary);
+  --rd-ink2: var(--text-secondary);
+  --rd-mute: var(--text-muted);
+  --rd-r-card: var(--radius-lg);
+  --rd-r-input: var(--radius-md);
+  --rd-r-pill: var(--radius-pill);
+  --rd-sh: var(--shadow-card);
+  --vg-error: var(--badge-discount-text);
+  --vg-error-bg: var(--badge-discount-bg);
+  --vg-success: var(--status-online);
+  --rd-accent: var(--accent-primary);
+  --rd-accent-d: var(--accent-primary-hover);
+  --rd-accent-soft: var(--bg-interactive);
 }
 
 html {
@@ -72,7 +137,7 @@ html body {
   max-width: 100%;
 }
 
-/* Primary pill buttons: one gold, one fully-round radius. */
+/* Primary action buttons: neutral accent, md radius. */
 button.btn-next {
   border: 0;
   cursor: pointer;
@@ -88,10 +153,10 @@ button.btn-next {
 .pwa-install-actions .btn,
 .reg-type-page #member-registration .btn.validate,
 .reg-type-page #member-registration .com-users-registration__submit .controls .btn.validate {
-  background-color: var(--vg-gold);
-  border-color: var(--vg-gold);
-  color: var(--vg-ink);
-  border-radius: var(--vg-radius-pill) !important;
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary-text);
+  border-radius: var(--radius-md) !important;
   box-shadow: none;
 }
 
@@ -101,9 +166,9 @@ button.btn-next {
 .btn-fin:hover,
 #prof:hover,
 .reg-type-page #member-registration .btn.validate:hover {
-  background-color: var(--vg-gold-hover);
-  border-color: var(--vg-gold-hover);
-  color: var(--vg-ink);
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  color: var(--accent-primary-text);
 }
 
 /* Outline pills (home search, desktop nav chrome). */
