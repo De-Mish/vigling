@@ -579,11 +579,11 @@ html body .appointments-modes a {
 }
 
 html body .appointments-page .appointments-modes a.is-active {
-  background-color: var(--vg-gold) !important;
+  background-color: var(--rd-ink, #111) !important;
   background-image: none !important;
   border: 0 !important;
-  color: var(--vg-ink) !important;
-  box-shadow: var(--vg-shadow);
+  color: #fff !important;
+  box-shadow: none;
   font-weight: 600 !important;
 }
 
