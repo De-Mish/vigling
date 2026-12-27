@@ -2497,7 +2497,8 @@ if ($bookingPaused) : ?>
 	</div>
 </div>
 
-<section class="master__profile-tail review__master review__master--fullbleed container">
+<section class="master__profile-tail review__master review__master--fullbleed">
+	<div class="container">
 		<?php if ($reviewsHtml !== '') : ?>
 			<?php echo $reviewsHtml; ?>
 		<?php else : ?>
@@ -2597,6 +2598,7 @@ if ($bookingPaused) : ?>
 		</div>
 		<div class="clearFloat"></div>
 		</div>
+	</div>
 </section>
 
 <script>
