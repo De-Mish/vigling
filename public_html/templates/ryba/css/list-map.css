@@ -137,9 +137,22 @@ span.vg-list-map__card-name {
   position: absolute;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
   background: rgba(255, 255, 255, 0.16);
+}
+
+.vg-list-map__hint {
+  margin: 0;
+  color: var(--vg-ink);
+  font-family: var(--rd-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
 }
  
 .vg-list-map__btn {
@@ -164,6 +177,11 @@ span.vg-list-map__card-name {
   background: #fff;
   color: #111;
   outline: none;
+}
+
+.vg-list-map__btn:focus-visible {
+  outline: 2px solid var(--vg-ink);
+  outline-offset: 2px;
 }
  
 .vg-list-map__btn:disabled {
