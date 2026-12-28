@@ -5377,3 +5377,98 @@ html body :is(#content, #home-feed) .category .category__item .rd-badge--hot {
     border-radius: var(--radius-md) !important;
   }
 }
+
+/* ==========================================================================
+   Guidelines pass (vigling-design): list pagination and filter options
+   ========================================================================== */
+
+/* Every page link is a 44px target; the current page digit sits centred in its circle. */
+html body .pagination li a.pagenav,
+html body .pagination li a.active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--vg-radius-pill, 999px);
+  font-variant-numeric: tabular-nums;
+}
+
+html body .pagination li {
+  margin-right: 8px;
+}
+
+html body .pagination li a.pagenav:hover,
+html body .pagination li a.pagenav:focus-visible {
+  background: var(--bg-interactive, #efeff1);
+}
+
+html body .pagination li.active a.active {
+  color: #fff;
+  font-weight: 700;
+}
+
+html body .pagination li a.active::before {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+}
+
+html body .pagination li.disabled > a {
+  color: var(--text-muted, #71717a);
+  cursor: default;
+}
+
+/* The template does not ship the icon font behind .icon-*: draw the step arrows as text. */
+html body .pagination span[class^="icon-"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+html body .pagination .icon-first::before { content: "«"; }
+html body .pagination .icon-previous::before { content: "‹"; }
+html body .pagination .icon-next::before { content: "›"; }
+html body .pagination .icon-last::before { content: "»"; }
+
+/* Touch layouts scroll the page numbers sideways; the peeking row shows that, so the native bar is hidden. */
+@media (max-width: 768px) {
+  html body .pagination__wrap {
+    scrollbar-width: none;
+  }
+
+  html body .pagination__wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  html body .pagination__wrap .pagination {
+    gap: 8px;
+  }
+}
+
+/* Filter sheet: one 44px row per option, the whole row clickable. */
+html body .filter .vg-list-check {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 4px;
+  border-radius: var(--radius-md, 10px);
+  color: var(--text-primary, #18181b);
+  cursor: pointer;
+}
+
+html body .filter .vg-list-check:hover {
+  background: var(--bg-surface-subtle, #fafafa);
+}
+
+html body .filter .vg-list-check input {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--vg-ink, #18181b);
+}

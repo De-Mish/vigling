@@ -2166,3 +2166,268 @@ html body #content #easyprofile.profile-edit #jform_courses_servis .course_part-
     color: #5d636b;
   }
 }
+
+/* ==========================================================================
+   Guidelines pass (vigling-design): own LK and profile edit
+   ========================================================================== */
+
+/* «О мастере»: the text under its heading, address lines aligned under the pin, working hours in two even columns. */
+html body #content .master__about-left > h2 + p {
+  margin: 0 0 16px;
+  color: var(--text-primary, #18181b);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+html body #content .master__about-left > h2 + p + br {
+  display: none;
+}
+
+html body #content .master__about-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  overflow: visible;
+  color: var(--text-primary, #18181b);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+html body #content .master__about-address img {
+  float: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+html body #content .master__about-address-extra {
+  margin: 0 0 24px;
+  padding-left: 28px;
+  color: var(--text-secondary, #52525b);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+html body #content .master__about-time {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+html body #content .master__about-time img {
+  float: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+html body #content .master__about-time .category__content-info-list {
+  display: grid;
+  flex: 0 1 320px;
+  float: none;
+  gap: 8px;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+}
+
+html body #content .master__about-time .category__content-info-list li {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  overflow: visible;
+}
+
+html body #content .master__about-time .category__content-info-list li::before {
+  display: none;
+}
+
+html body #content .master__about-time .category__content-info-list li span {
+  float: none;
+  position: static;
+  flex: 0 0 auto;
+  padding: 0;
+  background: none;
+  color: var(--text-primary, #18181b);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+html body #content .master__about-time .category__content-info-list li span:first-child {
+  flex: 1 1 auto;
+}
+
+html body #content .master__about-time .category__content-info-list li span:last-child {
+  flex: 0 0 120px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The reviews count reads as a badge on every screen that includes the reviews block. */
+html body #content .review__master .review__master-head > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: var(--vg-radius-pill, 999px);
+  background: var(--bg-interactive, #efeff1);
+  color: var(--text-secondary, #52525b);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html body #content .lk-client-reviews .review__master-head > span:not(.easylast_noentry)::before {
+  content: "Отзывов: ";
+}
+
+/* Own LK, a day without appointments: icon plus one line, same card as the day strip. */
+html body #content .appointments-page .appointments-empty--day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: var(--vg-radius-card, 12px);
+  background: var(--bg-surface, #fff);
+  color: var(--text-secondary, #52525b);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+html body #content .appointments-page .appointments-empty--day::before {
+  content: "";
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 0;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4m8-4v4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4m8-4v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Profile edit: cancel is a secondary action next to the single primary «Сохранить». */
+html body #content #easyprofile.profile-edit .lk-edit-form-footer .dale:not(.validate) {
+  box-sizing: border-box;
+  background: var(--bg-surface, #fff) !important;
+  color: var(--text-primary, #18181b) !important;
+  border: 1px solid var(--border-input, #d4d4d8) !important;
+  border-radius: var(--vg-radius-pill, 9999px) !important;
+}
+
+html body #content #easyprofile.profile-edit .lk-edit-form-footer .dale:not(.validate):hover {
+  background: var(--bg-interactive, #efeff1) !important;
+}
+
+/* Profile edit: multi-choice options are 44px chips, the whole chip clickable. */
+html body #content #easyprofile.profile-edit #jsn-form .vg-profile-checkboxes {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+}
+
+html body #content #easyprofile.profile-edit #jsn-form .vg-profile-checkboxes > label.checkbox {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0 !important;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border-radius: var(--vg-radius-pill, 999px);
+  background: var(--bg-interactive, #efeff1);
+  color: var(--text-primary, #18181b);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+
+html body #content #easyprofile.profile-edit #jsn-form .vg-profile-checkboxes > label.checkbox:hover {
+  background: var(--bg-interactive-hover, #e4e4e7);
+}
+
+html body #content #easyprofile.profile-edit #jsn-form .vg-profile-checkboxes > label.checkbox > input[type="checkbox"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
+html body #content #easyprofile.profile-edit #jsn-form .vg-profile-checkboxes > label.checkbox:has(input:checked) {
+  background: var(--vg-gold, #f7cc53);
+  color: var(--vg-ink, #111);
+  font-weight: 700;
+}
+
+html body #content #easyprofile.profile-edit #jsn-form .vg-profile-checkboxes > label.checkbox:has(input:focus-visible) {
+  outline: 2px solid var(--vg-ink, #111);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1021px) {
+  /* Thirteen tabs wrap onto two rows, so the strip never needs its own scrollbar. */
+  html body #content #easyprofile.profile-edit #jsn-profile-tabs.z-tabs-desktop {
+    overflow: visible;
+  }
+
+  /* Short fields share a row instead of leaving the right half of the form empty. */
+  html body #content #easyprofile.profile-edit #jsn-form :is(.name-group, .mail-group, .address-group, .social-links-group) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  html body #content #easyprofile.profile-edit #jsn-form .social-links-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Bootstrap's clearfix pseudo-elements would otherwise take the first grid cell. */
+  html body #content #easyprofile.profile-edit #jsn-form :is(.name-group, .mail-group, .address-group, .social-links-group)::before,
+  html body #content #easyprofile.profile-edit #jsn-form :is(.name-group, .mail-group, .address-group, .social-links-group)::after {
+    display: none;
+  }
+
+  html body #content #easyprofile.profile-edit #jsn-form :is(.name-group, .mail-group, .address-group, .social-links-group) > .control-group {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  html body #content #easyprofile.profile-edit #jsn-form :is(.name-group, .mail-group, .address-group, .social-links-group) > .control-group > .controls {
+    width: 100%;
+    max-width: none !important;
+  }
+
+  html body #content #easyprofile.profile-edit #jsn-form :is(.name-group, .mail-group, .address-group, .social-links-group) > .control-group > .controls > input {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* The «public number» switch drops under the phone field inside the narrower column. */
+  html body #content #easyprofile.profile-edit #jsn-form .telefon-group .controls {
+    flex-wrap: wrap !important;
+    row-gap: 8px;
+  }
+
+  html body #content #easyprofile.profile-edit #jsn-form .phone-public-toggle {
+    flex: 1 0 100%;
+  }
+}

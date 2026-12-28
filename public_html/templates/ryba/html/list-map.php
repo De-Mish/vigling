@@ -29,6 +29,7 @@ $doc->addScript(Uri::root(true) . '/templates/ryba/js/list-map.js', ['version' =
 	<div class="vg-list-map__canvas"></div>
 	<div class="vg-list-map__preview">
 		<div class="vg-list-map__overlay">
+			<p class="vg-list-map__hint">Откройте карту, чтобы выбрать мастера рядом</p>
 			<button type="button" class="vg-list-map__btn">Показать на карте</button>
 		</div>
 	</div>
