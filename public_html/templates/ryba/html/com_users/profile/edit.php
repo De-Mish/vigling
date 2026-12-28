@@ -2857,6 +2857,12 @@ $existingSearchRowsJson = json_encode($existingSearchRows, $jsJsonFlags) ?: '[]'
 	width: 100% !important;
 	background: #fff !important;
 }
+/* desktop: two lessons per row when the course has several lessons; mobile stays single column */
+@media (min-width: 769px) {
+	.profile-edit #jform_courses_servis .service__item.is-multi-lesson .course_parts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
 .profile-edit #jform_courses_servis .service__item .course_part {
 	display: flex !important;
 	flex-direction: column !important;
