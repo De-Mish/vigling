@@ -1909,7 +1909,7 @@ html body #zapis .zapis__course-lesson-remind {
 }
 
 /* reviews and about */
-html body .review__master--fullbleed h2,
+html body .master__profile-tail.review__master h2,
 html body .master__about h2 {
   font-size: 22px;
   line-height: 28px;
@@ -1994,7 +1994,6 @@ html body #easyprofile.view_profile-public .arrows_master-slider {
     padding: 0 20px !important;
   }
 }
-html body .review__master--fullbleed,
 html body .master__services--fullbleed {
   background: transparent !important;
   box-shadow: none !important;
@@ -3156,40 +3155,40 @@ html body #zapis-reschedule .calc__btn .close__btn {
    Stage 8: review cards
    ========================================================================== */
 
-html body .review__master--fullbleed .review__master-head {
+html body .master__profile-tail.review__master .review__master-head {
   margin: 0 0 12px;
 }
-html body .review__master--fullbleed .review__master-head > span {
+html body .master__profile-tail.review__master .review__master-head > span {
   font-size: 14px;
   line-height: 20px;
   color: var(--rd-mute);
 }
-html body .review__master--fullbleed .review__master-head > span:not(.easylast_noentry)::before {
+html body .master__profile-tail.review__master .review__master-head > span:not(.easylast_noentry)::before {
   content: "Отзывов: ";
 }
-html body .review__master--fullbleed .review__master-body {
+html body .master__profile-tail.review__master .review__master-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin-bottom: 16px;
 }
 @media (min-width: 769px) {
-  html body .review__master--fullbleed .review__master-body {
+  html body .master__profile-tail.review__master .review__master-body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-html body .review__master--fullbleed .review__master-body > .clearFloat {
+html body .master__profile-tail.review__master .review__master-body > .clearFloat {
   display: none;
 }
 
 /* Public profile: reviews visible on mobile/PWA only (see default_public.php tail section). */
 @media (min-width: 769px) {
-  html body .rd-pf-layout section.review__master.review__master--fullbleed > .container > h2,
-  html body .rd-pf-layout section.review__master.review__master--fullbleed .review__master-head,
-  html body .rd-pf-layout section.review__master.review__master--fullbleed .review__master-body {
+  html body .rd-pf-layout section.master__profile-tail.review__master > h2,
+  html body .rd-pf-layout section.master__profile-tail.review__master .review__master-head,
+  html body .rd-pf-layout section.master__profile-tail.review__master .review__master-body {
     display: none !important;
   }
-  html body .rd-pf-layout section.review__master.review__master--fullbleed .master__about {
+  html body .rd-pf-layout section.master__profile-tail.review__master .master__about {
     border-top: 0;
     padding-top: 0;
   }
@@ -3434,6 +3433,12 @@ html body .contacts-settings-page .contacts-hover-tab__img {
     max-width: none;
     padding-left: 0;
     padding-right: 0;
+  }
+  html body .rd-pf-layout:has(> #easyprofile) > .container:has(> section.master__profile-tail) {
+    grid-column: 1;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   html body #easyprofile.view_profile-public .rd-pf-cta {
     display: flex;
