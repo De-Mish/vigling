@@ -1116,16 +1116,6 @@ if ($bookingPaused) : ?>
 			margin-left: auto;
 			margin-right: auto;
 		}
-		.review__master--fullbleed {
-			max-width: none !important;
-			margin-left: calc(50% - 50vw);
-			margin-right: calc(50% - 50vw);
-		}
-		.review__master--fullbleed > .container {
-			max-width: 1170px;
-			margin-left: auto;
-			margin-right: auto;
-		}
 		.review__master-body-item {
 			margin-bottom: 20px;
 		}
@@ -2304,6 +2294,110 @@ if ($bookingPaused) : ?>
 	</section>
 	<?php endif; ?>
 
+	<div class="container">
+		<section class="master__profile-tail review__master">
+		<?php if ($reviewsHtml !== '') : ?>
+			<?php echo $reviewsHtml; ?>
+		<?php else : ?>
+			<h2>Отзывы</h2>
+			<div id="review__master" class="review__master-head">
+				<?php if ($profileReviews === []) : ?>
+					<span class="easylast_noentry">Нет отзывов</span>
+				<?php else : ?>
+					<span><?php echo count($profileReviews); ?></span>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+		<?php if ($profileReviews !== []) : ?>
+			<div class="review__master-body">
+				<?php foreach ($profileReviews as $review) : ?>
+					<div class="review__master-body-item">
+						<div class="review__item-data">
+							<span><?php echo $this->escape(\Viglin\Component\Orders\Site\Helper\ReviewHelper::displayName($review)); ?></span>
+							<i><?php echo $this->escape(!empty($review->created) ? date('d.m.Y', strtotime((string) $review->created)) : ''); ?></i>
+						</div>
+						<div class="review__item-rate">
+							<?php echo number_format((int) $review->rating, 1, '.', ''); ?>
+							<ul class="category_cinfo-ratings">
+								<?php for ($r = 1; $r <= 5; $r++) : ?>
+									<?php if ($r <= (int) $review->rating) : ?>
+										<li><i class="fa fa-star" aria-hidden="true"></i></li>
+									<?php endif; ?>
+								<?php endfor; ?>
+							</ul>
+						</div>
+						<?php if (trim((string) ($review->review_text ?? '')) !== '') : ?>
+							<div class="review__text"><?php echo $this->escape((string) $review->review_text); ?></div>
+						<?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+				<div class="clearFloat"></div>
+			</div>
+		<?php endif; ?>
+		<div class="master__about">
+		<div class="master__about-left">
+			<h2>О мастере</h2>
+			<p><span><?php echo $this->escape('Обо мне: "' . $aboutText . '"'); ?></span></p><br>
+			<?php if ($phonePublic && $phone !== '') : ?>
+			<div class="master__about-call">
+				<?php if ($isGuestViewer) : ?>
+				<a class="master__about-call-link" href="#" role="button" data-requires-login="1" data-quickauth-title="<?php echo $this->escape($guestCallQuickAuthTitle); ?>"><i class="vg-i vg-i--phone" aria-hidden="true"></i>Позвонить мастеру</a>
+				<?php else : ?>
+				<a class="master__about-call-link" href="tel:<?php echo $this->escape(preg_replace('/[^\d\+]/', '', $phone)); ?>" target="_blank" rel="noopener noreferrer"><i class="vg-i vg-i--phone" aria-hidden="true"></i>Позвонить мастеру</a>
+				<?php endif; ?>
+			</div>
+			<?php endif; ?>
+			<?php if ($socialLinks !== []) : ?>
+			<div class="master__about-socials">
+				<?php foreach ($socialLinks as $social) : ?>
+					<a href="<?php echo $this->escape($social['url']); ?>" class="master__about-social-link" target="_blank" rel="noopener noreferrer" title="<?php echo $this->escape($social['label']); ?>">
+						<img src="/templates/ryba/icons/social_icons/<?php echo $this->escape($social['icon']); ?>" alt="<?php echo $this->escape($social['label']); ?>">
+					</a>
+				<?php endforeach; ?>
+			</div>
+			<?php endif; ?>
+			<?php if ($addr !== '') : ?>
+			<div class="master__about-address">
+				<img src="/templates/ryba/images/loclo.png" alt="">
+				<?php echo $this->escape($addr); ?>
+			</div>
+			<?php endif; ?>
+			<?php if ($addrExtraDisplay !== '') : ?>
+			<div class="master__about-address-extra">
+				<?php echo $this->escape($addrExtraDisplay); ?>
+			</div>
+			<?php endif; ?>
+			<div class="master__about-copy">
+				<button type="button" class="btn__time-zapis master__about-copy-link" id="master-profile-copy-link" data-copy-done="Ссылка скопирована"><i class="vg-i vg-i--link" aria-hidden="true"></i>Скопировать ссылку профиля</button>
+			</div>
+			<div class="master__about-time">
+				<img src="/templates/ryba/images/timet.png" alt="">
+				<ul class="category__content-info-list">
+				<?php foreach ($workScheduleRows as $wr) : ?>
+					<li>
+						<span><?php echo $this->escape($wr[0]); ?></span>
+						<span><?php echo $this->escape($wr[1]); ?></span>
+					</li>
+				<?php endforeach; ?>
+				</ul>
+				<div class="clearFloat"></div>
+			</div>
+		</div>
+		<div class="master__about-right">
+			<div id="map" class="vg-profile-map is-static-fallback" data-profile-map="1">
+				<div class="vg-profile-map__canvas"></div>
+				<div class="vg-profile-map__preview">
+					<div class="vg-profile-map__overlay">
+						<button type="button" class="vg-profile-map__btn">Показать на карте</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clearFloat"></div>
+		</div>
+		</section>
+	</div>
+
 </div>
 <!-- vigling-lk-public-tail -->
 	<div class="modal fade" id="zapis" role="dialog" aria-labelledby="zapisModalLabel" aria-hidden="true">
@@ -2496,110 +2590,6 @@ if ($bookingPaused) : ?>
 		</div>
 	</div>
 </div>
-
-<section class="master__profile-tail review__master review__master--fullbleed">
-	<div class="container">
-		<?php if ($reviewsHtml !== '') : ?>
-			<?php echo $reviewsHtml; ?>
-		<?php else : ?>
-			<h2>Отзывы</h2>
-			<div id="review__master" class="review__master-head">
-				<?php if ($profileReviews === []) : ?>
-					<span class="easylast_noentry">Нет отзывов</span>
-				<?php else : ?>
-					<span><?php echo count($profileReviews); ?></span>
-				<?php endif; ?>
-			</div>
-		<?php endif; ?>
-		<?php if ($profileReviews !== []) : ?>
-			<div class="review__master-body">
-				<?php foreach ($profileReviews as $review) : ?>
-					<div class="review__master-body-item">
-						<div class="review__item-data">
-							<span><?php echo $this->escape(\Viglin\Component\Orders\Site\Helper\ReviewHelper::displayName($review)); ?></span>
-							<i><?php echo $this->escape(!empty($review->created) ? date('d.m.Y', strtotime((string) $review->created)) : ''); ?></i>
-						</div>
-						<div class="review__item-rate">
-							<?php echo number_format((int) $review->rating, 1, '.', ''); ?>
-							<ul class="category_cinfo-ratings">
-								<?php for ($r = 1; $r <= 5; $r++) : ?>
-									<?php if ($r <= (int) $review->rating) : ?>
-										<li><i class="fa fa-star" aria-hidden="true"></i></li>
-									<?php endif; ?>
-								<?php endfor; ?>
-							</ul>
-						</div>
-						<?php if (trim((string) ($review->review_text ?? '')) !== '') : ?>
-							<div class="review__text"><?php echo $this->escape((string) $review->review_text); ?></div>
-						<?php endif; ?>
-					</div>
-				<?php endforeach; ?>
-				<div class="clearFloat"></div>
-			</div>
-		<?php endif; ?>
-		<div class="master__about">
-		<div class="master__about-left">
-			<h2>О мастере</h2>
-			<p><span><?php echo $this->escape('Обо мне: "' . $aboutText . '"'); ?></span></p><br>
-			<?php if ($phonePublic && $phone !== '') : ?>
-			<div class="master__about-call">
-				<?php if ($isGuestViewer) : ?>
-				<a class="master__about-call-link" href="#" role="button" data-requires-login="1" data-quickauth-title="<?php echo $this->escape($guestCallQuickAuthTitle); ?>"><i class="vg-i vg-i--phone" aria-hidden="true"></i>Позвонить мастеру</a>
-				<?php else : ?>
-				<a class="master__about-call-link" href="tel:<?php echo $this->escape(preg_replace('/[^\d\+]/', '', $phone)); ?>" target="_blank" rel="noopener noreferrer"><i class="vg-i vg-i--phone" aria-hidden="true"></i>Позвонить мастеру</a>
-				<?php endif; ?>
-			</div>
-			<?php endif; ?>
-			<?php if ($socialLinks !== []) : ?>
-			<div class="master__about-socials">
-				<?php foreach ($socialLinks as $social) : ?>
-					<a href="<?php echo $this->escape($social['url']); ?>" class="master__about-social-link" target="_blank" rel="noopener noreferrer" title="<?php echo $this->escape($social['label']); ?>">
-						<img src="/templates/ryba/icons/social_icons/<?php echo $this->escape($social['icon']); ?>" alt="<?php echo $this->escape($social['label']); ?>">
-					</a>
-				<?php endforeach; ?>
-			</div>
-			<?php endif; ?>
-			<?php if ($addr !== '') : ?>
-			<div class="master__about-address">
-				<img src="/templates/ryba/images/loclo.png" alt="">
-				<?php echo $this->escape($addr); ?>
-			</div>
-			<?php endif; ?>
-			<?php if ($addrExtraDisplay !== '') : ?>
-			<div class="master__about-address-extra">
-				<?php echo $this->escape($addrExtraDisplay); ?>
-			</div>
-			<?php endif; ?>
-			<div class="master__about-copy">
-				<button type="button" class="btn__time-zapis master__about-copy-link" id="master-profile-copy-link" data-copy-done="Ссылка скопирована"><i class="vg-i vg-i--link" aria-hidden="true"></i>Скопировать ссылку профиля</button>
-			</div>
-			<div class="master__about-time">
-				<img src="/templates/ryba/images/timet.png" alt="">
-				<ul class="category__content-info-list">
-				<?php foreach ($workScheduleRows as $wr) : ?>
-					<li>
-						<span><?php echo $this->escape($wr[0]); ?></span>
-						<span><?php echo $this->escape($wr[1]); ?></span>
-					</li>
-				<?php endforeach; ?>
-				</ul>
-				<div class="clearFloat"></div>
-			</div>
-		</div>
-		<div class="master__about-right">
-			<div id="map" class="vg-profile-map is-static-fallback" data-profile-map="1">
-				<div class="vg-profile-map__canvas"></div>
-				<div class="vg-profile-map__preview">
-					<div class="vg-profile-map__overlay">
-						<button type="button" class="vg-profile-map__btn">Показать на карте</button>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="clearFloat"></div>
-		</div>
-	</div>
-</section>
 
 <script>
 (function () {
