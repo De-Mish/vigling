@@ -2103,6 +2103,14 @@ html body section.master__profile-tail .master__about-address-extra {
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 769px) {
+  html body .rd-pf-layout section.master__profile-tail.review__master.review__master--fullbleed > .container {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
 /* ==========================================================================
    Stage 4b: booking modal
    ========================================================================== */
@@ -3180,19 +3188,6 @@ html body .review__master--fullbleed .review__master-body {
 }
 html body .review__master--fullbleed .review__master-body > .clearFloat {
   display: none;
-}
-
-/* Public profile: reviews visible on mobile/PWA only (see default_public.php tail section). */
-@media (min-width: 769px) {
-  html body .rd-pf-layout section.review__master.review__master--fullbleed > .container > h2,
-  html body .rd-pf-layout section.review__master.review__master--fullbleed .review__master-head,
-  html body .rd-pf-layout section.review__master.review__master--fullbleed .review__master-body {
-    display: none !important;
-  }
-  html body .rd-pf-layout section.review__master.review__master--fullbleed .master__about {
-    border-top: 0;
-    padding-top: 0;
-  }
 }
 
 html body .review__master-body .review__master-body-item {
@@ -4399,6 +4394,15 @@ html body.view-profile #content > .container {
   background: #F7F7F7 !important;
   border: 1px solid var(--rd-line) !important;
   border-radius: var(--vg-radius-card, var(--rd-r-card)) !important;
+}
+
+@media (min-width: 769px) {
+  html body.view_profile #content > .container,
+  html body.view-profile #content > .container {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
 }
 
 @media only screen and (max-width: 767px) {
