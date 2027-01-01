@@ -3181,6 +3181,20 @@ html body .review__master--fullbleed .review__master-body {
 html body .review__master--fullbleed .review__master-body > .clearFloat {
   display: none;
 }
+
+/* Public profile: reviews visible on mobile/PWA only (see default_public.php tail section). */
+@media (min-width: 769px) {
+  html body .rd-pf-layout section.review__master.review__master--fullbleed > .container > h2,
+  html body .rd-pf-layout section.review__master.review__master--fullbleed .review__master-head,
+  html body .rd-pf-layout section.review__master.review__master--fullbleed .review__master-body {
+    display: none !important;
+  }
+  html body .rd-pf-layout section.review__master.review__master--fullbleed .master__about {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
 html body .review__master-body .review__master-body-item {
   float: none !important;
   box-sizing: border-box;
